@@ -1,38 +1,36 @@
 modLoader = "javafml"
 loaderVersion = "[2,)"
-#issueTrackerURL = ""
-license = "MIT"
+license = "${license}"
 
 [[mods]]
-modId = "metallics"
-version = "${version}"
-displayName = "Metallics"
-authors = "StellarWind22"
-description = '''
+modId = "${modid}"
+displayName = "${mod_name}"
+version = "${mod_version}"
+authors = "${author}"
+description = "${description}"
+issueTrackerURL = "${issues_url}"
+logoFile = "/assets/${modid}/icon.png"
 
-'''
-logoFile = "metallics_icon.png"
-
-[[mixins]]
-config = "metallics.mixins.json"
-
-[[dependencies.metallics]]
+[[dependencies.${modid}]]
 modId = "neoforge"
 type = "required"
-versionRange = "[21,)"
+versionRange = "[${neoforge_version},)"
 ordering = "NONE"
 side = "BOTH"
 
-[[dependencies.metallics]]
+[[dependencies.${modid}]]
 modId = "minecraft"
 type = "required"
-versionRange = "[1.21.10,)"
+versionRange = "[${minecraft_version},)"
 ordering = "NONE"
 side = "BOTH"
 
-[[dependencies.metallics]]
+[[dependencies.${modid}]]
 modId = "architectury"
 type = "required"
-versionRange = "[18.0.6,)"
+versionRange = "[${architectury_api_version},)"
 ordering = "AFTER"
 side = "BOTH"
+
+[[mixins]]
+config = "${modid}.mixins.json"

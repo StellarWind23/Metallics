@@ -1,35 +1,38 @@
 {
   "schemaVersion": 1,
-  "id": "metallics",
-  "version": "${version}",
-  "name": "Metallics",
-  "description": "",
+  "id": "${modid}",
+  "version": "${mod_version}",
+  "name": "${mod_name}",
+  "description": "${description}",
   "authors": [
-    "StellarWind22"
+    "${author}"
   ],
   "contact": {
-    "homepage": ""
+    "homepage": "${homepage_url}",
+    "issues": "${issues_url}"
   },
-  "license": "MIT",
-  "icon": "assets/metallics/icon.png",
+  "license": "${license}",
+  "icon": "assets/${modid}/icon.png",
   "environment": "*",
   "entrypoints": {
     "main": [
-      "com.github.stellarwind22.metallics.fabric.init.MetallicsFabric"
+      "${maven_group}.${modid}.fabric.${mod_name}Fabric"
     ],
     "client": [
-      "com.github.stellarwind22.metallics.fabric.init.MetallicsFabricClient"
+      "${maven_group}.${modid}.fabric.client.${mod_name}FabricClient"
+    ],
+    "fabric-datagen": [
+      "${maven_group}.${modid}.fabric.datagen.${mod_name}FabricDatagen"
     ]
   },
-  "depends": {
-    "fabricloader": ">=0.17.3",
-    "minecraft": "~1.21.9",
-    "java": ">=21",
-    "architectury": ">=18.0.3",
-    "fabric-api": "*"
-  },
   "mixins": [
-    "metallics.mixins.json",
-    "metallics.fabric.mixins.json"
-  ]
+    "${modid}.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=${fabric_loader_version}",
+    "minecraft": "~${minecraft_version}",
+    "java": ">=${java_version}",
+    "architectury": ">=${architectury_api_version}",
+    "fabric-api": "*"
+  }
 }
