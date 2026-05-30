@@ -20,6 +20,7 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
+import oshi.util.tuples.Pair;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -1038,13 +1039,17 @@ public class MetallicsBlocks {
     }
 
     private static <T extends Block> RegistrySupplier<T> registerBlock(String name, MBlock<T> mBlock) {
-        ResourceKey<Block> key = ResourceKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath(Metallics.MOD_ID, name));
+        ResourceLocation id = ResourceLocation.fromNamespaceAndPath(Metallics.MOD_ID, name);
+        ResourceKey<Block> key = ResourceKey.create(Registries.BLOCK, id);
+
+        T block;
         if(mBlock.feedInProps().isPresent()) {
-            registeredBlockCount += 1;
-            return BLOCKS.register(name, () -> mBlock.blockConstructor().apply(mBlock.feedInProps().orElseThrow().setId(key)));
+            block = mBlock.blockConstructor().apply(mBlock.feedInProps().orElseThrow().setId(key));
         } else {
-            registeredBlockCount += 1;
-            return BLOCKS.register(name, () -> mBlock.blockConstructor().apply(BlockBehaviour.Properties.of().setId(key)));
+            block = mBlock.blockConstructor().apply(BlockBehaviour.Properties.of().setId(key));
         }
+
+        MBlock.REGISTERED_MOD_BLOCKS.put(mBlock, new Pair<>(id, block));
+        return BLOCKS.register(id, () -> block);
     }
 }

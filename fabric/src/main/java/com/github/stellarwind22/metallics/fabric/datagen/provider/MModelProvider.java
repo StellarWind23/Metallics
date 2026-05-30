@@ -11,10 +11,10 @@ import net.minecraft.client.data.models.model.ModelTemplates;
 import net.minecraft.client.data.models.model.TextureMapping;
 import net.minecraft.client.data.models.model.TextureSlot;
 import net.minecraft.client.data.models.model.TexturedModel;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.Block;
 import org.checkerframework.checker.nullness.qual.NonNull;
+import oshi.util.tuples.Pair;
 
 public class MModelProvider extends FabricModelProvider {
 
@@ -27,36 +27,39 @@ public class MModelProvider extends FabricModelProvider {
         for(MBlock<?> mBlock : MBlock.MOD_BLOCKS) {
             if(MBlock.REGISTERED_MOD_BLOCKS.get(mBlock) == null) continue;
             switch (mBlock.modelType()) {
-                case "stairs" -> {
-                    Block stairsBlock = MBlock.REGISTERED_MOD_BLOCKS.get(mBlock);
-
-                    // Get the texture from the block's registry name
-                    // Assumes your texture is at textures/block/<blockname>.png
-                    ResourceLocation blockId = BuiltInRegistries.BLOCK.getKey(stairsBlock);
-                    ResourceLocation texture = blockId.withPath(p -> "block/" + p);
+                case "slab" -> {
+                    Pair<ResourceLocation, Block> slabBlock = MBlock.REGISTERED_MOD_BLOCKS.get(mBlock);
 
                     TextureMapping textures = new TextureMapping()
-                            .put(TextureSlot.BOTTOM, texture)
-                            .put(TextureSlot.TOP, texture)
-                            .put(TextureSlot.SIDE, texture);
+                            .put(TextureSlot.BOTTOM,        slabBlock.getA().withPrefix("block/"))
+                            .put(TextureSlot.TOP,           slabBlock.getA().withPrefix("block/"))
+                            .put(TextureSlot.SIDE,          slabBlock.getA().withPrefix("block/"));
 
-                    // Create the three model files and get their IDs
-                    ResourceLocation stairsId    = ModelTemplates.STAIRS_STRAIGHT.create(stairsBlock, textures, blockStateModelGenerator.modelOutput);
-                    ResourceLocation innerStairsId = ModelTemplates.STAIRS_INNER.create(stairsBlock, textures, blockStateModelGenerator.modelOutput);
-                    ResourceLocation outerStairsId = ModelTemplates.STAIRS_OUTER.create(stairsBlock, textures, blockStateModelGenerator.modelOutput);
+                    MultiVariant slabBottom =   BlockModelGenerators.plainVariant(ModelTemplates.SLAB_BOTTOM.create(slabBlock.getB(), textures, blockStateModelGenerator.modelOutput));
+                    MultiVariant slabTop =      BlockModelGenerators.plainVariant(ModelTemplates.SLAB_TOP.create(slabBlock.getB(), textures, blockStateModelGenerator.modelOutput));
+                    MultiVariant slabDouble =   BlockModelGenerators.plainVariant(ModelTemplates.CUBE.create(slabBlock.getB(), textures, blockStateModelGenerator.modelOutput));
 
-                    // Wrap them in MultiVariant
-                    MultiVariant stairs      = BlockModelGenerators.plainVariant(stairsId);
-                    MultiVariant innerStairs = BlockModelGenerators.plainVariant(innerStairsId);
-                    MultiVariant outerStairs = BlockModelGenerators.plainVariant(outerStairsId);
-
-                    // Generate the blockstate JSON
-                    BlockModelGenerators.createStairs(stairsBlock, stairs, innerStairs, outerStairs);
-
-                    // Register the item model
-                    blockStateModelGenerator.registerSimpleItemModel(stairsBlock, stairsId);
+                    blockStateModelGenerator.blockStateOutput.accept(BlockModelGenerators.createSlab(slabBlock.getB(), slabBottom, slabTop, slabDouble));
                 }
-                default -> blockStateModelGenerator.createTrivialBlock(MBlock.REGISTERED_MOD_BLOCKS.get(mBlock), TexturedModel.CUBE);
+                case "stairs" -> {
+                    Pair<ResourceLocation, Block> stairsBlock = MBlock.REGISTERED_MOD_BLOCKS.get(mBlock);
+
+                    TextureMapping textures = new TextureMapping()
+                            .put(TextureSlot.BOTTOM,    stairsBlock.getA().withPrefix("block/"))
+                            .put(TextureSlot.TOP,       stairsBlock.getA().withPrefix("block/"))
+                            .put(TextureSlot.SIDE,      stairsBlock.getA().withPrefix("block/"));
+
+                    MultiVariant stairs      = BlockModelGenerators.plainVariant(ModelTemplates.STAIRS_STRAIGHT.create(stairsBlock.getB(), textures, blockStateModelGenerator.modelOutput));
+                    MultiVariant innerStairs = BlockModelGenerators.plainVariant(ModelTemplates.STAIRS_INNER.create(stairsBlock.getB(), textures, blockStateModelGenerator.modelOutput));
+                    MultiVariant outerStairs = BlockModelGenerators.plainVariant(ModelTemplates.STAIRS_OUTER.create(stairsBlock.getB(), textures, blockStateModelGenerator.modelOutput));
+
+                    BlockModelGenerators.createStairs(stairsBlock.getB(), innerStairs, stairs, outerStairs);
+                    blockStateModelGenerator.registerSimpleItemModel(stairsBlock.getB(), stairsBlock.getA());
+                }
+                case "ladder" -> {
+                    blockStateModelGenerator.createNonTemplateHorizontalBlock(MBlock.REGISTERED_MOD_BLOCKS.get(mBlock).getB());
+                }
+                default -> blockStateModelGenerator.createTrivialBlock(MBlock.REGISTERED_MOD_BLOCKS.get(mBlock).getB(), TexturedModel.CUBE);
             }
         }
     }
