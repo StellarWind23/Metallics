@@ -1,0 +1,7 @@
+{
+  "parent": "metallics:block/template_mesh_vert",
+  "textures": {
+    "edge": "metallics:block/iron_misc",
+    "mesh": "metallics:block/iron_grate"
+  }
+}

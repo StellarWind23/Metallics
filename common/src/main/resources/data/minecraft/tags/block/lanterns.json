@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "metallics:azure_lantern",
+    "metallics:infernal_lantern",
+    "metallics:pale_lantern",
+    "metallics:blue_iron_lantern",
+    "metallics:blue_iron_soul_lantern"
+  ]
+}

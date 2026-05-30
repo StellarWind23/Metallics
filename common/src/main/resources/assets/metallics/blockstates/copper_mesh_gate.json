@@ -1,0 +1,267 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "metallics:block/copper_mesh_gate",
+        "uvlock": true,
+        "y": 180
+      },
+      "when": {
+        "facing": "south", "open": "false", "in_wall": "false"
+      }
+    },{
+      "apply": {
+        "model": "metallics:block/copper_mesh_gate_v",
+        "y": 180
+      },
+      "when": {
+        "facing": "south", "open": "false", "in_wall": "false"
+      }
+    },{
+      "apply": {
+        "model": "metallics:block/copper_mesh_gate",
+        "uvlock": true,
+        "y": 270
+      },
+      "when": {
+        "facing": "west", "open": "false", "in_wall": "false"
+      }
+    },{
+      "apply": {
+        "model": "metallics:block/copper_mesh_gate_v",
+        "y": 270
+      },
+      "when": {
+        "facing": "west", "open": "false", "in_wall": "false"
+      }
+    },{
+      "apply": {
+        "model": "metallics:block/copper_mesh_gate",
+        "uvlock": true
+      },
+      "when": {
+        "facing": "north", "open": "false", "in_wall": "false"
+      }
+    },{
+      "apply": {
+        "model": "metallics:block/copper_mesh_gate_v"
+      },
+      "when": {
+        "facing": "north", "open": "false", "in_wall": "false"
+      }
+    },{
+      "apply": {
+        "model": "metallics:block/copper_mesh_gate",
+        "uvlock": true,
+        "y": 90
+      },
+      "when": {
+        "facing": "east", "open": "false", "in_wall": "false"
+      }
+    },{
+      "apply": {
+        "model": "metallics:block/copper_mesh_gate_v",
+        "y": 90
+      },
+      "when": {
+        "facing": "east", "open": "false", "in_wall": "false"
+      }
+    },{
+      "apply": {
+        "model": "metallics:block/copper_mesh_gate_open",
+        "uvlock": true,
+        "y": 180
+      },
+      "when": {
+        "facing": "south", "open": "true", "in_wall": "false"
+      }
+    },{
+      "apply": {
+        "model": "metallics:block/copper_mesh_gate_open_v",
+        "y": 180
+      },
+      "when": {
+        "facing": "south", "open": "true", "in_wall": "false"
+      }
+    },{
+      "apply": {
+        "model": "metallics:block/copper_mesh_gate_open",
+        "uvlock": true,
+        "y": 270
+      },
+      "when": {
+        "facing": "west", "open": "true", "in_wall": "false"
+      }
+    },{
+      "apply": {
+        "model": "metallics:block/copper_mesh_gate_open_v",
+        "y": 270
+      },
+      "when": {
+        "facing": "west", "open": "true", "in_wall": "false"
+      }
+    },{
+      "apply": {
+        "model": "metallics:block/copper_mesh_gate_open",
+        "uvlock": true
+      },
+      "when": {
+        "facing": "north", "open": "true", "in_wall": "false"
+      }
+    },{
+      "apply": {
+        "model": "metallics:block/copper_mesh_gate_open_v"
+      },
+      "when": {
+        "facing": "north", "open": "true", "in_wall": "false"
+      }
+    },{
+      "apply": {
+        "model": "metallics:block/copper_mesh_gate_open",
+        "uvlock": true,
+        "y": 90
+      },
+      "when": {
+        "facing": "east", "open": "true", "in_wall": "false"
+      }
+    },{
+      "apply": {
+        "model": "metallics:block/copper_mesh_gate_open_v",
+        "y": 90
+      },
+      "when": {
+        "facing": "east", "open": "true", "in_wall": "false"
+      }
+    },{
+      "apply": {
+        "model": "metallics:block/copper_mesh_gate_wall",
+        "uvlock": true
+      },
+      "when": {
+        "facing": "south", "open": "false", "in_wall": "true"
+      }
+    },{
+      "apply": {
+        "model": "metallics:block/copper_mesh_gate_wall_v"
+      },
+      "when": {
+        "facing": "south", "open": "false", "in_wall": "true"
+      }
+    },{
+      "apply": {
+        "model": "metallics:block/copper_mesh_gate_wall",
+        "uvlock": true,
+        "y": 270
+      },
+      "when": {
+        "facing": "west", "open": "false", "in_wall": "true"
+      }
+    },{
+      "apply": {
+        "model": "metallics:block/copper_mesh_gate_wall_v",
+        "y": 270
+      },
+      "when": {
+        "facing": "west", "open": "false", "in_wall": "true"
+      }
+    },{
+      "apply": {
+        "model": "metallics:block/copper_mesh_gate_wall",
+        "uvlock": true
+      },
+      "when": {
+        "facing": "north", "open": "false", "in_wall": "true"
+      }
+    },{
+      "apply": {
+        "model": "metallics:block/copper_mesh_gate_wall_v"
+      },
+      "when": {
+        "facing": "north", "open": "false", "in_wall": "true"
+      }
+    },{
+      "apply": {
+        "model": "metallics:block/copper_mesh_gate_wall",
+        "uvlock": true,
+        "y": 90
+      },
+      "when": {
+        "facing": "east", "open": "false", "in_wall": "true"
+      }
+    },{
+      "apply": {
+        "model": "metallics:block/copper_mesh_gate_wall_v",
+        "y": 90
+      },
+      "when": {
+        "facing": "east", "open": "false", "in_wall": "true"
+      }
+    },{
+      "apply": {
+        "model": "metallics:block/copper_mesh_gate_wall_open",
+        "uvlock": true,
+        "y": 180
+      },
+      "when": {
+        "facing": "south", "open": "true", "in_wall": "true"
+      }
+    },{
+      "apply": {
+        "model": "metallics:block/copper_mesh_gate_wall_open_v",
+        "y": 180
+      },
+      "when": {
+        "facing": "south", "open": "true", "in_wall": "true"
+      }
+    },{
+      "apply": {
+        "model": "metallics:block/copper_mesh_gate_wall_open",
+        "uvlock": true,
+        "y": 270
+      },
+      "when": {
+        "facing": "west", "open": "true", "in_wall": "true"
+      }
+    },{
+      "apply": {
+        "model": "metallics:block/copper_mesh_gate_wall_open_v",
+        "y": 270
+      },
+      "when": {
+        "facing": "west", "open": "true", "in_wall": "true"
+      }
+    },{
+      "apply": {
+        "model": "metallics:block/copper_mesh_gate_wall_open",
+        "uvlock": true
+      },
+      "when": {
+        "facing": "north", "open": "true", "in_wall": "true"
+      }
+    },{
+      "apply": {
+        "model": "metallics:block/copper_mesh_gate_wall_open_v"
+      },
+      "when": {
+        "facing": "north", "open": "true", "in_wall": "true"
+      }
+    },{
+      "apply": {
+        "model": "metallics:block/copper_mesh_gate_wall_open",
+        "uvlock": true,
+        "y": 90
+      },
+      "when": {
+        "facing": "east", "open": "true", "in_wall": "true"
+      }
+    },{
+      "apply": {
+        "model": "metallics:block/copper_mesh_gate_wall_open_v",
+        "y": 90
+      },
+      "when": {
+        "facing": "east", "open": "true", "in_wall": "true"
+      }
+    }
+  ]
+}

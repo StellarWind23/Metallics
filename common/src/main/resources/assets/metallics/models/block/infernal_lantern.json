@@ -1,0 +1,6 @@
+{
+   "parent": "metallics:block/template_alt_lantern",
+  "textures": {
+    "lantern": "metallics:block/infernal_lantern"
+  }
+}

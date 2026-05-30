@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "buiding",
+  "group": "waxed_exposed_copper_glass_pane",
+  "key": {
+    "#": "metallics:waxed_exposed_copper_glass"
+  },
+  "pattern": [
+    "###",
+    "###"
+  ],
+  "result": {
+    "count": 16,
+    "id": "metallics:waxed_exposed_copper_glass_pane"
+  }
+}

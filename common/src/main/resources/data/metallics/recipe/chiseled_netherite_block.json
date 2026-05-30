@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "buiding",
+  "key": {
+    "_": "metallics:cut_netherite_slab"
+  },
+  "pattern": [
+    "_",
+    "_"
+  ],
+  "result": {
+    "id": "metallics:chiseled_netherite_block"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "buiding",
+  "key": {
+    "#": "minecraft:carved_pumpkin",
+    "i": "minecraft:soul_torch"
+  },
+  "pattern": [
+    "#",
+    "i"
+  ],
+  "result": {
+    "id": "metallics:soul_jack_o_lantern"
+  }
+}

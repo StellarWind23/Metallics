@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "metallics:blue_iron_ingot",
+    "#minecraft:stone_crafting_materials",
+    "#minecraft:stone_crafting_materials",
+    "#minecraft:stone_crafting_materials",
+    "#minecraft:stone_crafting_materials"
+  ],
+  "result": {
+    "id": "metallics:blue_iron_plated_block",
+    "count": 4
+  }
+}

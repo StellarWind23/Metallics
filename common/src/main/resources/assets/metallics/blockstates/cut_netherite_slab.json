@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "metallics:block/cut_netherite_slab"
+    },
+    "type=double": {
+      "model": "metallics:block/cut_netherite_block"
+    },
+    "type=top": {
+      "model": "metallics:block/cut_netherite_slab_top"
+    }
+  }
+}

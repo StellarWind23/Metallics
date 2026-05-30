@@ -1,0 +1,14 @@
+{
+  "required": true,
+  "package": "com.github.stellarwind22.metallics.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "minVersion": "0.8",
+  "mixins": [
+    "BrushItemMixin",
+    "FenceBlockMixin",
+    "WallBlockMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

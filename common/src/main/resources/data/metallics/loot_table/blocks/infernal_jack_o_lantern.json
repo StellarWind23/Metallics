@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "metallics:infernal_jack_o_lantern"
+        }
+      ]
+    }
+  ]
+}

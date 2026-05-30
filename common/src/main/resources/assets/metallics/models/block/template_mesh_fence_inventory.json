@@ -1,0 +1,54 @@
+{
+    "ambientocclusion": false,
+	"parent": "block/block",
+	"textures": {
+		"particle": "#particle"
+	},
+	"elements": [
+		{
+			"from": [6, 0, 12],
+			"to": [10, 16, 16],
+			"faces": {
+				"north": {"uv": [12, 0, 16, 16], "texture": "#post"},
+				"east": {"uv": [12, 0, 16, 16], "texture": "#post"},
+				"south": {"uv": [12, 0, 16, 16], "texture": "#post"},
+				"west": {"uv": [12, 0, 16, 16], "texture": "#post"},
+				"up": {"uv": [0, 0, 4, 4], "texture": "#post"},
+				"down": {"uv": [0, 0, 4, 4], "texture": "#post", "cullface": "down"}
+			}
+		},
+		{
+			"from": [6, 0, 0],
+			"to": [10, 16, 4],
+			"rotation": {"angle": 0, "axis": "y", "origin": [0, 0, -12]},
+			"faces": {
+				"north": {"uv": [12, 0, 16, 16], "texture": "#post"},
+				"east": {"uv": [12, 0, 16, 16], "texture": "#post"},
+				"south": {"uv": [12, 0, 16, 16], "texture": "#post"},
+				"west": {"uv": [12, 0, 16, 16], "texture": "#post"},
+				"up": {"uv": [0, 0, 4, 4], "texture": "#post"},
+				"down": {"uv": [0, 0, 4, 4], "texture": "#post", "cullface": "down"}
+			}
+		},
+		{
+			"from": [7, 0, 4],
+			"to": [9, 15, 12],
+			"faces": {
+				"east": {"uv": [2, 0, 14, 15], "texture": "#mesh"},
+				"west": {"uv": [2, 0, 14, 15], "texture": "#mesh"},
+				"up": {"uv": [7, 0, 9, 7], "texture": "#post"},
+				"down": {"uv": [7, 0, 9, 7], "texture": "#post"}
+			}
+        }
+	],
+	"display": {
+		"gui": {
+			"rotation": [30, 135, 0],
+			"scale": [0.625, 0.625, 0.625]
+		},
+		"fixed": {
+			"rotation": [0, 90, 0],
+			"scale": [0.5, 0.5, 0.5]
+		}
+	}
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "buiding",
+  "key": {
+    "#": "minecraft:gold_ingot",
+    "i": "metallics:gold_mesh"
+  },
+  "pattern": [
+    "#i",
+    "#i",
+    "#i"
+  ],
+  "result": {
+    "id": "metallics:gold_mesh_door",
+    "count": 3
+  }
+}

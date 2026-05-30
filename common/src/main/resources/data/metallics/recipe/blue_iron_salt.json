@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "metallics:vitralite",
+    "metallics:blue_iron_nugget"
+  ],
+  "result": {
+    "id": "metallics:blue_iron_salt"
+  }
+}

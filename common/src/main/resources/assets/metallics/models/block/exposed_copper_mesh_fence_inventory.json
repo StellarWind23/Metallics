@@ -1,0 +1,8 @@
+{
+  "parent": "metallics:block/template_mesh_fence_inventory",
+  "textures": {
+    "mesh": "metallics:block/exposed_copper_mesh_short",
+    "post": "metallics:block/exposed_copper_misc",
+    "particle":"minecraft:block/exposed_copper"
+  }
+}

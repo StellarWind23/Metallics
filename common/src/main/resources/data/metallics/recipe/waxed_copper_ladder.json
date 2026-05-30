@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "buiding",
+  "group": "waxed_copper_ladder",
+  "key": {
+    "#": "minecraft:waxed_copper_bars"
+  },
+  "pattern": [
+    "# #",
+    "###",
+    "# #"
+  ],
+  "result": {
+    "count": 3,
+    "id": "metallics:waxed_copper_ladder"
+  }
+}

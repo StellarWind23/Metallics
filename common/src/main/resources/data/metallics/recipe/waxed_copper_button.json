@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "group": "waxed_copper_button",
+  "ingredients": [
+    "metallics:waxed_brushed_copper_block"
+  ],
+  "result": {
+    "id": "metallics:waxed_copper_button"
+  }
+}

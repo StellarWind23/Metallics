@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "buiding",
+  "key": {
+    "#": "metallics:oxidized_copper_ingot",
+    "i": "metallics:oxidized_copper_mesh"
+  },
+  "pattern": [
+    "#i",
+    "#i",
+    "#i"
+  ],
+  "result": {
+    "id": "metallics:oxidized_copper_mesh_door",
+    "count": 3
+  }
+}

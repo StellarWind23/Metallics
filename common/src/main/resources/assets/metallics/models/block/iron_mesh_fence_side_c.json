@@ -1,0 +1,8 @@
+{
+  "parent": "metallics:block/template_mesh_fence_side_c",
+  "textures": {
+    "post": "metallics:block/iron_misc",
+    "mesh": "metallics:block/iron_mesh_short",
+    "particle": "metallics:block/iron_plated_block"
+  }
+}

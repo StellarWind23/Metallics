@@ -1,0 +1,7 @@
+{
+  "parent": "metallics:block/template_mesh_fence_post_alt",
+  "textures": {
+    "edge": "metallics:block/copper_misc",
+    "particle":"minecraft:block/copper_block"
+  }
+}

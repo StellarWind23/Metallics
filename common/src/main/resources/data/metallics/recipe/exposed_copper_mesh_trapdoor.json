@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "buiding",
+  "key": {
+    "#": "metallics:exposed_copper_ingot",
+    "i": "metallics:exposed_copper_mesh"
+  },
+  "pattern": [
+    "ii",
+    "##"
+  ],
+  "result": {
+    "id": "metallics:exposed_copper_mesh_trapdoor"
+  }
+}
