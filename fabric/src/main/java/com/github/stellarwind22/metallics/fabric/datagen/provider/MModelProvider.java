@@ -2,21 +2,42 @@ package com.github.stellarwind22.metallics.fabric.datagen.provider;
 
 import com.github.stellarwind22.metallics.util.MBlock;
 import com.github.stellarwind22.metallics.util.MItem;
+import com.mojang.math.Quadrant;
 import net.fabricmc.fabric.api.client.datagen.v1.provider.FabricModelProvider;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.ItemModelGenerators;
 import net.minecraft.client.data.models.MultiVariant;
-import net.minecraft.client.data.models.model.ModelTemplates;
-import net.minecraft.client.data.models.model.TextureMapping;
-import net.minecraft.client.data.models.model.TextureSlot;
-import net.minecraft.client.data.models.model.TexturedModel;
+import net.minecraft.client.data.models.blockstates.MultiVariantGenerator;
+import net.minecraft.client.data.models.blockstates.PropertyDispatch;
+import net.minecraft.client.data.models.model.*;
+import net.minecraft.client.renderer.block.model.VariantMutator;
+import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import oshi.util.tuples.Pair;
 
+import static net.minecraft.client.data.models.BlockModelGenerators.plainVariant;
+
 public class MModelProvider extends FabricModelProvider {
+
+    public static final VariantMutator NOP = variant -> variant;
+    public static final VariantMutator X_ROT_90 = VariantMutator.X_ROT.withValue(Quadrant.R90);
+    public static final VariantMutator X_ROT_180 = VariantMutator.X_ROT.withValue(Quadrant.R180);
+    public static final VariantMutator X_ROT_270 = VariantMutator.X_ROT.withValue(Quadrant.R270);
+    public static final VariantMutator Y_ROT_90 = VariantMutator.Y_ROT.withValue(Quadrant.R90);
+    public static final VariantMutator Y_ROT_180 = VariantMutator.Y_ROT.withValue(Quadrant.R180);
+    public static final VariantMutator Y_ROT_270 = VariantMutator.Y_ROT.withValue(Quadrant.R270);
+
+    public static final ModelTemplate.create
+
+    private static final PropertyDispatch<VariantMutator> ROTATION_TORCH = PropertyDispatch.modify(BlockStateProperties.HORIZONTAL_FACING)
+            .select(Direction.EAST, NOP)
+            .select(Direction.SOUTH, Y_ROT_90)
+            .select(Direction.WEST, Y_ROT_180)
+            .select(Direction.NORTH, Y_ROT_270);
 
     public MModelProvider(FabricDataOutput output) {
         super(output);
@@ -35,11 +56,13 @@ public class MModelProvider extends FabricModelProvider {
                             .put(TextureSlot.TOP,           slabBlock.getA().withPrefix("block/"))
                             .put(TextureSlot.SIDE,          slabBlock.getA().withPrefix("block/"));
 
-                    MultiVariant slabBottom =   BlockModelGenerators.plainVariant(ModelTemplates.SLAB_BOTTOM.create(slabBlock.getB(), textures, blockStateModelGenerator.modelOutput));
-                    MultiVariant slabTop =      BlockModelGenerators.plainVariant(ModelTemplates.SLAB_TOP.create(slabBlock.getB(), textures, blockStateModelGenerator.modelOutput));
-                    MultiVariant slabDouble =   BlockModelGenerators.plainVariant(ModelTemplates.CUBE.create(slabBlock.getB(), textures, blockStateModelGenerator.modelOutput));
+                    MultiVariant slabBottom =   plainVariant(ModelTemplates.SLAB_BOTTOM.create(slabBlock.getB(), textures, blockStateModelGenerator.modelOutput));
+                    MultiVariant slabTop =      plainVariant(ModelTemplates.SLAB_TOP.create(slabBlock.getB(), textures, blockStateModelGenerator.modelOutput));
+                    MultiVariant slabDouble =   plainVariant(ModelTemplates.CUBE.create(slabBlock.getB(), textures, blockStateModelGenerator.modelOutput));
 
-                    blockStateModelGenerator.blockStateOutput.accept(BlockModelGenerators.createSlab(slabBlock.getB(), slabBottom, slabTop, slabDouble));
+                    blockStateModelGenerator.blockStateOutput.accept(
+                            BlockModelGenerators.createSlab(slabBlock.getB(), slabBottom, slabTop, slabDouble)
+                    );
                 }
                 case "stairs" -> {
                     Pair<ResourceLocation, Block> stairsBlock = MBlock.REGISTERED_MOD_BLOCKS.get(mBlock);
@@ -49,9 +72,9 @@ public class MModelProvider extends FabricModelProvider {
                             .put(TextureSlot.TOP,       stairsBlock.getA().withPrefix("block/"))
                             .put(TextureSlot.SIDE,      stairsBlock.getA().withPrefix("block/"));
 
-                    MultiVariant stairs      = BlockModelGenerators.plainVariant(ModelTemplates.STAIRS_STRAIGHT.create(stairsBlock.getB(), textures, blockStateModelGenerator.modelOutput));
-                    MultiVariant innerStairs = BlockModelGenerators.plainVariant(ModelTemplates.STAIRS_INNER.create(stairsBlock.getB(), textures, blockStateModelGenerator.modelOutput));
-                    MultiVariant outerStairs = BlockModelGenerators.plainVariant(ModelTemplates.STAIRS_OUTER.create(stairsBlock.getB(), textures, blockStateModelGenerator.modelOutput));
+                    MultiVariant stairs      = plainVariant(ModelTemplates.STAIRS_STRAIGHT.create(stairsBlock.getB(), textures, blockStateModelGenerator.modelOutput));
+                    MultiVariant innerStairs = plainVariant(ModelTemplates.STAIRS_INNER.create(stairsBlock.getB(), textures, blockStateModelGenerator.modelOutput));
+                    MultiVariant outerStairs = plainVariant(ModelTemplates.STAIRS_OUTER.create(stairsBlock.getB(), textures, blockStateModelGenerator.modelOutput));
 
                     BlockModelGenerators.createStairs(stairsBlock.getB(), innerStairs, stairs, outerStairs);
                     blockStateModelGenerator.registerSimpleItemModel(stairsBlock.getB(), stairsBlock.getA());
@@ -59,7 +82,78 @@ public class MModelProvider extends FabricModelProvider {
                 case "ladder" -> {
                     blockStateModelGenerator.createNonTemplateHorizontalBlock(MBlock.REGISTERED_MOD_BLOCKS.get(mBlock).getB());
                 }
-                default -> blockStateModelGenerator.createTrivialBlock(MBlock.REGISTERED_MOD_BLOCKS.get(mBlock).getB(), TexturedModel.CUBE);
+                case "trapdoor" -> {
+                    blockStateModelGenerator.createTrapdoor(MBlock.REGISTERED_MOD_BLOCKS.get(mBlock).getB());
+                }
+                case "door" -> {
+                    blockStateModelGenerator.createDoor(MBlock.REGISTERED_MOD_BLOCKS.get(mBlock).getB());
+                }
+                case "button"-> {
+                    Pair<ResourceLocation, Block> buttonBlock = MBlock.REGISTERED_MOD_BLOCKS.get(mBlock);
+
+                    TextureMapping textures = new TextureMapping()
+                            .put(TextureSlot.TEXTURE,   buttonBlock.getA().withPrefix("block/"));
+
+                    MultiVariant button         = plainVariant(ModelTemplates.BUTTON.create(buttonBlock.getB(), textures, blockStateModelGenerator.modelOutput));
+                    MultiVariant buttonPressed  = plainVariant(ModelTemplates.BUTTON_PRESSED.create(buttonBlock.getB(), textures, blockStateModelGenerator.modelOutput));
+
+                    blockStateModelGenerator.blockStateOutput.accept(
+                            BlockModelGenerators.createButton(buttonBlock.getB(), button, buttonPressed)
+                    );
+                    blockStateModelGenerator.registerSimpleItemModel(buttonBlock.getB(), ModelTemplates.BUTTON_INVENTORY.create(buttonBlock.getB(), textures, blockStateModelGenerator.modelOutput));
+                }
+                case "campfire" -> {
+                    blockStateModelGenerator.createCampfires(MBlock.REGISTERED_MOD_BLOCKS.get(mBlock).getB());
+                }
+                case "bars" -> {
+                    blockStateModelGenerator.createBarsAndItem(MBlock.REGISTERED_MOD_BLOCKS.get(mBlock).getB());
+                }
+                case "vanilla_chain" -> {
+                    Pair<ResourceLocation, Block> chainBlock = MBlock.REGISTERED_MOD_BLOCKS.get(mBlock);
+
+                    TextureMapping textures = new TextureMapping()
+                            .put(TextureSlot.TEXTURE,   chainBlock.getA().withPrefix("block/"));
+
+                    MultiVariant chain = plainVariant(ModelTemplates.CHAIN.create(chainBlock.getB(), textures, blockStateModelGenerator.modelOutput));
+
+                    blockStateModelGenerator.createAxisAlignedPillarBlockCustomModel(chainBlock.getB(), chain);
+                }
+                case "thick_chain" -> {
+                    blockStateModelGenerator.createAxisAlignedPillarBlockCustomModel();
+                }
+                case "pane" -> {
+                    blockStateModelGenerator.createGlassBlocks();
+                }
+                case "torch" -> {
+                    Pair<ResourceLocation, Block> torchBlock = MBlock.REGISTERED_MOD_BLOCKS.get(mBlock);
+
+                    TextureMapping textures = TextureMapping.torch(torchBlock.getB());
+
+                    blockStateModelGenerator.blockStateOutput.accept(
+                            MultiVariantGenerator.dispatch(
+                                    torchBlock.getB(),
+                                    plainVariant(ModelTemplates.TORCH.create(
+                                            torchBlock.getB(),
+                                            textures, blockStateModelGenerator.modelOutput
+                                    ))
+                            )
+                    );
+                }
+                case "wall_torch" -> {
+                    Pair<ResourceLocation, Block> torchBlock = MBlock.REGISTERED_MOD_BLOCKS.get(mBlock);
+
+                    TextureMapping textures = TextureMapping.torch(torchBlock.getB());
+                    blockStateModelGenerator.blockStateOutput.accept(
+                            MultiVariantGenerator.dispatch(
+                                    torchBlock.getB(),
+                                    plainVariant(ModelTemplates.WALL_TORCH.create(
+                                            torchBlock.getB(),
+                                            textures, blockStateModelGenerator.modelOutput)
+                                    )
+                            ).with(ROTATION_TORCH)
+                    );
+                }
+                case "cube" -> blockStateModelGenerator.createTrivialBlock(MBlock.REGISTERED_MOD_BLOCKS.get(mBlock).getB(), TexturedModel.CUBE);
             }
         }
     }
@@ -69,8 +163,8 @@ public class MModelProvider extends FabricModelProvider {
         for(MItem<?> mItem : MItem.MOD_ITEMS) {
             if(MItem.REGISTERED_MOD_ITEMS.get(mItem) == null) continue;
             switch (mItem.modelType()) {
-                case "handheld" -> itemModelGenerator.generateFlatItem(MItem.REGISTERED_MOD_ITEMS.get(mItem), ModelTemplates.FLAT_HANDHELD_ITEM);
-                default -> itemModelGenerator.generateFlatItem(MItem.REGISTERED_MOD_ITEMS.get(mItem), ModelTemplates.FLAT_ITEM);
+                case "flat_handheld" -> itemModelGenerator.generateFlatItem(MItem.REGISTERED_MOD_ITEMS.get(mItem), ModelTemplates.FLAT_HANDHELD_ITEM);
+                case "flat" -> itemModelGenerator.generateFlatItem(MItem.REGISTERED_MOD_ITEMS.get(mItem), ModelTemplates.FLAT_ITEM);
             }
         }
     }
