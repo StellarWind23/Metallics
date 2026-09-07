@@ -1,5 +1,6 @@
 package com.github.stellarwind22.metallics.fabric.datagen.provider;
 
+import com.github.stellarwind22.metallics.init.Metallics;
 import com.github.stellarwind22.metallics.util.MBlock;
 import com.github.stellarwind22.metallics.util.MItem;
 import com.mojang.math.Quadrant;
@@ -19,6 +20,8 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import oshi.util.tuples.Pair;
 
+import java.util.Optional;
+
 import static net.minecraft.client.data.models.BlockModelGenerators.plainVariant;
 
 public class MModelProvider extends FabricModelProvider {
@@ -31,13 +34,17 @@ public class MModelProvider extends FabricModelProvider {
     public static final VariantMutator Y_ROT_180 = VariantMutator.Y_ROT.withValue(Quadrant.R180);
     public static final VariantMutator Y_ROT_270 = VariantMutator.Y_ROT.withValue(Quadrant.R270);
 
-    public static final ModelTemplate.create
-
     private static final PropertyDispatch<VariantMutator> ROTATION_TORCH = PropertyDispatch.modify(BlockStateProperties.HORIZONTAL_FACING)
             .select(Direction.EAST, NOP)
             .select(Direction.SOUTH, Y_ROT_90)
             .select(Direction.WEST, Y_ROT_180)
             .select(Direction.NORTH, Y_ROT_270);
+
+    private static final ModelTemplate THICK_CHAIN = new ModelTemplate(
+            Optional.of(ResourceLocation.fromNamespaceAndPath(Metallics.MOD_ID, "block/thick_chain")),
+            Optional.empty(),
+            TextureSlot.TEXTURE
+    );
 
     public MModelProvider(FabricDataOutput output) {
         super(output);
@@ -111,8 +118,7 @@ public class MModelProvider extends FabricModelProvider {
                 case "vanilla_chain" -> {
                     Pair<ResourceLocation, Block> chainBlock = MBlock.REGISTERED_MOD_BLOCKS.get(mBlock);
 
-                    TextureMapping textures = new TextureMapping()
-                            .put(TextureSlot.TEXTURE,   chainBlock.getA().withPrefix("block/"));
+                    TextureMapping textures = new TextureMapping().put(TextureSlot.TEXTURE,   chainBlock.getA().withPrefix("block/"));
 
                     MultiVariant chain = plainVariant(ModelTemplates.CHAIN.create(chainBlock.getB(), textures, blockStateModelGenerator.modelOutput));
 
@@ -151,6 +157,18 @@ public class MModelProvider extends FabricModelProvider {
                                             textures, blockStateModelGenerator.modelOutput)
                                     )
                             ).with(ROTATION_TORCH)
+                    );
+                }
+                case "pressure_plate" -> {
+                    Pair<ResourceLocation, Block> pressurePlateBlock = MBlock.REGISTERED_MOD_BLOCKS.get(mBlock);
+
+                    TextureMapping textures = new TextureMapping().put(TextureSlot.TEXTURE, pressurePlateBlock.getA().withPrefix("block/"));
+
+                    MultiVariant pressurePlate           = BlockModelGenerators.plainVariant(ModelTemplates.PRESSURE_PLATE_UP.create(pressurePlateBlock.getB(), textures, blockStateModelGenerator.modelOutput));
+                    MultiVariant pressurePlatePressed    = BlockModelGenerators.plainVariant(ModelTemplates.PRESSURE_PLATE_DOWN.create(pressurePlateBlock.getB(), textures, blockStateModelGenerator.modelOutput));
+
+                    blockStateModelGenerator.blockStateOutput.accept(
+                            BlockModelGenerators.createPressurePlate(pressurePlateBlock.getB(), pressurePlate, pressurePlatePressed)
                     );
                 }
                 case "cube" -> blockStateModelGenerator.createTrivialBlock(MBlock.REGISTERED_MOD_BLOCKS.get(mBlock).getB(), TexturedModel.CUBE);
