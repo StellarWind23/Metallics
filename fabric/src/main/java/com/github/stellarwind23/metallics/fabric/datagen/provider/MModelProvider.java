@@ -124,10 +124,10 @@ public class MModelProvider extends FabricModelProvider {
                     blockStateModelGenerator.createAxisAlignedPillarBlockCustomModel(chainBlock.getB(), chain);
                 }
                 case "thick_chain" -> {
-                    blockStateModelGenerator.createAxisAlignedPillarBlockCustomModel();
+                    //blockStateModelGenerator.createAxisAlignedPillarBlockCustomModel();
                 }
                 case "pane" -> {
-                    blockStateModelGenerator.createGlassBlocks();
+                    //blockStateModelGenerator.createGlassBlocks();
                 }
                 case "torch" -> {
                     Pair<ResourceLocation, Block> torchBlock = MBlock.REGISTERED_MOD_BLOCKS.get(mBlock);

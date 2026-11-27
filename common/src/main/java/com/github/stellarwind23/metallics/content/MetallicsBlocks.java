@@ -2,7 +2,6 @@ package com.github.stellarwind23.metallics.content;
 
 import com.github.stellarwind23.metallics.client.content.MetallicsParticleTypes;
 import com.github.stellarwind23.metallics.init.Metallics;
-import com.github.stellarwind22.metallics.object.*;
 import com.github.stellarwind23.metallics.object.*;
 import com.github.stellarwind23.metallics.util.MBlock;
 import com.github.stellarwind23.metallics.util.MBlockProps;
