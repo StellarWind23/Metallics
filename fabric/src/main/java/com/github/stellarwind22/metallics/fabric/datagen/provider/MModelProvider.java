@@ -17,7 +17,6 @@ import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
-import org.checkerframework.checker.nullness.qual.NonNull;
 import oshi.util.tuples.Pair;
 
 import java.util.Optional;
@@ -51,7 +50,7 @@ public class MModelProvider extends FabricModelProvider {
     }
 
     @Override
-    public void generateBlockStateModels(@NonNull BlockModelGenerators blockStateModelGenerator) {
+    public void generateBlockStateModels(BlockModelGenerators blockStateModelGenerator) {
         for(MBlock<?> mBlock : MBlock.MOD_BLOCKS) {
             if(MBlock.REGISTERED_MOD_BLOCKS.get(mBlock) == null) continue;
             switch (mBlock.modelType()) {
@@ -177,7 +176,7 @@ public class MModelProvider extends FabricModelProvider {
     }
 
     @Override
-    public void generateItemModels(@NonNull ItemModelGenerators itemModelGenerator) {
+    public void generateItemModels(ItemModelGenerators itemModelGenerator) {
         for(MItem<?> mItem : MItem.MOD_ITEMS) {
             if(MItem.REGISTERED_MOD_ITEMS.get(mItem) == null) continue;
             switch (mItem.modelType()) {
