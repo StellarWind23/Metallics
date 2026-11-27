@@ -1,4 +1,4 @@
-package com.github.stellarwind22.metallics.util;
+package com.github.stellarwind23.metallics.util;
 
 public record StrPair(float Strength1, float Strength2) {
 

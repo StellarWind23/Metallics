@@ -1,4 +1,4 @@
-package com.github.stellarwind22.metallics.client.renderer;
+package com.github.stellarwind23.metallics.client.renderer;
 
 import net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState;
 import net.minecraft.client.renderer.item.ItemStackRenderState;

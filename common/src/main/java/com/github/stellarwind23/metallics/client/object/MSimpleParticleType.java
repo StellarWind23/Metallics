@@ -1,4 +1,4 @@
-package com.github.stellarwind22.metallics.client.object;
+package com.github.stellarwind23.metallics.client.object;
 
 import net.minecraft.core.particles.SimpleParticleType;
 

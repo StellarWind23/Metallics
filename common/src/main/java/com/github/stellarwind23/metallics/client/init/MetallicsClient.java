@@ -1,7 +1,7 @@
-package com.github.stellarwind22.metallics.client.init;
+package com.github.stellarwind23.metallics.client.init;
 
-import com.github.stellarwind22.metallics.content.MetallicsBlocks;
-import com.github.stellarwind22.metallics.init.Metallics;
+import com.github.stellarwind23.metallics.content.MetallicsBlocks;
+import com.github.stellarwind23.metallics.init.Metallics;
 import dev.architectury.registry.client.rendering.RenderTypeRegistry;
 import net.minecraft.client.renderer.chunk.ChunkSectionLayer;
 

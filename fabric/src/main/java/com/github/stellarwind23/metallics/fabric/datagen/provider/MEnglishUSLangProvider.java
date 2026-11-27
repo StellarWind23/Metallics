@@ -1,6 +1,6 @@
-package com.github.stellarwind22.metallics.fabric.datagen.provider;
+package com.github.stellarwind23.metallics.fabric.datagen.provider;
 
-import com.github.stellarwind22.metallics.util.MTranslation;
+import com.github.stellarwind23.metallics.util.MTranslation;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricLanguageProvider;
 import net.minecraft.core.HolderLookup;

@@ -1,4 +1,4 @@
-package com.github.stellarwind22.metallics.util;
+package com.github.stellarwind23.metallics.util;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;

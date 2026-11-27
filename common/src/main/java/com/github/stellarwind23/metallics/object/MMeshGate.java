@@ -1,4 +1,4 @@
-package com.github.stellarwind22.metallics.object;
+package com.github.stellarwind23.metallics.object;
 
 import com.google.common.collect.Maps;
 import com.mojang.serialization.MapCodec;

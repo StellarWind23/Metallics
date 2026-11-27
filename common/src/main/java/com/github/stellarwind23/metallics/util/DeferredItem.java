@@ -1,4 +1,4 @@
-package com.github.stellarwind22.metallics.util;
+package com.github.stellarwind23.metallics.util;
 
 import dev.architectury.registry.registries.RegistrySupplier;
 import net.minecraft.world.item.Item;

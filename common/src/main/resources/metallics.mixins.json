@@ -4,9 +4,9 @@
   "compatibilityLevel": "JAVA_21",
   "minVersion": "0.8",
   "mixins": [
-    "BrushItemMixin",
-    "FenceBlockMixin",
-    "WallBlockMixin"
+    "com.github.stellarwind23.metallics.mixin.BrushItemMixin",
+    "com.github.stellarwind23.metallics.mixin.FenceBlockMixin",
+    "com.github.stellarwind23.metallics.mixin.WallBlockMixin"
   ],
   "injectors": {
     "defaultRequire": 1

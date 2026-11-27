@@ -1,6 +1,6 @@
-package com.github.stellarwind22.metallics.util;
+package com.github.stellarwind23.metallics.util;
 
-import com.github.stellarwind22.metallics.init.Metallics;
+import com.github.stellarwind23.metallics.init.Metallics;
 import oshi.util.tuples.Pair;
 
 import java.util.ArrayList;

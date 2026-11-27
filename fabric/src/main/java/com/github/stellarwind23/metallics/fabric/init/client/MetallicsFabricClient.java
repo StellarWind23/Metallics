@@ -1,9 +1,9 @@
-package com.github.stellarwind22.metallics.fabric.client;
+package com.github.stellarwind23.metallics.fabric.init.client;
 
-import com.github.stellarwind22.metallics.client.content.MetallicsParticleTypes;
-import com.github.stellarwind22.metallics.client.init.MetallicsClient;
-import com.github.stellarwind22.metallics.client.renderer.MCampfireRenderer;
-import com.github.stellarwind22.metallics.content.MetallicsBlockEntityTypes;
+import com.github.stellarwind23.metallics.client.content.MetallicsParticleTypes;
+import com.github.stellarwind23.metallics.client.init.MetallicsClient;
+import com.github.stellarwind23.metallics.client.renderer.MCampfireRenderer;
+import com.github.stellarwind23.metallics.content.MetallicsBlockEntityTypes;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.particle.v1.ParticleFactoryRegistry;
 import net.minecraft.client.particle.FlameParticle;

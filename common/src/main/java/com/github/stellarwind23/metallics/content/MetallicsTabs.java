@@ -1,7 +1,7 @@
-package com.github.stellarwind22.metallics.content;
+package com.github.stellarwind23.metallics.content;
 
-import com.github.stellarwind22.metallics.init.Metallics;
-import com.github.stellarwind22.metallics.util.DeferredItem;
+import com.github.stellarwind23.metallics.init.Metallics;
+import com.github.stellarwind23.metallics.util.DeferredItem;
 import dev.architectury.registry.CreativeTabRegistry;
 import dev.architectury.registry.registries.DeferredRegister;
 import dev.architectury.registry.registries.RegistrySupplier;

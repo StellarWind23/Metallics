@@ -1,7 +1,7 @@
-package com.github.stellarwind22.metallics.fabric.datagen;
+package com.github.stellarwind23.metallics.fabric.datagen;
 
-import com.github.stellarwind22.metallics.fabric.datagen.provider.MEnglishUSLangProvider;
-import com.github.stellarwind22.metallics.fabric.datagen.provider.MModelProvider;
+import com.github.stellarwind23.metallics.fabric.datagen.provider.MEnglishUSLangProvider;
+import com.github.stellarwind23.metallics.fabric.datagen.provider.MModelProvider;
 import net.fabricmc.fabric.api.datagen.v1.DataGeneratorEntrypoint;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataGenerator;
 

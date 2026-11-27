@@ -1,8 +1,8 @@
-package com.github.stellarwind22.metallics.fabric.datagen.provider;
+package com.github.stellarwind23.metallics.fabric.datagen.provider;
 
-import com.github.stellarwind22.metallics.init.Metallics;
-import com.github.stellarwind22.metallics.util.MBlock;
-import com.github.stellarwind22.metallics.util.MItem;
+import com.github.stellarwind23.metallics.init.Metallics;
+import com.github.stellarwind23.metallics.util.MBlock;
+import com.github.stellarwind23.metallics.util.MItem;
 import com.mojang.math.Quadrant;
 import net.fabricmc.fabric.api.client.datagen.v1.provider.FabricModelProvider;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;

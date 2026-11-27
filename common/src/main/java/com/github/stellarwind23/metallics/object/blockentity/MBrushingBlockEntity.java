@@ -1,6 +1,6 @@
-package com.github.stellarwind22.metallics.object.blockentity;
+package com.github.stellarwind23.metallics.object.blockentity;
 
-import com.github.stellarwind22.metallics.content.MetallicsBlockEntityTypes;
+import com.github.stellarwind23.metallics.content.MetallicsBlockEntityTypes;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;

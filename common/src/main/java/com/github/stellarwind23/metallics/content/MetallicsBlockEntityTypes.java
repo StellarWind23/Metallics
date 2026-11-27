@@ -1,7 +1,7 @@
-package com.github.stellarwind22.metallics.content;
+package com.github.stellarwind23.metallics.content;
 
-import com.github.stellarwind22.metallics.object.blockentity.MBrushingBlockEntity;
-import com.github.stellarwind22.metallics.object.blockentity.MCampfireBlockEntity;
+import com.github.stellarwind23.metallics.object.blockentity.MBrushingBlockEntity;
+import com.github.stellarwind23.metallics.object.blockentity.MCampfireBlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 
 import java.util.function.Supplier;

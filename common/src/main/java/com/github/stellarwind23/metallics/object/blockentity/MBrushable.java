@@ -1,4 +1,4 @@
-package com.github.stellarwind22.metallics.object.blockentity;
+package com.github.stellarwind23.metallics.object.blockentity;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.BlockParticleOption;

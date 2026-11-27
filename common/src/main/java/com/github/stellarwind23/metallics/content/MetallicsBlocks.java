@@ -1,11 +1,12 @@
-package com.github.stellarwind22.metallics.content;
+package com.github.stellarwind23.metallics.content;
 
-import com.github.stellarwind22.metallics.client.content.MetallicsParticleTypes;
-import com.github.stellarwind22.metallics.init.Metallics;
+import com.github.stellarwind23.metallics.client.content.MetallicsParticleTypes;
+import com.github.stellarwind23.metallics.init.Metallics;
 import com.github.stellarwind22.metallics.object.*;
-import com.github.stellarwind22.metallics.util.MBlock;
-import com.github.stellarwind22.metallics.util.MBlockProps;
-import com.github.stellarwind22.metallics.util.StrPair;
+import com.github.stellarwind23.metallics.object.*;
+import com.github.stellarwind23.metallics.util.MBlock;
+import com.github.stellarwind23.metallics.util.MBlockProps;
+import com.github.stellarwind23.metallics.util.StrPair;
 import dev.architectury.registry.registries.DeferredRegister;
 import dev.architectury.registry.registries.RegistrySupplier;
 import net.minecraft.core.registries.Registries;

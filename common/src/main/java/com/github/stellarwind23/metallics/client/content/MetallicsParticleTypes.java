@@ -1,7 +1,7 @@
-package com.github.stellarwind22.metallics.client.content;
+package com.github.stellarwind23.metallics.client.content;
 
-import com.github.stellarwind22.metallics.client.object.MSimpleParticleType;
-import com.github.stellarwind22.metallics.init.Metallics;
+import com.github.stellarwind23.metallics.client.object.MSimpleParticleType;
+import com.github.stellarwind23.metallics.init.Metallics;
 import dev.architectury.registry.registries.DeferredRegister;
 import dev.architectury.registry.registries.RegistrySupplier;
 import net.minecraft.core.particles.ParticleType;

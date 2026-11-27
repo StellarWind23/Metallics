@@ -1,8 +1,8 @@
-package com.github.stellarwind22.metallics.init;
+package com.github.stellarwind23.metallics.init;
 
-import com.github.stellarwind22.metallics.content.MetallicsBlocks;
-import com.github.stellarwind22.metallics.content.MetallicsItems;
-import com.github.stellarwind22.metallics.content.MetallicsTabs;
+import com.github.stellarwind23.metallics.content.MetallicsBlocks;
+import com.github.stellarwind23.metallics.content.MetallicsItems;
+import com.github.stellarwind23.metallics.content.MetallicsTabs;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 

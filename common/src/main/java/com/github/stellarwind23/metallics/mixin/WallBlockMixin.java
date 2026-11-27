@@ -1,6 +1,6 @@
-package com.github.stellarwind22.metallics.mixin;
+package com.github.stellarwind23.metallics.mixin;
 
-import com.github.stellarwind22.metallics.object.MMeshGate;
+import com.github.stellarwind23.metallics.object.MMeshGate;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.state.BlockState;
 import org.spongepowered.asm.mixin.Mixin;

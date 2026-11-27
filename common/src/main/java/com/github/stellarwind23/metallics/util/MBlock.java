@@ -1,4 +1,4 @@
-package com.github.stellarwind22.metallics.util;
+package com.github.stellarwind23.metallics.util;
 
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.Block;
