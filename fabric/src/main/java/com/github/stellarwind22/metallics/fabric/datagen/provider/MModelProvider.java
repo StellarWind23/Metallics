@@ -171,7 +171,7 @@ public class MModelProvider extends FabricModelProvider {
                             BlockModelGenerators.createPressurePlate(pressurePlateBlock.getB(), pressurePlate, pressurePlatePressed)
                     );
                 }
-                default -> blockStateModelGenerator.createTrivialBlock(MBlock.REGISTERED_MOD_BLOCKS.get(mBlock).getB(), TexturedModel.CUBE);
+                case "cube" -> blockStateModelGenerator.createTrivialBlock(MBlock.REGISTERED_MOD_BLOCKS.get(mBlock).getB(), TexturedModel.CUBE);
             }
         }
     }
