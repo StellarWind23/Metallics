@@ -4,6 +4,7 @@ import com.github.stellarwind22.metallics.client.content.MetallicsParticleTypes;
 import com.github.stellarwind22.metallics.init.Metallics;
 import com.github.stellarwind22.metallics.object.*;
 import com.github.stellarwind22.metallics.util.MBlock;
+import com.github.stellarwind22.metallics.util.MBlockGroup;
 import com.github.stellarwind22.metallics.util.MBlockProps;
 import com.github.stellarwind22.metallics.util.StrPair;
 import dev.architectury.registry.registries.DeferredRegister;
@@ -23,6 +24,7 @@ import net.minecraft.world.level.material.PushReaction;
 import oshi.util.tuples.Pair;
 
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.Optional;
 import java.util.function.Supplier;
 
@@ -1067,7 +1069,11 @@ public class MetallicsBlocks {
             block = mBlock.blockConstructor().apply(BlockBehaviour.Properties.of().setId(key));
         }
 
-        MBlock.REGISTERED_MOD_BLOCKS.put(mBlock, new Pair<>(id, block));
+        MBlock<?>[] mBlocks = new MBlock[1];
+        mBlocks[0] = mBlock;
+        HashMap<ResourceLocation, Block> map = new HashMap<>();
+        map.put(id, block);
+        MBlock.REGISTERED_MOD_BLOCKS.put(new MBlockGroup(mBlocks), map);
         return BLOCKS.register(id, () -> block);
     }
 }
