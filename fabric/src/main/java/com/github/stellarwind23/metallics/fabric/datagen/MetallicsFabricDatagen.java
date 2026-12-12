@@ -1,6 +1,5 @@
 package com.github.stellarwind23.metallics.fabric.datagen;
 
-import com.github.stellarwind23.metallics.fabric.datagen.provider.MEnglishUSLangProvider;
 import com.github.stellarwind23.metallics.fabric.datagen.provider.MModelProvider;
 import net.fabricmc.fabric.api.datagen.v1.DataGeneratorEntrypoint;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataGenerator;
@@ -14,6 +13,5 @@ public class MetallicsFabricDatagen implements DataGeneratorEntrypoint {
 
         //Add Providers
         pack.addProvider(MModelProvider::new);
-        pack.addProvider(MEnglishUSLangProvider::new);
     }
 }
