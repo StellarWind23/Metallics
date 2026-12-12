@@ -513,6 +513,7 @@ public class MetallicsBlocks {
     static final String MDL_LAMP =              "lamp";
     static final String MDL_MESH_GATE =         "mesh_gate";
     static final String MDL_MESH_FENCE =        "mesh_fence";
+    static final String MDL_JACK_O_LANTERN =   "jack_o_lantern";
     static final String MDL_LANTERN =           "lantern";
 
 
@@ -560,7 +561,7 @@ public class MetallicsBlocks {
 
         //Soul
         SOUL_JACK_O_LANTERN = registerBlock("soul_jack_o_lantern", new MBlock<>(
-                MDL_CUBE,
+                MDL_JACK_O_LANTERN,
                 props -> new CarvedPumpkinBlock(props.lightLevel((state) -> 10)),
                 Optional.of(jackOLanternProps.getCopy())
         ));
@@ -651,7 +652,7 @@ public class MetallicsBlocks {
         WAXED_OXIDIZED_COPPER_SLAB = registerBlock("waxed_oxidized_copper_slab", new MBlock<>(MDL_SLAB, SlabBlock::new, Optional.of(stairSlabProps.strength(CPR_GRT).getCopy())));
 
         COPPER_CAMPFIRE = registerBlock("copper_campfire", new MBlock<>("campfire", props -> new MCampfireBlock(1, MetallicsParticleTypes.COPPER_EMBER.get(), props), Optional.of(campfireProps.getCopy())));
-        COPPER_JACK_O_LANTERN = registerBlock("copper_jack_o_lantern", new MBlock<>(MDL_SLAB, CarvedPumpkinBlock::new, Optional.of(jackOLanternProps.getCopy())));
+        COPPER_JACK_O_LANTERN = registerBlock("copper_jack_o_lantern", new MBlock<>(MDL_JACK_O_LANTERN, CarvedPumpkinBlock::new, Optional.of(jackOLanternProps.getCopy())));
 
         COPPER_LAMP = registerBlock("copper_lamp", new MBlock<>(MDL_LAMP, props -> new MWeatheringLampBlock(props, WeatheringCopper.WeatherState.UNAFFECTED), Optional.of(lampProps.strength(CPR_LNT).getCopy())));
         EXPOSED_COPPER_LAMP = registerBlock("exposed_copper_lamp", new MBlock<>(MDL_LAMP, props -> new MWeatheringLampBlock(props, WeatheringCopper.WeatherState.EXPOSED), Optional.of(lampProps.strength(CPR_LNT).getCopy())));
@@ -737,7 +738,7 @@ public class MetallicsBlocks {
         FERROUS_TORCH = registerBlock("ferrous_torch", new MBlock<>("torch", props -> new TorchBlock(MetallicsParticleTypes.FERROUS_FLAME.get(), props), Optional.of(torchProps.getCopy())));
         FERROUS_WALL_TORCH = registerBlock("ferrous_wall_torch", new MBlock<>("wall_torch", props -> new WallTorchBlock(MetallicsParticleTypes.FERROUS_FLAME.get(), props), Optional.of(torchProps.getCopy())));
         FERROUS_CAMPFIRE = registerBlock("ferrous_campfire", new MBlock<>("campfire", props -> new MCampfireBlock(1, MetallicsParticleTypes.FERROUS_EMBER.get(), props), Optional.of(campfireProps.getCopy())));
-        FERROUS_JACK_O_LANTERN = registerBlock("ferrous_jack_o_lantern", new MBlock<>(MDL_SLAB, CarvedPumpkinBlock::new, Optional.of(jackOLanternProps.getCopy())));
+        FERROUS_JACK_O_LANTERN = registerBlock("ferrous_jack_o_lantern", new MBlock<>(MDL_JACK_O_LANTERN, CarvedPumpkinBlock::new, Optional.of(jackOLanternProps.getCopy())));
         FERROUS_LANTERN = registerBlock("ferrous_lantern", new MBlock<>(MDL_LANTERN, LanternBlock::new, Optional.of(lanternProps.strength(IRN_LNT).getCopy())));
 
         //Blue Iron
@@ -776,7 +777,7 @@ public class MetallicsBlocks {
         PALE_TORCH = registerBlock("pale_torch", new MBlock<>("torch", props -> new TorchBlock(MetallicsParticleTypes.PALE_FLAME.get(), props), Optional.of(torchProps.getCopy())));
         PALE_WALL_TORCH = registerBlock("pale_wall_torch", new MBlock<>("wall_torch", props -> new WallTorchBlock(MetallicsParticleTypes.PALE_FLAME.get(), props), Optional.of(torchProps.getCopy())));
         PALE_CAMPFIRE = registerBlock("pale_campfire", new MBlock<>("campfire", props -> new MCampfireBlock(1, MetallicsParticleTypes.PALE_EMBER.get(), props), Optional.of(campfireProps.getCopy())));
-        PALE_JACK_O_LANTERN = registerBlock("pale_jack_o_lantern", new MBlock<>(MDL_SLAB, CarvedPumpkinBlock::new, Optional.of(jackOLanternProps.getCopy())));
+        PALE_JACK_O_LANTERN = registerBlock("pale_jack_o_lantern", new MBlock<>(MDL_JACK_O_LANTERN, CarvedPumpkinBlock::new, Optional.of(jackOLanternProps.getCopy())));
         PALE_LANTERN = registerBlock("pale_lantern", new MBlock<>(MDL_LANTERN, LanternBlock::new, Optional.of(lanternProps.strength(IRN_LNT).getCopy())));
 
         //Gold
@@ -797,7 +798,7 @@ public class MetallicsBlocks {
         GOLD_LADDER = registerBlock("gold_ladder", new MBlock<>(MDL_LADDER, LadderBlock::new, Optional.of(ladderProps.strength(GLD_MSH).getCopy())));
         GOLD_MESH = registerBlock("gold_mesh", new MBlock<>(MDL_PANE,IronBarsBlock::new, Optional.of(meshProps.strength(GLD_MSH).getCopy())));
         GOLD_MESH_FENCE = registerBlock("gold_mesh_fence", new MBlock<>(MDL_MESH_FENCE, MMeshFenceBlock::new, Optional.of(meshProps.strength(GLD_MSH).getCopy())));
-        GOLD_MESH_GATE = registerBlock("gold_mesh_gate", new MBlock<>(MDL_TRAPDOOR, props -> new MMeshGate(GOLD_SET.get(), props), Optional.of(trapdoorProps.strength(CPR_GRT).getCopy())));
+        GOLD_MESH_GATE = registerBlock("gold_mesh_gate", new MBlock<>(MDL_MESH_GATE, props -> new MMeshGate(GOLD_SET.get(), props), Optional.of(trapdoorProps.strength(CPR_GRT).getCopy())));
         GOLD_MESH_TRAPDOOR = registerBlock("gold_mesh_trapdoor", new MBlock<>("trapdoor", props -> new TrapDoorBlock(GOLD_SET.get(), props), Optional.of(trapdoorProps.strength(GLD_GRT).getCopy())));
         GOLD_MESH_DOOR = registerBlock("gold_mesh_door", new MBlock<>(MDL_DOOR, props -> new DoorBlock(GOLD_SET.get(), props), Optional.of(doorProps.strength(GLD_GRT).getCopy())));
         GOLD_GRATE = registerBlock("gold_grate", new MBlock<>(MDL_CUBE, MGrateBlock::new, Optional.of(grateProps.strength(GLD_GRT).getCopy())));
@@ -812,7 +813,7 @@ public class MetallicsBlocks {
         AZURE_TORCH = registerBlock("azure_torch", new MBlock<>("torch", props -> new TorchBlock(MetallicsParticleTypes.AZURE_FLAME.get(), props), Optional.of(torchProps.getCopy())));
         AZURE_WALL_TORCH = registerBlock("azure_wall_torch", new MBlock<>("wall_torch", props -> new WallTorchBlock(MetallicsParticleTypes.AZURE_FLAME.get(), props), Optional.of(torchProps.getCopy())));
         AZURE_CAMPFIRE = registerBlock("azure_campfire", new MBlock<>("campfire", props -> new MCampfireBlock(1, MetallicsParticleTypes.AZURE_EMBER.get(), props), Optional.of(campfireProps.getCopy())));
-        AZURE_JACK_O_LANTERN = registerBlock("azure_jack_o_lantern", new MBlock<>(MDL_SLAB, CarvedPumpkinBlock::new, Optional.of(jackOLanternProps.getCopy())));
+        AZURE_JACK_O_LANTERN = registerBlock("azure_jack_o_lantern", new MBlock<>(MDL_JACK_O_LANTERN, CarvedPumpkinBlock::new, Optional.of(jackOLanternProps.getCopy())));
         AZURE_LANTERN = registerBlock("azure_lantern", new MBlock<>(MDL_LANTERN, LanternBlock::new, Optional.of(lanternProps.strength(GLD_LNT).getCopy())));
 
         //Netherite
@@ -849,7 +850,7 @@ public class MetallicsBlocks {
         INFERNAL_TORCH = registerBlock("infernal_torch", new MBlock<>("torch", props -> new TorchBlock(MetallicsParticleTypes.INFERNAL_FLAME.get(), props), Optional.of(torchProps.getCopy())));
         INFERNAL_WALL_TORCH = registerBlock("infernal_wall_torch", new MBlock<>("wall_torch", props -> new WallTorchBlock(MetallicsParticleTypes.INFERNAL_FLAME.get(), props), Optional.of(torchProps.getCopy())));
         INFERNAL_CAMPFIRE = registerBlock("infernal_campfire", new MBlock<>("campfire", props -> new MCampfireBlock(1, MetallicsParticleTypes.INFERNAL_EMBER.get(), props), Optional.of(campfireProps.getCopy())));
-        INFERNAL_JACK_O_LANTERN = registerBlock("infernal_jack_o_lantern", new MBlock<>(MDL_SLAB, CarvedPumpkinBlock::new, Optional.of(jackOLanternProps.getCopy())));
+        INFERNAL_JACK_O_LANTERN = registerBlock("infernal_jack_o_lantern", new MBlock<>(MDL_JACK_O_LANTERN, CarvedPumpkinBlock::new, Optional.of(jackOLanternProps.getCopy())));
 
         //Register stuff here ▲▲▲
 

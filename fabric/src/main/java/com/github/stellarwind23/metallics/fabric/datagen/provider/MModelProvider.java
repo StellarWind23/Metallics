@@ -35,6 +35,13 @@ public class MModelProvider extends FabricModelProvider {
     public static final VariantMutator Y_ROT_180 = VariantMutator.Y_ROT.withValue(Quadrant.R180);
     public static final VariantMutator Y_ROT_270 = VariantMutator.Y_ROT.withValue(Quadrant.R270);
 
+    // facing=north is the model's default orientation
+    private static final PropertyDispatch<VariantMutator> ROTATION_FACING = PropertyDispatch.modify(BlockStateProperties.HORIZONTAL_FACING)
+            .select(Direction.NORTH, NOP)
+            .select(Direction.EAST, Y_ROT_90)
+            .select(Direction.SOUTH, Y_ROT_180)
+            .select(Direction.WEST, Y_ROT_270);
+
     private static final PropertyDispatch<VariantMutator> ROTATION_TORCH = PropertyDispatch.modify(BlockStateProperties.HORIZONTAL_FACING)
             .select(Direction.EAST, NOP)
             .select(Direction.SOUTH, Y_ROT_90)
@@ -191,6 +198,21 @@ public class MModelProvider extends FabricModelProvider {
                     blockStateModelGenerator.blockStateOutput.accept(
                             BlockModelGenerators.createPressurePlate(pressurePlateBlock.getB(), pressurePlate, pressurePlatePressed)
                     );
+                }
+                case "jack_o_lantern" -> {
+                    Pair<ResourceLocation, Block> jackBlock = MBlock.REGISTERED_MOD_BLOCKS.get(mBlock);
+
+                    TextureMapping textures = new TextureMapping()
+                            .put(TextureSlot.FRONT, jackBlock.getA().withPrefix("block/"))
+                            .put(TextureSlot.SIDE,  ResourceLocation.withDefaultNamespace("block/pumpkin_side"))
+                            .put(TextureSlot.TOP,   ResourceLocation.withDefaultNamespace("block/pumpkin_top"));
+
+                    ResourceLocation model = ModelTemplates.CUBE_ORIENTABLE.create(jackBlock.getB(), textures, blockStateModelGenerator.modelOutput);
+
+                    blockStateModelGenerator.blockStateOutput.accept(
+                            MultiVariantGenerator.dispatch(jackBlock.getB(), plainVariant(model)).with(ROTATION_FACING)
+                    );
+                    blockStateModelGenerator.registerSimpleItemModel(jackBlock.getB(), model);
                 }
                 case "mesh_fence" -> {
                     Pair<ResourceLocation, Block> fenceBlock = MBlock.REGISTERED_MOD_BLOCKS.get(mBlock);
