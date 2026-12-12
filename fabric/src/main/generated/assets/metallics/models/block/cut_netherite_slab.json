@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "metallics:block/cut_netherite_slab",
+    "side": "metallics:block/cut_netherite_slab",
+    "top": "metallics:block/cut_netherite_slab"
+  }
+}

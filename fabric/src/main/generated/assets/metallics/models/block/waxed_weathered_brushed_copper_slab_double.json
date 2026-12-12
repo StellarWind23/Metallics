@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "down": "metallics:block/waxed_weathered_brushed_copper_slab",
+    "east": "metallics:block/waxed_weathered_brushed_copper_slab",
+    "north": "metallics:block/waxed_weathered_brushed_copper_slab",
+    "particle": "metallics:block/waxed_weathered_brushed_copper_slab",
+    "south": "metallics:block/waxed_weathered_brushed_copper_slab",
+    "up": "metallics:block/waxed_weathered_brushed_copper_slab",
+    "west": "metallics:block/waxed_weathered_brushed_copper_slab"
+  }
+}

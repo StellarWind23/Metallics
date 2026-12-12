@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/stairs",
+  "textures": {
+    "bottom": "metallics:block/cut_iron_stairs",
+    "side": "metallics:block/cut_iron_stairs",
+    "top": "metallics:block/cut_iron_stairs"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "metallics:block/gold_slab",
+    "side": "metallics:block/gold_slab",
+    "top": "metallics:block/gold_slab"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "metallics:block/brushing_blue_iron_slab",
+    "side": "metallics:block/brushing_blue_iron_slab",
+    "top": "metallics:block/brushing_blue_iron_slab"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "down": "metallics:block/cut_netherite_slab",
+    "east": "metallics:block/cut_netherite_slab",
+    "north": "metallics:block/cut_netherite_slab",
+    "particle": "metallics:block/cut_netherite_slab",
+    "south": "metallics:block/cut_netherite_slab",
+    "up": "metallics:block/cut_netherite_slab",
+    "west": "metallics:block/cut_netherite_slab"
+  }
+}

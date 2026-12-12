@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "down": "metallics:block/copper_slab",
+    "east": "metallics:block/copper_slab",
+    "north": "metallics:block/copper_slab",
+    "particle": "metallics:block/copper_slab",
+    "south": "metallics:block/copper_slab",
+    "up": "metallics:block/copper_slab",
+    "west": "metallics:block/copper_slab"
+  }
+}

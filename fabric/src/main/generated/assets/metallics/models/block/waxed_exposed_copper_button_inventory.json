@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/button_inventory",
+  "textures": {
+    "texture": "metallics:block/waxed_exposed_copper_button"
+  }
+}

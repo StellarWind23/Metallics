@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "down": "metallics:block/cut_blue_iron_slab",
+    "east": "metallics:block/cut_blue_iron_slab",
+    "north": "metallics:block/cut_blue_iron_slab",
+    "particle": "metallics:block/cut_blue_iron_slab",
+    "south": "metallics:block/cut_blue_iron_slab",
+    "up": "metallics:block/cut_blue_iron_slab",
+    "west": "metallics:block/cut_blue_iron_slab"
+  }
+}

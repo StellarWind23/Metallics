@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/pressure_plate_down",
+  "textures": {
+    "texture": "metallics:block/waxed_exposed_copper_pressure_plate"
+  }
+}
