@@ -53,7 +53,7 @@ public final class MeshFenceModels {
     private static final ModelTemplate T_SIDE_TALL_C_V   = template("_side_tall_c_v",   POST, PARTICLE);
     private static final ModelTemplate T_INVENTORY       = template("_inventory",       MESH, POST, PARTICLE);
 
-    private static final VariantMutator UV_LOCK = VariantMutator.UV_LOCK;
+    private static final VariantMutator.VariantProperty<Boolean> UV_LOCK = VariantMutator.UV_LOCK;
 
     private MeshFenceModels() {}
 
@@ -191,12 +191,12 @@ public final class MeshFenceModels {
 
                 // up = false : full-length arm
                 var noPost = BlockModelGenerators.condition().term(prop, height).term(MMeshFenceBlock.UP, false);
-                mp.with(noPost, rot.apply(model(owner, side)).with(UV_LOCK));
+                mp.with(noPost, rot.apply(model(owner, side)).with(UV_LOCK.withValue(true)));
                 mp.with(noPost, rot.apply(model(owner, sideV)));
 
                 // up = true : arm is shorter because the post is in the way
                 var withPost = BlockModelGenerators.condition().term(prop, height).term(MMeshFenceBlock.UP, true);
-                mp.with(withPost, rot.apply(model(owner, sideAlt)).with(UV_LOCK));
+                mp.with(withPost, rot.apply(model(owner, sideAlt)).with(UV_LOCK.withValue(true)));
                 mp.with(withPost, rot.apply(model(owner, sideVAlt)));
             }
         }
@@ -215,8 +215,8 @@ public final class MeshFenceModels {
 
         mp.with(cond, model(owner, centerV));
         // the mesh crossing is drawn twice, once per orientation, so both faces get the right texture direction
-        mp.with(cond, first.apply(model(owner, center)).with(UV_LOCK));
-        mp.with(cond, second.apply(model(owner, center)).with(UV_LOCK));
+        mp.with(cond, first.apply(model(owner, center)).with(UV_LOCK.withValue(true)));
+        mp.with(cond, second.apply(model(owner, center)).with(UV_LOCK.withValue(true)));
     }
 
     /** Y rotations, wrapping the existing mutators so R0 is a no-op. */

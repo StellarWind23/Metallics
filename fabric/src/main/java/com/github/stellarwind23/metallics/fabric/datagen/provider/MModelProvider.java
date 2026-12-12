@@ -68,7 +68,10 @@ public class MModelProvider extends FabricModelProvider {
                     TextureMapping textures = new TextureMapping()
                             .put(TextureSlot.BOTTOM,        slabBlock.getA().withPrefix("block/"))
                             .put(TextureSlot.TOP,           slabBlock.getA().withPrefix("block/"))
-                            .put(TextureSlot.SIDE,          slabBlock.getA().withPrefix("block/"));
+                            .put(TextureSlot.SIDE,          slabBlock.getA().withPrefix("block/"))
+                            .put(TextureSlot.UP,            slabBlock.getA().withPrefix("block/"))
+                            .put(TextureSlot.DOWN,          slabBlock.getA().withPrefix("block/"))
+                            .put(TextureSlot.PARTICLE,      slabBlock.getA().withPrefix("block/"));
 
                     MultiVariant slabBottom =   plainVariant(ModelTemplates.SLAB_BOTTOM.create(slabBlock.getB(), textures, blockStateModelGenerator.modelOutput));
                     MultiVariant slabTop =      plainVariant(ModelTemplates.SLAB_TOP.create(slabBlock.getB(), textures, blockStateModelGenerator.modelOutput));
