@@ -56,6 +56,12 @@ public class MModelProvider extends FabricModelProvider {
             TextureSlot.NORTH, TextureSlot.SOUTH, TextureSlot.EAST, TextureSlot.WEST
     );
 
+    private static final ModelTemplate LADDER = new ModelTemplate(
+            Optional.of(ResourceLocation.fromNamespaceAndPath(Metallics.MOD_ID, "block/template_ladder")),
+            Optional.empty(),
+            TextureSlot.TEXTURE
+    );
+
     private static final ModelTemplate THICK_CHAIN = new ModelTemplate(
             Optional.of(ResourceLocation.fromNamespaceAndPath(Metallics.MOD_ID, "block/thick_chain")),
             Optional.empty(),
@@ -80,13 +86,14 @@ public class MModelProvider extends FabricModelProvider {
                 case "slab" -> {
                     Pair<ResourceLocation, Block> slabBlock = MBlock.REGISTERED_MOD_BLOCKS.get(mBlock);
 
+                    MTextures.Slab slabTextures = MTextures.slab(slabBlock.getA().getPath());
                     TextureMapping textures = new TextureMapping()
-                            .put(TextureSlot.BOTTOM,        slabBlock.getA().withPrefix("block/"))
-                            .put(TextureSlot.TOP,           slabBlock.getA().withPrefix("block/"))
-                            .put(TextureSlot.SIDE,          slabBlock.getA().withPrefix("block/"))
-                            .put(TextureSlot.UP,            slabBlock.getA().withPrefix("block/"))
-                            .put(TextureSlot.DOWN,          slabBlock.getA().withPrefix("block/"))
-                            .put(TextureSlot.PARTICLE,      slabBlock.getA().withPrefix("block/"));
+                            .put(TextureSlot.BOTTOM,        slabTextures.topBottom())
+                            .put(TextureSlot.TOP,           slabTextures.topBottom())
+                            .put(TextureSlot.SIDE,          slabTextures.side())
+                            .put(TextureSlot.UP,            slabTextures.topBottom())
+                            .put(TextureSlot.DOWN,          slabTextures.topBottom())
+                            .put(TextureSlot.PARTICLE,      slabTextures.side());
 
                     MultiVariant slabBottom =   plainVariant(ModelTemplates.SLAB_BOTTOM.create(slabBlock.getB(), textures, blockStateModelGenerator.modelOutput));
                     MultiVariant slabTop =      plainVariant(ModelTemplates.SLAB_TOP.create(slabBlock.getB(), textures, blockStateModelGenerator.modelOutput));
@@ -99,10 +106,11 @@ public class MModelProvider extends FabricModelProvider {
                 case "stairs" -> {
                     Pair<ResourceLocation, Block> stairsBlock = MBlock.REGISTERED_MOD_BLOCKS.get(mBlock);
 
+                    ResourceLocation stairsTexture = MTextures.stairs(stairsBlock.getA().getPath());
                     TextureMapping textures = new TextureMapping()
-                            .put(TextureSlot.BOTTOM,    stairsBlock.getA().withPrefix("block/"))
-                            .put(TextureSlot.TOP,       stairsBlock.getA().withPrefix("block/"))
-                            .put(TextureSlot.SIDE,      stairsBlock.getA().withPrefix("block/"));
+                            .put(TextureSlot.BOTTOM,    stairsTexture)
+                            .put(TextureSlot.TOP,       stairsTexture)
+                            .put(TextureSlot.SIDE,      stairsTexture);
 
                     ResourceLocation straightModel = ModelTemplates.STAIRS_STRAIGHT.create(stairsBlock.getB(), textures, blockStateModelGenerator.modelOutput);
                     MultiVariant stairs      = plainVariant(straightModel);
@@ -115,7 +123,19 @@ public class MModelProvider extends FabricModelProvider {
                     blockStateModelGenerator.registerSimpleItemModel(stairsBlock.getB(), straightModel);
                 }
                 case "ladder" -> {
-                    blockStateModelGenerator.createNonTemplateHorizontalBlock(MBlock.REGISTERED_MOD_BLOCKS.get(mBlock).getB());
+                    Pair<ResourceLocation, Block> ladderBlock = MBlock.REGISTERED_MOD_BLOCKS.get(mBlock);
+
+                    ResourceLocation ladderTexture = MTextures.ladder(ladderBlock.getA().getPath());
+                    TextureMapping textures = new TextureMapping().put(TextureSlot.TEXTURE, ladderTexture);
+
+                    // block model (block/<ladder>), the blockstate below points at it
+                    LADDER.create(ladderBlock.getB(), textures, blockStateModelGenerator.modelOutput);
+                    blockStateModelGenerator.createNonTemplateHorizontalBlock(ladderBlock.getB());
+
+                    // flat inventory icon (item/<ladder>) using the block texture
+                    ResourceLocation itemModel = ladderBlock.getA().withPrefix("item/");
+                    ModelTemplates.FLAT_ITEM.create(itemModel, TextureMapping.layer0(ladderTexture), blockStateModelGenerator.modelOutput);
+                    blockStateModelGenerator.registerSimpleItemModel(ladderBlock.getB(), itemModel);
                 }
                 case "trapdoor" -> {
                     blockStateModelGenerator.createTrapdoor(MBlock.REGISTERED_MOD_BLOCKS.get(mBlock).getB());
@@ -127,7 +147,7 @@ public class MModelProvider extends FabricModelProvider {
                     Pair<ResourceLocation, Block> buttonBlock = MBlock.REGISTERED_MOD_BLOCKS.get(mBlock);
 
                     TextureMapping textures = new TextureMapping()
-                            .put(TextureSlot.TEXTURE,   buttonBlock.getA().withPrefix("block/"));
+                            .put(TextureSlot.TEXTURE,   MTextures.button(buttonBlock.getA().getPath()));
 
                     MultiVariant button         = plainVariant(ModelTemplates.BUTTON.create(buttonBlock.getB(), textures, blockStateModelGenerator.modelOutput));
                     MultiVariant buttonPressed  = plainVariant(ModelTemplates.BUTTON_PRESSED.create(buttonBlock.getB(), textures, blockStateModelGenerator.modelOutput));
@@ -190,7 +210,7 @@ public class MModelProvider extends FabricModelProvider {
                 case "pressure_plate" -> {
                     Pair<ResourceLocation, Block> pressurePlateBlock = MBlock.REGISTERED_MOD_BLOCKS.get(mBlock);
 
-                    TextureMapping textures = new TextureMapping().put(TextureSlot.TEXTURE, pressurePlateBlock.getA().withPrefix("block/"));
+                    TextureMapping textures = new TextureMapping().put(TextureSlot.TEXTURE, MTextures.pressurePlate(pressurePlateBlock.getA().getPath()));
 
                     MultiVariant pressurePlate           = BlockModelGenerators.plainVariant(ModelTemplates.PRESSURE_PLATE_UP.create(pressurePlateBlock.getB(), textures, blockStateModelGenerator.modelOutput));
                     MultiVariant pressurePlatePressed    = BlockModelGenerators.plainVariant(ModelTemplates.PRESSURE_PLATE_DOWN.create(pressurePlateBlock.getB(), textures, blockStateModelGenerator.modelOutput));
