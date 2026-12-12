@@ -41,6 +41,14 @@ public class MModelProvider extends FabricModelProvider {
             .select(Direction.WEST, Y_ROT_180)
             .select(Direction.NORTH, Y_ROT_270);
 
+    // Same as ModelTemplates.CUBE but suffixed, so it doesn't overwrite the slab's bottom model (both would be block/<slab>)
+    private static final ModelTemplate SLAB_DOUBLE = new ModelTemplate(
+            Optional.of(ResourceLocation.withDefaultNamespace("block/cube")),
+            Optional.of("_double"),
+            TextureSlot.PARTICLE, TextureSlot.DOWN, TextureSlot.UP,
+            TextureSlot.NORTH, TextureSlot.SOUTH, TextureSlot.EAST, TextureSlot.WEST
+    );
+
     private static final ModelTemplate THICK_CHAIN = new ModelTemplate(
             Optional.of(ResourceLocation.fromNamespaceAndPath(Metallics.MOD_ID, "block/thick_chain")),
             Optional.empty(),
@@ -75,7 +83,7 @@ public class MModelProvider extends FabricModelProvider {
 
                     MultiVariant slabBottom =   plainVariant(ModelTemplates.SLAB_BOTTOM.create(slabBlock.getB(), textures, blockStateModelGenerator.modelOutput));
                     MultiVariant slabTop =      plainVariant(ModelTemplates.SLAB_TOP.create(slabBlock.getB(), textures, blockStateModelGenerator.modelOutput));
-                    MultiVariant slabDouble =   plainVariant(ModelTemplates.CUBE.create(slabBlock.getB(), textures, blockStateModelGenerator.modelOutput));
+                    MultiVariant slabDouble =   plainVariant(SLAB_DOUBLE.create(slabBlock.getB(), textures, blockStateModelGenerator.modelOutput));
 
                     blockStateModelGenerator.blockStateOutput.accept(
                             BlockModelGenerators.createSlab(slabBlock.getB(), slabBottom, slabTop, slabDouble)
