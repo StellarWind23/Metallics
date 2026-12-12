@@ -556,17 +556,17 @@ public class MetallicsBlocks {
         BLOCKS = DeferredRegister.create(Metallics.MOD_ID, Registries.BLOCK);
 
         //Register stuff here ▼▼▼
-        VITRALITE_BLOCK = registerBlock("vitralite_block", new MBlock<>(MDL_BUTTON, Block::new, Optional.of(saltBlockProps.getCopy())));
+        VITRALITE_BLOCK = registerBlock("vitralite_block", new MBlock<>(MDL_CUBE, Block::new, Optional.of(saltBlockProps.getCopy())));
 
         //Soul
         SOUL_JACK_O_LANTERN = registerBlock("soul_jack_o_lantern", new MBlock<>(
-                MDL_BUTTON,
+                MDL_CUBE,
                 props -> new CarvedPumpkinBlock(props.lightLevel((state) -> 10)),
                 Optional.of(jackOLanternProps.getCopy())
         ));
 
         //Copper
-        BRUSHING_COPPER_BLOCK = registerBlock("brushing_copper_block", new MBlock<>(MDL_BUTTON, props -> new MBrushingBlock(4, 3, ResourceLocation.fromNamespaceAndPath(Metallics.MOD_ID, "brushed_copper_block"), SoundEvents.BRUSH_GENERIC, SoundEvents.COPPER_PLACE, props), Optional.of(blockProps.strength(CPR_GRT).getCopy())));
+        BRUSHING_COPPER_BLOCK = registerBlock("brushing_copper_block", new MBlock<>(MDL_CUBE, props -> new MBrushingBlock(4, 3, ResourceLocation.fromNamespaceAndPath(Metallics.MOD_ID, "brushed_copper_block"), SoundEvents.BRUSH_GENERIC, SoundEvents.COPPER_PLACE, props), Optional.of(blockProps.strength(CPR_GRT).getCopy())));
         BRUSHING_COPPER_SLAB = registerBlock("brushing_copper_slab", new MBlock<>(MDL_SLAB, props -> new MBrushingSlab(4, 3, ResourceLocation.fromNamespaceAndPath(Metallics.MOD_ID, "brushed_copper_slab"), SoundEvents.BRUSH_GENERIC, SoundEvents.COPPER_PLACE, props), Optional.of(stairSlabProps.strength(CPR_GRT).getCopy())));
 
         COPPER_LADDER = registerBlock("copper_ladder", new MBlock<>(MDL_LADDER,props -> new MWeatheringLadderBlock(props, WeatheringCopper.WeatherState.UNAFFECTED), Optional.of(ladderProps.strength(CPR_GRT).getCopy())));
@@ -578,14 +578,14 @@ public class MetallicsBlocks {
         WAXED_WEATHERED_COPPER_LADDER = registerBlock("waxed_weathered_copper_ladder", new MBlock<>(MDL_LADDER,LadderBlock::new, Optional.of(ladderProps.strength(CPR_GRT).getCopy())));
         WAXED_OXIDIZED_COPPER_LADDER = registerBlock("waxed_oxidized_copper_ladder", new MBlock<>(MDL_LADDER,LadderBlock::new, Optional.of(ladderProps.strength(CPR_GRT).getCopy())));
 
-        BRUSHED_COPPER_BLOCK = registerBlock("brushed_copper_block", new MBlock<>(MDL_BUTTON, props -> new WeatheringCopperFullBlock(WeatheringCopper.WeatherState.UNAFFECTED, props), Optional.of(blockProps.strength(CPR_GRT).getCopy())));
-        EXPOSED_BRUSHED_COPPER_BLOCK = registerBlock("exposed_brushed_copper_block", new MBlock<>(MDL_BUTTON, props -> new WeatheringCopperFullBlock(WeatheringCopper.WeatherState.EXPOSED, props), Optional.of(blockProps.strength(CPR_GRT).getCopy())));
-        WEATHERED_BRUSHED_COPPER_BLOCK = registerBlock("weathered_brushed_copper_block", new MBlock<>(MDL_BUTTON, props -> new WeatheringCopperFullBlock(WeatheringCopper.WeatherState.WEATHERED, props), Optional.of(blockProps.strength(CPR_GRT).getCopy())));
-        WEATHERED_OXIDIZED_COPPER_BLOCK = registerBlock("oxidized_brushed_copper_block", new MBlock<>(MDL_BUTTON, props -> new WeatheringCopperFullBlock(WeatheringCopper.WeatherState.OXIDIZED, props), Optional.of(blockProps.strength(CPR_GRT).getCopy())));
-        WAXED_BRUSHED_COPPER_BLOCK = registerBlock("waxed_brushed_copper_block", new MBlock<>(MDL_BUTTON, Block::new, Optional.of(blockProps.strength(CPR_GRT).getCopy())));
-        WAXED_EXPOSED_BRUSHED_COPPER_BLOCK = registerBlock("waxed_exposed_brushed_copper_block", new MBlock<>(MDL_BUTTON, Block::new, Optional.of(blockProps.strength(CPR_GRT).getCopy())));
-        WAXED_WEATHERED_BRUSHED_COPPER_BLOCK = registerBlock("waxed_weathered_brushed_copper_block", new MBlock<>( MDL_BUTTON, Block::new, Optional.of(blockProps.strength(CPR_GRT).getCopy())));
-        WAXED_WEATHERED_OXIDIZED_COPPER_BLOCK = registerBlock("waxed_oxidized_brushed_copper_block", new MBlock<>( MDL_BUTTON, Block::new, Optional.of(blockProps.strength(CPR_GRT).getCopy())));
+        BRUSHED_COPPER_BLOCK = registerBlock("brushed_copper_block", new MBlock<>(MDL_CUBE, props -> new WeatheringCopperFullBlock(WeatheringCopper.WeatherState.UNAFFECTED, props), Optional.of(blockProps.strength(CPR_GRT).getCopy())));
+        EXPOSED_BRUSHED_COPPER_BLOCK = registerBlock("exposed_brushed_copper_block", new MBlock<>(MDL_CUBE, props -> new WeatheringCopperFullBlock(WeatheringCopper.WeatherState.EXPOSED, props), Optional.of(blockProps.strength(CPR_GRT).getCopy())));
+        WEATHERED_BRUSHED_COPPER_BLOCK = registerBlock("weathered_brushed_copper_block", new MBlock<>(MDL_CUBE, props -> new WeatheringCopperFullBlock(WeatheringCopper.WeatherState.WEATHERED, props), Optional.of(blockProps.strength(CPR_GRT).getCopy())));
+        WEATHERED_OXIDIZED_COPPER_BLOCK = registerBlock("oxidized_brushed_copper_block", new MBlock<>(MDL_CUBE, props -> new WeatheringCopperFullBlock(WeatheringCopper.WeatherState.OXIDIZED, props), Optional.of(blockProps.strength(CPR_GRT).getCopy())));
+        WAXED_BRUSHED_COPPER_BLOCK = registerBlock("waxed_brushed_copper_block", new MBlock<>(MDL_CUBE, Block::new, Optional.of(blockProps.strength(CPR_GRT).getCopy())));
+        WAXED_EXPOSED_BRUSHED_COPPER_BLOCK = registerBlock("waxed_exposed_brushed_copper_block", new MBlock<>(MDL_CUBE, Block::new, Optional.of(blockProps.strength(CPR_GRT).getCopy())));
+        WAXED_WEATHERED_BRUSHED_COPPER_BLOCK = registerBlock("waxed_weathered_brushed_copper_block", new MBlock<>( MDL_CUBE, Block::new, Optional.of(blockProps.strength(CPR_GRT).getCopy())));
+        WAXED_WEATHERED_OXIDIZED_COPPER_BLOCK = registerBlock("waxed_oxidized_brushed_copper_block", new MBlock<>( MDL_CUBE, Block::new, Optional.of(blockProps.strength(CPR_GRT).getCopy())));
 
         BRUSHED_COPPER_SLAB = registerBlock("brushed_copper_slab", new MBlock<>(MDL_SLAB, props -> new WeatheringCopperSlabBlock(WeatheringCopper.WeatherState.UNAFFECTED, props), Optional.of(stairSlabProps.strength(CPR_GRT).getCopy())));
         EXPOSED_BRUSHED_COPPER_SLAB = registerBlock("exposed_brushed_copper_slab", new MBlock<>(MDL_SLAB, props -> new WeatheringCopperSlabBlock(WeatheringCopper.WeatherState.EXPOSED, props), Optional.of(stairSlabProps.strength(CPR_GRT).getCopy())));
@@ -680,14 +680,14 @@ public class MetallicsBlocks {
         WAXED_WEATHERED_COPPER_PRESSURE_PLATE = registerBlock("waxed_weathered_copper_pressure_plate", new MBlock<>(MDL_PRESSURE_PLATE, props -> new PressurePlateBlock(BlockSetType.COPPER, props), Optional.of(buttonProps.strength(CPR_GRT).getCopy())));
         WAXED_OXIDIZED_COPPER_PRESSURE_PLATE = registerBlock("waxed_oxidized_copper_pressure_plate", new MBlock<>(MDL_PRESSURE_PLATE, props -> new PressurePlateBlock(BlockSetType.COPPER, props), Optional.of(buttonProps.strength(CPR_GRT).getCopy())));
 
-        COPPER_GLASS = registerBlock("copper_glass", new MBlock<>(MDL_BUTTON, props -> new MWeatheringTransparentBlock(props, WeatheringCopper.WeatherState.UNAFFECTED), Optional.of(glassProps.strength(CPR_MSH).getCopy())));
-        EXPOSED_COPPER_GLASS = registerBlock("exposed_copper_glass", new MBlock<>(MDL_BUTTON, props -> new MWeatheringTransparentBlock(props, WeatheringCopper.WeatherState.EXPOSED), Optional.of(glassProps.strength(CPR_MSH).getCopy())));
-        WEATHERED_COPPER_GLASS = registerBlock("weathered_copper_glass", new MBlock<>(MDL_BUTTON, props -> new MWeatheringTransparentBlock(props, WeatheringCopper.WeatherState.WEATHERED), Optional.of(glassProps.strength(CPR_MSH).getCopy())));
-        OXIDIZED_COPPER_GLASS = registerBlock("oxidized_copper_glass", new MBlock<>(MDL_BUTTON, props -> new MWeatheringTransparentBlock(props, WeatheringCopper.WeatherState.OXIDIZED), Optional.of(glassProps.strength(CPR_MSH).getCopy())));
-        WAXED_COPPER_GLASS = registerBlock("waxed_copper_glass", new MBlock<>(MDL_BUTTON, TransparentBlock::new, Optional.of(glassProps.strength(CPR_MSH).getCopy())));
-        WAXED_EXPOSED_COPPER_GLASS = registerBlock("waxed_exposed_copper_glass", new MBlock<>(MDL_BUTTON, TransparentBlock::new, Optional.of(glassProps.strength(CPR_MSH).getCopy())));
-        WAXED_WEATHERED_COPPER_GLASS = registerBlock("waxed_weathered_copper_glass", new MBlock<>(MDL_BUTTON, TransparentBlock::new, Optional.of(glassProps.strength(CPR_MSH).getCopy())));
-        WAXED_OXIDIZED_COPPER_GLASS = registerBlock("waxed_oxidized_copper_glass", new MBlock<>(MDL_BUTTON, TransparentBlock::new, Optional.of(glassProps.strength(CPR_MSH).getCopy())));
+        COPPER_GLASS = registerBlock("copper_glass", new MBlock<>(MDL_CUBE, props -> new MWeatheringTransparentBlock(props, WeatheringCopper.WeatherState.UNAFFECTED), Optional.of(glassProps.strength(CPR_MSH).getCopy())));
+        EXPOSED_COPPER_GLASS = registerBlock("exposed_copper_glass", new MBlock<>(MDL_CUBE, props -> new MWeatheringTransparentBlock(props, WeatheringCopper.WeatherState.EXPOSED), Optional.of(glassProps.strength(CPR_MSH).getCopy())));
+        WEATHERED_COPPER_GLASS = registerBlock("weathered_copper_glass", new MBlock<>(MDL_CUBE, props -> new MWeatheringTransparentBlock(props, WeatheringCopper.WeatherState.WEATHERED), Optional.of(glassProps.strength(CPR_MSH).getCopy())));
+        OXIDIZED_COPPER_GLASS = registerBlock("oxidized_copper_glass", new MBlock<>(MDL_CUBE, props -> new MWeatheringTransparentBlock(props, WeatheringCopper.WeatherState.OXIDIZED), Optional.of(glassProps.strength(CPR_MSH).getCopy())));
+        WAXED_COPPER_GLASS = registerBlock("waxed_copper_glass", new MBlock<>(MDL_CUBE, TransparentBlock::new, Optional.of(glassProps.strength(CPR_MSH).getCopy())));
+        WAXED_EXPOSED_COPPER_GLASS = registerBlock("waxed_exposed_copper_glass", new MBlock<>(MDL_CUBE, TransparentBlock::new, Optional.of(glassProps.strength(CPR_MSH).getCopy())));
+        WAXED_WEATHERED_COPPER_GLASS = registerBlock("waxed_weathered_copper_glass", new MBlock<>(MDL_CUBE, TransparentBlock::new, Optional.of(glassProps.strength(CPR_MSH).getCopy())));
+        WAXED_OXIDIZED_COPPER_GLASS = registerBlock("waxed_oxidized_copper_glass", new MBlock<>(MDL_CUBE, TransparentBlock::new, Optional.of(glassProps.strength(CPR_MSH).getCopy())));
 
         COPPER_GLASS_PANE = registerBlock("copper_glass_pane", new MBlock<>(MDL_PANE,props -> new WeatheringCopperBarsBlock(WeatheringCopper.WeatherState.UNAFFECTED, props), Optional.of(glassProps.strength(CPR_MSH).getCopy())));
         EXPOSED_COPPER_GLASS_PANE = registerBlock("exposed_copper_glass_pane", new MBlock<>(MDL_PANE,props -> new WeatheringCopperBarsBlock(WeatheringCopper.WeatherState.EXPOSED, props), Optional.of(glassProps.strength(CPR_MSH).getCopy())));
@@ -698,38 +698,38 @@ public class MetallicsBlocks {
         WAXED_WEATHERED_COPPER_GLASS_PANE = registerBlock("waxed_weathered_copper_glass_pane", new MBlock<>(MDL_PANE, IronBarsBlock::new, Optional.of(glassProps.strength(CPR_MSH).getCopy())));
         WAXED_OXIDIZED_COPPER_GLASS_PANE = registerBlock("waxed_oxidized_copper_glass_pane", new MBlock<>(MDL_PANE, IronBarsBlock::new, Optional.of(glassProps.strength(CPR_MSH).getCopy())));
 
-        COPPER_TINTED_GLASS = registerBlock("copper_tinted_glass", new MBlock<>(MDL_BUTTON, props -> new MWeatheringTintedBlock(props, WeatheringCopper.WeatherState.UNAFFECTED), Optional.of(glassProps.strength(CPR_GRT).getCopy())));
-        EXPOSED_COPPER_TINTED_GLASS = registerBlock("exposed_copper_tinted_glass", new MBlock<>(MDL_BUTTON, props -> new MWeatheringTintedBlock(props, WeatheringCopper.WeatherState.EXPOSED), Optional.of(glassProps.strength(CPR_GRT).getCopy())));
-        WEATHERED_COPPER_TINTED_GLASS = registerBlock("weathered_copper_tinted_glass", new MBlock<>(MDL_BUTTON, props -> new MWeatheringTintedBlock(props, WeatheringCopper.WeatherState.WEATHERED), Optional.of(glassProps.strength(CPR_GRT).getCopy())));
-        OXIDIZED_COPPER_TINTED_GLASS = registerBlock("oxidized_copper_tinted_glass", new MBlock<>(MDL_BUTTON, props -> new MWeatheringTintedBlock(props, WeatheringCopper.WeatherState.OXIDIZED), Optional.of(glassProps.strength(CPR_GRT).getCopy())));
-        WAXED_COPPER_TINTED_GLASS = registerBlock("waxed_copper_tinted_glass", new MBlock<>(MDL_BUTTON, TintedGlassBlock::new, Optional.of(glassProps.strength(CPR_GRT).getCopy())));
-        WAXED_EXPOSED_COPPER_TINTED_GLASS = registerBlock("waxed_exposed_copper_tinted_glass", new MBlock<>(MDL_BUTTON, TintedGlassBlock::new, Optional.of(glassProps.strength(CPR_GRT).getCopy())));
-        WAXED_WEATHERED_COPPER_TINTED_GLASS = registerBlock("waxed_weathered_copper_tinted_glass", new MBlock<>(MDL_BUTTON, TintedGlassBlock::new, Optional.of(glassProps.strength(CPR_GRT).getCopy())));
-        WAXED_OXIDIZED_COPPER_TINTED_GLASS = registerBlock("waxed_oxidized_copper_tinted_glass", new MBlock<>(MDL_BUTTON, TintedGlassBlock::new, Optional.of(glassProps.strength(CPR_GRT).getCopy())));
+        COPPER_TINTED_GLASS = registerBlock("copper_tinted_glass", new MBlock<>(MDL_CUBE, props -> new MWeatheringTintedBlock(props, WeatheringCopper.WeatherState.UNAFFECTED), Optional.of(glassProps.strength(CPR_GRT).getCopy())));
+        EXPOSED_COPPER_TINTED_GLASS = registerBlock("exposed_copper_tinted_glass", new MBlock<>(MDL_CUBE, props -> new MWeatheringTintedBlock(props, WeatheringCopper.WeatherState.EXPOSED), Optional.of(glassProps.strength(CPR_GRT).getCopy())));
+        WEATHERED_COPPER_TINTED_GLASS = registerBlock("weathered_copper_tinted_glass", new MBlock<>(MDL_CUBE, props -> new MWeatheringTintedBlock(props, WeatheringCopper.WeatherState.WEATHERED), Optional.of(glassProps.strength(CPR_GRT).getCopy())));
+        OXIDIZED_COPPER_TINTED_GLASS = registerBlock("oxidized_copper_tinted_glass", new MBlock<>(MDL_CUBE, props -> new MWeatheringTintedBlock(props, WeatheringCopper.WeatherState.OXIDIZED), Optional.of(glassProps.strength(CPR_GRT).getCopy())));
+        WAXED_COPPER_TINTED_GLASS = registerBlock("waxed_copper_tinted_glass", new MBlock<>(MDL_CUBE, TintedGlassBlock::new, Optional.of(glassProps.strength(CPR_GRT).getCopy())));
+        WAXED_EXPOSED_COPPER_TINTED_GLASS = registerBlock("waxed_exposed_copper_tinted_glass", new MBlock<>(MDL_CUBE, TintedGlassBlock::new, Optional.of(glassProps.strength(CPR_GRT).getCopy())));
+        WAXED_WEATHERED_COPPER_TINTED_GLASS = registerBlock("waxed_weathered_copper_tinted_glass", new MBlock<>(MDL_CUBE, TintedGlassBlock::new, Optional.of(glassProps.strength(CPR_GRT).getCopy())));
+        WAXED_OXIDIZED_COPPER_TINTED_GLASS = registerBlock("waxed_oxidized_copper_tinted_glass", new MBlock<>(MDL_CUBE, TintedGlassBlock::new, Optional.of(glassProps.strength(CPR_GRT).getCopy())));
 
         //Iron
-        IRON_PLATED_BLOCK = registerBlock("iron_plated_block", new MBlock<>(MDL_BUTTON, Block::new, Optional.of(blockProps.strength(IRN_GRT).getCopy())));
+        IRON_PLATED_BLOCK = registerBlock("iron_plated_block", new MBlock<>(MDL_CUBE, Block::new, Optional.of(blockProps.strength(IRN_GRT).getCopy())));
         IRON_SLAB = registerBlock("iron_slab", new MBlock<>(MDL_SLAB, SlabBlock::new, Optional.of(stairSlabProps.strength(IRN_GRT).getCopy())));
-        BRUSHING_IRON_BLOCK = registerBlock("brushing_iron_block", new MBlock<>(MDL_BUTTON, props -> new MBrushingBlock(4, 3, ResourceLocation.fromNamespaceAndPath(Metallics.MOD_ID, "brushed_iron_block"), SoundEvents.BRUSH_GENERIC, SoundEvents.COPPER_PLACE, props), Optional.of(blockProps.strength(IRN_GRT).getCopy())));
+        BRUSHING_IRON_BLOCK = registerBlock("brushing_iron_block", new MBlock<>(MDL_CUBE, props -> new MBrushingBlock(4, 3, ResourceLocation.fromNamespaceAndPath(Metallics.MOD_ID, "brushed_iron_block"), SoundEvents.BRUSH_GENERIC, SoundEvents.COPPER_PLACE, props), Optional.of(blockProps.strength(IRN_GRT).getCopy())));
         BRUSHING_IRON_SLAB = registerBlock("brushing_iron_slab", new MBlock<>(MDL_SLAB, props -> new MBrushingSlab(4, 3, ResourceLocation.fromNamespaceAndPath(Metallics.MOD_ID, "brushed_iron_slab"), SoundEvents.BRUSH_GENERIC, SoundEvents.COPPER_PLACE, props), Optional.of(stairSlabProps.strength(IRN_GRT).getCopy())));
 
-        BRUSHED_IRON_BLOCK = registerBlock("brushed_iron_block", new MBlock<>(MDL_BUTTON, Block::new, Optional.of(blockProps.strength(IRN_GRT).getCopy())));
+        BRUSHED_IRON_BLOCK = registerBlock("brushed_iron_block", new MBlock<>(MDL_CUBE, Block::new, Optional.of(blockProps.strength(IRN_GRT).getCopy())));
         BRUSHED_IRON_SLAB = registerBlock("brushed_iron_slab", new MBlock<>(MDL_SLAB, SlabBlock::new, Optional.of(stairSlabProps.strength(IRN_GRT).getCopy())));
-        CUT_IRON_BLOCK = registerBlock("cut_iron_block", new MBlock<>(MDL_BUTTON, Block::new, Optional.of(blockProps.strength(IRN_GRT).getCopy())));
+        CUT_IRON_BLOCK = registerBlock("cut_iron_block", new MBlock<>(MDL_CUBE, Block::new, Optional.of(blockProps.strength(IRN_GRT).getCopy())));
         CUT_IRON_STAIRS = registerBlock("cut_iron_stairs", new MBlock<>(MDL_STAIRS, props -> new StairBlock(Blocks.IRON_BLOCK.defaultBlockState(), props), Optional.of(stairSlabProps.strength(IRN_GRT).getCopy())));
         CUT_IRON_SLAB = registerBlock("cut_iron_slab", new MBlock<>(MDL_SLAB, SlabBlock::new, Optional.of(stairSlabProps.strength(IRN_GRT).getCopy())));
-        CHISELED_IRON_BLOCK = registerBlock("chiseled_iron_block", new MBlock<>(MDL_BUTTON, Block::new, Optional.of(blockProps.strength(IRN_GRT).getCopy())));
+        CHISELED_IRON_BLOCK = registerBlock("chiseled_iron_block", new MBlock<>(MDL_CUBE, Block::new, Optional.of(blockProps.strength(IRN_GRT).getCopy())));
         IRON_LADDER = registerBlock("iron_ladder", new MBlock<>(MDL_LADDER, LadderBlock::new, Optional.of(ladderProps.strength(IRN_MSH).getCopy())));
         IRON_MESH = registerBlock("iron_mesh", new MBlock<>(MDL_PANE, IronBarsBlock::new, Optional.of(meshProps.strength(IRN_MSH).getCopy())));
         IRON_MESH_FENCE = registerBlock("iron_mesh_fence", new MBlock<>(MDL_MESH_FENCE, MMeshFenceBlock::new, Optional.of(meshProps.strength(IRN_MSH).getCopy())));
         IRON_MESH_GATE = registerBlock("iron_mesh_gate", new MBlock<>(MDL_MESH_GATE, props -> new MMeshGate(BlockSetType.IRON, props), Optional.of(meshProps.strength(CPR_GRT).getCopy())));
         IRON_MESH_DOOR = registerBlock("iron_mesh_door", new MBlock<>(MDL_DOOR, props -> new DoorBlock(BlockSetType.IRON, props), Optional.of(meshProps.strength(IRN_GRT).getCopy())));
         IRON_MESH_TRAPDOOR = registerBlock("iron_mesh_trapdoor", new MBlock<>("trapdoor", props -> new TrapDoorBlock(BlockSetType.IRON, props), Optional.of(trapdoorProps.strength(IRN_GRT).getCopy())));
-        IRON_GRATE = registerBlock("iron_grate", new MBlock<>(MDL_BUTTON, MGrateBlock::new, Optional.of(grateProps.strength(IRN_GRT).getCopy())));
+        IRON_GRATE = registerBlock("iron_grate", new MBlock<>(MDL_CUBE, MGrateBlock::new, Optional.of(grateProps.strength(IRN_GRT).getCopy())));
         IRON_LAMP = registerBlock("iron_lamp", new MBlock<>(MDL_LAMP, RedstoneLampBlock::new, Optional.of(lampProps.strength(IRN_LNT).getCopy())));
-        IRON_GLASS = registerBlock("iron_glass", new MBlock<>(MDL_BUTTON, TransparentBlock::new, Optional.of(glassProps.strength(IRN_MSH).getCopy())));
+        IRON_GLASS = registerBlock("iron_glass", new MBlock<>(MDL_CUBE, TransparentBlock::new, Optional.of(glassProps.strength(IRN_MSH).getCopy())));
         IRON_GLASS_PANE = registerBlock("iron_glass_pane", new MBlock<>(MDL_PANE, IronBarsBlock::new, Optional.of(glassProps.strength(IRN_MSH).getCopy())));
-        IRON_TINTED_GLASS = registerBlock("iron_tinted_glass", new MBlock<>(MDL_BUTTON, TintedGlassBlock::new, Optional.of(glassProps.strength(IRN_GRT).getCopy())));
+        IRON_TINTED_GLASS = registerBlock("iron_tinted_glass", new MBlock<>(MDL_CUBE, TintedGlassBlock::new, Optional.of(glassProps.strength(IRN_GRT).getCopy())));
 
         IRON_BUTTON = registerBlock("iron_button", new MBlock<>(MDL_BUTTON, props -> new ButtonBlock(BlockSetType.IRON, 20, props), Optional.of(buttonProps.strength(IRN_GRT).getCopy())));
         IRON_PRESSURE_PLATE = registerBlock("iron_pressure_plate", new MBlock<>(MDL_PRESSURE_PLATE, props -> new PressurePlateBlock(BlockSetType.IRON, props), Optional.of(buttonProps.strength(IRN_GRT).getCopy())));
@@ -745,17 +745,17 @@ public class MetallicsBlocks {
         BLUE_IRON_LANTERN = registerBlock("blue_iron_lantern", new MBlock<>(MDL_LANTERN, LanternBlock::new, Optional.of(lanternProps.strength(IRN_LNT).getCopy())));
         BLUE_IRON_SOUL_LANTERN = registerBlock("blue_iron_soul_lantern", new MBlock<>(MDL_LANTERN, LanternBlock::new, Optional.of(lanternProps.strength(IRN_LNT).getCopy())));
         BLUE_IRON_BARS = registerBlock("blue_iron_bars", new MBlock<>("bars", IronBarsBlock::new, Optional.of(barsProps.strength(GLD_STR).getCopy())));
-        BLUE_IRON_BLOCK = registerBlock("blue_iron_block",  new MBlock<>(MDL_BUTTON, Block::new, Optional.of(blockProps.strength(IRN_GRT).getCopy())));
-        BLUE_IRON_PLATED_BLOCK = registerBlock("blue_iron_plated_block", new MBlock<>(MDL_BUTTON, Block::new, Optional.of(blockProps.strength(IRN_GRT).getCopy())));
+        BLUE_IRON_BLOCK = registerBlock("blue_iron_block",  new MBlock<>(MDL_CUBE, Block::new, Optional.of(blockProps.strength(IRN_GRT).getCopy())));
+        BLUE_IRON_PLATED_BLOCK = registerBlock("blue_iron_plated_block", new MBlock<>(MDL_CUBE, Block::new, Optional.of(blockProps.strength(IRN_GRT).getCopy())));
         BLUE_IRON_SLAB = registerBlock("blue_iron_slab", new MBlock<>(MDL_SLAB, SlabBlock::new, Optional.of(stairSlabProps.strength(IRN_GRT).getCopy())));
-        BRUSHING_BLUE_IRON_BLOCK = registerBlock("brushing_blue_iron_block", new MBlock<>(MDL_BUTTON, props -> new MBrushingBlock(4, 3, ResourceLocation.fromNamespaceAndPath(Metallics.MOD_ID, "brushed_blue_iron_block"), SoundEvents.BRUSH_GENERIC, SoundEvents.COPPER_PLACE, props), Optional.of(blockProps.strength(IRN_GRT).getCopy())));
+        BRUSHING_BLUE_IRON_BLOCK = registerBlock("brushing_blue_iron_block", new MBlock<>(MDL_CUBE, props -> new MBrushingBlock(4, 3, ResourceLocation.fromNamespaceAndPath(Metallics.MOD_ID, "brushed_blue_iron_block"), SoundEvents.BRUSH_GENERIC, SoundEvents.COPPER_PLACE, props), Optional.of(blockProps.strength(IRN_GRT).getCopy())));
         BRUSHING_BLUE_IRON_SLAB = registerBlock("brushing_blue_iron_slab", new MBlock<>(MDL_SLAB, props -> new MBrushingSlab(4, 3, ResourceLocation.fromNamespaceAndPath(Metallics.MOD_ID, "brushed_blue_iron_slab"), SoundEvents.BRUSH_GENERIC, SoundEvents.COPPER_PLACE, props), Optional.of(stairSlabProps.strength(IRN_GRT).getCopy())));
-        BRUSHED_BLUE_IRON_BLOCK = registerBlock("brushed_blue_iron_block", new MBlock<>(MDL_BUTTON, Block::new, Optional.of(blockProps.strength(IRN_GRT).getCopy())));
+        BRUSHED_BLUE_IRON_BLOCK = registerBlock("brushed_blue_iron_block", new MBlock<>(MDL_CUBE, Block::new, Optional.of(blockProps.strength(IRN_GRT).getCopy())));
         BRUSHED_BLUE_IRON_SLAB = registerBlock("brushed_blue_iron_slab", new MBlock<>(MDL_SLAB, SlabBlock::new, Optional.of(stairSlabProps.strength(IRN_GRT).getCopy())));
-        CUT_BLUE_IRON_BLOCK = registerBlock("cut_blue_iron_block", new MBlock<>(MDL_BUTTON, Block::new, Optional.of(blockProps.strength(IRN_GRT).getCopy())));
+        CUT_BLUE_IRON_BLOCK = registerBlock("cut_blue_iron_block", new MBlock<>(MDL_CUBE, Block::new, Optional.of(blockProps.strength(IRN_GRT).getCopy())));
         CUT_BLUE_IRON_STAIRS = registerBlock("cut_blue_iron_stairs", new MBlock<>(MDL_STAIRS, props -> new StairBlock(Blocks.IRON_BLOCK.defaultBlockState(), props), Optional.of(stairSlabProps.strength(IRN_GRT).getCopy())));
         CUT_BLUE_IRON_SLAB = registerBlock("cut_blue_iron_slab", new MBlock<>(MDL_SLAB, SlabBlock::new, Optional.of(stairSlabProps.strength(IRN_GRT).getCopy())));
-        CHISELED_BLUE_IRON_BLOCK = registerBlock("chiseled_blue_iron_block", new MBlock<>(MDL_BUTTON, Block::new, Optional.of(blockProps.strength(IRN_GRT).getCopy())));
+        CHISELED_BLUE_IRON_BLOCK = registerBlock("chiseled_blue_iron_block", new MBlock<>(MDL_CUBE, Block::new, Optional.of(blockProps.strength(IRN_GRT).getCopy())));
         BLUE_IRON_DOOR = registerBlock("blue_iron_door", new MBlock<>(MDL_DOOR, props -> new DoorBlock(BlockSetType.IRON, props), Optional.of(doorProps.strength(IRN_GRT).getCopy())));
         BLUE_IRON_TRAPDOOR = registerBlock("blue_iron_trapdoor", new MBlock<>("trapdoor", props -> new TrapDoorBlock(BlockSetType.IRON, props), Optional.of(trapdoorProps.strength(IRN_GRT).getCopy())));
         BLUE_IRON_LADDER = registerBlock("blue_iron_ladder", new MBlock<>(MDL_LADDER, LadderBlock::new, Optional.of(ladderProps.strength(IRN_MSH).getCopy())));
@@ -764,11 +764,11 @@ public class MetallicsBlocks {
         BLUE_IRON_MESH_GATE = registerBlock("blue_iron_mesh_gate", new MBlock<>(MDL_MESH_GATE, props -> new MMeshGate(BlockSetType.IRON, props), Optional.of(meshProps.strength(CPR_GRT).getCopy())));
         BLUE_IRON_MESH_DOOR = registerBlock("blue_iron_mesh_door", new MBlock<>(MDL_DOOR, props -> new DoorBlock(BlockSetType.IRON, props), Optional.of(doorProps.strength(IRN_GRT).getCopy())));
         BLUE_IRON_MESH_TRAPDOOR = registerBlock("blue_iron_mesh_trapdoor", new MBlock<>("trapdoor", props -> new TrapDoorBlock(BlockSetType.IRON, props), Optional.of(trapdoorProps.strength(IRN_GRT).getCopy())));
-        BLUE_IRON_GRATE = registerBlock("blue_iron_grate", new MBlock<>(MDL_BUTTON, MGrateBlock::new, Optional.of(grateProps.strength(IRN_GRT).getCopy())));
+        BLUE_IRON_GRATE = registerBlock("blue_iron_grate", new MBlock<>(MDL_CUBE, MGrateBlock::new, Optional.of(grateProps.strength(IRN_GRT).getCopy())));
         BLUE_IRON_LAMP = registerBlock("blue_iron_lamp", new MBlock<>(MDL_LAMP, RedstoneLampBlock::new, Optional.of(lampProps.strength(IRN_LNT).getCopy())));
-        BLUE_IRON_GLASS = registerBlock("blue_iron_glass", new MBlock<>(MDL_BUTTON, TransparentBlock::new, Optional.of(glassProps.strength(IRN_MSH).getCopy())));
+        BLUE_IRON_GLASS = registerBlock("blue_iron_glass", new MBlock<>(MDL_CUBE, TransparentBlock::new, Optional.of(glassProps.strength(IRN_MSH).getCopy())));
         BLUE_IRON_GLASS_PANE = registerBlock("blue_iron_glass_pane", new MBlock<>(MDL_PANE, IronBarsBlock::new, Optional.of(glassProps.strength(IRN_MSH).getCopy())));
-        BLUE_IRON_TINTED_GLASS = registerBlock("blue_iron_tinted_glass", new MBlock<>(MDL_BUTTON, TintedGlassBlock::new, Optional.of(glassProps.strength(IRN_GRT).getCopy())));
+        BLUE_IRON_TINTED_GLASS = registerBlock("blue_iron_tinted_glass", new MBlock<>(MDL_CUBE, TintedGlassBlock::new, Optional.of(glassProps.strength(IRN_GRT).getCopy())));
 
         BLUE_IRON_BUTTON = registerBlock("blue_iron_button", new MBlock<>(MDL_BUTTON, props -> new ButtonBlock(BlockSetType.IRON, 20, props), Optional.of(buttonProps.strength(IRN_GRT).getCopy())));
         BLUE_IRON_PRESSURE_PLATE = registerBlock("blue_iron_pressure_plate", new MBlock<>(MDL_PRESSURE_PLATE, props -> new PressurePlateBlock(BlockSetType.IRON, props), Optional.of(buttonProps.strength(IRN_GRT).getCopy())));
@@ -782,16 +782,16 @@ public class MetallicsBlocks {
         //Gold
         GOLD_CHAIN = registerBlock("gold_chain", new MBlock<>("vanilla_chain",  ChainBlock::new, Optional.of(chainProps.strength(GLD_MSH).getCopy())));
         GOLD_BARS = registerBlock("gold_bars", new MBlock<>("bars", IronBarsBlock::new, Optional.of(barsProps.strength(GLD_STR).getCopy())));
-        GOLD_PLATED_BLOCK = registerBlock("gold_plated_block", new MBlock<>(MDL_BUTTON, Block::new, Optional.of(blockProps.strength(GLD_GRT).getCopy())));
+        GOLD_PLATED_BLOCK = registerBlock("gold_plated_block", new MBlock<>(MDL_CUBE, Block::new, Optional.of(blockProps.strength(GLD_GRT).getCopy())));
         GOLD_SLAB = registerBlock("gold_slab", new MBlock<>(MDL_SLAB, SlabBlock::new, Optional.of(stairSlabProps.strength(GLD_GRT).getCopy())));
-        BRUSHING_GOLD_BLOCK = registerBlock("brushing_gold_block", new MBlock<>(MDL_BUTTON, props -> new MBrushingBlock(4, 3, ResourceLocation.fromNamespaceAndPath(Metallics.MOD_ID, "brushed_gold_block"), SoundEvents.BRUSH_GENERIC, SoundEvents.COPPER_PLACE, props), Optional.of(blockProps.strength(GLD_GRT).getCopy())));
+        BRUSHING_GOLD_BLOCK = registerBlock("brushing_gold_block", new MBlock<>(MDL_CUBE, props -> new MBrushingBlock(4, 3, ResourceLocation.fromNamespaceAndPath(Metallics.MOD_ID, "brushed_gold_block"), SoundEvents.BRUSH_GENERIC, SoundEvents.COPPER_PLACE, props), Optional.of(blockProps.strength(GLD_GRT).getCopy())));
         BRUSHING_GOLD_SLAB = registerBlock("brushing_gold_slab", new MBlock<>(MDL_SLAB, props -> new MBrushingSlab(4, 3, ResourceLocation.fromNamespaceAndPath(Metallics.MOD_ID, "brushed_gold_slab"), SoundEvents.BRUSH_GENERIC, SoundEvents.COPPER_PLACE, props), Optional.of(stairSlabProps.strength(GLD_GRT).getCopy())));
-        BRUSHED_GOLD_BLOCK = registerBlock("brushed_gold_block", new MBlock<>(MDL_BUTTON, Block::new, Optional.of(blockProps.strength(GLD_GRT).getCopy())));
+        BRUSHED_GOLD_BLOCK = registerBlock("brushed_gold_block", new MBlock<>(MDL_CUBE, Block::new, Optional.of(blockProps.strength(GLD_GRT).getCopy())));
         BRUSHED_GOLD_SLAB = registerBlock("brushed_gold_slab", new MBlock<>(MDL_SLAB, SlabBlock::new, Optional.of(stairSlabProps.strength(GLD_GRT).getCopy())));
-        CUT_GOLD_BLOCK = registerBlock("cut_gold_block", new MBlock<>(MDL_BUTTON, Block::new, Optional.of(blockProps.strength(GLD_GRT).getCopy())));
+        CUT_GOLD_BLOCK = registerBlock("cut_gold_block", new MBlock<>(MDL_CUBE, Block::new, Optional.of(blockProps.strength(GLD_GRT).getCopy())));
         CUT_GOLD_STAIRS = registerBlock("cut_gold_stairs", new MBlock<>(MDL_STAIRS, props -> new StairBlock(Blocks.GOLD_BLOCK.defaultBlockState(), props), Optional.of(stairSlabProps.strength(GLD_GRT).getCopy())));
         CUT_GOLD_SLAB = registerBlock("cut_gold_slab", new MBlock<>(MDL_SLAB, SlabBlock::new, Optional.of(stairSlabProps.strength(GLD_GRT).getCopy())));
-        CHISELED_GOLD_BLOCK = registerBlock("chiseled_gold_block", new MBlock<>(MDL_BUTTON, Block::new, Optional.of(blockProps.strength(GLD_GRT).getCopy())));
+        CHISELED_GOLD_BLOCK = registerBlock("chiseled_gold_block", new MBlock<>(MDL_CUBE, Block::new, Optional.of(blockProps.strength(GLD_GRT).getCopy())));
         GOLD_DOOR = registerBlock("gold_door", new MBlock<>(MDL_DOOR, props -> new DoorBlock(GOLD_SET.get(), props), Optional.of(doorProps.strength(GLD_GRT).pushReaction(PushReaction.BLOCK).getCopy())));
         GOLD_TRAPDOOR = registerBlock("gold_trapdoor", new MBlock<>("trapdoor", props -> new TrapDoorBlock(GOLD_SET.get(), props), Optional.of(trapdoorProps.strength(GLD_GRT).getCopy())));
         GOLD_LADDER = registerBlock("gold_ladder", new MBlock<>(MDL_LADDER, LadderBlock::new, Optional.of(ladderProps.strength(GLD_MSH).getCopy())));
@@ -800,14 +800,14 @@ public class MetallicsBlocks {
         GOLD_MESH_GATE = registerBlock("gold_mesh_gate", new MBlock<>(MDL_TRAPDOOR, props -> new MMeshGate(GOLD_SET.get(), props), Optional.of(trapdoorProps.strength(CPR_GRT).getCopy())));
         GOLD_MESH_TRAPDOOR = registerBlock("gold_mesh_trapdoor", new MBlock<>("trapdoor", props -> new TrapDoorBlock(GOLD_SET.get(), props), Optional.of(trapdoorProps.strength(GLD_GRT).getCopy())));
         GOLD_MESH_DOOR = registerBlock("gold_mesh_door", new MBlock<>(MDL_DOOR, props -> new DoorBlock(GOLD_SET.get(), props), Optional.of(doorProps.strength(GLD_GRT).getCopy())));
-        GOLD_GRATE = registerBlock("gold_grate", new MBlock<>(MDL_BUTTON, MGrateBlock::new, Optional.of(grateProps.strength(GLD_GRT).getCopy())));
+        GOLD_GRATE = registerBlock("gold_grate", new MBlock<>(MDL_CUBE, MGrateBlock::new, Optional.of(grateProps.strength(GLD_GRT).getCopy())));
         GOLD_LAMP = registerBlock("gold_lamp", new MBlock<>(MDL_LAMP, RedstoneLampBlock::new, Optional.of(lampProps.strength(GLD_LNT).getCopy())));
         GOLD_BUTTON = registerBlock("gold_button", new MBlock<>(MDL_BUTTON, props -> new ButtonBlock(GOLD_SET.get(), 20, props), Optional.of(buttonProps.strength(GLD_GRT).getCopy())));
         GOLD_PRESSURE_PLATE = registerBlock("gold_pressure_plate", new MBlock<>(MDL_PRESSURE_PLATE,props -> new PressurePlateBlock(GOLD_SET.get(), props), Optional.of(buttonProps.strength(GLD_GRT).getCopy())));
 
-        GOLD_GLASS = registerBlock("gold_glass", new MBlock<>(MDL_BUTTON, TransparentBlock::new, Optional.of(glassProps.strength(GLD_MSH).getCopy())));
+        GOLD_GLASS = registerBlock("gold_glass", new MBlock<>(MDL_CUBE, TransparentBlock::new, Optional.of(glassProps.strength(GLD_MSH).getCopy())));
         GOLD_GLASS_PANE = registerBlock("gold_glass_pane", new MBlock<>(MDL_PANE, IronBarsBlock::new, Optional.of(glassProps.strength(GLD_MSH).getCopy())));
-        GOLD_TINTED_GLASS = registerBlock("gold_tinted_glass", new MBlock<>(MDL_BUTTON, TintedGlassBlock::new, Optional.of(glassProps.strength(GLD_GRT).getCopy())));
+        GOLD_TINTED_GLASS = registerBlock("gold_tinted_glass", new MBlock<>(MDL_CUBE, TintedGlassBlock::new, Optional.of(glassProps.strength(GLD_GRT).getCopy())));
 
         AZURE_TORCH = registerBlock("azure_torch", new MBlock<>("torch", props -> new TorchBlock(MetallicsParticleTypes.AZURE_FLAME.get(), props), Optional.of(torchProps.getCopy())));
         AZURE_WALL_TORCH = registerBlock("azure_wall_torch", new MBlock<>("wall_torch", props -> new WallTorchBlock(MetallicsParticleTypes.AZURE_FLAME.get(), props), Optional.of(torchProps.getCopy())));
@@ -819,16 +819,16 @@ public class MetallicsBlocks {
         NETHERITE_CHAIN = registerBlock("netherite_chain", new MBlock<>("vanilla_chain", ChainBlock::new, Optional.of(chainProps.strength(NTR_MSH).getCopy())));
         INFERNAL_LANTERN = registerBlock("infernal_lantern", new MBlock<>(MDL_LANTERN, LanternBlock::new, Optional.of(lanternProps.strength(NTR_LNT).getCopy())));
         NETHERITE_BARS = registerBlock("netherite_bars", new MBlock<>("bars", IronBarsBlock::new, Optional.of(barsProps.strength(NTR_STR).getCopy())));
-        NETHERITE_PLATED_BLOCK = registerBlock("netherite_plated_block", new MBlock<>(MDL_BUTTON, Block::new, Optional.of(blockProps.strength(NTR_GRT).getCopy())));
+        NETHERITE_PLATED_BLOCK = registerBlock("netherite_plated_block", new MBlock<>(MDL_CUBE, Block::new, Optional.of(blockProps.strength(NTR_GRT).getCopy())));
         NETHERITE_SLAB = registerBlock("netherite_slab", new MBlock<>(MDL_SLAB, SlabBlock::new, Optional.of(stairSlabProps.strength(NTR_GRT).getCopy())));
-        BRUSHING_NETHERITE_BLOCK = registerBlock("brushing_netherite_block", new MBlock<>(MDL_BUTTON, props -> new MBrushingBlock(4, 3, ResourceLocation.fromNamespaceAndPath(Metallics.MOD_ID, "brushed_netherite_block"), SoundEvents.BRUSH_GENERIC, SoundEvents.COPPER_PLACE, props), Optional.of(blockProps.strength(NTR_GRT).getCopy())));
+        BRUSHING_NETHERITE_BLOCK = registerBlock("brushing_netherite_block", new MBlock<>(MDL_CUBE, props -> new MBrushingBlock(4, 3, ResourceLocation.fromNamespaceAndPath(Metallics.MOD_ID, "brushed_netherite_block"), SoundEvents.BRUSH_GENERIC, SoundEvents.COPPER_PLACE, props), Optional.of(blockProps.strength(NTR_GRT).getCopy())));
         BRUSHING_NETHERITE_SLAB = registerBlock("brushing_netherite_slab", new MBlock<>(MDL_SLAB, props -> new MBrushingSlab(4, 3, ResourceLocation.fromNamespaceAndPath(Metallics.MOD_ID, "brushed_netherite_slab"), SoundEvents.BRUSH_GENERIC, SoundEvents.COPPER_PLACE, props), Optional.of(stairSlabProps.strength(NTR_GRT).getCopy())));
-        BRUSHED_NETHERITE_BLOCK = registerBlock("brushed_netherite_block", new MBlock<>(MDL_BUTTON, Block::new, Optional.of(blockProps.strength(NTR_GRT).getCopy())));
+        BRUSHED_NETHERITE_BLOCK = registerBlock("brushed_netherite_block", new MBlock<>(MDL_CUBE, Block::new, Optional.of(blockProps.strength(NTR_GRT).getCopy())));
         BRUSHED_NETHERITE_SLAB = registerBlock("brushed_netherite_slab", new MBlock<>(MDL_SLAB, SlabBlock::new, Optional.of(stairSlabProps.strength(NTR_GRT).getCopy())));
-        CUT_NETHERITE_BLOCK = registerBlock("cut_netherite_block", new MBlock<>(MDL_BUTTON, Block::new, Optional.of(blockProps.strength(NTR_GRT).getCopy())));
+        CUT_NETHERITE_BLOCK = registerBlock("cut_netherite_block", new MBlock<>(MDL_CUBE, Block::new, Optional.of(blockProps.strength(NTR_GRT).getCopy())));
         CUT_NETHERITE_STAIRS = registerBlock("cut_netherite_stairs", new MBlock<>(MDL_STAIRS, props -> new StairBlock(Blocks.NETHERITE_BLOCK.defaultBlockState(), props), Optional.of(stairSlabProps.strength(NTR_GRT).getCopy())));
         CUT_NETHERITE_SLAB = registerBlock("cut_netherite_slab", new MBlock<>(MDL_SLAB, SlabBlock::new, Optional.of(stairSlabProps.strength(NTR_GRT).getCopy())));
-        CHISELED_NETHERITE_BLOCK = registerBlock("chiseled_netherite_block", new MBlock<>(MDL_BUTTON, Block::new, Optional.of(blockProps.strength(NTR_GRT).getCopy())));
+        CHISELED_NETHERITE_BLOCK = registerBlock("chiseled_netherite_block", new MBlock<>(MDL_CUBE, Block::new, Optional.of(blockProps.strength(NTR_GRT).getCopy())));
         NETHERITE_DOOR = registerBlock("netherite_door", new MBlock<>(MDL_DOOR, props -> new DoorBlock(NETHERITE_SET.get(), props), Optional.of(doorProps.strength(NTR_GRT).pushReaction(PushReaction.BLOCK).getCopy())));
         NETHERITE_TRAPDOOR = registerBlock("netherite_trapdoor", new MBlock<>("trapdoor", props -> new TrapDoorBlock(NETHERITE_SET.get(), props), Optional.of(trapdoorProps.strength(NTR_GRT).getCopy())));
         NETHERITE_LADDER = registerBlock("netherite_ladder", new MBlock<>(MDL_LADDER, LadderBlock::new, Optional.of(ladderProps.strength(NTR_MSH).getCopy())));
@@ -837,14 +837,14 @@ public class MetallicsBlocks {
         NETHERITE_MESH_GATE = registerBlock("netherite_mesh_gate", new MBlock<>(MDL_MESH_GATE, props -> new MMeshGate(NETHERITE_SET.get(), props), Optional.of(trapdoorProps.strength(NTR_GRT).getCopy())));
         NETHERITE_MESH_TRAPDOOR = registerBlock("netherite_mesh_trapdoor", new MBlock<>("trapdoor", props -> new TrapDoorBlock(NETHERITE_SET.get(), props), Optional.of(trapdoorProps.strength(NTR_GRT).getCopy())));
         NETHERITE_MESH_DOOR = registerBlock("netherite_mesh_door", new MBlock<>(MDL_DOOR, props -> new DoorBlock(NETHERITE_SET.get(), props), Optional.of(doorProps.strength(NTR_GRT).getCopy())));
-        NETHERITE_GRATE = registerBlock("netherite_grate", new MBlock<>(MDL_BUTTON, MGrateBlock::new, Optional.of(grateProps.strength(NTR_GRT).getCopy())));
+        NETHERITE_GRATE = registerBlock("netherite_grate", new MBlock<>(MDL_CUBE, MGrateBlock::new, Optional.of(grateProps.strength(NTR_GRT).getCopy())));
         NETHERITE_LAMP = registerBlock("netherite_lamp", new MBlock<>(MDL_LAMP, RedstoneLampBlock::new, Optional.of(lampProps.strength(NTR_LNT).getCopy())));
         NETHERITE_BUTTON = registerBlock("netherite_button", new MBlock<>(MDL_BUTTON, props -> new ButtonBlock(NETHERITE_SET.get(), 20, props), Optional.of(buttonProps.strength(NTR_GRT).getCopy())));
         NETHERITE_PRESSURE_PLATE = registerBlock("netherite_pressure_plate", new MBlock<>(MDL_PRESSURE_PLATE, props -> new PressurePlateBlock(NETHERITE_SET.get(), props), Optional.of(buttonProps.strength(NTR_GRT).getCopy())));
 
-        NETHERITE_GLASS = registerBlock("netherite_glass", new MBlock<>(MDL_BUTTON, TransparentBlock::new, Optional.of(glassProps.strength(NTR_MSH).getCopy())));
+        NETHERITE_GLASS = registerBlock("netherite_glass", new MBlock<>(MDL_CUBE, TransparentBlock::new, Optional.of(glassProps.strength(NTR_MSH).getCopy())));
         NETHERITE_GLASS_PANE = registerBlock("netherite_glass_pane", new MBlock<>(MDL_PANE,IronBarsBlock::new, Optional.of(glassProps.strength(NTR_MSH).getCopy())));
-        NETHERITE_TINTED_GLASS = registerBlock("netherite_tinted_glass", new MBlock<>(MDL_BUTTON, TintedGlassBlock::new, Optional.of(glassProps.strength(NTR_GRT).getCopy())));
+        NETHERITE_TINTED_GLASS = registerBlock("netherite_tinted_glass", new MBlock<>(MDL_CUBE, TintedGlassBlock::new, Optional.of(glassProps.strength(NTR_GRT).getCopy())));
 
         INFERNAL_TORCH = registerBlock("infernal_torch", new MBlock<>("torch", props -> new TorchBlock(MetallicsParticleTypes.INFERNAL_FLAME.get(), props), Optional.of(torchProps.getCopy())));
         INFERNAL_WALL_TORCH = registerBlock("infernal_wall_torch", new MBlock<>("wall_torch", props -> new WallTorchBlock(MetallicsParticleTypes.INFERNAL_FLAME.get(), props), Optional.of(torchProps.getCopy())));

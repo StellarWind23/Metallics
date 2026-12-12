@@ -19,6 +19,8 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import oshi.util.tuples.Pair;
 
+import java.util.HashMap;
+import java.util.Map;
 import java.util.Optional;
 
 import static net.minecraft.client.data.models.BlockModelGenerators.plainVariant;
@@ -51,6 +53,12 @@ public class MModelProvider extends FabricModelProvider {
 
     @Override
     public void generateBlockStateModels(BlockModelGenerators blockStateModelGenerator) {
+        // registry path -> block, so waxed variants can find the un-waxed block whose models they reuse
+        Map<String, Block> blocksByPath = new HashMap<>();
+        for(Pair<ResourceLocation, Block> registered : MBlock.REGISTERED_MOD_BLOCKS.values()) {
+            blocksByPath.put(registered.getA().getPath(), registered.getB());
+        }
+
         for(MBlock<?> mBlock : MBlock.MOD_BLOCKS) {
             if(MBlock.REGISTERED_MOD_BLOCKS.get(mBlock) == null) continue;
             switch (mBlock.modelType()) {
@@ -78,12 +86,15 @@ public class MModelProvider extends FabricModelProvider {
                             .put(TextureSlot.TOP,       stairsBlock.getA().withPrefix("block/"))
                             .put(TextureSlot.SIDE,      stairsBlock.getA().withPrefix("block/"));
 
-                    MultiVariant stairs      = plainVariant(ModelTemplates.STAIRS_STRAIGHT.create(stairsBlock.getB(), textures, blockStateModelGenerator.modelOutput));
+                    ResourceLocation straightModel = ModelTemplates.STAIRS_STRAIGHT.create(stairsBlock.getB(), textures, blockStateModelGenerator.modelOutput);
+                    MultiVariant stairs      = plainVariant(straightModel);
                     MultiVariant innerStairs = plainVariant(ModelTemplates.STAIRS_INNER.create(stairsBlock.getB(), textures, blockStateModelGenerator.modelOutput));
                     MultiVariant outerStairs = plainVariant(ModelTemplates.STAIRS_OUTER.create(stairsBlock.getB(), textures, blockStateModelGenerator.modelOutput));
 
-                    BlockModelGenerators.createStairs(stairsBlock.getB(), innerStairs, stairs, outerStairs);
-                    blockStateModelGenerator.registerSimpleItemModel(stairsBlock.getB(), stairsBlock.getA());
+                    blockStateModelGenerator.blockStateOutput.accept(
+                            BlockModelGenerators.createStairs(stairsBlock.getB(), innerStairs, stairs, outerStairs)
+                    );
+                    blockStateModelGenerator.registerSimpleItemModel(stairsBlock.getB(), straightModel);
                 }
                 case "ladder" -> {
                     blockStateModelGenerator.createNonTemplateHorizontalBlock(MBlock.REGISTERED_MOD_BLOCKS.get(mBlock).getB());
@@ -169,6 +180,10 @@ public class MModelProvider extends FabricModelProvider {
                     blockStateModelGenerator.blockStateOutput.accept(
                             BlockModelGenerators.createPressurePlate(pressurePlateBlock.getB(), pressurePlate, pressurePlatePressed)
                     );
+                }
+                case "mesh_fence" -> {
+                    Pair<ResourceLocation, Block> fenceBlock = MBlock.REGISTERED_MOD_BLOCKS.get(mBlock);
+                    MeshFenceModels.generate(blockStateModelGenerator, fenceBlock.getA(), fenceBlock.getB(), blocksByPath);
                 }
                 case "cube" -> blockStateModelGenerator.createTrivialBlock(MBlock.REGISTERED_MOD_BLOCKS.get(mBlock).getB(), TexturedModel.CUBE);
             }
