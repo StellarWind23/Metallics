@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/slab_top",
-  "textures": {
-    "bottom": "metallics:block/oxidized_brushed_copper_block",
-    "side": "metallics:block/double_oxidized_brushed_copper_block",
-    "top": "metallics:block/oxidized_brushed_copper_block"
-  }
-}
