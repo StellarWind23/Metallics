@@ -1,12 +1,12 @@
 {
   "parent": "minecraft:block/cube",
   "textures": {
-    "down": "metallics:block/exposed_copper_slab",
-    "east": "metallics:block/exposed_copper_slab",
-    "north": "metallics:block/exposed_copper_slab",
-    "particle": "metallics:block/exposed_copper_slab",
-    "south": "metallics:block/exposed_copper_slab",
-    "up": "metallics:block/exposed_copper_slab",
-    "west": "metallics:block/exposed_copper_slab"
+    "down": "minecraft:block/exposed_copper",
+    "east": "metallics:block/exposed_double_copper_block",
+    "north": "metallics:block/exposed_double_copper_block",
+    "particle": "metallics:block/exposed_double_copper_block",
+    "south": "metallics:block/exposed_double_copper_block",
+    "up": "minecraft:block/exposed_copper",
+    "west": "metallics:block/exposed_double_copper_block"
   }
 }

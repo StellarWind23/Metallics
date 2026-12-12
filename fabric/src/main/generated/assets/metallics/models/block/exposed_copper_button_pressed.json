@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:block/button_pressed",
   "textures": {
-    "texture": "metallics:block/exposed_copper_button"
+    "texture": "metallics:block/exposed_brushed_copper_block"
   }
 }

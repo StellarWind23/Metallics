@@ -1,12 +1,12 @@
 {
   "parent": "minecraft:block/cube",
   "textures": {
-    "down": "metallics:block/netherite_slab",
-    "east": "metallics:block/netherite_slab",
-    "north": "metallics:block/netherite_slab",
-    "particle": "metallics:block/netherite_slab",
-    "south": "metallics:block/netherite_slab",
-    "up": "metallics:block/netherite_slab",
-    "west": "metallics:block/netherite_slab"
+    "down": "metallics:block/netherite_plated_block",
+    "east": "metallics:block/double_netherite_block",
+    "north": "metallics:block/double_netherite_block",
+    "particle": "metallics:block/double_netherite_block",
+    "south": "metallics:block/double_netherite_block",
+    "up": "metallics:block/netherite_plated_block",
+    "west": "metallics:block/double_netherite_block"
   }
 }

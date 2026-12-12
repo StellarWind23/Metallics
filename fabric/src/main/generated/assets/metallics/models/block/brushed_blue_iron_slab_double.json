@@ -1,12 +1,12 @@
 {
   "parent": "minecraft:block/cube",
   "textures": {
-    "down": "metallics:block/brushed_blue_iron_slab",
-    "east": "metallics:block/brushed_blue_iron_slab",
-    "north": "metallics:block/brushed_blue_iron_slab",
-    "particle": "metallics:block/brushed_blue_iron_slab",
-    "south": "metallics:block/brushed_blue_iron_slab",
-    "up": "metallics:block/brushed_blue_iron_slab",
-    "west": "metallics:block/brushed_blue_iron_slab"
+    "down": "metallics:block/brushed_blue_iron_block",
+    "east": "metallics:block/double_brushed_blue_iron_block",
+    "north": "metallics:block/double_brushed_blue_iron_block",
+    "particle": "metallics:block/double_brushed_blue_iron_block",
+    "south": "metallics:block/double_brushed_blue_iron_block",
+    "up": "metallics:block/brushed_blue_iron_block",
+    "west": "metallics:block/double_brushed_blue_iron_block"
   }
 }

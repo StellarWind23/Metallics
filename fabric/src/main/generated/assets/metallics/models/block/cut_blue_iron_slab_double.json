@@ -1,12 +1,12 @@
 {
   "parent": "minecraft:block/cube",
   "textures": {
-    "down": "metallics:block/cut_blue_iron_slab",
-    "east": "metallics:block/cut_blue_iron_slab",
-    "north": "metallics:block/cut_blue_iron_slab",
-    "particle": "metallics:block/cut_blue_iron_slab",
-    "south": "metallics:block/cut_blue_iron_slab",
-    "up": "metallics:block/cut_blue_iron_slab",
-    "west": "metallics:block/cut_blue_iron_slab"
+    "down": "metallics:block/cut_blue_iron_block",
+    "east": "metallics:block/cut_blue_iron_block",
+    "north": "metallics:block/cut_blue_iron_block",
+    "particle": "metallics:block/cut_blue_iron_block",
+    "south": "metallics:block/cut_blue_iron_block",
+    "up": "metallics:block/cut_blue_iron_block",
+    "west": "metallics:block/cut_blue_iron_block"
   }
 }

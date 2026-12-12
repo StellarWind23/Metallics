@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:block/button",
   "textures": {
-    "texture": "metallics:block/blue_iron_button"
+    "texture": "metallics:block/brushed_blue_iron_block"
   }
 }

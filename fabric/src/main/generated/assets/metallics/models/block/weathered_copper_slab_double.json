@@ -1,12 +1,12 @@
 {
   "parent": "minecraft:block/cube",
   "textures": {
-    "down": "metallics:block/weathered_copper_slab",
-    "east": "metallics:block/weathered_copper_slab",
-    "north": "metallics:block/weathered_copper_slab",
-    "particle": "metallics:block/weathered_copper_slab",
-    "south": "metallics:block/weathered_copper_slab",
-    "up": "metallics:block/weathered_copper_slab",
-    "west": "metallics:block/weathered_copper_slab"
+    "down": "minecraft:block/weathered_copper",
+    "east": "metallics:block/weathered_double_copper_block",
+    "north": "metallics:block/weathered_double_copper_block",
+    "particle": "metallics:block/weathered_double_copper_block",
+    "south": "metallics:block/weathered_double_copper_block",
+    "up": "minecraft:block/weathered_copper",
+    "west": "metallics:block/weathered_double_copper_block"
   }
 }

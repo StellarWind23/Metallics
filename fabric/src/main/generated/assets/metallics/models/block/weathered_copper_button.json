@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:block/button",
   "textures": {
-    "texture": "metallics:block/weathered_copper_button"
+    "texture": "metallics:block/weathered_brushed_copper_block"
   }
 }

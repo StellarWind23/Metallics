@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "metallics:block/gold_ladder"
+    "model": "metallics:item/gold_ladder"
   }
 }

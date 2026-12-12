@@ -1,12 +1,12 @@
 {
   "parent": "minecraft:block/cube",
   "textures": {
-    "down": "metallics:block/gold_slab",
-    "east": "metallics:block/gold_slab",
-    "north": "metallics:block/gold_slab",
-    "particle": "metallics:block/gold_slab",
-    "south": "metallics:block/gold_slab",
-    "up": "metallics:block/gold_slab",
-    "west": "metallics:block/gold_slab"
+    "down": "metallics:block/gold_plated_block",
+    "east": "metallics:block/double_gold_block",
+    "north": "metallics:block/double_gold_block",
+    "particle": "metallics:block/double_gold_block",
+    "south": "metallics:block/double_gold_block",
+    "up": "metallics:block/gold_plated_block",
+    "west": "metallics:block/double_gold_block"
   }
 }
