@@ -316,6 +316,9 @@ public class MModelProvider extends FabricModelProvider {
                 }
             }
         }
+
+        // vanilla blocks this mod re-textures (iron block, chains, lanterns, iron door/trapdoor/bars)
+        VanillaOverrides.generate(blockStateModelGenerator);
     }
 
     @Override
