@@ -10,12 +10,12 @@ import net.minecraft.client.data.models.model.ModelTemplate;
 import net.minecraft.client.data.models.model.ModelTemplates;
 import net.minecraft.client.data.models.model.TextureMapping;
 import net.minecraft.client.data.models.model.TextureSlot;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 
-import java.util.Map;
 import java.util.Optional;
 
 import static net.minecraft.client.data.models.BlockModelGenerators.plainVariant;
@@ -96,27 +96,24 @@ public final class VanillaOverrides {
         chain(gen, Blocks.IRON_CHAIN, ironModel, flatItemModel(gen, "iron_chain"));
 
         // copper chains: the mod's thick chain model, one per weathering stage. Waxed ones reuse the un-waxed model and icon.
-        Map<String, Block> copper = Map.of(
-                "copper_chain", Blocks.COPPER_CHAIN,
-                "exposed_copper_chain", Blocks.EXPOSED_COPPER_CHAIN,
-                "weathered_copper_chain", Blocks.WEATHERED_COPPER_CHAIN,
-                "oxidized_copper_chain", Blocks.OXIDIZED_COPPER_CHAIN
-        );
-        Map<String, Block> waxed = Map.of(
-                "copper_chain", Blocks.WAXED_COPPER_CHAIN,
-                "exposed_copper_chain", Blocks.WAXED_EXPOSED_COPPER_CHAIN,
-                "weathered_copper_chain", Blocks.WAXED_WEATHERED_COPPER_CHAIN,
-                "oxidized_copper_chain", Blocks.WAXED_OXIDIZED_COPPER_CHAIN
-        );
-
-        copper.forEach((name, block) -> {
+        // (Blocks.COPPER_CHAIN is a WeatheringCopperBlocks bundle, not a Block, so look the variants up by registry id.)
+        for (String name : new String[]{"copper_chain", "exposed_copper_chain", "weathered_copper_chain", "oxidized_copper_chain"}) {
             ResourceLocation model = mod("block/" + name);
             THICK_CHAIN.create(model, new TextureMapping().put(TextureSlot.ALL, model), gen.modelOutput);
             ResourceLocation item = flatItemModel(gen, name);
 
-            chain(gen, block, model, item);
-            chain(gen, waxed.get(name), model, item);
-        });
+            chain(gen, vanillaBlock(name), model, item);
+            chain(gen, vanillaBlock("waxed_" + name), model, item);
+        }
+    }
+
+    private static Block vanillaBlock(String path) {
+        ResourceLocation id = ResourceLocation.withDefaultNamespace(path);
+        Block block = BuiltInRegistries.BLOCK.getValue(id);
+        if (!BuiltInRegistries.BLOCK.containsKey(id)) {
+            throw new IllegalStateException("No vanilla block '" + id + "'");
+        }
+        return block;
     }
 
     private static void chain(BlockModelGenerators gen, Block block, ResourceLocation model, ResourceLocation item) {
