@@ -3,7 +3,6 @@ package com.github.stellarwind23.metallics.fabric.datagen.provider;
 import com.github.stellarwind23.metallics.init.Metallics;
 import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.MultiVariant;
-import net.minecraft.client.data.models.blockstates.MultiPartGenerator;
 import net.minecraft.client.data.models.blockstates.MultiVariantGenerator;
 import net.minecraft.client.data.models.blockstates.PropertyDispatch;
 import net.minecraft.client.data.models.model.ModelTemplate;
@@ -193,32 +192,11 @@ public final class VanillaOverrides {
         BARS_SIDE.create(side, textures, gen.modelOutput);
         BARS_SIDE_ALT.create(sideAlt, textures, gen.modelOutput);
 
-        MultiPartGenerator bars = MultiPartGenerator.multiPart(Blocks.IRON_BARS).with(plainVariant(postEnds));
+        gen.createBars(Blocks.IRON_BARS, postEnds, post, cap, capAlt, side, sideAlt);
 
-        // lone post: no connections
-        connected(bars, false, false, false, false, plainVariant(post));
-        // end caps: exactly one connection
-        connected(bars, true, false, false, false, plainVariant(cap));
-        connected(bars, false, true, false, false, plainVariant(cap).with(MModelProvider.Y_ROT_90));
-        connected(bars, false, false, true, false, plainVariant(capAlt));
-        connected(bars, false, false, false, true, plainVariant(capAlt).with(MModelProvider.Y_ROT_90));
-        // sides: one per connected direction, regardless of the others
-        bars.with(BlockModelGenerators.condition().term(BlockStateProperties.NORTH, true), plainVariant(side));
-        bars.with(BlockModelGenerators.condition().term(BlockStateProperties.EAST, true), plainVariant(side).with(MModelProvider.Y_ROT_90));
-        bars.with(BlockModelGenerators.condition().term(BlockStateProperties.SOUTH, true), plainVariant(sideAlt));
-        bars.with(BlockModelGenerators.condition().term(BlockStateProperties.WEST, true), plainVariant(sideAlt).with(MModelProvider.Y_ROT_90));
-
-        gen.blockStateOutput.accept(bars);
-        // vanilla's item for iron bars is left alone: don't let datagen add one that points at a non-existent minecraft: model
-        gen.skipAutoItemBlock(Blocks.IRON_BARS);
-    }
-
-    /** Adds {@code variant} when the four connection properties are exactly as given. */
-    private static void connected(MultiPartGenerator bars, boolean north, boolean east, boolean south, boolean west, MultiVariant variant) {
-        bars.with(BlockModelGenerators.condition()
-                .term(BlockStateProperties.NORTH, north)
-                .term(BlockStateProperties.EAST, east)
-                .term(BlockStateProperties.SOUTH, south)
-                .term(BlockStateProperties.WEST, west), variant);
+        // flat inventory icon using the mod's bars texture (datagen doesn't add an item for a block we don't register one for)
+        ResourceLocation itemModel = mod("item/iron_bars");
+        ModelTemplates.FLAT_ITEM.create(itemModel, TextureMapping.layer0(texture), gen.modelOutput);
+        gen.registerSimpleItemModel(Blocks.IRON_BARS, itemModel);
     }
 }
