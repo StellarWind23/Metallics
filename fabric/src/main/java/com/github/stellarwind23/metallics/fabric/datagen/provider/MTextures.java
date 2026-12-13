@@ -32,6 +32,10 @@ public final class MTextures {
         return ResourceLocation.withDefaultNamespace(path);
     }
 
+    public static boolean isWaxed(String path) {
+        return path.startsWith("waxed_");
+    }
+
     public static String unwaxed(String path) {
         return path.startsWith("waxed_") ? path.substring("waxed_".length()) : path;
     }

@@ -68,6 +68,14 @@ public class MModelProvider extends FabricModelProvider {
             TextureSlot.TEXTURE
     );
 
+    private static Block unwaxedOwner(Map<String, Block> blocksByPath, String waxedPath) {
+        Block owner = blocksByPath.get(MTextures.unwaxed(waxedPath));
+        if (owner == null) {
+            throw new IllegalStateException("Waxed block '" + waxedPath + "' has no un-waxed counterpart");
+        }
+        return owner;
+    }
+
     public MModelProvider(FabricDataOutput output) {
         super(output);
     }
@@ -138,10 +146,46 @@ public class MModelProvider extends FabricModelProvider {
                     blockStateModelGenerator.registerSimpleItemModel(ladderBlock.getB(), itemModel);
                 }
                 case "trapdoor" -> {
-                    blockStateModelGenerator.createTrapdoor(MBlock.REGISTERED_MOD_BLOCKS.get(mBlock).getB());
+                    Pair<ResourceLocation, Block> trapdoorBlock = MBlock.REGISTERED_MOD_BLOCKS.get(mBlock);
+                    String trapdoorPath = trapdoorBlock.getA().getPath();
+
+                    if (MTextures.isWaxed(trapdoorPath)) {
+                        // waxed trapdoors reuse the un-waxed models
+                        Block owner = unwaxedOwner(blocksByPath, trapdoorPath);
+                        blockStateModelGenerator.blockStateOutput.accept(BlockModelGenerators.createTrapdoor(
+                                trapdoorBlock.getB(),
+                                plainVariant(ModelLocationUtils.getModelLocation(owner, "_top")),
+                                plainVariant(ModelLocationUtils.getModelLocation(owner, "_bottom")),
+                                plainVariant(ModelLocationUtils.getModelLocation(owner, "_open"))
+                        ));
+                        blockStateModelGenerator.registerSimpleItemModel(trapdoorBlock.getB(), ModelLocationUtils.getModelLocation(owner, "_bottom"));
+                    } else {
+                        blockStateModelGenerator.createTrapdoor(trapdoorBlock.getB());
+                    }
                 }
                 case "door" -> {
-                    blockStateModelGenerator.createDoor(MBlock.REGISTERED_MOD_BLOCKS.get(mBlock).getB());
+                    Pair<ResourceLocation, Block> doorBlock = MBlock.REGISTERED_MOD_BLOCKS.get(mBlock);
+                    String doorPath = doorBlock.getA().getPath();
+
+                    if (MTextures.isWaxed(doorPath)) {
+                        // waxed doors reuse the un-waxed models and item icon
+                        Block owner = unwaxedOwner(blocksByPath, doorPath);
+                        blockStateModelGenerator.blockStateOutput.accept(BlockModelGenerators.createDoor(
+                                doorBlock.getB(),
+                                plainVariant(ModelLocationUtils.getModelLocation(owner, "_bottom_left")),
+                                plainVariant(ModelLocationUtils.getModelLocation(owner, "_bottom_left_open")),
+                                plainVariant(ModelLocationUtils.getModelLocation(owner, "_bottom_right")),
+                                plainVariant(ModelLocationUtils.getModelLocation(owner, "_bottom_right_open")),
+                                plainVariant(ModelLocationUtils.getModelLocation(owner, "_top_left")),
+                                plainVariant(ModelLocationUtils.getModelLocation(owner, "_top_left_open")),
+                                plainVariant(ModelLocationUtils.getModelLocation(owner, "_top_right")),
+                                plainVariant(ModelLocationUtils.getModelLocation(owner, "_top_right_open"))
+                        ));
+                        blockStateModelGenerator.registerSimpleItemModel(doorBlock.getB(),
+                                ResourceLocation.fromNamespaceAndPath(Metallics.MOD_ID, "item/" + MTextures.unwaxed(doorPath)));
+                    } else {
+                        blockStateModelGenerator.createDoor(doorBlock.getB());
+                    }
                 }
                 case "button"-> {
                     Pair<ResourceLocation, Block> buttonBlock = MBlock.REGISTERED_MOD_BLOCKS.get(mBlock);
@@ -166,11 +210,23 @@ public class MModelProvider extends FabricModelProvider {
                 case "vanilla_chain" -> {
                     Pair<ResourceLocation, Block> chainBlock = MBlock.REGISTERED_MOD_BLOCKS.get(mBlock);
 
-                    TextureMapping textures = new TextureMapping().put(TextureSlot.TEXTURE,   chainBlock.getA().withPrefix("block/"));
+                    if (chainBlock.getA().getPath().equals("blue_iron_chain")) {
+                        // blue iron is the original dark vanilla chain, so it uses vanilla's model and icon directly
+                        MultiVariant vanillaChain = plainVariant(ResourceLocation.withDefaultNamespace("block/iron_chain"));
+                        blockStateModelGenerator.createAxisAlignedPillarBlockCustomModel(chainBlock.getB(), vanillaChain);
+                        blockStateModelGenerator.registerSimpleItemModel(chainBlock.getB(), ResourceLocation.withDefaultNamespace("item/iron_chain"));
+                    } else {
+                        TextureMapping textures = new TextureMapping().put(TextureSlot.TEXTURE,   chainBlock.getA().withPrefix("block/"));
 
-                    MultiVariant chain = plainVariant(ModelTemplates.CHAIN.create(chainBlock.getB(), textures, blockStateModelGenerator.modelOutput));
+                        MultiVariant chain = plainVariant(ModelTemplates.CHAIN.create(chainBlock.getB(), textures, blockStateModelGenerator.modelOutput));
 
-                    blockStateModelGenerator.createAxisAlignedPillarBlockCustomModel(chainBlock.getB(), chain);
+                        blockStateModelGenerator.createAxisAlignedPillarBlockCustomModel(chainBlock.getB(), chain);
+
+                        // flat inventory icon from the item texture (item/<chain>.png)
+                        ResourceLocation chainItemModel = chainBlock.getA().withPrefix("item/");
+                        ModelTemplates.FLAT_ITEM.create(chainItemModel, TextureMapping.layer0(chainItemModel), blockStateModelGenerator.modelOutput);
+                        blockStateModelGenerator.registerSimpleItemModel(chainBlock.getB(), chainItemModel);
+                    }
                 }
                 case "thick_chain" -> {
                     //blockStateModelGenerator.createAxisAlignedPillarBlockCustomModel();
@@ -180,6 +236,11 @@ public class MModelProvider extends FabricModelProvider {
                 }
                 case "torch" -> {
                     Pair<ResourceLocation, Block> torchBlock = MBlock.REGISTERED_MOD_BLOCKS.get(mBlock);
+
+                    // flat inventory icon using the block texture, like vanilla torches
+                    ResourceLocation torchItemModel = torchBlock.getA().withPrefix("item/");
+                    ModelTemplates.FLAT_ITEM.create(torchItemModel, TextureMapping.layer0(torchBlock.getA().withPrefix("block/")), blockStateModelGenerator.modelOutput);
+                    blockStateModelGenerator.registerSimpleItemModel(torchBlock.getB(), torchItemModel);
 
                     TextureMapping textures = TextureMapping.torch(torchBlock.getB());
 
@@ -238,7 +299,21 @@ public class MModelProvider extends FabricModelProvider {
                     Pair<ResourceLocation, Block> fenceBlock = MBlock.REGISTERED_MOD_BLOCKS.get(mBlock);
                     MeshFenceModels.generate(blockStateModelGenerator, fenceBlock.getA(), fenceBlock.getB(), blocksByPath);
                 }
-                case "cube" -> blockStateModelGenerator.createTrivialBlock(MBlock.REGISTERED_MOD_BLOCKS.get(mBlock).getB(), TexturedModel.CUBE);
+                case "cube" -> {
+                    Pair<ResourceLocation, Block> cubeBlock = MBlock.REGISTERED_MOD_BLOCKS.get(mBlock);
+                    String cubePath = cubeBlock.getA().getPath();
+
+                    if (MTextures.isWaxed(cubePath)) {
+                        // waxed blocks look identical to the un-waxed ones, so point at its model instead of making a copy
+                        ResourceLocation model = ModelLocationUtils.getModelLocation(unwaxedOwner(blocksByPath, cubePath));
+                        blockStateModelGenerator.blockStateOutput.accept(
+                                MultiVariantGenerator.dispatch(cubeBlock.getB(), plainVariant(model))
+                        );
+                        blockStateModelGenerator.registerSimpleItemModel(cubeBlock.getB(), model);
+                    } else {
+                        blockStateModelGenerator.createTrivialBlock(cubeBlock.getB(), TexturedModel.CUBE);
+                    }
+                }
             }
         }
     }
