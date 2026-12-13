@@ -1,6 +1,0 @@
-{
-  "parent": "minecraft:block/template_trapdoor_top",
-  "textures": {
-    "texture": "metallics:block/waxed_copper_mesh_trapdoor"
-  }
-}

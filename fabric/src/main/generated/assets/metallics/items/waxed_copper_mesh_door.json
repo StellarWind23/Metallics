@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "metallics:item/waxed_copper_mesh_door"
+    "model": "metallics:item/copper_mesh_door"
   }
 }

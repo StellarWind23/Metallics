@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "metallics:block/gold_chain"
+    "model": "metallics:item/gold_chain"
   }
 }

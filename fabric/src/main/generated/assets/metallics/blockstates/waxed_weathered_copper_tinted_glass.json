@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "metallics:block/waxed_weathered_copper_tinted_glass"
+      "model": "metallics:block/weathered_copper_tinted_glass"
     }
   }
 }

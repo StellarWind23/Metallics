@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "metallics:block/blue_iron_chain"
+    "model": "minecraft:item/iron_chain"
   }
 }

@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "metallics:block/waxed_copper_tinted_glass"
+    "model": "metallics:block/copper_tinted_glass"
   }
 }

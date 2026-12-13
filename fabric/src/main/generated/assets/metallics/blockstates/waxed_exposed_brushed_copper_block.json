@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "metallics:block/waxed_exposed_brushed_copper_block"
+      "model": "metallics:block/exposed_brushed_copper_block"
     }
   }
 }
