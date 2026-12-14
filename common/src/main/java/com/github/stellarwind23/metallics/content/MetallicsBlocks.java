@@ -1109,7 +1109,8 @@ public class MetallicsBlocks {
             block = mBlock.blockConstructor().apply(BlockBehaviour.Properties.of().setId(key));
         }
 
-        MBlock.REGISTERED_MOD_BLOCKS.put(mBlock, new Pair<>(id, block));
+        mBlock.addLocation(id);
+        MBlock.REGISTERED_MOD_BLOCKS.put(mBlock, block);
         return BLOCKS.register(id, () -> block);
     }
 }

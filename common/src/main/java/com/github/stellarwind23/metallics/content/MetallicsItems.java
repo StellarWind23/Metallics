@@ -16,7 +16,6 @@ import net.minecraft.world.item.equipment.trim.TrimMaterial;
 public class MetallicsItems {
 
     private static DeferredRegister<Item> ITEMS;
-    public static int registeredItemCount = 0;
 
     public static ResourceKey<TrimMaterial> EXPOSED_COPPER_TRIM;
     public static ResourceKey<TrimMaterial> WEATHERED_COPPER_TRIM;
@@ -609,12 +608,19 @@ public class MetallicsItems {
 
         ITEMS.register();
 
-        Metallics.LOGGER.info("Registered {} items...", registeredItemCount);
+        Metallics.LOGGER.info("Registered {} items...", MItem.REGISTERED_MOD_ITEMS.size());
     }
 
     @SuppressWarnings("UnstableApiUsage")
     private static <T extends Item> RegistrySupplier<T> registerItem(String name, MItem<T> mItem) {
-        registeredItemCount += 1;
-        return ITEMS.register(name, () -> mItem.itemConstructor().apply(new Item.Properties().setId(ResourceKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath(Metallics.MOD_ID, name))).arch$tab(MetallicsTabs.TAB)));
+        ResourceLocation id = ResourceLocation.fromNamespaceAndPath(Metallics.MOD_ID, name);
+        ResourceKey<Item> key = ResourceKey.create(Registries.ITEM, id);
+
+        T item = mItem.itemConstructor().apply(new Item.Properties().setId(key).arch$tab(MetallicsTabs.TAB));
+
+        mItem.addLocation(id);
+        MItem.REGISTERED_MOD_ITEMS.put(mItem, item);
+
+        return ITEMS.register(id, () -> item);
     }
 }

@@ -19,8 +19,6 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import oshi.util.tuples.Pair;
 
-import java.util.HashMap;
-import java.util.Map;
 import java.util.Optional;
 
 import static net.minecraft.client.data.models.BlockModelGenerators.plainVariant;
@@ -68,33 +66,29 @@ public class MModelProvider extends FabricModelProvider {
             TextureSlot.TEXTURE
     );
 
-    private static Block unwaxedOwner(Map<String, Block> blocksByPath, String waxedPath) {
-        Block owner = blocksByPath.get(MTextures.unwaxed(waxedPath));
-        if (owner == null) {
-            throw new IllegalStateException("Waxed block '" + waxedPath + "' has no un-waxed counterpart");
-        }
-        return owner;
-    }
-
     public MModelProvider(FabricDataOutput output) {
         super(output);
     }
 
     @Override
     public void generateBlockStateModels(BlockModelGenerators blockStateModelGenerator) {
-        // registry path -> block, so waxed variants can find the un-waxed block whose models they reuse
-        Map<String, Block> blocksByPath = new HashMap<>();
-        for(Pair<ResourceLocation, Block> registered : MBlock.REGISTERED_MOD_BLOCKS.values()) {
-            blocksByPath.put(registered.getA().getPath(), registered.getB());
-        }
 
-        for(MBlock<?> mBlock : MBlock.MOD_BLOCKS) {
+        for(MBlock<?> mBlock : MBlock.MOD_BLOCKS.values()) {
             if(MBlock.REGISTERED_MOD_BLOCKS.get(mBlock) == null) continue;
+            assert mBlock != null;
+
+            boolean hasOverride = mBlock.textureOverride().isPresent();
+            ResourceLocation overrideLocation = ResourceLocation.withDefaultNamespace("null");
+            if(hasOverride) {
+                overrideLocation = mBlock.textureOverride().get();
+            }
+            ResourceLocation location = MBlock.MOD_BLOCKS.inverse().getOrDefault(mBlock, overrideLocation);
+            Block block = MBlock.REGISTERED_MOD_BLOCKS.get(mBlock);
+
             switch (mBlock.modelType()) {
                 case "slab" -> {
-                    Pair<ResourceLocation, Block> slabBlock = MBlock.REGISTERED_MOD_BLOCKS.get(mBlock);
-
-                    MTextures.Slab slabTextures = MTextures.slab(slabBlock.getA().getPath());
+                    
+                    MTextures.Slab slabTextures = hasOverride ? MTextures.slab(overrideLocation.getPath()): MTextures.slab(location.getPath());
                     TextureMapping textures = new TextureMapping()
                             .put(TextureSlot.BOTTOM,        slabTextures.topBottom())
                             .put(TextureSlot.TOP,           slabTextures.topBottom())
@@ -103,12 +97,12 @@ public class MModelProvider extends FabricModelProvider {
                             .put(TextureSlot.DOWN,          slabTextures.topBottom())
                             .put(TextureSlot.PARTICLE,      slabTextures.side());
 
-                    MultiVariant slabBottom =   plainVariant(ModelTemplates.SLAB_BOTTOM.create(slabBlock.getB(), textures, blockStateModelGenerator.modelOutput));
-                    MultiVariant slabTop =      plainVariant(ModelTemplates.SLAB_TOP.create(slabBlock.getB(), textures, blockStateModelGenerator.modelOutput));
-                    MultiVariant slabDouble =   plainVariant(SLAB_DOUBLE.create(slabBlock.getB(), textures, blockStateModelGenerator.modelOutput));
+                    MultiVariant slabBottom =   plainVariant(ModelTemplates.SLAB_BOTTOM.create(block, textures, blockStateModelGenerator.modelOutput));
+                    MultiVariant slabTop =      plainVariant(ModelTemplates.SLAB_TOP.create(block, textures, blockStateModelGenerator.modelOutput));
+                    MultiVariant slabDouble =   plainVariant(SLAB_DOUBLE.create(block, textures, blockStateModelGenerator.modelOutput));
 
                     blockStateModelGenerator.blockStateOutput.accept(
-                            BlockModelGenerators.createSlab(slabBlock.getB(), slabBottom, slabTop, slabDouble)
+                            BlockModelGenerators.createSlab(block, slabBottom, slabTop, slabDouble)
                     );
                 }
                 case "stairs" -> {
