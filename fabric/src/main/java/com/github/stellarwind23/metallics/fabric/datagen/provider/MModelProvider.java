@@ -1,6 +1,5 @@
 package com.github.stellarwind23.metallics.fabric.datagen.provider;
 
-import com.github.stellarwind23.metallics.content.MetallicsVanillaOverrides;
 import com.github.stellarwind23.metallics.init.Metallics;
 import com.github.stellarwind23.metallics.util.MBlock;
 import com.github.stellarwind23.metallics.util.MItem;
@@ -25,7 +24,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 
-import java.util.List;
+import java.util.Objects;
 import java.util.Optional;
 
 import static com.github.stellarwind23.metallics.content.MetallicsBlocks.*;
@@ -110,16 +109,6 @@ public class MModelProvider extends FabricModelProvider {
         super(output);
     }
 
-    private static List<VOverrideBlock<?>> collectBlockTargets() {
-        MetallicsVanillaOverrides.init();
-        return VOverrideBlock.BLOCK_OVERRIDES;
-    }
-
-    private static List<VOverrideItem<?>> collectItemTargets() {
-        if(!MetallicsVanillaOverrides.initialized) MetallicsVanillaOverrides.init();
-        return VOverrideItem.ITEM_OVERRIDES;
-    }
-
     /** The block a reusing target takes its models from; it must be a mod block of the same model type. */
     private static void checkOwner(BlockTarget t) {
         MBlock<?> owner = MBlock.BLOCKS.get(mod(t.base()));
@@ -131,9 +120,10 @@ public class MModelProvider extends FabricModelProvider {
 
     @Override
     public void generateBlockStateModels(BlockModelGenerators gen) {
-        for (VOverrideBlock<?> t : collectBlockTargets()) {
-            switch (t.modelType()) {
-                case MDL_CUBE -> cube(gen, t);
+        for (MBlock<?> mBlock : MBlock.REGISTERED_BLOCKS.keySet()) {
+            ResourceLocation base = MBlock.BLOCKS.inverse().get(mBlock);
+            switch (Objects.requireNonNull(mBlock).modelType()) {
+                case MDL_CUBE -> cube(gen, mBlock);
                 case MDL_SLAB -> slab(gen, t);
                 case MDL_STAIRS -> stairs(gen, t);
                 case MDL_LADDER -> ladder(gen, t);
@@ -168,11 +158,10 @@ public class MModelProvider extends FabricModelProvider {
 
     // ---- full blocks ----
 
-    private static void cube(BlockModelGenerators gen, BlockTarget t) {
+    private static void cube(BlockModelGenerators gen, ResourceLocation base, MBlock<?> mBlock) {
         ResourceLocation model;
-        if (t.reuses()) {
-            checkOwner(t);
-            model = t.ownerModel("");
+        if (mBlock.textureOverride().isPresent()) {
+            model = ownerModel("");
         } else {
             model = ModelTemplates.CUBE_ALL.create(t.model(""), new TextureMapping().put(TextureSlot.ALL, t.blockTexture()), gen.modelOutput);
         }
