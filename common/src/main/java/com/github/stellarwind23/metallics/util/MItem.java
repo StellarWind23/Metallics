@@ -8,6 +8,7 @@ import org.jetbrains.annotations.ApiStatus;
 
 import java.util.HashMap;
 import java.util.Optional;
+import java.util.function.Function;
 
 /** Equality is by identity, see {@link MBlock}. */
 public record MItem<T extends Item>(String modelType, Optional<ResourceLocation> textureOverride, Optional<String[]> tags, MItemSource<T> itemSource) {
@@ -15,16 +16,16 @@ public record MItem<T extends Item>(String modelType, Optional<ResourceLocation>
     public static final BiMap<ResourceLocation, MItem<?>> MOD_ITEMS = HashBiMap.create();
     public static final HashMap<MItem<?>, Item> REGISTERED_MOD_ITEMS = new HashMap<>();
 
-    public static <I extends Item> MItem<I> normal(String modelType, MItemSource.C<I> itemSource) {
-        return new MItem<>(modelType, Optional.empty(), Optional.empty(), itemSource);
+    public static <I extends Item> MItem<I> normal(String modelType, Function<Item.Properties, I> itemConstructor) {
+        return new MItem<>(modelType, Optional.empty(), Optional.empty(), new MItemSource.C<>(itemConstructor));
     }
 
-    public static <I extends Item> MItem<I> normalWithTags(String modelType, String[] tags, MItemSource.C<I> itemSource) {
-        return new MItem<>(modelType, Optional.empty(), Optional.of(tags), itemSource);
+    public static <I extends Item> MItem<I> normalWithTags(String modelType, String[] tags, Function<Item.Properties, I> itemConstructor) {
+        return new MItem<>(modelType, Optional.empty(), Optional.of(tags), new MItemSource.C<>(itemConstructor));
     }
 
-    public static <I extends Item> MItem<I> withOverride(String modelType, ResourceLocation textureOverride, MItemSource.C<I> itemSource) {
-        return new MItem<>(modelType, Optional.of(textureOverride), Optional.empty(), itemSource);
+    public static <I extends Item> MItem<I> withOverride(String modelType, ResourceLocation textureOverride, Function<Item.Properties, I> itemConstructor) {
+        return new MItem<>(modelType, Optional.of(textureOverride), Optional.empty(), new MItemSource.C<>(itemConstructor));
     }
 
     public static <I extends Item> MItem<I> vanillaOverride(String modelType, ResourceLocation textureOverride, MItemSource.I<I> instance) {
