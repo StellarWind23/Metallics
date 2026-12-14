@@ -1,6 +1,5 @@
 package com.github.stellarwind23.metallics.util;
 
-import com.github.stellarwind23.metallics.init.Metallics;
 import com.google.common.collect.BiMap;
 import com.google.common.collect.HashBiMap;
 import net.minecraft.resources.ResourceLocation;
@@ -29,11 +28,6 @@ public record MBlock<T extends Block>(String modelType, Optional<ResourceLocatio
     public static final BiMap<ResourceLocation, MBlock<?>> MOD_BLOCKS = HashBiMap.create();
     public static final HashMap<MBlock<?>, Block> REGISTERED_MOD_BLOCKS = new HashMap<>();
 
-    /** "copper_door" -> metallics:copper_door, "minecraft:block/copper_block" stays as written. */
-    public static ResourceLocation loc(String id) {
-        return id.contains(":") ? ResourceLocation.parse(id) : ResourceLocation.fromNamespaceAndPath(Metallics.MOD_ID, id);
-    }
-
     public static <B extends Block> MBlock<B> normal(String modelType, String[] tags, Function<BlockBehaviour.Properties, B> blockConstructor, BlockBehaviour.Properties feedInProps) {
         return new MBlock<>(modelType, Optional.empty(), Optional.of(tags), blockConstructor, Optional.of(feedInProps));
     }
@@ -46,12 +40,8 @@ public record MBlock<T extends Block>(String modelType, Optional<ResourceLocatio
         return new MBlock<>(modelType, Optional.of(textureOverride), Optional.of(tags), blockConstructor, Optional.of(feedInProps));
     }
 
-    public static <B extends Block> MBlock<B> withOverride(String modelType, String textureOverride, String[] tags, Function<BlockBehaviour.Properties, B> blockConstructor, BlockBehaviour.Properties feedInProps) {
-        return withOverride(modelType, loc(textureOverride), tags, blockConstructor, feedInProps);
-    }
-
-    public static <B extends Block> MBlock<B> withOverrideNoTags(String modelType, String textureOverride, Function<BlockBehaviour.Properties, B> blockConstructor, BlockBehaviour.Properties feedInProps) {
-        return new MBlock<>(modelType, Optional.of(loc(textureOverride)), Optional.empty(), blockConstructor, Optional.of(feedInProps));
+    public static <B extends Block> MBlock<B> withOverrideNoTags(String modelType, ResourceLocation textureOverride, Function<BlockBehaviour.Properties, B> blockConstructor, BlockBehaviour.Properties feedInProps) {
+        return new MBlock<>(modelType, Optional.of(textureOverride), Optional.empty(), blockConstructor, Optional.of(feedInProps));
     }
 
     public void addLocation(ResourceLocation resourceLocation) {

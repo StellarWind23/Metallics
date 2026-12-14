@@ -14,7 +14,7 @@ import java.util.Optional;
  * Models are always written to the {@code metallics} namespace (as {@code metallics:block/<vanilla path>}), the blockstate and item
  * definition are written to {@code minecraft} so they replace vanilla's.
  */
-public record VOverrideBlock<T extends Block>(T block, String modelType, Optional<ResourceLocation> textureOverride, Optional<String[]> tags) {
+public record VOverrideBlock<T extends Block>(T block, String modelType, ResourceLocation textureOverride, Optional<String[]> tags) {
 
     public static final List<VOverrideBlock<?>> BLOCK_OVERRIDES = new ArrayList<>();
 
@@ -22,15 +22,8 @@ public record VOverrideBlock<T extends Block>(T block, String modelType, Optiona
         BLOCK_OVERRIDES.add(this);
     }
 
-    public static <B extends Block> VOverrideBlock<B> of(B block, String modelType) {
-        return new VOverrideBlock<>(block, modelType, Optional.empty(), Optional.empty());
-    }
-
-    /**
-     * {@code textureOverride} is a block id (reuse that block's models, e.g. "minecraft:copper_chain") or a literal "block/..." texture.
-     */
-    public static <B extends Block> void withOverride(B block, String modelType, String textureOverride) {
-        new VOverrideBlock<>(block, modelType, Optional.of(MBlock.loc(textureOverride)), Optional.empty());
+    public static <B extends Block> VOverrideBlock<B> of(B block, String modelType, ResourceLocation textureOverride) {
+        return new VOverrideBlock<>(block, modelType, textureOverride, Optional.empty());
     }
 
     @Override
@@ -41,5 +34,14 @@ public record VOverrideBlock<T extends Block>(T block, String modelType, Optiona
     @Override
     public int hashCode() {
         return System.identityHashCode(this);
+    }
+
+    boolean literal() {
+        return textureOverride.getPath().startsWith("block/");
+    }
+
+    /** True if the override names another block whose models / textures are used. */
+    boolean reuses() {
+        return !literal();
     }
 }

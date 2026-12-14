@@ -20,16 +20,12 @@ import net.minecraft.client.data.models.model.TextureMapping;
 import net.minecraft.client.data.models.model.TextureSlot;
 import net.minecraft.client.renderer.block.model.VariantMutator;
 import net.minecraft.core.Direction;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 
-import java.util.ArrayList;
 import java.util.List;
-import java.util.Objects;
 import java.util.Optional;
 
 import static com.github.stellarwind23.metallics.content.MetallicsBlocks.*;
@@ -125,97 +121,19 @@ public class MModelProvider extends FabricModelProvider {
     }
 
     //TODO: Replace ItemTarget & BlockTarget with just grabbing a list of MBlock & MItem & then using temporary lists as it looks like they contain the exact same data as both M object records.
-    /**
-     * One block to generate. {@code block} is what the blockstate/item are written for (possibly a vanilla block), {@code id} names the
-     * models ({@code metallics:block/<id path>}).
-     * <p>
-     * The override is either another block's id, whose textures (and, for cube/door/trapdoor/fence/chain, models) are used instead of
-     * this block's own, or a literal texture location starting with {@code block/}.
-     */
-    private record ItemTarget(Item item, ResourceLocation id, String type, Optional<ResourceLocation> override) {
-
-        boolean literal() {
-            return override.isPresent() && override.orElseThrow().getPath().startsWith("block/");
-        }
-
-        /** True if the override names another block whose models / textures are used. */
-        boolean reuses() {
-            return override.isPresent() && !literal();
-        }
-
-        /** Registry path that textures and reused models are derived from. */
-        String base() {
-            return reuses() ? override.orElseThrow().getPath() : id.getPath();
-        }
-
-        ResourceLocation model(String suffix) {
-            return mod("block/" + id.getPath() + suffix);
-        }
-
-        ResourceLocation ownerModel(String suffix) {
-            return mod("block/" + base() + suffix);
-        }
-
-        ResourceLocation itemModel() {
-            return mod("item/" + id.getPath());
-        }
-
-        ResourceLocation ownerItemModel() {
-            return mod("item/" + base());
-        }
-
-        ResourceLocation blockTexture() {
-            return literal() ? override.orElseThrow() : mod("block/" + base());
-        }
-
-        ResourceLocation itemTexture() {
-            if (literal()) {
-                ResourceLocation o = override.orElseThrow();
-                return ResourceLocation.fromNamespaceAndPath(o.getNamespace(), "item/" + o.getPath().substring("block/".length()));
-            }
-            return mod("item/" + base());
-        }
-
-        void noLiteral() {
-            if (literal()) {
-                throw new IllegalStateException("'" + id + "' (" + type + ") doesn't support a literal texture override '" + override.orElseThrow() + "'");
-            }
-        }
-    }
 
     public MModelProvider(FabricDataOutput output) {
         super(output);
     }
 
-    private static List<BlockTarget> collectBlockTargets() {
+    private static List<VOverrideBlock<?>> collectBlockTargets() {
         MetallicsVanillaOverrides.init();
-        List<BlockTarget> targets = new ArrayList<>();
+        return VOverrideBlock.BLOCK_OVERRIDES;
+    }
 
-        for (MBlock<?> mBlock : MBlock.MOD_BLOCKS.values()) {
-            Block block = MBlock.REGISTERED_MOD_BLOCKS.get(mBlock);
-            if (block == null) continue;
-
-            ResourceLocation id = Objects.requireNonNull(MBlock.MOD_BLOCKS.inverse().get(mBlock));
-            assert mBlock != null;
-            Optional<ResourceLocation> override = mBlock.textureOverride();
-
-            // waxed blocks look like their un-waxed counterpart, so that's the default override
-            if (override.isEmpty() && MTextures.isWaxed(id.getPath())) {
-                ResourceLocation unwaxed = mod(MTextures.unwaxed(id.getPath()));
-                if (!MBlock.MOD_BLOCKS.containsKey(unwaxed)) {
-                    throw new IllegalStateException("Waxed block '" + id + "' has no un-waxed counterpart '" + unwaxed + "'");
-                }
-                override = Optional.of(unwaxed);
-            }
-
-            targets.add(new BlockTarget(block, id, mBlock.modelType(), override));
-        }
-
-        for (VOverrideBlock<?> vBlock : VOverrideBlock.BLOCK_OVERRIDES) {
-            ResourceLocation vanillaId = BuiltInRegistries.BLOCK.getKey(vBlock.block());
-            targets.add(new BlockTarget(vBlock.block(), mod(vanillaId.getPath()), vBlock.modelType(), vBlock.textureOverride()));
-        }
-        return targets;
+    private static List<VOverrideItem<?>> collectItemTargets() {
+        if(!MetallicsVanillaOverrides.initialized) MetallicsVanillaOverrides.init();
+        return VOverrideItem.ITEM_OVERRIDES;
     }
 
     /** The block a reusing target takes its models from; it must be a mod block of the same model type. */
@@ -229,8 +147,8 @@ public class MModelProvider extends FabricModelProvider {
 
     @Override
     public void generateBlockStateModels(BlockModelGenerators gen) {
-        for (BlockTarget t : collectBlockTargets()) {
-            switch (t.type()) {
+        for (VOverrideBlock<?> t : collectBlockTargets()) {
+            switch (t.modelType()) {
                 case MDL_CUBE -> cube(gen, t);
                 case MDL_SLAB -> slab(gen, t);
                 case MDL_STAIRS -> stairs(gen, t);
