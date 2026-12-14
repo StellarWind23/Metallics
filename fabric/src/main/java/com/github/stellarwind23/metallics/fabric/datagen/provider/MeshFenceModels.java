@@ -203,9 +203,7 @@ public final class MeshFenceModels {
         return mp;
     }
 
-    private static void straightRun(MultiPartGenerator mp, Block owner, WallSide height,
-                                    Direction a, Direction b, Direction emptyA, Direction emptyB,
-                                    String centerV, String center, Rot first, Rot second) {
+    private static void straightRun(MultiPartGenerator mp, Block owner, WallSide height, Direction a, Direction b, Direction emptyA, Direction emptyB, String centerV, String center, Rot first, Rot second) {
         var cond = BlockModelGenerators.condition()
                 .term(MMeshFenceBlock.UP, false)
                 .term(MMeshFenceBlock.PROPERTY_BY_DIRECTION.get(a), height)
