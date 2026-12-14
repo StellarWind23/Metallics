@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "metallics:block/brushing_iron_block"
+      "model": "metallics:block/iron_plated_block"
     }
   }
 }

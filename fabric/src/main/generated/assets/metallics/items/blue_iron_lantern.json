@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "minecraft:item/lantern"
+    "model": "metallics:item/blue_iron_lantern"
   }
 }

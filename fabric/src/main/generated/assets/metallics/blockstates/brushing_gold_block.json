@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "metallics:block/brushing_gold_block"
+      "model": "metallics:block/gold_plated_block"
     }
   }
 }
