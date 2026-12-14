@@ -328,6 +328,10 @@ public class MetallicsItems {
         VITRALITE = registerItem("vitralite", MItem.normal(MDL_FLAT, Item::new));
         VITRALITE_BLOCK = registerItem("vitralite_block", MItem.normal(MDL_BLOCK_ITEM, props -> new BlockItem(MetallicsBlocks.VITRALITE_BLOCK.get(), props)));
 
+        //Tags
+        var copperNuggetTags = new String[]{"metallics:copper_nuggets"};
+        var copperIngotsTags = new String[]{"metallics:copper_ingots", "minecraft:copper_tools_materials", "minecraft:trim_materials"};
+
         //Soul
         SOUL_JACK_O_LANTERN = registerItem("soul_jack_o_lantern", MItem.normal(MDL_BLOCK_ITEM, props -> new BlockItem(  MetallicsBlocks.SOUL_JACK_O_LANTERN.get(), props)));
 
@@ -348,8 +352,8 @@ public class MetallicsItems {
         COPPER_GLASS_PANE = registerItem("copper_glass_pane", MItem.normal(MDL_BLOCK_ITEM, props -> new BlockItem( MetallicsBlocks.COPPER_GLASS_PANE.get(), props)));
         COPPER_TINTED_GLASS = registerItem("copper_tinted_glass", MItem.normal(MDL_BLOCK_ITEM, props -> new BlockItem( MetallicsBlocks.COPPER_TINTED_GLASS.get(), props)));
 
-        EXPOSED_COPPER_NUGGET = registerItem("exposed_copper_nugget", MItem.normal(MDL_FLAT, Item::new));
-        EXPOSED_COPPER_INGOT = registerItem("exposed_copper_ingot", MItem.normal(MDL_BLOCK_ITEM, props -> new Item(props.trimMaterial(EXPOSED_COPPER_TRIM))));
+        EXPOSED_COPPER_NUGGET = registerItem("exposed_copper_nugget", MItem.normalWithTags(MDL_FLAT, copperNuggetTags, Item::new));
+        EXPOSED_COPPER_INGOT = registerItem("exposed_copper_ingot", MItem.normalWithTags(MDL_BLOCK_ITEM, copperIngotsTags, props -> new Item(props.trimMaterial(EXPOSED_COPPER_TRIM))));
         EXPOSED_COPPER_LADDER = registerItem("exposed_copper_ladder", MItem.normal(MDL_BLOCK_ITEM, props -> new BlockItem( MetallicsBlocks.EXPOSED_COPPER_LADDER.get(), props)));
         EXPOSED_BRUSHED_COPPER_BLOCK = registerItem("exposed_brushed_copper_block", MItem.normal(MDL_BLOCK_ITEM, props -> new BlockItem( MetallicsBlocks.EXPOSED_BRUSHED_COPPER_BLOCK.get(), props)));
         EXPOSED_BRUSHED_COPPER_SLAB = registerItem("exposed_brushed_copper_slab", MItem.normal(MDL_BLOCK_ITEM, props -> new BlockItem( MetallicsBlocks.EXPOSED_BRUSHED_COPPER_SLAB.get(), props)));
@@ -366,8 +370,8 @@ public class MetallicsItems {
         EXPOSED_COPPER_GLASS_PANE = registerItem("exposed_copper_glass_pane", MItem.normal(MDL_BLOCK_ITEM, props -> new BlockItem( MetallicsBlocks.EXPOSED_COPPER_GLASS_PANE.get(), props)));
         EXPOSED_COPPER_TINTED_GLASS = registerItem("exposed_copper_tinted_glass", MItem.normal(MDL_BLOCK_ITEM, props -> new BlockItem( MetallicsBlocks.EXPOSED_COPPER_TINTED_GLASS.get(), props)));
 
-        WEATHERED_COPPER_NUGGET = registerItem("weathered_copper_nugget", MItem.normal(MDL_FLAT, Item::new));
-        WEATHERED_COPPER_INGOT = registerItem("weathered_copper_ingot", MItem.normal(MDL_BLOCK_ITEM, props -> new Item(props.trimMaterial(WEATHERED_COPPER_TRIM))));
+        WEATHERED_COPPER_NUGGET = registerItem("weathered_copper_nugget", MItem.normalWithTags(MDL_FLAT, copperNuggetTags, Item::new));
+        WEATHERED_COPPER_INGOT = registerItem("weathered_copper_ingot", MItem.normalWithTags(MDL_BLOCK_ITEM, copperIngotsTags, props -> new Item(props.trimMaterial(WEATHERED_COPPER_TRIM))));
         WEATHERED_COPPER_LADDER = registerItem("weathered_copper_ladder", MItem.normal(MDL_BLOCK_ITEM, props -> new BlockItem( MetallicsBlocks.WEATHERED_COPPER_LADDER.get(), props)));
         WEATHERED_BRUSHED_COPPER_BLOCK= registerItem("weathered_brushed_copper_block", MItem.normal(MDL_BLOCK_ITEM, props -> new BlockItem( MetallicsBlocks.WEATHERED_BRUSHED_COPPER_BLOCK.get(), props)));
         WEATHERED_BRUSHED_COPPER_SLAB= registerItem("weathered_brushed_copper_slab", MItem.normal(MDL_BLOCK_ITEM, props -> new BlockItem( MetallicsBlocks.WEATHERED_BRUSHED_COPPER_SLAB.get(), props)));
@@ -384,8 +388,8 @@ public class MetallicsItems {
         WEATHERED_COPPER_GLASS_PANE = registerItem("weathered_copper_glass_pane", MItem.normal(MDL_BLOCK_ITEM, props -> new BlockItem( MetallicsBlocks.WEATHERED_COPPER_GLASS_PANE.get(), props)));
         WEATHERED_COPPER_TINTED_GLASS = registerItem("weathered_copper_tinted_glass", MItem.normal(MDL_BLOCK_ITEM, props -> new BlockItem( MetallicsBlocks.WEATHERED_COPPER_TINTED_GLASS.get(), props)));
 
-        OXIDIZED_COPPER_NUGGET = registerItem("oxidized_copper_nugget", MItem.normal(MDL_FLAT, Item::new));
-        OXIDIZED_COPPER_INGOT = registerItem("oxidized_copper_ingot", MItem.normal(MDL_BLOCK_ITEM, props -> new Item(props.trimMaterial(OXIDIZED_COPPER_TRIM))));
+        OXIDIZED_COPPER_NUGGET = registerItem("oxidized_copper_nugget", MItem.normalWithTags(MDL_FLAT, copperNuggetTags, Item::new));
+        OXIDIZED_COPPER_INGOT = registerItem("oxidized_copper_ingot", MItem.normalWithTags(MDL_BLOCK_ITEM, copperIngotsTags, props -> new Item(props.trimMaterial(OXIDIZED_COPPER_TRIM))));
         OXIDIZED_COPPER_LADDER = registerItem("oxidized_copper_ladder", MItem.normal(MDL_BLOCK_ITEM, props -> new BlockItem( MetallicsBlocks.OXIDIZED_COPPER_LADDER.get(), props)));
         OXIDIZED_BRUSHED_COPPER_BLOCK = registerItem("oxidized_brushed_copper_block", MItem.normal(MDL_BLOCK_ITEM, props -> new BlockItem( MetallicsBlocks.WEATHERED_OXIDIZED_COPPER_BLOCK.get(), props)));
         OXIDIZED_BRUSHED_COPPER_SLAB= registerItem("oxidized_brushed_copper_slab", MItem.normal(MDL_BLOCK_ITEM, props -> new BlockItem( MetallicsBlocks.WEATHERED_OXIDIZED_COPPER_SLAB.get(), props)));

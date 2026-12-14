@@ -40,6 +40,13 @@ public final class MetallicsVanillaOverrides {
             // waxed chains look the same as the un-waxed ones, so they reuse its models
             VOverrideBlock.withOverride(vanillaBlock("waxed_" + name), MDL_THICK_CHAIN, "minecraft:" + name);
         }
+
+        for (String stage : new String[]{"", "exposed_", "weathered_", "oxidized_"}) {
+            String name = stage + "copper_lantern";
+            VOverrideBlock.of(vanillaBlock(name), MDL_THICK_LANTERN);
+            // waxed chains look the same as the un-waxed ones, so they reuse its models
+            VOverrideBlock.withOverride(vanillaBlock("waxed_" + name), MDL_THICK_LANTERN, "minecraft:" + name);
+        }
     }
 
     // Blocks.COPPER_CHAIN etc. are WeatheringCopperBlocks bundles, not Blocks, so look the variants up by registry id
