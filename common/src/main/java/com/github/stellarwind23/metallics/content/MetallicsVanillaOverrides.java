@@ -1,0 +1,53 @@
+package com.github.stellarwind23.metallics.content;
+
+import com.github.stellarwind23.metallics.util.VOverrideBlock;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+
+import static com.github.stellarwind23.metallics.content.MetallicsBlocks.*;
+
+/**
+ * Every vanilla block this mod re-textures. Datagen loops {@link VOverrideBlock#BLOCK_OVERRIDES} exactly like it does for the mod's own blocks.
+ * <p>
+ * Textures come from {@code metallics:block/<vanilla path>} unless an override is given.
+ */
+public final class MetallicsVanillaOverrides {
+
+    private static boolean initialized = false;
+
+    private MetallicsVanillaOverrides() {}
+
+    /** Safe to call more than once. */
+    public static void init() {
+        if (initialized) return;
+        initialized = true;
+
+        VOverrideBlock.of(Blocks.IRON_BLOCK,    MDL_CUBE);
+        VOverrideBlock.of(Blocks.IRON_DOOR,     MDL_DOOR);
+        VOverrideBlock.of(Blocks.IRON_TRAPDOOR, MDL_TRAPDOOR);
+        VOverrideBlock.of(Blocks.IRON_BARS,     MDL_BARS);
+
+        VOverrideBlock.of(Blocks.LANTERN,       MDL_VANILLA_LANTERN);
+        VOverrideBlock.of(Blocks.SOUL_LANTERN,  MDL_VANILLA_LANTERN);
+
+        // the iron chain keeps vanilla's thin chain shape, the copper chains use the mod's thick chain
+        VOverrideBlock.of(Blocks.IRON_CHAIN,    MDL_VANILLA_CHAIN);
+        for (String stage : new String[]{"", "exposed_", "weathered_", "oxidized_"}) {
+            String name = stage + "copper_chain";
+            VOverrideBlock.of(vanillaBlock(name), MDL_THICK_CHAIN);
+            // waxed chains look the same as the un-waxed ones, so they reuse its models
+            VOverrideBlock.withOverride(vanillaBlock("waxed_" + name), MDL_THICK_CHAIN, "minecraft:" + name);
+        }
+    }
+
+    // Blocks.COPPER_CHAIN etc. are WeatheringCopperBlocks bundles, not Blocks, so look the variants up by registry id
+    private static Block vanillaBlock(String path) {
+        ResourceLocation id = ResourceLocation.withDefaultNamespace(path);
+        if (!BuiltInRegistries.BLOCK.containsKey(id)) {
+            throw new IllegalStateException("No vanilla block '" + id + "'");
+        }
+        return BuiltInRegistries.BLOCK.getValue(id);
+    }
+}

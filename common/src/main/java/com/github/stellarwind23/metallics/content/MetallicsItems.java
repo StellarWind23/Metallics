@@ -312,9 +312,9 @@ public class MetallicsItems {
     public static RegistrySupplier<BlockItem> INFERNAL_JACK_O_LANTERN;
 
     //Model Types
-    public static String MDL_FLAT = "flat";
-    public static String MDL_FLAT_HANDHELD = "flat_handheld";
-    public static String MDL_BLOCK_ITEM = "block_item";
+    public static final String MDL_FLAT = "flat";
+    public static final String MDL_FLAT_HANDHELD = "flat_handheld";
+    public static final String MDL_BLOCK_ITEM = "block_item";
 
     public static void init() {
 

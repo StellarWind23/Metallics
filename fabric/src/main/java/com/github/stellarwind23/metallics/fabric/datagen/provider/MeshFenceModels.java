@@ -16,7 +16,6 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.level.block.state.properties.WallSide;
 
-import java.util.Map;
 import java.util.Optional;
 
 import static net.minecraft.client.data.models.BlockModelGenerators.plainVariant;
@@ -100,19 +99,11 @@ public final class MeshFenceModels {
     }
 
     /**
-     * @param blocksByPath every registered mod block keyed by registry path, used to find the un-waxed block whose models a waxed fence reuses.
+     * @param modelOwner the block whose models this fence uses: the fence itself, or (waxed fences) its un-waxed counterpart.
      */
-    public static void generate(BlockModelGenerators gen, ResourceLocation id, Block block, Map<String, Block> blocksByPath) {
-        String path = id.getPath();
-        boolean waxed = path.startsWith("waxed_");
-        String unwaxedPath = waxed ? path.substring("waxed_".length()) : path;
-        Block modelOwner = waxed ? blocksByPath.get(unwaxedPath) : block;
-        if (modelOwner == null) {
-            throw new IllegalStateException("Waxed mesh fence '" + path + "' has no un-waxed counterpart '" + unwaxedPath + "'");
-        }
-
-        if (!waxed) {
-            generateModels(gen, block, metalFor(path));
+    public static void generate(BlockModelGenerators gen, ResourceLocation id, Block block, Block modelOwner) {
+        if (modelOwner == block) {
+            generateModels(gen, block, metalFor(id.getPath()));
         }
 
         gen.blockStateOutput.accept(createBlockState(block, modelOwner));
