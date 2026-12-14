@@ -8,12 +8,20 @@ import java.util.List;
 import java.util.Optional;
 import java.util.function.Function;
 
-public record MItem<T extends Item>(String modelType, Function<Item.Properties, T> itemConstructor, Optional<Item.Properties> feedInProps) {
+public record MItem<T extends Item>(String modelType, Optional<String> textureOverride, Optional<String[]> tags, Function<Item.Properties, T> itemConstructor, Optional<Item.Properties> feedInProps) {
 
     public static final List<MItem<?>> MOD_ITEMS = new ArrayList<>();
     public static final HashMap<MItem<?>, Item> REGISTERED_MOD_ITEMS = new HashMap<>();
 
     public MItem {
         MOD_ITEMS.add(this);
+    }
+
+    public static <I extends Item> MItem<I> normal(String modelType, Function<Item.Properties, I> itemConstructor, Item.Properties feedInProps) {
+        return new MItem<>(modelType, Optional.empty(), Optional.empty(), itemConstructor, Optional.of(feedInProps));
+    }
+
+    public static <I extends Item> MItem<I> normalWithTags(String modelType, String[] tags, Function<Item.Properties, I> itemConstructor, Item.Properties feedInProps) {
+        return new MItem<>(modelType, Optional.empty(), Optional.of(tags), itemConstructor, Optional.of(feedInProps));
     }
 }
