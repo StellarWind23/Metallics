@@ -83,12 +83,13 @@ public class MModelProvider extends FabricModelProvider {
                 overrideLocation = mBlock.textureOverride().get();
             }
             ResourceLocation location = MBlock.MOD_BLOCKS.inverse().getOrDefault(mBlock, overrideLocation);
+            assert location != null;
+
             Block block = MBlock.REGISTERED_MOD_BLOCKS.get(mBlock);
 
             switch (mBlock.modelType()) {
                 case "slab" -> {
-                    
-                    MTextures.Slab slabTextures = hasOverride ? MTextures.slab(overrideLocation.getPath()): MTextures.slab(location.getPath());
+                    MTextures.Slab slabTextures = hasOverride ? MTextures.slab(overrideLocation.getPath()) : MTextures.slab(location.getPath());
                     TextureMapping textures = new TextureMapping()
                             .put(TextureSlot.BOTTOM,        slabTextures.topBottom())
                             .put(TextureSlot.TOP,           slabTextures.topBottom())
@@ -106,66 +107,55 @@ public class MModelProvider extends FabricModelProvider {
                     );
                 }
                 case "stairs" -> {
-                    Pair<ResourceLocation, Block> stairsBlock = MBlock.REGISTERED_MOD_BLOCKS.get(mBlock);
-
-                    ResourceLocation stairsTexture = MTextures.stairs(stairsBlock.getA().getPath());
+                    ResourceLocation stairsTexture = hasOverride ? MTextures.stairs(overrideLocation.getPath()) : MTextures.stairs(location.getPath());
                     TextureMapping textures = new TextureMapping()
                             .put(TextureSlot.BOTTOM,    stairsTexture)
                             .put(TextureSlot.TOP,       stairsTexture)
                             .put(TextureSlot.SIDE,      stairsTexture);
 
-                    ResourceLocation straightModel = ModelTemplates.STAIRS_STRAIGHT.create(stairsBlock.getB(), textures, blockStateModelGenerator.modelOutput);
+                    ResourceLocation straightModel = ModelTemplates.STAIRS_STRAIGHT.create(block, textures, blockStateModelGenerator.modelOutput);
                     MultiVariant stairs      = plainVariant(straightModel);
-                    MultiVariant innerStairs = plainVariant(ModelTemplates.STAIRS_INNER.create(stairsBlock.getB(), textures, blockStateModelGenerator.modelOutput));
-                    MultiVariant outerStairs = plainVariant(ModelTemplates.STAIRS_OUTER.create(stairsBlock.getB(), textures, blockStateModelGenerator.modelOutput));
+                    MultiVariant innerStairs = plainVariant(ModelTemplates.STAIRS_INNER.create(block, textures, blockStateModelGenerator.modelOutput));
+                    MultiVariant outerStairs = plainVariant(ModelTemplates.STAIRS_OUTER.create(block, textures, blockStateModelGenerator.modelOutput));
 
                     blockStateModelGenerator.blockStateOutput.accept(
-                            BlockModelGenerators.createStairs(stairsBlock.getB(), innerStairs, stairs, outerStairs)
+                            BlockModelGenerators.createStairs(block, innerStairs, stairs, outerStairs)
                     );
-                    blockStateModelGenerator.registerSimpleItemModel(stairsBlock.getB(), straightModel);
+                    blockStateModelGenerator.registerSimpleItemModel(block, straightModel);
                 }
                 case "ladder" -> {
-                    Pair<ResourceLocation, Block> ladderBlock = MBlock.REGISTERED_MOD_BLOCKS.get(mBlock);
-
-                    ResourceLocation ladderTexture = MTextures.ladder(ladderBlock.getA().getPath());
+                    ResourceLocation ladderTexture = hasOverride ? MTextures.ladder(overrideLocation.getPath()) : MTextures.ladder(location.getPath());
                     TextureMapping textures = new TextureMapping().put(TextureSlot.TEXTURE, ladderTexture);
 
                     // block model (block/<ladder>), the blockstate below points at it
-                    LADDER.create(ladderBlock.getB(), textures, blockStateModelGenerator.modelOutput);
-                    blockStateModelGenerator.createNonTemplateHorizontalBlock(ladderBlock.getB());
+                    LADDER.create(block, textures, blockStateModelGenerator.modelOutput);
+                    blockStateModelGenerator.createNonTemplateHorizontalBlock(block);
 
                     // flat inventory icon (item/<ladder>) using the block texture
-                    ResourceLocation itemModel = ladderBlock.getA().withPrefix("item/");
+                    ResourceLocation itemModel = location.withPrefix("item/");
                     ModelTemplates.FLAT_ITEM.create(itemModel, TextureMapping.layer0(ladderTexture), blockStateModelGenerator.modelOutput);
-                    blockStateModelGenerator.registerSimpleItemModel(ladderBlock.getB(), itemModel);
+                    blockStateModelGenerator.registerSimpleItemModel(block, itemModel);
                 }
                 case "trapdoor" -> {
-                    Pair<ResourceLocation, Block> trapdoorBlock = MBlock.REGISTERED_MOD_BLOCKS.get(mBlock);
-                    String trapdoorPath = trapdoorBlock.getA().getPath();
-
-                    if (MTextures.isWaxed(trapdoorPath)) {
-                        // waxed trapdoors reuse the un-waxed models
-                        Block owner = unwaxedOwner(blocksByPath, trapdoorPath);
+                    if (hasOverride) {
+                        Block owner = MBlock.REGISTERED_MOD_BLOCKS.get(MBlock.MOD_BLOCKS.get(overrideLocation));
                         blockStateModelGenerator.blockStateOutput.accept(BlockModelGenerators.createTrapdoor(
-                                trapdoorBlock.getB(),
+                                block,
                                 plainVariant(ModelLocationUtils.getModelLocation(owner, "_top")),
                                 plainVariant(ModelLocationUtils.getModelLocation(owner, "_bottom")),
                                 plainVariant(ModelLocationUtils.getModelLocation(owner, "_open"))
                         ));
-                        blockStateModelGenerator.registerSimpleItemModel(trapdoorBlock.getB(), ModelLocationUtils.getModelLocation(owner, "_bottom"));
+                        blockStateModelGenerator.registerSimpleItemModel(block, ModelLocationUtils.getModelLocation(owner, "_bottom"));
                     } else {
-                        blockStateModelGenerator.createTrapdoor(trapdoorBlock.getB());
+                        blockStateModelGenerator.createTrapdoor(block);
                     }
                 }
                 case "door" -> {
-                    Pair<ResourceLocation, Block> doorBlock = MBlock.REGISTERED_MOD_BLOCKS.get(mBlock);
-                    String doorPath = doorBlock.getA().getPath();
-
-                    if (MTextures.isWaxed(doorPath)) {
+                    if (hasOverride) {
                         // waxed doors reuse the un-waxed models and item icon
-                        Block owner = unwaxedOwner(blocksByPath, doorPath);
+                        Block owner =  MBlock.REGISTERED_MOD_BLOCKS.get(MBlock.MOD_BLOCKS.get(overrideLocation));
                         blockStateModelGenerator.blockStateOutput.accept(BlockModelGenerators.createDoor(
-                                doorBlock.getB(),
+                                block,
                                 plainVariant(ModelLocationUtils.getModelLocation(owner, "_bottom_left")),
                                 plainVariant(ModelLocationUtils.getModelLocation(owner, "_bottom_left_open")),
                                 plainVariant(ModelLocationUtils.getModelLocation(owner, "_bottom_right")),
@@ -175,10 +165,9 @@ public class MModelProvider extends FabricModelProvider {
                                 plainVariant(ModelLocationUtils.getModelLocation(owner, "_top_right")),
                                 plainVariant(ModelLocationUtils.getModelLocation(owner, "_top_right_open"))
                         ));
-                        blockStateModelGenerator.registerSimpleItemModel(doorBlock.getB(),
-                                ResourceLocation.fromNamespaceAndPath(Metallics.MOD_ID, "item/" + MTextures.unwaxed(doorPath)));
+                        blockStateModelGenerator.registerSimpleItemModel(block, ResourceLocation.fromNamespaceAndPath(Metallics.MOD_ID, "item/" + overrideLocation.getPath()));
                     } else {
-                        blockStateModelGenerator.createDoor(doorBlock.getB());
+                        blockStateModelGenerator.createDoor(block);
                     }
                 }
                 case "button"-> {
