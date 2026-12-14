@@ -5,10 +5,10 @@ import com.google.common.collect.HashBiMap;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockBehaviour;
+import org.jetbrains.annotations.ApiStatus;
 
 import java.util.HashMap;
 import java.util.Optional;
-import java.util.function.Function;
 
 /**
  * Describes one block of the mod: how its models are generated ({@code modelType}), an optional texture override, the tags it is in,
@@ -23,29 +23,30 @@ import java.util.function.Function;
  * </ul>
  * Equality is by identity: two blocks with the same settings are still different blocks (this also keeps the BiMap valid).
  */
-public record MBlock<T extends Block>(String modelType, Optional<ResourceLocation> textureOverride, Optional<String[]> tags, Function<BlockBehaviour.Properties, T> blockConstructor, Optional<BlockBehaviour.Properties> feedInProps) {
+public record MBlock<T extends Block>(String modelType, Optional<ResourceLocation> textureOverride, Optional<String[]> tags, MBlockSource<T> blockSource, Optional<BlockBehaviour.Properties> feedInProps) {
 
-    public static final BiMap<ResourceLocation, MBlock<?>> MOD_BLOCKS = HashBiMap.create();
-    public static final HashMap<MBlock<?>, Block> REGISTERED_MOD_BLOCKS = new HashMap<>();
+    public static final BiMap<ResourceLocation, MBlock<?>> BLOCKS = HashBiMap.create();
+    public static final HashMap<MBlock<?>, Block> REGISTERED_BLOCKS = new HashMap<>();
 
-    public static <B extends Block> MBlock<B> normal(String modelType, String[] tags, Function<BlockBehaviour.Properties, B> blockConstructor, BlockBehaviour.Properties feedInProps) {
-        return new MBlock<>(modelType, Optional.empty(), Optional.of(tags), blockConstructor, Optional.of(feedInProps));
+    public static <B extends Block> MBlock<B> normal(String modelType, String[] tags, MBlockSource<B> blockSource, BlockBehaviour.Properties feedInProps) {
+        return new MBlock<>(modelType, Optional.empty(), Optional.of(tags), blockSource, Optional.of(feedInProps));
     }
 
-    public static <B extends Block> MBlock<B> normalNoTags(String modelType, Function<BlockBehaviour.Properties, B> blockConstructor, BlockBehaviour.Properties feedInProps) {
-        return new MBlock<>(modelType, Optional.empty(), Optional.empty(), blockConstructor, Optional.of(feedInProps));
+    public static <B extends Block> MBlock<B> normalNoTags(String modelType, MBlockSource<B> blockSource, BlockBehaviour.Properties feedInProps) {
+        return new MBlock<>(modelType, Optional.empty(), Optional.empty(), blockSource, Optional.of(feedInProps));
     }
 
-    public static <B extends Block> MBlock<B> withOverride(String modelType, ResourceLocation textureOverride, String[] tags, Function<BlockBehaviour.Properties, B> blockConstructor, BlockBehaviour.Properties feedInProps) {
-        return new MBlock<>(modelType, Optional.of(textureOverride), Optional.of(tags), blockConstructor, Optional.of(feedInProps));
+    public static <B extends Block> MBlock<B> withOverride(String modelType, ResourceLocation textureOverride, String[] tags, MBlockSource<B> blockSource, BlockBehaviour.Properties feedInProps) {
+        return new MBlock<>(modelType, Optional.of(textureOverride), Optional.of(tags), blockSource, Optional.of(feedInProps));
     }
 
-    public static <B extends Block> MBlock<B> withOverrideNoTags(String modelType, ResourceLocation textureOverride, Function<BlockBehaviour.Properties, B> blockConstructor, BlockBehaviour.Properties feedInProps) {
-        return new MBlock<>(modelType, Optional.of(textureOverride), Optional.empty(), blockConstructor, Optional.of(feedInProps));
+    public static <B extends Block> MBlock<B> withOverrideNoTags(String modelType, ResourceLocation textureOverride, MBlockSource<B> blockSource, BlockBehaviour.Properties feedInProps) {
+        return new MBlock<>(modelType, Optional.of(textureOverride), Optional.empty(), blockSource, Optional.of(feedInProps));
     }
 
-    public void addLocation(ResourceLocation resourceLocation) {
-        MOD_BLOCKS.put(resourceLocation, this);
+    public void handOverInstance(ResourceLocation resourceLocation, T block) {
+        BLOCKS.put(resourceLocation, this);
+        REGISTERED_BLOCKS.put(this, block);
     }
 
     @Override
@@ -57,4 +58,7 @@ public record MBlock<T extends Block>(String modelType, Optional<ResourceLocatio
     public int hashCode() {
         return System.identityHashCode(this);
     }
+
+    @ApiStatus.Internal
+    public MBlockSource<T> blockSource() { return blockSource;}
 }

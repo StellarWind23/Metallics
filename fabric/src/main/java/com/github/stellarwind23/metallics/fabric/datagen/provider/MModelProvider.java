@@ -85,22 +85,6 @@ public class MModelProvider extends FabricModelProvider {
             return reuses() ? override.orElseThrow().getPath() : id.getPath();
         }
 
-        ResourceLocation model(String suffix) {
-            return mod("block/" + id.getPath() + suffix);
-        }
-
-        ResourceLocation ownerModel(String suffix) {
-            return mod("block/" + base() + suffix);
-        }
-
-        ResourceLocation itemModel() {
-            return mod("item/" + id.getPath());
-        }
-
-        ResourceLocation ownerItemModel() {
-            return mod("item/" + base());
-        }
-
         ResourceLocation blockTexture() {
             return literal() ? override.orElseThrow() : mod("block/" + base());
         }
@@ -138,7 +122,7 @@ public class MModelProvider extends FabricModelProvider {
 
     /** The block a reusing target takes its models from; it must be a mod block of the same model type. */
     private static void checkOwner(BlockTarget t) {
-        MBlock<?> owner = MBlock.MOD_BLOCKS.get(mod(t.base()));
+        MBlock<?> owner = MBlock.BLOCKS.get(mod(t.base()));
         if (owner != null && !owner.modelType().equals(t.type())) {
             throw new IllegalStateException("'" + t.id() + "' reuses models of '" + t.base() + "', but that is a '" + owner.modelType()
                     + "' block and this one is '" + t.type() + "'");
@@ -281,8 +265,8 @@ public class MModelProvider extends FabricModelProvider {
         Block owner = t.block();
         if (t.reuses()) {
             checkOwner(t);
-            MBlock<?> ownerBlock = MBlock.MOD_BLOCKS.get(mod(t.base()));
-            owner = ownerBlock == null ? null : MBlock.REGISTERED_MOD_BLOCKS.get(ownerBlock);
+            MBlock<?> ownerBlock = MBlock.BLOCKS.get(mod(t.base()));
+            owner = ownerBlock == null ? null : MBlock.REGISTERED_BLOCKS.get(ownerBlock);
             if (owner == null) {
                 throw new IllegalStateException("Mesh fence '" + t.id() + "' reuses '" + t.base() + "', which isn't registered");
             }

@@ -25,7 +25,7 @@ public class MBlockTagProvider extends FabricTagProvider.BlockTagProvider {
         HashMultimap<String, MBlock<?>> stringToMBlock   = HashMultimap.create();
 
         //Build maps
-        for(MBlock<?> entry : MBlock.MOD_BLOCKS.values()) {
+        for(MBlock<?> entry : MBlock.BLOCKS.values()) {
             assert entry != null;
             String[] tags = entry.tags().orElse(new String[0]);
 
@@ -44,7 +44,7 @@ public class MBlockTagProvider extends FabricTagProvider.BlockTagProvider {
 
             //For each mBlock related to a tag grab the Block instance & feed it in.
             for(MBlock<?> mBlock : stringToMBlock.get(tag)) {
-                tagBuilder.add(MBlock.REGISTERED_MOD_BLOCKS.get(mBlock));
+                tagBuilder.add(MBlock.REGISTERED_BLOCKS.get(mBlock));
             }
         }
     }
