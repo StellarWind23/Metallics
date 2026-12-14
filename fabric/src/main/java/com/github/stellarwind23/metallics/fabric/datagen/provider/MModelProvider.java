@@ -22,11 +22,13 @@ import net.minecraft.client.renderer.block.model.VariantMutator;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 import java.util.Optional;
 
 import static com.github.stellarwind23.metallics.content.MetallicsBlocks.*;
@@ -73,7 +75,7 @@ public class MModelProvider extends FabricModelProvider {
     private record Target(Block block, ResourceLocation id, String type, Optional<ResourceLocation> override) {
 
         boolean literal() {
-            return override.isPresent() && override.get().getPath().startsWith("block/");
+            return override.isPresent() && override.orElseThrow().getPath().startsWith("block/");
         }
 
         /** True if the override names another block whose models / textures are used. */
@@ -83,7 +85,7 @@ public class MModelProvider extends FabricModelProvider {
 
         /** Registry path that textures and reused models are derived from. */
         String base() {
-            return reuses() ? override.get().getPath() : id.getPath();
+            return reuses() ? override.orElseThrow().getPath() : id.getPath();
         }
 
         ResourceLocation model(String suffix) {
@@ -103,12 +105,12 @@ public class MModelProvider extends FabricModelProvider {
         }
 
         ResourceLocation blockTexture() {
-            return literal() ? override.get() : mod("block/" + base());
+            return literal() ? override.orElseThrow() : mod("block/" + base());
         }
 
         ResourceLocation itemTexture() {
             if (literal()) {
-                ResourceLocation o = override.get();
+                ResourceLocation o = override.orElseThrow();
                 return ResourceLocation.fromNamespaceAndPath(o.getNamespace(), "item/" + o.getPath().substring("block/".length()));
             }
             return mod("item/" + base());
@@ -116,7 +118,7 @@ public class MModelProvider extends FabricModelProvider {
 
         void noLiteral() {
             if (literal()) {
-                throw new IllegalStateException("'" + id + "' (" + type + ") doesn't support a literal texture override '" + override.get() + "'");
+                throw new IllegalStateException("'" + id + "' (" + type + ") doesn't support a literal texture override '" + override.orElseThrow() + "'");
             }
         }
     }
@@ -133,7 +135,7 @@ public class MModelProvider extends FabricModelProvider {
             Block block = MBlock.REGISTERED_MOD_BLOCKS.get(mBlock);
             if (block == null) continue;
 
-            ResourceLocation id = MBlock.MOD_BLOCKS.inverse().get(mBlock);
+            ResourceLocation id = Objects.requireNonNull(MBlock.MOD_BLOCKS.inverse().get(mBlock));
             Optional<ResourceLocation> override = mBlock.textureOverride();
 
             // waxed blocks look like their un-waxed counterpart, so that's the default override
@@ -194,6 +196,13 @@ public class MModelProvider extends FabricModelProvider {
         }
     }
 
+    /** Blocks without an item (the brushing blocks, wall torches) must not get an item model, they would all collide on minecraft:air. */
+    private static void registerItem(BlockModelGenerators gen, Block block, ResourceLocation model) {
+        if (block.asItem() != Items.AIR) {
+            gen.registerSimpleItemModel(block, model);
+        }
+    }
+
     // ---- full blocks ----
 
     private static void cube(BlockModelGenerators gen, Target t) {
@@ -205,7 +214,7 @@ public class MModelProvider extends FabricModelProvider {
             model = ModelTemplates.CUBE_ALL.create(t.model(""), new TextureMapping().put(TextureSlot.ALL, t.blockTexture()), gen.modelOutput);
         }
         gen.blockStateOutput.accept(MultiVariantGenerator.dispatch(t.block(), plainVariant(model)));
-        gen.registerSimpleItemModel(t.block(), model);
+        registerItem(gen, t.block(), model);
     }
 
     private static void slab(BlockModelGenerators gen, Target t) {
@@ -239,7 +248,7 @@ public class MModelProvider extends FabricModelProvider {
         MultiVariant outer = plainVariant(ModelTemplates.STAIRS_OUTER.create(t.model("_outer"), textures, gen.modelOutput));
 
         gen.blockStateOutput.accept(BlockModelGenerators.createStairs(t.block(), inner, plainVariant(straight), outer));
-        gen.registerSimpleItemModel(t.block(), straight);
+        registerItem(gen, t.block(), straight);
     }
 
     private static void ladder(BlockModelGenerators gen, Target t) {
@@ -252,7 +261,7 @@ public class MModelProvider extends FabricModelProvider {
 
         // flat inventory icon using the block texture
         ModelTemplates.FLAT_ITEM.create(t.itemModel(), TextureMapping.layer0(texture), gen.modelOutput);
-        gen.registerSimpleItemModel(t.block(), t.itemModel());
+        registerItem(gen, t.block(), t.itemModel());
     }
 
     private static void button(BlockModelGenerators gen, Target t) {
@@ -263,7 +272,7 @@ public class MModelProvider extends FabricModelProvider {
         MultiVariant pressed = plainVariant(ModelTemplates.BUTTON_PRESSED.create(t.model("_pressed"), textures, gen.modelOutput));
 
         gen.blockStateOutput.accept(BlockModelGenerators.createButton(t.block(), button, pressed));
-        gen.registerSimpleItemModel(t.block(), ModelTemplates.BUTTON_INVENTORY.create(t.model("_inventory"), textures, gen.modelOutput));
+        registerItem(gen, t.block(), ModelTemplates.BUTTON_INVENTORY.create(t.model("_inventory"), textures, gen.modelOutput));
     }
 
     private static void pressurePlate(BlockModelGenerators gen, Target t) {
@@ -285,7 +294,7 @@ public class MModelProvider extends FabricModelProvider {
         ResourceLocation model = ModelTemplates.CUBE_ORIENTABLE.create(t.model(""), textures, gen.modelOutput);
 
         gen.blockStateOutput.accept(MultiVariantGenerator.dispatch(t.block(), plainVariant(model)).with(ROTATION_FACING));
-        gen.registerSimpleItemModel(t.block(), model);
+        registerItem(gen, t.block(), model);
     }
 
     private static void meshFence(BlockModelGenerators gen, Target t) {
@@ -293,7 +302,8 @@ public class MModelProvider extends FabricModelProvider {
         Block owner = t.block();
         if (t.reuses()) {
             checkOwner(t);
-            owner = MBlock.REGISTERED_MOD_BLOCKS.get(MBlock.MOD_BLOCKS.get(mod(t.base())));
+            MBlock<?> ownerBlock = MBlock.MOD_BLOCKS.get(mod(t.base()));
+            owner = ownerBlock == null ? null : MBlock.REGISTERED_MOD_BLOCKS.get(ownerBlock);
             if (owner == null) {
                 throw new IllegalStateException("Mesh fence '" + t.id() + "' reuses '" + t.base() + "', which isn't registered");
             }
@@ -318,7 +328,7 @@ public class MModelProvider extends FabricModelProvider {
         }
 
         gen.blockStateOutput.accept(BlockModelGenerators.createTrapdoor(t.block(), plainVariant(top), plainVariant(bottom), plainVariant(open)));
-        gen.registerSimpleItemModel(t.block(), bottom);
+        registerItem(gen, t.block(), bottom);
     }
 
     private static void door(BlockModelGenerators gen, Target t) {
@@ -342,10 +352,10 @@ public class MModelProvider extends FabricModelProvider {
                 variants[0], variants[1], variants[2], variants[3], variants[4], variants[5], variants[6], variants[7]));
 
         if (t.reuses()) {
-            gen.registerSimpleItemModel(t.block(), t.ownerItemModel());
+            registerItem(gen, t.block(), t.ownerItemModel());
         } else {
             ModelTemplates.FLAT_ITEM.create(t.itemModel(), TextureMapping.layer0(t.itemTexture()), gen.modelOutput);
-            gen.registerSimpleItemModel(t.block(), t.itemModel());
+            registerItem(gen, t.block(), t.itemModel());
         }
     }
 
@@ -365,7 +375,7 @@ public class MModelProvider extends FabricModelProvider {
 
         // flat inventory icon using the bars texture
         ModelTemplates.FLAT_ITEM.create(t.itemModel(), TextureMapping.layer0(t.blockTexture()), gen.modelOutput);
-        gen.registerSimpleItemModel(t.block(), t.itemModel());
+        registerItem(gen, t.block(), t.itemModel());
     }
 
     // ---- chains / lanterns / torches ----
@@ -389,7 +399,7 @@ public class MModelProvider extends FabricModelProvider {
         }
 
         gen.createAxisAlignedPillarBlockCustomModel(t.block(), plainVariant(model));
-        gen.registerSimpleItemModel(t.block(), item);
+        registerItem(gen, t.block(), item);
     }
 
     private static void lantern(BlockModelGenerators gen, Target t, ModelTemplate standingTemplate, ModelTemplate hangingTemplate) {
@@ -405,13 +415,13 @@ public class MModelProvider extends FabricModelProvider {
         ));
 
         ModelTemplates.FLAT_ITEM.create(t.itemModel(), TextureMapping.layer0(t.itemTexture()), gen.modelOutput);
-        gen.registerSimpleItemModel(t.block(), t.itemModel());
+        registerItem(gen, t.block(), t.itemModel());
     }
 
     private static void torch(BlockModelGenerators gen, Target t) {
         // flat inventory icon using the block texture, like vanilla torches
         ModelTemplates.FLAT_ITEM.create(t.itemModel(), TextureMapping.layer0(t.blockTexture()), gen.modelOutput);
-        gen.registerSimpleItemModel(t.block(), t.itemModel());
+        registerItem(gen, t.block(), t.itemModel());
 
         TextureMapping textures = new TextureMapping().put(TextureSlot.TORCH, t.blockTexture());
         gen.blockStateOutput.accept(MultiVariantGenerator.dispatch(t.block(),
