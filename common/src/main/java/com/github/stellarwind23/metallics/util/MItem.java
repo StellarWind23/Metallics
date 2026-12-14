@@ -4,32 +4,36 @@ import com.google.common.collect.BiMap;
 import com.google.common.collect.HashBiMap;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
-import org.jetbrains.annotations.ApiStatus;
 
 import java.util.HashMap;
 import java.util.Optional;
 import java.util.function.Function;
 
-/** Equality is by identity, see {@link MBlock}. */
-public record MItem<T extends Item>(String modelType, Optional<ResourceLocation> textureOverride, Optional<ResourceLocation> reuseModel, Optional<String[]> tags, MItemSource<T> itemSource) {
+/**
+ * One item of the mod (or a vanilla item the mod re-textures), see {@link MBlock}.
+ * {@code textureOverride} is a plain id: {@code metallics:lantern} means the texture {@code metallics:item/lantern}.
+ * Equality is by identity.
+ */
+public record MItem<T extends Item>(String modelType, Optional<ResourceLocation> textureOverride, Optional<String[]> tags, MItemSource<T> itemSource) {
 
     public static final BiMap<ResourceLocation, MItem<?>> MOD_ITEMS = HashBiMap.create();
     public static final HashMap<MItem<?>, Item> REGISTERED_MOD_ITEMS = new HashMap<>();
 
     public static <I extends Item> MItem<I> normal(String modelType, Function<Item.Properties, I> itemConstructor) {
-        return new MItem<>(modelType, Optional.empty(), Optional.empty(), Optional.empty(), new MItemSource.C<>(itemConstructor));
+        return new MItem<>(modelType, Optional.empty(), Optional.empty(), new MItemSource.C<>(itemConstructor));
     }
 
     public static <I extends Item> MItem<I> normalWithTags(String modelType, String[] tags, Function<Item.Properties, I> itemConstructor) {
-        return new MItem<>(modelType, Optional.empty(), Optional.empty(), Optional.of(tags), new MItemSource.C<>(itemConstructor));
+        return new MItem<>(modelType, Optional.empty(), Optional.of(tags), new MItemSource.C<>(itemConstructor));
     }
 
-    public static <I extends Item> MItem<I> withTexture(String modelType, ResourceLocation textureOverride, Function<Item.Properties, I> itemConstructor) {
-        return new MItem<>(modelType, Optional.of(textureOverride), Optional.empty(), Optional.empty(), new MItemSource.C<>(itemConstructor));
+    /** A vanilla item this mod re-textures. */
+    public static <I extends Item> MItem<I> vanillaOverride(String modelType, I instance) {
+        return new MItem<>(modelType, Optional.empty(), Optional.empty(), new MItemSource.I<>(instance));
     }
 
-    public static <I extends Item> MItem<I> vanillaOverride(String modelType, ResourceLocation reuseModel, MItemSource.I<I> instance) {
-        return new MItem<>(modelType, Optional.empty(), Optional.of(reuseModel), Optional.empty(), instance);
+    public MItem<T> texture(ResourceLocation id) {
+        return new MItem<>(modelType, Optional.of(id), tags, itemSource);
     }
 
     public void handOverInstance(ResourceLocation resourceLocation, T item) {
@@ -46,7 +50,4 @@ public record MItem<T extends Item>(String modelType, Optional<ResourceLocation>
     public int hashCode() {
         return System.identityHashCode(this);
     }
-
-    @ApiStatus.Internal
-    public MItemSource<T> itemSource() { return itemSource;}
 }

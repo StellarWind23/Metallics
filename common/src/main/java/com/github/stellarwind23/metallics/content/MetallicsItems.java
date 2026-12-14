@@ -330,8 +330,8 @@ public class MetallicsItems {
         VITRALITE_BLOCK = registerItem("vitralite_block", MItem.normal(MDL_BLOCK_ITEM, props -> new BlockItem(MetallicsBlocks.VITRALITE_BLOCK.get(), props)));
 
         //Tags
-        var copperNuggetTags = new String[]{"metallics:copper_nuggets"};
-        var copperIngotsTags = new String[]{"metallics:copper_ingots", "minecraft:copper_tools_materials", "minecraft:trim_materials"};
+        var copperNuggetTags = new String[0];
+        var copperIngotsTags = new String[]{"minecraft:trim_materials"};
 
         //Soul
         SOUL_JACK_O_LANTERN = registerItem("soul_jack_o_lantern", MItem.normal(MDL_BLOCK_ITEM,props -> new BlockItem(MetallicsBlocks.SOUL_JACK_O_LANTERN.get(), props)));
@@ -627,15 +627,12 @@ public class MetallicsItems {
         return ITEMS.register(id, () -> item);
     }
 
-    private static <T extends Item> MItem<T> overrideItem(String name, MItem<T> mItem) {
-        T item = mItem.itemSource().resolve(null);
+    /** Registers a vanilla item that this mod re-textures, so datagen treats it like one of the mod's own items. */
+    private static <T extends Item> void overrideItem(String name, MItem<T> mItem) {
         ResourceLocation id = ResourceLocation.withDefaultNamespace(name);
-        if(BuiltInRegistries.ITEM.containsKey(id)) {
-            BuiltInRegistries.ITEM.getKey(item);
-            mItem.handOverInstance(id, item);
-        } else {
-            Metallics.LOGGER.error("There is no item: {}", id);
+        if(!BuiltInRegistries.ITEM.containsKey(id)) {
+            throw new IllegalStateException("There is no vanilla item " + id);
         }
-        return mItem;
+        mItem.handOverInstance(id, mItem.itemSource().resolve(null));
     }
 }
