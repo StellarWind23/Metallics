@@ -1,12 +1,15 @@
 package com.github.stellarwind23.metallics.content;
 
 import com.github.stellarwind23.metallics.util.VOverrideBlock;
+import com.github.stellarwind23.metallics.util.VOverrideItem;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 
 import static com.github.stellarwind23.metallics.content.MetallicsBlocks.*;
+import static com.github.stellarwind23.metallics.content.MetallicsItems.MDL_FLAT;
 
 /**
  * Every vanilla block this mod re-textures. Datagen loops {@link VOverrideBlock#BLOCK_OVERRIDES} exactly like it does for the mod's own blocks.
@@ -44,6 +47,7 @@ public final class MetallicsVanillaOverrides {
         for (String stage : new String[]{"", "exposed_", "weathered_", "oxidized_"}) {
             String name = stage + "copper_lantern";
             VOverrideBlock.of(vanillaBlock(name), MDL_THICK_LANTERN);
+            VOverrideItem.of(vanillaItem(name), MDL_FLAT);
             // waxed chains look the same as the un-waxed ones, so they reuse its models
             VOverrideBlock.withOverride(vanillaBlock("waxed_" + name), MDL_THICK_LANTERN, "minecraft:" + name);
         }
@@ -56,5 +60,13 @@ public final class MetallicsVanillaOverrides {
             throw new IllegalStateException("No vanilla block '" + id + "'");
         }
         return BuiltInRegistries.BLOCK.getValue(id);
+    }
+
+    private static Item vanillaItem(String path) {
+        ResourceLocation id = ResourceLocation.withDefaultNamespace(path);
+        if(!BuiltInRegistries.ITEM.containsKey(id)) {
+            throw new IllegalStateException("No vanilla item '" + id + "'");
+        }
+        return BuiltInRegistries.ITEM.getValue(id);
     }
 }

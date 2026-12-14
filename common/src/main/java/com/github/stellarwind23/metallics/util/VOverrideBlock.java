@@ -26,9 +26,11 @@ public record VOverrideBlock<T extends Block>(T block, String modelType, Optiona
         return new VOverrideBlock<>(block, modelType, Optional.empty(), Optional.empty());
     }
 
-    /** {@code textureOverride} is a block id (reuse that block's models, e.g. "minecraft:copper_chain") or a literal "block/..." texture. */
-    public static <B extends Block> VOverrideBlock<B> withOverride(B block, String modelType, String textureOverride) {
-        return new VOverrideBlock<>(block, modelType, Optional.of(MBlock.loc(textureOverride)), Optional.empty());
+    /**
+     * {@code textureOverride} is a block id (reuse that block's models, e.g. "minecraft:copper_chain") or a literal "block/..." texture.
+     */
+    public static <B extends Block> void withOverride(B block, String modelType, String textureOverride) {
+        new VOverrideBlock<>(block, modelType, Optional.of(MBlock.loc(textureOverride)), Optional.empty());
     }
 
     @Override
