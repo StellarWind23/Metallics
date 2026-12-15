@@ -25,8 +25,6 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 
-import java.util.Optional;
-
 import static com.github.stellarwind23.metallics.content.MetallicsBlocks.*;
 import static net.minecraft.client.data.models.BlockModelGenerators.plainVariant;
 
