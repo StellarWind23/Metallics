@@ -19,8 +19,11 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
+import org.apache.commons.lang3.function.TriFunction;
 
 import java.util.HashMap;
+import java.util.function.BiFunction;
+import java.util.function.Function;
 import java.util.function.Supplier;
 
 public class MetallicsBlocks {
@@ -554,44 +557,114 @@ public class MetallicsBlocks {
                         SoundEvents.STONE_BUTTON_CLICK_ON);
     }
 
+    //Tag groups
+        //Common
+    static final String[] jackOLanternTags =          new String[]{ "metallics:jack_o_lanterns"};
+    static final String[] campfireTags =              new String[]{"minecraft:campfires"};
+        //Copper
+    static final String[] basicCopperTags =           new String[]{"metallics:copper_blocks"};
+    static final String[] copperLadderTags =          new String[]{"metallics:copper_blocks", "minecraft:climbable"};
+    static final String[] copperWallTags =            new String[]{"metallics:copper_blocks", "minecraft:walls"};
+        //Iron
+    static final String[] basicIronTags =             new String[]{"metallics:iron_blocks"};
+    static final String[] ironLadderTags =            new String[]{"metallics:iron_blocks", "minecraft:climbable"};
+    static final String[] ironWallTags =              new String[]{"metallics:iron_blocks", "minecraft:walls"};
+    static final String[] ironLanternTags =           new String[]{"metallics:iron_blocks", "minecraft:lanterns"};
+    static final String[] ironSoulLanternTags =       new String[]{"metallics:iron_blocks", "minecraft:lanterns", "minecraft:piglin_repellents"};
+    static final String[] ironChainTags =             new String[]{"metallics:iron_blocks", "minecraft:chains", "c:chains"};
+    static final String[] ironBarsTags =              new String[]{"metallics:iron_blocks", "minecraft:bars"};
+        //Gold
+    static final String[] basicGoldTags =             new String[]{"metallics:gold_blocks"};
+    static final String[] goldLadderTags =            new String[]{"metallics:gold_blocks", "minecraft:climbable"};
+    static final String[] goldWallTags =              new String[]{"metallics:gold_blocks", "minecraft:walls"};
+    static final String[] goldLanternTags =           new String[]{"metallics:gold_blocks", "minecraft:lanterns"};
+    static final String[] goldSoulLanternTags =       new String[]{"metallics:gold_blocks", "minecraft:lanterns", "minecraft:piglin_repellents"};
+    static final String[] goldChainTags =             new String[]{"metallics:gold_blocks", "minecraft:chains", "c:chains"};
+    static final String[] goldBarsTags =              new String[]{"metallics:gold_blocks", "minecraft:bars"};
+        //Netherite
+    static final String[] basicNetheriteTags =             new String[]{"metallics:netherite_blocks"};
+    static final String[] netheriteLadderTags =            new String[]{"metallics:netherite_blocks", "minecraft:climbable"};
+    static final String[] netheriteWallTags =              new String[]{"metallics:netherite_blocks", "minecraft:walls"};
+    static final String[] netheriteLanternTags =           new String[]{"metallics:netherite_blocks", "minecraft:lanterns"};
+    static final String[] netheriteSoulLanternTags =       new String[]{"metallics:netherite_blocks", "minecraft:lanterns", "minecraft:piglin_repellents"};
+    static final String[] netheriteChainTags =             new String[]{"metallics:netherite_blocks", "minecraft:chains", "c:chains"};
+    static final String[] netheriteBarsTags =              new String[]{"metallics:netherite_blocks", "minecraft:bars"};
+
+    //Variants
+    public static final String[] STAINED_COPPER_GLASS_LIST = new String[] {
+            "yellow_stained_copper_glass",
+            "white_stained_copper_glass",
+            "red_stained_copper_glass",
+            "purple_stained_copper_glass",
+            "pink_stained_copper_glass",
+            "orange_stained_copper_glass",
+            "magenta_stained_copper_glass",
+            "lime_stained_copper_glass",
+            "light_gray_stained_copper_glass",
+            "light_blue_stained_copper_glass",
+            "green_stained_copper_glass",
+            "gray_stained_copper_glass",
+            "cyan_stained_copper_glass",
+            "brown_stained_copper_glass",
+            "blue_stained_copper_glass",
+            "black_stained_copper_glass",
+            "yellow_stained_exposed_copper_glass",
+            "white_stained_exposed_copper_glass",
+            "red_stained_exposed_copper_glass",
+            "purple_stained_exposed_copper_glass",
+            "pink_stained_exposed_copper_glass",
+            "orange_stained_exposed_copper_glass",
+            "magenta_stained_exposed_copper_glass",
+            "lime_stained_exposed_copper_glass",
+            "light_gray_stained_exposed_copper_glass",
+            "light_blue_stained_exposed_copper_glass",
+            "green_stained_exposed_copper_glass",
+            "gray_stained_exposed_copper_glass",
+            "cyan_stained_exposed_copper_glass",
+            "brown_stained_exposed_copper_glass",
+            "blue_stained_exposed_copper_glass",
+            "black_stained_exposed_copper_glass",
+            "yellow_stained_weathered_copper_glass",
+            "white_stained_weathered_copper_glass",
+            "red_stained_weathered_copper_glass",
+            "purple_stained_weathered_copper_glass",
+            "pink_stained_weathered_copper_glass",
+            "orange_stained_weathered_copper_glass",
+            "magenta_stained_weathered_copper_glass",
+            "lime_stained_weathered_copper_glass",
+            "light_gray_stained_weathered_copper_glass",
+            "light_blue_stained_weathered_copper_glass",
+            "green_stained_weathered_copper_glass",
+            "gray_stained_weathered_copper_glass",
+            "cyan_stained_weathered_copper_glass",
+            "brown_stained_weathered_copper_glass",
+            "blue_stained_weathered_copper_glass",
+            "black_stained_weathered_copper_glass",
+            "yellow_stained_oxidized_copper_glass",
+            "white_stained_oxidized_copper_glass",
+            "red_stained_oxidized_copper_glass",
+            "purple_stained_oxidized_copper_glass",
+            "pink_stained_oxidized_copper_glass",
+            "orange_stained_oxidized_copper_glass",
+            "magenta_stained_oxidized_copper_glass",
+            "lime_stained_oxidized_copper_glass",
+            "light_gray_stained_oxidized_copper_glass",
+            "light_blue_stained_oxidized_copper_glass",
+            "green_stained_oxidized_copper_glass",
+            "gray_stained_oxidized_copper_glass",
+            "cyan_stained_oxidized_copper_glass",
+            "brown_stained_oxidized_copper_glass",
+            "blue_stained_oxidized_copper_glass",
+            "black_stained_oxidized_copper_glass"
+    };
+    public static HashMap<String, RegistrySupplier<MWeatheringStainedGlassBlock>> STAINED_COPPER_GLASS_BLOCK_VARIANTS = new HashMap<>();
+
+
     public static void init() {
         BLOCKS = DeferredRegister.create(Metallics.MOD_ID, Registries.BLOCK);
 
         //Register stuff here ▼▼▼
         VITRALITE_BLOCK = registerBlock("vitralite_block", MBlock.normal(MDL_CUBE, new String[0], Block::new, saltBlockProps.getCopy()));
-        
-        //Tag groups
-            //Common
-        var jackOLanternTags =          new String[]{ "metallics:jack_o_lanterns"};
-        var campfireTags =              new String[]{"minecraft:campfires"};
-            //Copper
-        var basicCopperTags =           new String[]{"metallics:copper_blocks"};
-        var copperLadderTags =          new String[]{"metallics:copper_blocks", "minecraft:climbable"};
-        var copperWallTags =            new String[]{"metallics:copper_blocks", "minecraft:walls"};
-            //Iron
-        var basicIronTags =             new String[]{"metallics:iron_blocks"};
-        var ironLadderTags =            new String[]{"metallics:iron_blocks", "minecraft:climbable"};
-        var ironWallTags =              new String[]{"metallics:iron_blocks", "minecraft:walls"};
-        var ironLanternTags =           new String[]{"metallics:iron_blocks", "minecraft:lanterns"};
-        var ironSoulLanternTags =   new String[]{"metallics:iron_blocks", "minecraft:lanterns", "minecraft:piglin_repellents"};
-        var ironChainTags =         new String[]{"metallics:iron_blocks", "minecraft:chains", "c:chains"};
-        var ironBarsTags =          new String[]{"metallics:iron_blocks", "minecraft:bars"};
-            //Gold
-        var basicGoldTags =             new String[]{"metallics:gold_blocks"};
-        var goldLadderTags =            new String[]{"metallics:gold_blocks", "minecraft:climbable"};
-        var goldWallTags =              new String[]{"metallics:gold_blocks", "minecraft:walls"};
-        var goldLanternTags =           new String[]{"metallics:gold_blocks", "minecraft:lanterns"};
-        var goldSoulLanternTags =       new String[]{"metallics:gold_blocks", "minecraft:lanterns", "minecraft:piglin_repellents"};
-        var goldChainTags =             new String[]{"metallics:gold_blocks", "minecraft:chains", "c:chains"};
-        var goldBarsTags =              new String[]{"metallics:gold_blocks", "minecraft:bars"};
-            //Netherite
-        var basicNetheriteTags =             new String[]{"metallics:netherite_blocks"};
-        var netheriteLadderTags =            new String[]{"metallics:netherite_blocks", "minecraft:climbable"};
-        var netheriteWallTags =              new String[]{"metallics:netherite_blocks", "minecraft:walls"};
-        var netheriteLanternTags =           new String[]{"metallics:netherite_blocks", "minecraft:lanterns"};
-        var netheriteSoulLanternTags =       new String[]{"metallics:netherite_blocks", "minecraft:lanterns", "minecraft:piglin_repellents"};
-        var netheriteChainTags =             new String[]{"metallics:netherite_blocks", "minecraft:chains", "c:chains"};
-        var netheriteBarsTags =              new String[]{"metallics:netherite_blocks", "minecraft:bars"};
 
         //Soul
         SOUL_JACK_O_LANTERN = registerBlock("soul_jack_o_lantern", MBlock.normal(
@@ -926,6 +999,11 @@ public class MetallicsBlocks {
 
     public static void variantsInit() {
 
+        registerBlock("yellow_stained_copper_glass", MBlock.normal(MDL_CUBE, basicCopperTags, props -> new MWeatheringStainedGlassBlock(DyeColor.YELLOW, props, WeatheringCopper.WeatherState.UNAFFECTED), glassProps.strength(CPR_MSH).getCopy()));
+
+        STAINED_COPPER_GLASS_BLOCK_VARIANTS = registerVariants(STAINED_COPPER_GLASS_LIST, MDL_CUBE, basicCopperTags, (name, props) -> {
+
+        }, glassProps.strength(CPR_MSH).getCopy());
     }
 
     public static void postInit() {
@@ -1147,20 +1225,16 @@ public class MetallicsBlocks {
 
     //Variants MUST BE registered after the blocks they are based on.
     //Variants are individually accessible given the name(resource location minus namespace)
-    private static <T extends Block> HashMap<String, RegistrySupplier<T>> registerVariants(String[] names, MBlock<T> base) {
+    private static <T extends Block> HashMap<String, RegistrySupplier<T>> registerVariants(String[] names, String modelType, String[] tags, BiFunction<String, BlockBehaviour.Properties, T> constructor, BlockBehaviour.Properties feedInProps) {
         HashMap<String, RegistrySupplier<T>> r = new HashMap<>();
         for(String name : names) {
             ResourceLocation id = ResourceLocation.fromNamespaceAndPath(Metallics.MOD_ID, name);
             ResourceKey<Block> key = ResourceKey.create(Registries.BLOCK, id);
 
-            T block;
-            if(base.feedInProps().isPresent()) {
-                block = base.blockSource().resolve(base.feedInProps().orElseThrow().setId(key));
-            } else {
-                block = base.blockSource().resolve(BlockBehaviour.Properties.of().setId(key));
-            }
+            MBlock<T> mBlock = MBlock.normal(modelType, tags, props -> constructor.apply(name, props), feedInProps.setId(key));
+            T block = mBlock.blockSource().resolve(mBlock.feedInProps().orElseThrow());
+            mBlock.handOverInstance(id, block);
 
-            base.handOverInstance(id, block);
             r.put(name, BLOCKS.register(id, () -> block));
         }
         return r;
