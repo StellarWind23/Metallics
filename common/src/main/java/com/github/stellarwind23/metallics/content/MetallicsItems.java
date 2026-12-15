@@ -1,6 +1,7 @@
 package com.github.stellarwind23.metallics.content;
 
 import com.github.stellarwind23.metallics.init.Metallics;
+import com.github.stellarwind23.metallics.util.MBlock;
 import com.github.stellarwind23.metallics.util.MItem;
 import dev.architectury.registry.registries.DeferredRegister;
 import dev.architectury.registry.registries.RegistrySupplier;
@@ -13,6 +14,13 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.component.ItemContainerContents;
 import net.minecraft.world.item.equipment.trim.TrimMaterial;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+
+import java.util.HashMap;
+import java.util.Optional;
+import java.util.function.BiFunction;
+import java.util.function.Function;
 
 public class MetallicsItems {
 
@@ -317,6 +325,10 @@ public class MetallicsItems {
     public static final String MDL_FLAT_HANDHELD = "flat_handheld";
     public static final String MDL_BLOCK_ITEM = "block_item";
 
+    //Variants
+    public static HashMap<String, RegistrySupplier<BlockItem>> STAINED_COPPER_GLASS_VARIANTS;
+    public static HashMap<String, RegistrySupplier<BlockItem>> WAXED_STAINED_COPPER_GLASS_VARIANTS;
+
     public static void init() {
 
         ITEMS = DeferredRegister.create(Metallics.MOD_ID, Registries.ITEM);
@@ -609,6 +621,8 @@ public class MetallicsItems {
         INFERNAL_JACK_O_LANTERN = registerItem("infernal_jack_o_lantern", MItem.normal(MDL_BLOCK_ITEM,props -> new BlockItem(MetallicsBlocks.INFERNAL_JACK_O_LANTERN.get(), props)));
         INFERNAL_LANTERN = registerItem("infernal_lantern", MItem.normal(MDL_BLOCK_ITEM,props -> new BlockItem(MetallicsBlocks.INFERNAL_LANTERN.get(), props.fireResistant())));
 
+        variantsInit();
+
         //Register stuff here ▲▲▲
 
         ITEMS.register();
@@ -634,6 +648,21 @@ public class MetallicsItems {
         Metallics.LOGGER.info("Registered {} items...", MItem.REGISTERED_MOD_ITEMS.size());
     }
 
+    private static void variantsInit() {
+        STAINED_COPPER_GLASS_VARIANTS = registerVariants(MetallicsBlocks.STAINED_COPPER_GLASS_LIST, MDL_BLOCK_ITEM, (name, props) -> {
+            var b = MBlock.REGISTERED_BLOCKS.get(MBlock.BLOCKS.get(ResourceLocation.fromNamespaceAndPath(Metallics.MOD_ID, name)));
+            return new BlockItem(b, props);
+        });
+
+        WAXED_STAINED_COPPER_GLASS_VARIANTS = registerVariants(MetallicsBlocks.WAXED_STAINED_COPPER_GLASS_LIST, MDL_BLOCK_ITEM, (name, props) -> {
+            var b = MBlock.REGISTERED_BLOCKS.get(MBlock.BLOCKS.get(ResourceLocation.fromNamespaceAndPath(Metallics.MOD_ID, name)));
+            return new BlockItem(b, props);
+        }, name -> {
+            var s = name.replace("waxed_", "");
+            return ResourceLocation.fromNamespaceAndPath(Metallics.MOD_ID, s);
+        });
+    }
+
     @SuppressWarnings("UnstableApiUsage")
     private static <T extends Item> RegistrySupplier<T> registerItem(String name, MItem<T> mItem) {
         ResourceLocation id = ResourceLocation.fromNamespaceAndPath(Metallics.MOD_ID, name);
@@ -646,14 +675,35 @@ public class MetallicsItems {
     }
 
     @SuppressWarnings("UnstableApiUsage")
-    private static <T extends Item> RegistrySupplier<T> registerVariantItem(String name, MItem<T> mItem) {
-        ResourceLocation id = ResourceLocation.fromNamespaceAndPath(Metallics.MOD_ID, name);
-        ResourceKey<Item> key = ResourceKey.create(Registries.ITEM, id);
+    private static <T extends Item> HashMap<String, RegistrySupplier<T>> registerVariants(String[] names, String modelType, BiFunction<String, Item.Properties, T> constructor) {
+        HashMap<String, RegistrySupplier<T>> r = new HashMap<>();
+        for(String name : names) {
+            ResourceLocation id = ResourceLocation.fromNamespaceAndPath(Metallics.MOD_ID, name);
+            ResourceKey<Item> key = ResourceKey.create(Registries.ITEM, id);
 
-        T item = mItem.itemSource().resolve(new Item.Properties().setId(key).arch$tab(MetallicsTabs.VARIANTS));
-        mItem.handOverInstance(id, item);
+            MItem<T> mItem = MItem.normal(modelType, props -> constructor.apply(name, props));
+            T item = mItem.itemSource().resolve(new Item.Properties().setId(key).arch$tab(MetallicsTabs.VARIANTS));
+            mItem.handOverInstance(id, item);
 
-        return ITEMS.register(id, () -> item);
+            r.put(name, ITEMS.register(id, () -> item));
+        }
+        return r;
+    }
+
+    @SuppressWarnings("UnstableApiUsage")
+    private static <T extends Item> HashMap<String, RegistrySupplier<T>> registerVariants(String[] names, String modelType, BiFunction<String, Item.Properties, T> constructor, Function<String, ResourceLocation> reuseFunction) {
+        HashMap<String, RegistrySupplier<T>> r = new HashMap<>();
+        for(String name : names) {
+            ResourceLocation id = ResourceLocation.fromNamespaceAndPath(Metallics.MOD_ID, name);
+            ResourceKey<Item> key = ResourceKey.create(Registries.ITEM, id);
+
+            MItem<T> mItem = MItem.normal(modelType, props -> constructor.apply(name, props)).reusing(reuseFunction.apply(name));
+            T item = mItem.itemSource().resolve(new Item.Properties().setId(key).arch$tab(MetallicsTabs.VARIANTS));
+            mItem.handOverInstance(id, item);
+
+            r.put(name, ITEMS.register(id, () -> item));
+        }
+        return r;
     }
 
     private static ResourceLocation vanLoc(String path) {

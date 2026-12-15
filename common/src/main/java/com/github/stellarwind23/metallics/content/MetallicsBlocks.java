@@ -22,6 +22,7 @@ import net.minecraft.world.level.material.PushReaction;
 import org.apache.commons.lang3.function.TriFunction;
 
 import java.util.HashMap;
+import java.util.Optional;
 import java.util.function.BiFunction;
 import java.util.function.Function;
 import java.util.function.Supplier;
@@ -659,6 +660,74 @@ public class MetallicsBlocks {
     };
     public static HashMap<String, RegistrySupplier<MWeatheringStainedGlassBlock>> STAINED_COPPER_GLASS_BLOCK_VARIANTS = new HashMap<>();
 
+    public static final String[] WAXED_STAINED_COPPER_GLASS_LIST = new String[] {
+            "yellow_stained_waxed_copper_glass",
+            "white_stained_waxed_copper_glass",
+            "red_stained_waxed_copper_glass",
+            "purple_stained_waxed_copper_glass",
+            "pink_stained_waxed_copper_glass",
+            "orange_stained_waxed_copper_glass",
+            "magenta_stained_waxed_copper_glass",
+            "lime_stained_waxed_copper_glass",
+            "light_gray_stained_waxed_copper_glass",
+            "light_blue_stained_waxed_copper_glass",
+            "green_stained_waxed_copper_glass",
+            "gray_stained_waxed_copper_glass",
+            "cyan_stained_waxed_copper_glass",
+            "brown_stained_waxed_copper_glass",
+            "blue_stained_waxed_copper_glass",
+            "black_stained_waxed_copper_glass",
+            "yellow_stained_waxed_exposed_copper_glass",
+            "white_stained_waxed_exposed_copper_glass",
+            "red_stained_waxed_exposed_copper_glass",
+            "purple_stained_waxed_exposed_copper_glass",
+            "pink_stained_waxed_exposed_copper_glass",
+            "orange_stained_waxed_exposed_copper_glass",
+            "magenta_stained_waxed_exposed_copper_glass",
+            "lime_stained_waxed_exposed_copper_glass",
+            "light_gray_stained_waxed_exposed_copper_glass",
+            "light_blue_stained_waxed_exposed_copper_glass",
+            "green_stained_waxed_exposed_copper_glass",
+            "gray_stained_waxed_exposed_copper_glass",
+            "cyan_stained_waxed_exposed_copper_glass",
+            "brown_stained_waxed_exposed_copper_glass",
+            "blue_stained_waxed_exposed_copper_glass",
+            "black_stained_waxed_exposed_copper_glass",
+            "yellow_stained_waxed_weathered_copper_glass",
+            "white_stained_waxed_weathered_copper_glass",
+            "red_stained_waxed_weathered_copper_glass",
+            "purple_stained_waxed_weathered_copper_glass",
+            "pink_stained_waxed_weathered_copper_glass",
+            "orange_stained_waxed_weathered_copper_glass",
+            "magenta_stained_waxed_weathered_copper_glass",
+            "lime_stained_waxed_weathered_copper_glass",
+            "light_gray_stained_waxed_weathered_copper_glass",
+            "light_blue_stained_waxed_weathered_copper_glass",
+            "green_stained_waxed_weathered_copper_glass",
+            "gray_stained_waxed_weathered_copper_glass",
+            "cyan_stained_waxed_weathered_copper_glass",
+            "brown_stained_waxed_weathered_copper_glass",
+            "blue_stained_waxed_weathered_copper_glass",
+            "black_stained_waxed_weathered_copper_glass",
+            "yellow_stained_waxed_oxidized_copper_glass",
+            "white_stained_waxed_oxidized_copper_glass",
+            "red_stained_waxed_oxidized_copper_glass",
+            "purple_stained_waxed_oxidized_copper_glass",
+            "pink_stained_waxed_oxidized_copper_glass",
+            "orange_stained_waxed_oxidized_copper_glass",
+            "magenta_stained_waxed_oxidized_copper_glass",
+            "lime_stained_waxed_oxidized_copper_glass",
+            "light_gray_stained_waxed_oxidized_copper_glass",
+            "light_blue_stained_waxed_oxidized_copper_glass",
+            "green_stained_waxed_oxidized_copper_glass",
+            "gray_stained_waxed_oxidized_copper_glass",
+            "cyan_stained_waxed_oxidized_copper_glass",
+            "brown_stained_waxed_oxidized_copper_glass",
+            "blue_stained_waxed_oxidized_copper_glass",
+            "black_stained_waxed_oxidized_copper_glass"
+    };
+    public static HashMap<String, RegistrySupplier<StainedGlassBlock>> WAXED_STAINED_COPPER_GLASS_BLOCK_VARIANTS = new HashMap<>();
+
 
     public static void init() {
         BLOCKS = DeferredRegister.create(Metallics.MOD_ID, Registries.BLOCK);
@@ -1006,6 +1075,17 @@ public class MetallicsBlocks {
 
             return new MWeatheringStainedGlassBlock(c, props, ws);
         }, glassProps.strength(CPR_MSH).getCopy());
+
+        WAXED_STAINED_COPPER_GLASS_BLOCK_VARIANTS = registerVariants(WAXED_STAINED_COPPER_GLASS_LIST, MDL_CUBE, basicCopperTags, (name, props) -> {
+            var s = name.replace("_stained", "").replace("_glass", "");
+            var ws = getWState(s);
+            var c = DyeColor.byName(s.replace(ws.name(), "").replace("_copper", ""), DyeColor.YELLOW);
+
+            return new StainedGlassBlock(c, props);
+        }, glassProps.strength(CPR_MSH).getCopy(), name -> {
+            var s = name.replace("waxed_", "");
+            return ResourceLocation.fromNamespaceAndPath(Metallics.MOD_ID, s);
+        });
     }
 
     private static WeatheringCopper.WeatherState getWState(String string) {
@@ -1242,6 +1322,21 @@ public class MetallicsBlocks {
             ResourceKey<Block> key = ResourceKey.create(Registries.BLOCK, id);
 
             MBlock<T> mBlock = MBlock.normal(modelType, tags, props -> constructor.apply(name, props), feedInProps.setId(key));
+            T block = mBlock.blockSource().resolve(mBlock.feedInProps().orElseThrow());
+            mBlock.handOverInstance(id, block);
+
+            r.put(name, BLOCKS.register(id, () -> block));
+        }
+        return r;
+    }
+
+    private static <T extends Block> HashMap<String, RegistrySupplier<T>> registerVariants(String[] names, String modelType, String[] tags, BiFunction<String, BlockBehaviour.Properties, T> constructor, BlockBehaviour.Properties feedInProps, Function<String, ResourceLocation> reuseFunction) {
+        HashMap<String, RegistrySupplier<T>> r = new HashMap<>();
+        for(String name : names) {
+            ResourceLocation id = ResourceLocation.fromNamespaceAndPath(Metallics.MOD_ID, name);
+            ResourceKey<Block> key = ResourceKey.create(Registries.BLOCK, id);
+
+            MBlock<T> mBlock = MBlock.normal(modelType, tags, props -> constructor.apply(name, props), feedInProps.setId(key)).reusing(reuseFunction.apply(name));
             T block = mBlock.blockSource().resolve(mBlock.feedInProps().orElseThrow());
             mBlock.handOverInstance(id, block);
 
