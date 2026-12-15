@@ -887,6 +887,9 @@ public class MetallicsBlocks {
         INFERNAL_CAMPFIRE = registerBlock("infernal_campfire", MBlock.normal(MDL_CAMPFIRE, campfireTags, props -> new MCampfireBlock(1, MetallicsParticleTypes.INFERNAL_EMBER.get(), props), campfireProps.getCopy()));
         INFERNAL_JACK_O_LANTERN = registerBlock("infernal_jack_o_lantern", MBlock.normal(MDL_JACK_O_LANTERN, jackOLanternTags, CarvedPumpkinBlock::new, jackOLanternProps.getCopy()));
 
+        //Register variants
+        variantsInit();
+
         //Register stuff here ▲▲▲
 
         BLOCKS.register();
@@ -919,6 +922,10 @@ public class MetallicsBlocks {
         } else {
             Metallics.LOGGER.info("Registered {} blocks...", MBlock.REGISTERED_BLOCKS.size());
         }
+    }
+
+    public static void variantsInit() {
+
     }
 
     public static void postInit() {
@@ -1136,6 +1143,27 @@ public class MetallicsBlocks {
 
         mBlock.handOverInstance(id, block);
         return BLOCKS.register(id, () -> block);
+    }
+
+    //Variants MUST BE registered after the blocks they are based on.
+    //Variants are individually accessible given the name(resource location minus namespace)
+    private static <T extends Block> HashMap<String, RegistrySupplier<T>> registerVariants(String[] names, MBlock<T> base) {
+        HashMap<String, RegistrySupplier<T>> r = new HashMap<>();
+        for(String name : names) {
+            ResourceLocation id = ResourceLocation.fromNamespaceAndPath(Metallics.MOD_ID, name);
+            ResourceKey<Block> key = ResourceKey.create(Registries.BLOCK, id);
+
+            T block;
+            if(base.feedInProps().isPresent()) {
+                block = base.blockSource().resolve(base.feedInProps().orElseThrow().setId(key));
+            } else {
+                block = base.blockSource().resolve(BlockBehaviour.Properties.of().setId(key));
+            }
+
+            base.handOverInstance(id, block);
+            r.put(name, BLOCKS.register(id, () -> block));
+        }
+        return r;
     }
 
     /** Registers a vanilla block that this mod re-textures, so datagen treats it like one of the mod's own blocks. */

@@ -645,6 +645,17 @@ public class MetallicsItems {
         return ITEMS.register(id, () -> item);
     }
 
+    @SuppressWarnings("UnstableApiUsage")
+    private static <T extends Item> RegistrySupplier<T> registerVariantItem(String name, MItem<T> mItem) {
+        ResourceLocation id = ResourceLocation.fromNamespaceAndPath(Metallics.MOD_ID, name);
+        ResourceKey<Item> key = ResourceKey.create(Registries.ITEM, id);
+
+        T item = mItem.itemSource().resolve(new Item.Properties().setId(key).arch$tab(MetallicsTabs.VARIANTS));
+        mItem.handOverInstance(id, item);
+
+        return ITEMS.register(id, () -> item);
+    }
+
     private static ResourceLocation vanLoc(String path) {
         return ResourceLocation.withDefaultNamespace(path);
     }
