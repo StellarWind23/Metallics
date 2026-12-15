@@ -107,7 +107,6 @@ public final class MeshFenceModels {
         }
 
         gen.blockStateOutput.accept(createBlockState(block, modelOwner));
-        gen.registerSimpleItemModel(block, ModelLocationUtils.getModelLocation(modelOwner, "_inventory"));
     }
 
     private static void generateModels(BlockModelGenerators gen, Block block, Metal m) {

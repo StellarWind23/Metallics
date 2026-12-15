@@ -624,12 +624,11 @@ public class MetallicsItems {
         overrideItem("soul_lantern",    MItem.vanillaOverride(MDL_BLOCK_ITEM, Items.SOUL_LANTERN).texture(modLoc("iron_soul_lantern")));
         overrideItem("iron_chain",      MItem.vanillaOverride(MDL_BLOCK_ITEM, Items.IRON_CHAIN).texture(modLoc("iron_chain")));
 
+        // (the copper lantern items keep vanilla's icons, only their block models are replaced)
         for (String stage : new String[]{"", "exposed_", "weathered_", "oxidized_"}) {
-            for (String kind : new String[]{"copper_chain", "copper_lantern"}) {
-                String name = stage + kind;
-                overrideItem(name,            MItem.vanillaOverride(MDL_BLOCK_ITEM, vanillaItem(name)).texture(modLoc(name)));
-                overrideItem("waxed_" + name, MItem.vanillaOverride(MDL_BLOCK_ITEM, vanillaItem("waxed_" + name)).reusing(vanLoc(name)));
-            }
+            String name = stage + "copper_chain";
+            overrideItem(name,            MItem.vanillaOverride(MDL_BLOCK_ITEM, vanillaItem(name)).texture(modLoc(name)));
+            overrideItem("waxed_" + name, MItem.vanillaOverride(MDL_BLOCK_ITEM, vanillaItem("waxed_" + name)).reusing(vanLoc(name)));
         }
 
         Metallics.LOGGER.info("Registered {} items...", MItem.REGISTERED_MOD_ITEMS.size());
