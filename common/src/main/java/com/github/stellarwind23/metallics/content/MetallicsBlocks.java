@@ -241,14 +241,14 @@ public class MetallicsBlocks {
 
     public static WeatheringCopperBlocks COPPER_MESH_TRAPDOORS;
 
-    public static RegistrySupplier<Block> COPPER_SLAB;
-    public static RegistrySupplier<Block> EXPOSED_COPPER_SLAB;
-    public static RegistrySupplier<Block> WEATHERED_COPPER_SLAB;
-    public static RegistrySupplier<Block> OXIDIZED_COPPER_SLAB;
-    public static RegistrySupplier<Block> WAXED_COPPER_SLAB;
-    public static RegistrySupplier<Block> WAXED_EXPOSED_COPPER_SLAB;
-    public static RegistrySupplier<Block> WAXED_WEATHERED_COPPER_SLAB;
-    public static RegistrySupplier<Block> WAXED_OXIDIZED_COPPER_SLAB;
+    public static RegistrySupplier<WeatheringCopperSlabBlock> COPPER_SLAB;
+    public static RegistrySupplier<WeatheringCopperSlabBlock> EXPOSED_COPPER_SLAB;
+    public static RegistrySupplier<WeatheringCopperSlabBlock> WEATHERED_COPPER_SLAB;
+    public static RegistrySupplier<WeatheringCopperSlabBlock> OXIDIZED_COPPER_SLAB;
+    public static RegistrySupplier<SlabBlock> WAXED_COPPER_SLAB;
+    public static RegistrySupplier<SlabBlock> WAXED_EXPOSED_COPPER_SLAB;
+    public static RegistrySupplier<SlabBlock> WAXED_WEATHERED_COPPER_SLAB;
+    public static RegistrySupplier<SlabBlock> WAXED_OXIDIZED_COPPER_SLAB;
 
     public static WeatheringCopperBlocks COPPER_SLABS;
 
@@ -266,58 +266,58 @@ public class MetallicsBlocks {
 
     public static WeatheringCopperBlocks COPPER_LAMPS;
 
-    public static RegistrySupplier<Block> COPPER_BUTTON;
-    public static RegistrySupplier<Block> EXPOSED_COPPER_BUTTON;
-    public static RegistrySupplier<Block> WEATHERED_COPPER_BUTTON;
-    public static RegistrySupplier<Block> OXIDIZED_COPPER_BUTTON;
-    public static RegistrySupplier<Block> WAXED_COPPER_BUTTON;
-    public static RegistrySupplier<Block> WAXED_EXPOSED_COPPER_BUTTON;
-    public static RegistrySupplier<Block> WAXED_WEATHERED_COPPER_BUTTON;
-    public static RegistrySupplier<Block> WAXED_OXIDIZED_COPPER_BUTTON;
+    public static RegistrySupplier<MWeatheringButtonBlock> COPPER_BUTTON;
+    public static RegistrySupplier<MWeatheringButtonBlock> EXPOSED_COPPER_BUTTON;
+    public static RegistrySupplier<MWeatheringButtonBlock> WEATHERED_COPPER_BUTTON;
+    public static RegistrySupplier<MWeatheringButtonBlock> OXIDIZED_COPPER_BUTTON;
+    public static RegistrySupplier<ButtonBlock> WAXED_COPPER_BUTTON;
+    public static RegistrySupplier<ButtonBlock> WAXED_EXPOSED_COPPER_BUTTON;
+    public static RegistrySupplier<ButtonBlock> WAXED_WEATHERED_COPPER_BUTTON;
+    public static RegistrySupplier<ButtonBlock> WAXED_OXIDIZED_COPPER_BUTTON;
 
     public static WeatheringCopperBlocks COPPER_BUTTONS;
 
-    public static RegistrySupplier<Block> COPPER_PRESSURE_PLATE;
-    public static RegistrySupplier<Block> EXPOSED_COPPER_PRESSURE_PLATE;
-    public static RegistrySupplier<Block> WEATHERED_COPPER_PRESSURE_PLATE;
-    public static RegistrySupplier<Block> OXIDIZED_COPPER_PRESSURE_PLATE;
-    public static RegistrySupplier<Block> WAXED_COPPER_PRESSURE_PLATE;
-    public static RegistrySupplier<Block> WAXED_EXPOSED_COPPER_PRESSURE_PLATE;
-    public static RegistrySupplier<Block> WAXED_WEATHERED_COPPER_PRESSURE_PLATE;
-    public static RegistrySupplier<Block> WAXED_OXIDIZED_COPPER_PRESSURE_PLATE;
+    public static RegistrySupplier<MWeatheringPressurePlateBlock> COPPER_PRESSURE_PLATE;
+    public static RegistrySupplier<MWeatheringPressurePlateBlock> EXPOSED_COPPER_PRESSURE_PLATE;
+    public static RegistrySupplier<MWeatheringPressurePlateBlock>WEATHERED_COPPER_PRESSURE_PLATE;
+    public static RegistrySupplier<MWeatheringPressurePlateBlock> OXIDIZED_COPPER_PRESSURE_PLATE;
+    public static RegistrySupplier<PressurePlateBlock> WAXED_COPPER_PRESSURE_PLATE;
+    public static RegistrySupplier<PressurePlateBlock> WAXED_EXPOSED_COPPER_PRESSURE_PLATE;
+    public static RegistrySupplier<PressurePlateBlock> WAXED_WEATHERED_COPPER_PRESSURE_PLATE;
+    public static RegistrySupplier<PressurePlateBlock> WAXED_OXIDIZED_COPPER_PRESSURE_PLATE;
 
     public static WeatheringCopperBlocks COPPER_PRESSURE_PLATES;
 
-    public static RegistrySupplier<Block> COPPER_GLASS;
-    public static RegistrySupplier<Block> EXPOSED_COPPER_GLASS;
-    public static RegistrySupplier<Block> WEATHERED_COPPER_GLASS;
-    public static RegistrySupplier<Block> OXIDIZED_COPPER_GLASS;
-    public static RegistrySupplier<Block> WAXED_COPPER_GLASS;
-    public static RegistrySupplier<Block> WAXED_EXPOSED_COPPER_GLASS;
-    public static RegistrySupplier<Block> WAXED_WEATHERED_COPPER_GLASS;
-    public static RegistrySupplier<Block> WAXED_OXIDIZED_COPPER_GLASS;
+    public static RegistrySupplier<MWeatheringTransparentBlock> COPPER_GLASS;
+    public static RegistrySupplier<MWeatheringTransparentBlock>EXPOSED_COPPER_GLASS;
+    public static RegistrySupplier<MWeatheringTransparentBlock> WEATHERED_COPPER_GLASS;
+    public static RegistrySupplier<MWeatheringTransparentBlock> OXIDIZED_COPPER_GLASS;
+    public static RegistrySupplier<TransparentBlock> WAXED_COPPER_GLASS;
+    public static RegistrySupplier<TransparentBlock> WAXED_EXPOSED_COPPER_GLASS;
+    public static RegistrySupplier<TransparentBlock> WAXED_WEATHERED_COPPER_GLASS;
+    public static RegistrySupplier<TransparentBlock> WAXED_OXIDIZED_COPPER_GLASS;
 
     public static WeatheringCopperBlocks COPPER_GLASS_BLOCKS;
 
-    public static RegistrySupplier<Block> COPPER_GLASS_PANE;
-    public static RegistrySupplier<Block> EXPOSED_COPPER_GLASS_PANE;
-    public static RegistrySupplier<Block> WEATHERED_COPPER_GLASS_PANE;
-    public static RegistrySupplier<Block> OXIDIZED_COPPER_GLASS_PANE;
-    public static RegistrySupplier<Block> WAXED_COPPER_GLASS_PANE;
-    public static RegistrySupplier<Block> WAXED_EXPOSED_COPPER_GLASS_PANE;
-    public static RegistrySupplier<Block> WAXED_WEATHERED_COPPER_GLASS_PANE;
-    public static RegistrySupplier<Block> WAXED_OXIDIZED_COPPER_GLASS_PANE;
+    public static RegistrySupplier<WeatheringCopperBarsBlock> COPPER_GLASS_PANE;
+    public static RegistrySupplier<WeatheringCopperBarsBlock> EXPOSED_COPPER_GLASS_PANE;
+    public static RegistrySupplier<WeatheringCopperBarsBlock> WEATHERED_COPPER_GLASS_PANE;
+    public static RegistrySupplier<WeatheringCopperBarsBlock> OXIDIZED_COPPER_GLASS_PANE;
+    public static RegistrySupplier<IronBarsBlock> WAXED_COPPER_GLASS_PANE;
+    public static RegistrySupplier<IronBarsBlock> WAXED_EXPOSED_COPPER_GLASS_PANE;
+    public static RegistrySupplier<IronBarsBlock> WAXED_WEATHERED_COPPER_GLASS_PANE;
+    public static RegistrySupplier<IronBarsBlock> WAXED_OXIDIZED_COPPER_GLASS_PANE;
 
     public static WeatheringCopperBlocks COPPER_GLASS_PANES;
 
-    public static RegistrySupplier<Block> COPPER_TINTED_GLASS;
-    public static RegistrySupplier<Block> EXPOSED_COPPER_TINTED_GLASS;
-    public static RegistrySupplier<Block> WEATHERED_COPPER_TINTED_GLASS;
-    public static RegistrySupplier<Block> OXIDIZED_COPPER_TINTED_GLASS;
-    public static RegistrySupplier<Block> WAXED_COPPER_TINTED_GLASS;
-    public static RegistrySupplier<Block> WAXED_EXPOSED_COPPER_TINTED_GLASS;
-    public static RegistrySupplier<Block> WAXED_WEATHERED_COPPER_TINTED_GLASS;
-    public static RegistrySupplier<Block> WAXED_OXIDIZED_COPPER_TINTED_GLASS;
+    public static RegistrySupplier<MWeatheringTintedBlock> COPPER_TINTED_GLASS;
+    public static RegistrySupplier<MWeatheringTintedBlock>  EXPOSED_COPPER_TINTED_GLASS;
+    public static RegistrySupplier<MWeatheringTintedBlock>  WEATHERED_COPPER_TINTED_GLASS;
+    public static RegistrySupplier<MWeatheringTintedBlock> OXIDIZED_COPPER_TINTED_GLASS;
+    public static RegistrySupplier<TintedGlassBlock> WAXED_COPPER_TINTED_GLASS;
+    public static RegistrySupplier<TintedGlassBlock> WAXED_EXPOSED_COPPER_TINTED_GLASS;
+    public static RegistrySupplier<TintedGlassBlock> WAXED_WEATHERED_COPPER_TINTED_GLASS;
+    public static RegistrySupplier<TintedGlassBlock> WAXED_OXIDIZED_COPPER_TINTED_GLASS;
 
     public static WeatheringCopperBlocks COPPER_TINTED_GLASS_BLOCKS;
 
@@ -347,16 +347,16 @@ public class MetallicsBlocks {
     public static RegistrySupplier<Block> IRON_BUTTON;
     public static RegistrySupplier<Block> IRON_PRESSURE_PLATE;
 
-    public static RegistrySupplier<Block> FERROUS_TORCH;
-    public static RegistrySupplier<Block> FERROUS_WALL_TORCH;
+    public static RegistrySupplier<TorchBlock> FERROUS_TORCH;
+    public static RegistrySupplier<WallTorchBlock> FERROUS_WALL_TORCH;
     public static RegistrySupplier<MCampfireBlock> FERROUS_CAMPFIRE;
     public static RegistrySupplier<Block> FERROUS_JACK_O_LANTERN;
     public static RegistrySupplier<Block> FERROUS_LANTERN;
 
     //Blue Iron
-    public static RegistrySupplier<Block> BLUE_IRON_CHAIN;
-    public static RegistrySupplier<Block> BLUE_IRON_LANTERN;
-    public static RegistrySupplier<Block> BLUE_IRON_SOUL_LANTERN;
+    public static RegistrySupplier<ChainBlock> BLUE_IRON_CHAIN;
+    public static RegistrySupplier<LanternBlock> BLUE_IRON_LANTERN;
+    public static RegistrySupplier<LanternBlock> BLUE_IRON_SOUL_LANTERN;
     public static RegistrySupplier<IronBarsBlock> BLUE_IRON_BARS;
     public static RegistrySupplier<Block> BLUE_IRON_BLOCK;
     public static RegistrySupplier<DoorBlock> BLUE_IRON_DOOR;
@@ -386,8 +386,8 @@ public class MetallicsBlocks {
     public static RegistrySupplier<Block> BLUE_IRON_BUTTON;
     public static RegistrySupplier<Block> BLUE_IRON_PRESSURE_PLATE;
 
-    public static RegistrySupplier<Block> PALE_TORCH;
-    public static RegistrySupplier<Block> PALE_WALL_TORCH;
+    public static RegistrySupplier<TorchBlock> PALE_TORCH;
+    public static RegistrySupplier<WallTorchBlock> PALE_WALL_TORCH;
     public static RegistrySupplier<MCampfireBlock> PALE_CAMPFIRE;
     public static RegistrySupplier<Block> PALE_JACK_O_LANTERN;
     public static RegistrySupplier<Block> PALE_LANTERN;
@@ -424,8 +424,8 @@ public class MetallicsBlocks {
     public static RegistrySupplier<Block> GOLD_BUTTON;
     public static RegistrySupplier<Block> GOLD_PRESSURE_PLATE;
 
-    public static RegistrySupplier<Block> AZURE_TORCH;
-    public static RegistrySupplier<Block> AZURE_WALL_TORCH;
+    public static RegistrySupplier<TorchBlock> AZURE_TORCH;
+    public static RegistrySupplier<WallTorchBlock> AZURE_WALL_TORCH;
     public static RegistrySupplier<MCampfireBlock> AZURE_CAMPFIRE;
     public static RegistrySupplier<Block> AZURE_JACK_O_LANTERN;
     public static RegistrySupplier<Block> AZURE_LANTERN;
@@ -456,15 +456,15 @@ public class MetallicsBlocks {
     public static RegistrySupplier<Block> CUT_NETHERITE_SLAB;
     public static RegistrySupplier<Block> CHISELED_NETHERITE_BLOCK;
     public static RegistrySupplier<Block> NETHERITE_LAMP;
-    public static RegistrySupplier<Block> NETHERITE_GLASS;
-    public static RegistrySupplier<Block> NETHERITE_GLASS_PANE;
-    public static RegistrySupplier<Block> NETHERITE_TINTED_GLASS;
+    public static RegistrySupplier<TransparentBlock> NETHERITE_GLASS;
+    public static RegistrySupplier<IronBarsBlock> NETHERITE_GLASS_PANE;
+    public static RegistrySupplier<TintedGlassBlock> NETHERITE_TINTED_GLASS;
 
     public static RegistrySupplier<Block> NETHERITE_BUTTON;
     public static RegistrySupplier<Block> NETHERITE_PRESSURE_PLATE;
 
     public static RegistrySupplier<Block> INFERNAL_TORCH;
-    public static RegistrySupplier<Block> INFERNAL_WALL_TORCH;
+    public static RegistrySupplier<WallTorchBlock> INFERNAL_WALL_TORCH;
     public static RegistrySupplier<MCampfireBlock> INFERNAL_CAMPFIRE;
     public static RegistrySupplier<Block> INFERNAL_JACK_O_LANTERN;
 

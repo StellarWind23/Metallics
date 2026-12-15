@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:block/template_hanging_lantern",
   "textures": {
-    "lantern": "metallics:block/lantern"
+    "lantern": "metallics:block/iron_lantern"
   }
 }

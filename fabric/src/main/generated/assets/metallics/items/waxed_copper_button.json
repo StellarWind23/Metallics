@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "metallics:block/waxed_copper_button_inventory"
+    "model": "metallics:block/copper_button_inventory"
   }
 }

@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "metallics:block/waxed_exposed_brushed_copper_slab"
+    "model": "metallics:block/exposed_brushed_copper_slab"
   }
 }
