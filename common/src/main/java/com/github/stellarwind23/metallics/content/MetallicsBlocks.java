@@ -999,11 +999,21 @@ public class MetallicsBlocks {
 
     public static void variantsInit() {
 
-        registerBlock("yellow_stained_copper_glass", MBlock.normal(MDL_CUBE, basicCopperTags, props -> new MWeatheringStainedGlassBlock(DyeColor.YELLOW, props, WeatheringCopper.WeatherState.UNAFFECTED), glassProps.strength(CPR_MSH).getCopy()));
-
         STAINED_COPPER_GLASS_BLOCK_VARIANTS = registerVariants(STAINED_COPPER_GLASS_LIST, MDL_CUBE, basicCopperTags, (name, props) -> {
+            var s = name.replace("_stained", "").replace("_glass", "");
+            var ws = getWState(s);
+            var c = DyeColor.byName(s.replace(ws.name(), "").replace("_copper", ""), DyeColor.YELLOW);
 
+            return new MWeatheringStainedGlassBlock(c, props, ws);
         }, glassProps.strength(CPR_MSH).getCopy());
+    }
+
+    private static WeatheringCopper.WeatherState getWState(String string) {
+        string = string.toLowerCase().strip();
+        if(string.contains("exposed")) return WeatheringCopper.WeatherState.EXPOSED;
+        else if(string.contains("weathered")) return WeatheringCopper.WeatherState.WEATHERED;
+        else if(string.contains("oxidized")) return WeatheringCopper.WeatherState.OXIDIZED;
+        else return WeatheringCopper.WeatherState.UNAFFECTED;
     }
 
     public static void postInit() {
