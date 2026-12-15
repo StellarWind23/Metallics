@@ -259,10 +259,10 @@ public class MetallicsBlocks {
     public static RegistrySupplier<Block> EXPOSED_COPPER_LAMP;
     public static RegistrySupplier<Block> WEATHERED_COPPER_LAMP;
     public static RegistrySupplier<Block> OXIDIZED_COPPER_LAMP;
-    public static RegistrySupplier<Block> WAXED_COPPER_LAMP;
-    public static RegistrySupplier<Block> WAXED_EXPOSED_COPPER_LAMP;
-    public static RegistrySupplier<Block> WAXED_WEATHERED_COPPER_LAMP;
-    public static RegistrySupplier<Block> WAXED_OXIDIZED_COPPER_LAMP;
+    public static RegistrySupplier<RedstoneLampBlock> WAXED_COPPER_LAMP;
+    public static RegistrySupplier<RedstoneLampBlock> WAXED_EXPOSED_COPPER_LAMP;
+    public static RegistrySupplier<RedstoneLampBlock> WAXED_WEATHERED_COPPER_LAMP;
+    public static RegistrySupplier<RedstoneLampBlock> WAXED_OXIDIZED_COPPER_LAMP;
 
     public static WeatheringCopperBlocks COPPER_LAMPS;
 
