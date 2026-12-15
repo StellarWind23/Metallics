@@ -13,6 +13,7 @@ public final class MTemplates {
     public static final TextureSlot LANTERN_SLOT = TextureSlot.create("lantern");
     public static final TextureSlot BARS_SLOT = TextureSlot.create("bars");
     public static final TextureSlot EDGE_SLOT = TextureSlot.create("edge");
+    public static final TextureSlot MESH_SLOT = TextureSlot.create("mesh");
 
     // cube with a different location than the slab bottom (both would otherwise be block/<slab>)
     public static final ModelTemplate CUBE_ALL_FACES = vanilla("block/cube",
@@ -38,6 +39,28 @@ public final class MTemplates {
     public static final ModelTemplate BARS_CAP_ALT = vanilla("block/template_bars_cap_alt", BARS_SLOT, EDGE_SLOT);
     public static final ModelTemplate BARS_SIDE = vanilla("block/template_bars_side", BARS_SLOT, EDGE_SLOT);
     public static final ModelTemplate BARS_SIDE_ALT = vanilla("block/template_bars_side_alt", BARS_SLOT, EDGE_SLOT);
+
+    // glass panes (vanilla's pane templates, slots pane + edge)
+    public static final ModelTemplate PANE_POST = vanilla("block/template_glass_pane_post", TextureSlot.PANE, TextureSlot.EDGE);
+    public static final ModelTemplate PANE_SIDE = vanilla("block/template_glass_pane_side", TextureSlot.PANE, TextureSlot.EDGE);
+    public static final ModelTemplate PANE_SIDE_ALT = vanilla("block/template_glass_pane_side_alt", TextureSlot.PANE, TextureSlot.EDGE);
+    public static final ModelTemplate PANE_NOSIDE = vanilla("block/template_glass_pane_noside", TextureSlot.PANE);
+    public static final ModelTemplate PANE_NOSIDE_ALT = vanilla("block/template_glass_pane_noside_alt", TextureSlot.PANE);
+
+    // mesh panes
+    public static final ModelTemplate MESH_VERT = mod("block/template_mesh_vert", MESH_SLOT, EDGE_SLOT);
+    public static final ModelTemplate MESH_SIDE = mod("block/template_mesh_side", MESH_SLOT, EDGE_SLOT);
+    public static final ModelTemplate MESH_SIDE_ALT = mod("block/template_mesh_side_alt", MESH_SLOT, EDGE_SLOT);
+    public static final ModelTemplate MESH_POST = mod("block/template_mesh_post", MESH_SLOT, EDGE_SLOT);
+    public static final ModelTemplate MESH_NOSIDE_N = mod("block/template_mesh_noside_n", MESH_SLOT);
+    public static final ModelTemplate MESH_NOSIDE_E = mod("block/template_mesh_noside_e", MESH_SLOT);
+    public static final ModelTemplate MESH_NOSIDE_S = mod("block/template_mesh_noside_s", MESH_SLOT);
+    public static final ModelTemplate MESH_NOSIDE_W = mod("block/template_mesh_noside_w", MESH_SLOT);
+
+    /** Mesh gate models: "" (closed), "_v", "_open", "_open_v", "_wall", "_wall_v", "_wall_open", "_wall_open_v" and "_inventory". */
+    public static ModelTemplate gate(String suffix) {
+        return mod("block/template_mesh_gate" + suffix, TextureSlot.TEXTURE);
+    }
 
     /** The 8 door models, in the order bottom_left, bottom_left_open, bottom_right, bottom_right_open, top_left, top_left_open, top_right, top_right_open. */
     public static final String[] DOOR_PARTS = {"bottom_left", "bottom_left_open", "bottom_right", "bottom_right_open",

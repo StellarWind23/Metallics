@@ -10,6 +10,7 @@ import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.ItemModelGenerators;
 import net.minecraft.client.data.models.MultiVariant;
+import net.minecraft.client.data.models.blockstates.MultiPartGenerator;
 import net.minecraft.client.data.models.blockstates.MultiVariantGenerator;
 import net.minecraft.client.data.models.blockstates.PropertyDispatch;
 import net.minecraft.client.data.models.model.ItemModelUtils;
@@ -24,8 +25,10 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.state.properties.BooleanProperty;
 
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
@@ -162,8 +165,10 @@ public class MModelProvider extends FabricModelProvider {
                 case MDL_WALL_TORCH -> wallTorch(gen, c);
                 case MDL_JACK_O_LANTERN -> jackOLantern(gen, c);
                 case MDL_MESH_FENCE -> meshFence(gen, c);
-                // still hand-written (they work already), nothing to generate yet
-                case MDL_PANE, MDL_LAMP, MDL_MESH_GATE -> {}
+                case MDL_PANE -> pane(gen, c);
+                case MDL_MESH -> mesh(gen, c);
+                case MDL_LAMP -> lamp(gen, c);
+                case MDL_MESH_GATE -> meshGate(gen, c);
                 default -> throw new IllegalStateException("No datagen for model type '" + c.type() + "' (" + c.id() + ")");
             }
         }
@@ -256,6 +261,149 @@ public class MModelProvider extends FabricModelProvider {
         MeshFenceModels.generate(gen, c.id(), c.block(), owner);
     }
 
+    // ---- panes / lamps / gates ----
+
+    private static final List<String> COPPER_FAMILY = List.of("copper", "exposed_copper", "weathered_copper", "oxidized_copper");
+
+    /** "waxed_copper_glass_pane" -> "copper" */
+    private static String metalPrefix(Ctx c, String suffix) {
+        String path = MTextures.unwaxed(c.texId().getPath());
+        if (!path.endsWith(suffix)) {
+            throw new IllegalStateException("'" + c.id() + "' (" + c.type() + ") should end with '" + suffix + "'");
+        }
+        return path.substring(0, path.length() - suffix.length());
+    }
+
+    private static ResourceLocation modTex(String path) {
+        return mod("block/" + path);
+    }
+
+    private static boolean[] sides(int bits) {
+        // bit 0..3 = north, east, south, west
+        return new boolean[]{(bits & 1) != 0, (bits & 2) != 0, (bits & 4) != 0, (bits & 8) != 0};
+    }
+
+    private static final BooleanProperty[] SIDE_PROPS = {BlockStateProperties.NORTH, BlockStateProperties.EAST, BlockStateProperties.SOUTH, BlockStateProperties.WEST};
+
+    /** Adds the models to the multipart whenever the four sides are connected exactly like {@code connected}. */
+    private static void whenSides(MultiPartGenerator mp, boolean[] connected, MultiVariant... models) {
+        var cond = BlockModelGenerators.condition();
+        for (int i = 0; i < 4; i++) {
+            cond.term(SIDE_PROPS[i], connected[i]);
+        }
+        for (MultiVariant model : models) {
+            mp.with(cond, model);
+        }
+    }
+
+    private static void pane(BlockModelGenerators gen, Ctx c) {
+        String metal = metalPrefix(c, "_glass_pane");
+        TextureMapping textures = new TextureMapping()
+                .put(TextureSlot.PANE, modTex(metal + "_glass"))
+                .put(TextureSlot.EDGE, modTex(metal + "_misc"));
+
+        MultiVariant post = plainVariant(make(gen, c, MTemplates.PANE_POST, "_post", textures));
+        MultiVariant side = plainVariant(make(gen, c, MTemplates.PANE_SIDE, "_side", textures));
+        MultiVariant sideAlt = plainVariant(make(gen, c, MTemplates.PANE_SIDE_ALT, "_side_alt", textures));
+        MultiVariant noside = plainVariant(make(gen, c, MTemplates.PANE_NOSIDE, "_noside", textures));
+        MultiVariant nosideAlt = plainVariant(make(gen, c, MTemplates.PANE_NOSIDE_ALT, "_noside_alt", textures));
+
+        MultiPartGenerator mp = MultiPartGenerator.multiPart(c.block());
+        mp.with(post);
+        mp.with(BlockModelGenerators.condition().term(BlockStateProperties.NORTH, true), side);
+        mp.with(BlockModelGenerators.condition().term(BlockStateProperties.EAST, true), side.with(Y_ROT_90));
+        mp.with(BlockModelGenerators.condition().term(BlockStateProperties.SOUTH, true), sideAlt);
+        mp.with(BlockModelGenerators.condition().term(BlockStateProperties.WEST, true), sideAlt.with(Y_ROT_90));
+        mp.with(BlockModelGenerators.condition().term(BlockStateProperties.NORTH, false), noside);
+        mp.with(BlockModelGenerators.condition().term(BlockStateProperties.EAST, false), nosideAlt);
+        mp.with(BlockModelGenerators.condition().term(BlockStateProperties.SOUTH, false), nosideAlt.with(Y_ROT_90));
+        mp.with(BlockModelGenerators.condition().term(BlockStateProperties.WEST, false), noside.with(Y_ROT_270));
+        gen.blockStateOutput.accept(mp);
+    }
+
+    private static void mesh(BlockModelGenerators gen, Ctx c) {
+        String metal = metalPrefix(c, "_mesh");
+        ResourceLocation grate = COPPER_FAMILY.contains(metal)
+                ? ResourceLocation.withDefaultNamespace("block/" + metal + "_grate")
+                : modTex(metal + "_grate");
+        TextureMapping textures = new TextureMapping()
+                .put(MTemplates.MESH_SLOT, grate)
+                .put(MTemplates.EDGE_SLOT, modTex(metal + "_misc"));
+
+        MultiVariant vert = plainVariant(make(gen, c, MTemplates.MESH_VERT, "_vert", textures));
+        MultiVariant side = plainVariant(make(gen, c, MTemplates.MESH_SIDE, "_side", textures));
+        MultiVariant sideAlt = plainVariant(make(gen, c, MTemplates.MESH_SIDE_ALT, "_side_alt", textures));
+        MultiVariant post = plainVariant(make(gen, c, MTemplates.MESH_POST, "_post", textures));
+        MultiVariant nosideN = plainVariant(make(gen, c, MTemplates.MESH_NOSIDE_N, "_noside_n", textures));
+        MultiVariant nosideE = plainVariant(make(gen, c, MTemplates.MESH_NOSIDE_E, "_noside_e", textures));
+        MultiVariant nosideS = plainVariant(make(gen, c, MTemplates.MESH_NOSIDE_S, "_noside_s", textures));
+        MultiVariant nosideW = plainVariant(make(gen, c, MTemplates.MESH_NOSIDE_W, "_noside_w", textures));
+
+        MultiPartGenerator mp = MultiPartGenerator.multiPart(c.block());
+        mp.with(vert);
+        mp.with(BlockModelGenerators.condition().term(BlockStateProperties.NORTH, true), side);
+        mp.with(BlockModelGenerators.condition().term(BlockStateProperties.EAST, true), side.with(Y_ROT_90));
+        mp.with(BlockModelGenerators.condition().term(BlockStateProperties.SOUTH, true), sideAlt);
+        mp.with(BlockModelGenerators.condition().term(BlockStateProperties.WEST, true), sideAlt.with(Y_ROT_90));
+
+        // every connection pattern gets the center post, except for straight runs (north+south or east+west only),
+        // which get the "noside" pieces instead
+        final int northSouth = 1 | 4;
+        final int eastWest = 2 | 8;
+        for (int bits = 0; bits < 16; bits++) {
+            if (bits == northSouth) {
+                whenSides(mp, sides(bits), nosideE, nosideW);
+            } else if (bits == eastWest) {
+                whenSides(mp, sides(bits), nosideN, nosideS);
+            } else {
+                whenSides(mp, sides(bits), post);
+            }
+        }
+        gen.blockStateOutput.accept(mp);
+    }
+
+    private static void lamp(BlockModelGenerators gen, Ctx c) {
+        ResourceLocation off = make(gen, c, ModelTemplates.CUBE_ALL, "", new TextureMapping().put(TextureSlot.ALL, c.blockTexture()));
+        ResourceLocation on = make(gen, c, ModelTemplates.CUBE_ALL, "_on", new TextureMapping().put(TextureSlot.ALL, c.blockTexture("_on")));
+
+        gen.blockStateOutput.accept(MultiVariantGenerator.dispatch(c.block()).with(
+                PropertyDispatch.initial(BlockStateProperties.LIT)
+                        .select(false, plainVariant(off))
+                        .select(true, plainVariant(on))
+        ));
+    }
+
+    private static void meshGate(BlockModelGenerators gen, Ctx c) {
+        TextureMapping textures = new TextureMapping().put(TextureSlot.TEXTURE, c.blockTexture());
+
+        // the model used by each (in_wall, open) combination, and its "_v" twin (no uvlock) for the other texture direction
+        String[][] shapes = {{"", "false", "false"}, {"_open", "false", "true"}, {"_wall", "true", "false"}, {"_wall_open", "true", "true"}};
+        MultiPartGenerator mp = MultiPartGenerator.multiPart(c.block());
+        for (String[] shape : shapes) {
+            boolean inWall = Boolean.parseBoolean(shape[1]);
+            boolean open = Boolean.parseBoolean(shape[2]);
+            MultiVariant model = plainVariant(make(gen, c, MTemplates.gate(shape[0]), shape[0], textures));
+            MultiVariant modelV = plainVariant(make(gen, c, MTemplates.gate(shape[0] + "_v"), shape[0] + "_v", textures));
+
+            for (Direction facing : Direction.Plane.HORIZONTAL) {
+                var cond = BlockModelGenerators.condition()
+                        .term(BlockStateProperties.HORIZONTAL_FACING, facing)
+                        .term(BlockStateProperties.OPEN, open)
+                        .term(BlockStateProperties.IN_WALL, inWall);
+                VariantMutator rot = switch (facing) {
+                    case EAST -> Y_ROT_90;
+                    case SOUTH -> Y_ROT_180;
+                    case WEST -> Y_ROT_270;
+                    default -> NOP;
+                };
+                mp.with(cond, model.with(rot).with(VariantMutator.UV_LOCK.withValue(true)));
+                mp.with(cond, modelV.with(rot));
+            }
+        }
+        make(gen, c, MTemplates.gate("_inventory"), "_inventory", textures);
+        gen.blockStateOutput.accept(mp);
+    }
+
     // ---- doors / trapdoors / bars ----
 
     private static void trapdoor(BlockModelGenerators gen, Ctx c) {
@@ -334,19 +482,19 @@ public class MModelProvider extends FabricModelProvider {
 
     /** Block items whose icon is a flat texture (generated as {@code metallics:item/<path>}); all other block items point at a block model. */
     private static final Set<String> FLAT_BLOCK_ITEMS = Set.of(MDL_DOOR, MDL_LADDER, MDL_TORCH, MDL_BARS,
-            MDL_VANILLA_CHAIN, MDL_THICK_CHAIN, MDL_VANILLA_LANTERN, MDL_ALT_LANTERN, MDL_THICK_LANTERN);
+            MDL_VANILLA_CHAIN, MDL_THICK_CHAIN, MDL_VANILLA_LANTERN, MDL_ALT_LANTERN, MDL_THICK_LANTERN, MDL_PANE, MDL_MESH);
 
     /** Of the flat ones, these use a texture from {@code block/} (there is no {@code item/} texture for them). */
-    private static final Set<String> BLOCK_TEXTURE_ICONS = Set.of(MDL_LADDER, MDL_TORCH, MDL_BARS);
+    private static final Set<String> BLOCK_TEXTURE_ICONS = Set.of(MDL_LADDER, MDL_TORCH, MDL_BARS, MDL_PANE, MDL_MESH);
 
-    /** Block types that are handled somewhere else (vanilla's campfire helper, hand-written files) or aren't items at all. */
-    private static final Set<String> NO_GENERATED_ITEM = Set.of(MDL_CAMPFIRE, MDL_WALL_TORCH, MDL_PANE, MDL_LAMP, MDL_MESH_GATE);
+    /** Block types that are handled somewhere else (vanilla's campfire helper) or aren't items at all. */
+    private static final Set<String> NO_GENERATED_ITEM = Set.of(MDL_CAMPFIRE, MDL_WALL_TORCH);
 
     /** The block model a non-flat block item points at. */
     private static String blockModelSuffix(String blockType) {
         return switch (blockType) {
             case MDL_TRAPDOOR -> "_bottom";
-            case MDL_BUTTON, MDL_MESH_FENCE -> "_inventory";
+            case MDL_BUTTON, MDL_MESH_FENCE, MDL_MESH_GATE -> "_inventory";
             default -> "";
         };
     }

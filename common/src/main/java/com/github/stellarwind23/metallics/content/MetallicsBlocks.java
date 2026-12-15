@@ -504,6 +504,7 @@ public class MetallicsBlocks {
     public static final String MDL_VANILLA_CHAIN =              "vanilla_chain";
     public static final String MDL_THICK_CHAIN =                "thick_chain";
     public static final String MDL_PANE =                       "pane";
+    public static final String MDL_MESH =                       "mesh";
     public static final String MDL_TORCH =                      "torch";
     public static final String MDL_WALL_TORCH =                 "wall_torch";
     public static final String MDL_PRESSURE_PLATE =             "pressure_plate";
@@ -631,14 +632,14 @@ public class MetallicsBlocks {
         WAXED_WEATHERED_BRUSHED_COPPER_SLAB = registerBlock("waxed_weathered_brushed_copper_slab", MBlock.normal(MDL_SLAB, basicCopperTags, SlabBlock::new, stairSlabProps.strength(CPR_GRT).getCopy()).reusing(modLoc("weathered_brushed_copper_slab")));
         WAXED_WEATHERED_OXIDIZED_COPPER_SLAB = registerBlock("waxed_oxidized_brushed_copper_slab", MBlock.normal(MDL_SLAB, basicCopperTags, SlabBlock::new, stairSlabProps.strength(CPR_GRT).getCopy()).reusing(modLoc("oxidized_brushed_copper_slab")));
 
-        COPPER_MESH = registerBlock("copper_mesh", MBlock.normal(MDL_PANE, basicCopperTags, props -> new WeatheringCopperBarsBlock(WeatheringCopper.WeatherState.UNAFFECTED, props), meshProps.strength(CPR_MSH).getCopy()));
-        EXPOSED_COPPER_MESH = registerBlock("exposed_copper_mesh", MBlock.normal(MDL_PANE, basicCopperTags, props -> new WeatheringCopperBarsBlock(WeatheringCopper.WeatherState.EXPOSED, props), meshProps.strength(CPR_MSH).getCopy()));
-        WEATHERED_COPPER_MESH = registerBlock("weathered_copper_mesh", MBlock.normal(MDL_PANE, basicCopperTags, props -> new WeatheringCopperBarsBlock(WeatheringCopper.WeatherState.WEATHERED, props), meshProps.strength(CPR_MSH).getCopy()));
-        OXIDIZED_COPPER_MESH = registerBlock("oxidized_copper_mesh", MBlock.normal(MDL_PANE, basicCopperTags, props -> new WeatheringCopperBarsBlock(WeatheringCopper.WeatherState.OXIDIZED, props), meshProps.strength(CPR_MSH).getCopy()));
-        WAXED_COPPER_MESH = registerBlock("waxed_copper_mesh", MBlock.normal(MDL_PANE, basicCopperTags, IronBarsBlock::new, meshProps.strength(CPR_MSH).getCopy()));
-        WAXED_EXPOSED_COPPER_MESH = registerBlock("waxed_exposed_copper_mesh", MBlock.normal(MDL_PANE, basicCopperTags, IronBarsBlock::new, meshProps.strength(CPR_MSH).getCopy()));
-        WAXED_WEATHERED_COPPER_MESH = registerBlock("waxed_weathered_copper_mesh", MBlock.normal(MDL_PANE, basicCopperTags, IronBarsBlock::new, meshProps.strength(CPR_MSH).getCopy()));
-        WAXED_OXIDIZED_COPPER_MESH = registerBlock("waxed_oxidized_copper_mesh", MBlock.normal(MDL_PANE, basicCopperTags, IronBarsBlock::new, meshProps.strength(CPR_MSH).getCopy()));
+        COPPER_MESH = registerBlock("copper_mesh", MBlock.normal(MDL_MESH, basicCopperTags, props -> new WeatheringCopperBarsBlock(WeatheringCopper.WeatherState.UNAFFECTED, props), meshProps.strength(CPR_MSH).getCopy()));
+        EXPOSED_COPPER_MESH = registerBlock("exposed_copper_mesh", MBlock.normal(MDL_MESH, basicCopperTags, props -> new WeatheringCopperBarsBlock(WeatheringCopper.WeatherState.EXPOSED, props), meshProps.strength(CPR_MSH).getCopy()));
+        WEATHERED_COPPER_MESH = registerBlock("weathered_copper_mesh", MBlock.normal(MDL_MESH, basicCopperTags, props -> new WeatheringCopperBarsBlock(WeatheringCopper.WeatherState.WEATHERED, props), meshProps.strength(CPR_MSH).getCopy()));
+        OXIDIZED_COPPER_MESH = registerBlock("oxidized_copper_mesh", MBlock.normal(MDL_MESH, basicCopperTags, props -> new WeatheringCopperBarsBlock(WeatheringCopper.WeatherState.OXIDIZED, props), meshProps.strength(CPR_MSH).getCopy()));
+        WAXED_COPPER_MESH = registerBlock("waxed_copper_mesh", MBlock.normal(MDL_MESH, basicCopperTags, IronBarsBlock::new, meshProps.strength(CPR_MSH).getCopy()).reusing(modLoc("copper_mesh")));
+        WAXED_EXPOSED_COPPER_MESH = registerBlock("waxed_exposed_copper_mesh", MBlock.normal(MDL_MESH, basicCopperTags, IronBarsBlock::new, meshProps.strength(CPR_MSH).getCopy()).reusing(modLoc("exposed_copper_mesh")));
+        WAXED_WEATHERED_COPPER_MESH = registerBlock("waxed_weathered_copper_mesh", MBlock.normal(MDL_MESH, basicCopperTags, IronBarsBlock::new, meshProps.strength(CPR_MSH).getCopy()).reusing(modLoc("weathered_copper_mesh")));
+        WAXED_OXIDIZED_COPPER_MESH = registerBlock("waxed_oxidized_copper_mesh", MBlock.normal(MDL_MESH, basicCopperTags, IronBarsBlock::new, meshProps.strength(CPR_MSH).getCopy()).reusing(modLoc("oxidized_copper_mesh")));
         
         COPPER_MESH_FENCE = registerBlock("copper_mesh_fence", MBlock.normal(MDL_MESH_FENCE, copperWallTags, props -> new MWeatheringMeshFenceBlock(props, WeatheringCopper.WeatherState.UNAFFECTED), meshProps.strength(CPR_MSH).getCopy()));
         EXPOSED_COPPER_MESH_FENCE = registerBlock("exposed_copper_mesh_fence", MBlock.normal(MDL_MESH_FENCE, copperWallTags, props -> new MWeatheringMeshFenceBlock(props, WeatheringCopper.WeatherState.EXPOSED), meshProps.strength(CPR_MSH).getCopy()));
@@ -653,10 +654,10 @@ public class MetallicsBlocks {
         EXPOSED_COPPER_MESH_GATE = registerBlock("exposed_copper_mesh_gate", MBlock.normal(MDL_MESH_GATE, basicCopperTags, props -> new MWeatheringMeshGate(WeatheringCopper.WeatherState.EXPOSED, BlockSetType.COPPER, props), meshProps.strength(CPR_GRT).getCopy()));
         WEATHERED_COPPER_MESH_GATE = registerBlock("weathered_copper_mesh_gate", MBlock.normal(MDL_MESH_GATE, basicCopperTags, props -> new MWeatheringMeshGate(WeatheringCopper.WeatherState.WEATHERED, BlockSetType.COPPER, props), meshProps.strength(CPR_GRT).getCopy()));
         OXIDIZED_COPPER_MESH_GATE = registerBlock("oxidized_copper_mesh_gate", MBlock.normal(MDL_MESH_GATE, basicCopperTags, props -> new MWeatheringMeshGate(WeatheringCopper.WeatherState.OXIDIZED, BlockSetType.COPPER, props), meshProps.strength(CPR_GRT).getCopy()));
-        WAXED_COPPER_MESH_GATE = registerBlock("waxed_copper_mesh_gate", MBlock.normal(MDL_MESH_GATE, basicCopperTags, props -> new MMeshGate(BlockSetType.COPPER, props), meshProps.strength(CPR_GRT).getCopy()));
-        WAXED_EXPOSED_COPPER_MESH_GATE = registerBlock("waxed_exposed_copper_mesh_gate", MBlock.normal(MDL_MESH_GATE, basicCopperTags, props -> new MMeshGate(BlockSetType.COPPER, props), meshProps.strength(CPR_GRT).getCopy()));
-        WAXED_WEATHERED_COPPER_MESH_GATE = registerBlock("waxed_weathered_copper_mesh_gate", MBlock.normal(MDL_MESH_GATE, basicCopperTags, props -> new MMeshGate(BlockSetType.COPPER, props), meshProps.strength(CPR_GRT).getCopy()));
-        WAXED_OXIDIZED_COPPER_MESH_GATE = registerBlock("waxed_oxidized_copper_mesh_gate", MBlock.normal(MDL_MESH_GATE, basicCopperTags, props -> new MMeshGate(BlockSetType.COPPER, props), meshProps.strength(CPR_GRT).getCopy()));
+        WAXED_COPPER_MESH_GATE = registerBlock("waxed_copper_mesh_gate", MBlock.normal(MDL_MESH_GATE, basicCopperTags, props -> new MMeshGate(BlockSetType.COPPER, props), meshProps.strength(CPR_GRT).getCopy()).reusing(modLoc("copper_mesh_gate")));
+        WAXED_EXPOSED_COPPER_MESH_GATE = registerBlock("waxed_exposed_copper_mesh_gate", MBlock.normal(MDL_MESH_GATE, basicCopperTags, props -> new MMeshGate(BlockSetType.COPPER, props), meshProps.strength(CPR_GRT).getCopy()).reusing(modLoc("exposed_copper_mesh_gate")));
+        WAXED_WEATHERED_COPPER_MESH_GATE = registerBlock("waxed_weathered_copper_mesh_gate", MBlock.normal(MDL_MESH_GATE, basicCopperTags, props -> new MMeshGate(BlockSetType.COPPER, props), meshProps.strength(CPR_GRT).getCopy()).reusing(modLoc("weathered_copper_mesh_gate")));
+        WAXED_OXIDIZED_COPPER_MESH_GATE = registerBlock("waxed_oxidized_copper_mesh_gate", MBlock.normal(MDL_MESH_GATE, basicCopperTags, props -> new MMeshGate(BlockSetType.COPPER, props), meshProps.strength(CPR_GRT).getCopy()).reusing(modLoc("oxidized_copper_mesh_gate")));
 
         COPPER_MESH_TRAPDOOR = registerBlock("copper_mesh_trapdoor", MBlock.normal(MDL_TRAPDOOR, basicCopperTags, props -> new WeatheringCopperTrapDoorBlock(BlockSetType.COPPER, WeatheringCopper.WeatherState.UNAFFECTED, props), meshProps.strength(CPR_GRT).getCopy()));
         EXPOSED_COPPER_MESH_TRAPDOOR = registerBlock("exposed_copper_mesh_trapdoor", MBlock.normal(MDL_TRAPDOOR, basicCopperTags, props -> new WeatheringCopperTrapDoorBlock(BlockSetType.COPPER, WeatheringCopper.WeatherState.EXPOSED, props), trapdoorProps.strength(CPR_GRT).getCopy()));
@@ -692,10 +693,10 @@ public class MetallicsBlocks {
         EXPOSED_COPPER_LAMP = registerBlock("exposed_copper_lamp", MBlock.normal(MDL_LAMP, basicCopperTags, props -> new MWeatheringLampBlock(props, WeatheringCopper.WeatherState.EXPOSED), lampProps.strength(CPR_LNT).getCopy()));
         WEATHERED_COPPER_LAMP = registerBlock("weathered_copper_lamp", MBlock.normal(MDL_LAMP, basicCopperTags, props -> new MWeatheringLampBlock(props, WeatheringCopper.WeatherState.WEATHERED), lampProps.strength(CPR_LNT).getCopy()));
         OXIDIZED_COPPER_LAMP = registerBlock("oxidized_copper_lamp", MBlock.normal(MDL_LAMP, basicCopperTags, props -> new MWeatheringLampBlock(props, WeatheringCopper.WeatherState.OXIDIZED), lampProps.strength(CPR_LNT).getCopy()));
-        WAXED_COPPER_LAMP = registerBlock("waxed_copper_lamp", MBlock.normal(MDL_LAMP, basicCopperTags, RedstoneLampBlock::new, lampProps.strength(CPR_LNT).getCopy()));
-        WAXED_EXPOSED_COPPER_LAMP = registerBlock("waxed_exposed_copper_lamp", MBlock.normal(MDL_LAMP, basicCopperTags, RedstoneLampBlock::new, lampProps.strength(CPR_LNT).getCopy()));
-        WAXED_WEATHERED_COPPER_LAMP = registerBlock("waxed_weathered_copper_lamp", MBlock.normal(MDL_LAMP, basicCopperTags, RedstoneLampBlock::new, lampProps.strength(CPR_LNT).getCopy()));
-        WAXED_OXIDIZED_COPPER_LAMP = registerBlock("waxed_oxidized_copper_lamp", MBlock.normal(MDL_LAMP, basicCopperTags, RedstoneLampBlock::new, lampProps.strength(CPR_LNT).getCopy()));
+        WAXED_COPPER_LAMP = registerBlock("waxed_copper_lamp", MBlock.normal(MDL_LAMP, basicCopperTags, RedstoneLampBlock::new, lampProps.strength(CPR_LNT).getCopy()).reusing(modLoc("copper_lamp")));
+        WAXED_EXPOSED_COPPER_LAMP = registerBlock("waxed_exposed_copper_lamp", MBlock.normal(MDL_LAMP, basicCopperTags, RedstoneLampBlock::new, lampProps.strength(CPR_LNT).getCopy()).reusing(modLoc("exposed_copper_lamp")));
+        WAXED_WEATHERED_COPPER_LAMP = registerBlock("waxed_weathered_copper_lamp", MBlock.normal(MDL_LAMP, basicCopperTags, RedstoneLampBlock::new, lampProps.strength(CPR_LNT).getCopy()).reusing(modLoc("weathered_copper_lamp")));
+        WAXED_OXIDIZED_COPPER_LAMP = registerBlock("waxed_oxidized_copper_lamp", MBlock.normal(MDL_LAMP, basicCopperTags, RedstoneLampBlock::new, lampProps.strength(CPR_LNT).getCopy()).reusing(modLoc("oxidized_copper_lamp")));
 
         COPPER_BUTTON = registerBlock("copper_button", MBlock.normal(MDL_BUTTON, basicCopperTags, props -> new MWeatheringButtonBlock(BlockSetType.COPPER, 20, props, WeatheringCopper.WeatherState.UNAFFECTED), buttonProps.strength(CPR_GRT).getCopy()));
         EXPOSED_COPPER_BUTTON = registerBlock("exposed_copper_button", MBlock.normal(MDL_BUTTON, basicCopperTags, props -> new MWeatheringButtonBlock(BlockSetType.COPPER, 20, props, WeatheringCopper.WeatherState.EXPOSED), buttonProps.strength(CPR_GRT).getCopy()));
@@ -728,10 +729,10 @@ public class MetallicsBlocks {
         EXPOSED_COPPER_GLASS_PANE = registerBlock("exposed_copper_glass_pane", MBlock.normal(MDL_PANE, basicCopperTags, props -> new WeatheringCopperBarsBlock(WeatheringCopper.WeatherState.EXPOSED, props), glassProps.strength(CPR_MSH).getCopy()));
         WEATHERED_COPPER_GLASS_PANE = registerBlock("weathered_copper_glass_pane", MBlock.normal(MDL_PANE, basicCopperTags, props -> new WeatheringCopperBarsBlock(WeatheringCopper.WeatherState.WEATHERED, props), glassProps.strength(CPR_MSH).getCopy()));
         OXIDIZED_COPPER_GLASS_PANE = registerBlock("oxidized_copper_glass_pane", MBlock.normal(MDL_PANE, basicCopperTags, props -> new WeatheringCopperBarsBlock(WeatheringCopper.WeatherState.OXIDIZED, props), glassProps.strength(CPR_MSH).getCopy()));
-        WAXED_COPPER_GLASS_PANE = registerBlock("waxed_copper_glass_pane", MBlock.normal(MDL_PANE, basicCopperTags, IronBarsBlock::new, glassProps.strength(CPR_MSH).getCopy()));
-        WAXED_EXPOSED_COPPER_GLASS_PANE = registerBlock("waxed_exposed_copper_glass_pane", MBlock.normal(MDL_PANE, basicCopperTags, IronBarsBlock::new, glassProps.strength(CPR_MSH).getCopy()));
-        WAXED_WEATHERED_COPPER_GLASS_PANE = registerBlock("waxed_weathered_copper_glass_pane", MBlock.normal(MDL_PANE, basicCopperTags, IronBarsBlock::new, glassProps.strength(CPR_MSH).getCopy()));
-        WAXED_OXIDIZED_COPPER_GLASS_PANE = registerBlock("waxed_oxidized_copper_glass_pane", MBlock.normal(MDL_PANE, basicCopperTags, IronBarsBlock::new, glassProps.strength(CPR_MSH).getCopy()));
+        WAXED_COPPER_GLASS_PANE = registerBlock("waxed_copper_glass_pane", MBlock.normal(MDL_PANE, basicCopperTags, IronBarsBlock::new, glassProps.strength(CPR_MSH).getCopy()).reusing(modLoc("copper_glass_pane")));
+        WAXED_EXPOSED_COPPER_GLASS_PANE = registerBlock("waxed_exposed_copper_glass_pane", MBlock.normal(MDL_PANE, basicCopperTags, IronBarsBlock::new, glassProps.strength(CPR_MSH).getCopy()).reusing(modLoc("exposed_copper_glass_pane")));
+        WAXED_WEATHERED_COPPER_GLASS_PANE = registerBlock("waxed_weathered_copper_glass_pane", MBlock.normal(MDL_PANE, basicCopperTags, IronBarsBlock::new, glassProps.strength(CPR_MSH).getCopy()).reusing(modLoc("weathered_copper_glass_pane")));
+        WAXED_OXIDIZED_COPPER_GLASS_PANE = registerBlock("waxed_oxidized_copper_glass_pane", MBlock.normal(MDL_PANE, basicCopperTags, IronBarsBlock::new, glassProps.strength(CPR_MSH).getCopy()).reusing(modLoc("oxidized_copper_glass_pane")));
 
         COPPER_TINTED_GLASS = registerBlock("copper_tinted_glass", MBlock.normal(MDL_CUBE, basicCopperTags, props -> new MWeatheringTintedBlock(props, WeatheringCopper.WeatherState.UNAFFECTED), glassProps.strength(CPR_GRT).getCopy()));
         EXPOSED_COPPER_TINTED_GLASS = registerBlock("exposed_copper_tinted_glass", MBlock.normal(MDL_CUBE, basicCopperTags, props -> new MWeatheringTintedBlock(props, WeatheringCopper.WeatherState.EXPOSED), glassProps.strength(CPR_GRT).getCopy()));
@@ -755,7 +756,7 @@ public class MetallicsBlocks {
         CUT_IRON_SLAB = registerBlock("cut_iron_slab", MBlock.normal(MDL_SLAB, basicIronTags, SlabBlock::new, stairSlabProps.strength(IRN_GRT).getCopy()));
         CHISELED_IRON_BLOCK = registerBlock("chiseled_iron_block", MBlock.normal(MDL_CUBE, basicIronTags, Block::new, blockProps.strength(IRN_GRT).getCopy()));
         IRON_LADDER = registerBlock("iron_ladder", MBlock.normal(MDL_LADDER, ironLadderTags, LadderBlock::new, ladderProps.strength(IRN_MSH).getCopy()));
-        IRON_MESH = registerBlock("iron_mesh", MBlock.normal(MDL_PANE, basicIronTags, IronBarsBlock::new, meshProps.strength(IRN_MSH).getCopy()));
+        IRON_MESH = registerBlock("iron_mesh", MBlock.normal(MDL_MESH, basicIronTags, IronBarsBlock::new, meshProps.strength(IRN_MSH).getCopy()));
         IRON_MESH_FENCE = registerBlock("iron_mesh_fence", MBlock.normal(MDL_MESH_FENCE, ironWallTags, MMeshFenceBlock::new, meshProps.strength(IRN_MSH).getCopy()));
         IRON_MESH_GATE = registerBlock("iron_mesh_gate", MBlock.normal(MDL_MESH_GATE, basicIronTags, props -> new MMeshGate(BlockSetType.IRON, props), meshProps.strength(CPR_GRT).getCopy()));
         IRON_MESH_DOOR = registerBlock("iron_mesh_door", MBlock.normal(MDL_DOOR, basicIronTags, props -> new DoorBlock(BlockSetType.IRON, props), meshProps.strength(IRN_GRT).getCopy()));
@@ -794,7 +795,7 @@ public class MetallicsBlocks {
         BLUE_IRON_DOOR = registerBlock("blue_iron_door", MBlock.normal(MDL_DOOR, basicIronTags, props -> new DoorBlock(BlockSetType.IRON, props), doorProps.strength(IRN_GRT).getCopy()));
         BLUE_IRON_TRAPDOOR = registerBlock("blue_iron_trapdoor", MBlock.normal(MDL_TRAPDOOR, basicIronTags, props -> new TrapDoorBlock(BlockSetType.IRON, props), trapdoorProps.strength(IRN_GRT).getCopy()));
         BLUE_IRON_LADDER = registerBlock("blue_iron_ladder", MBlock.normal(MDL_LADDER, ironLadderTags, LadderBlock::new, ladderProps.strength(IRN_MSH).getCopy()));
-        BLUE_IRON_MESH = registerBlock("blue_iron_mesh", MBlock.normal(MDL_PANE, basicIronTags, IronBarsBlock::new, meshProps.strength(IRN_MSH).getCopy()));
+        BLUE_IRON_MESH = registerBlock("blue_iron_mesh", MBlock.normal(MDL_MESH, basicIronTags, IronBarsBlock::new, meshProps.strength(IRN_MSH).getCopy()));
         BLUE_IRON_MESH_FENCE = registerBlock("blue_iron_mesh_fence", MBlock.normal(MDL_MESH_FENCE, ironWallTags, MMeshFenceBlock::new, meshProps.strength(IRN_MSH).getCopy()));
         BLUE_IRON_MESH_GATE = registerBlock("blue_iron_mesh_gate", MBlock.normal(MDL_MESH_GATE, basicIronTags, props -> new MMeshGate(BlockSetType.IRON, props), meshProps.strength(CPR_GRT).getCopy()));
         BLUE_IRON_MESH_DOOR = registerBlock("blue_iron_mesh_door", MBlock.normal(MDL_DOOR, basicIronTags, props -> new DoorBlock(BlockSetType.IRON, props), doorProps.strength(IRN_GRT).getCopy()));
@@ -830,7 +831,7 @@ public class MetallicsBlocks {
         GOLD_DOOR = registerBlock("gold_door", MBlock.normal(MDL_DOOR, basicGoldTags, props -> new DoorBlock(GOLD_SET.get(), props), doorProps.strength(GLD_GRT).pushReaction(PushReaction.BLOCK).getCopy()));
         GOLD_TRAPDOOR = registerBlock("gold_trapdoor", MBlock.normal(MDL_TRAPDOOR, basicGoldTags, props -> new TrapDoorBlock(GOLD_SET.get(), props), trapdoorProps.strength(GLD_GRT).getCopy()));
         GOLD_LADDER = registerBlock("gold_ladder", MBlock.normal(MDL_LADDER, goldLadderTags, LadderBlock::new, ladderProps.strength(GLD_MSH).getCopy()));
-        GOLD_MESH = registerBlock("gold_mesh", MBlock.normal(MDL_PANE, basicGoldTags, IronBarsBlock::new, meshProps.strength(GLD_MSH).getCopy()));
+        GOLD_MESH = registerBlock("gold_mesh", MBlock.normal(MDL_MESH, basicGoldTags, IronBarsBlock::new, meshProps.strength(GLD_MSH).getCopy()));
         GOLD_MESH_FENCE = registerBlock("gold_mesh_fence", MBlock.normal(MDL_MESH_FENCE, goldWallTags, MMeshFenceBlock::new, meshProps.strength(GLD_MSH).getCopy()));
         GOLD_MESH_GATE = registerBlock("gold_mesh_gate", MBlock.normal(MDL_MESH_GATE, basicGoldTags, props -> new MMeshGate(GOLD_SET.get(), props), trapdoorProps.strength(CPR_GRT).getCopy()));
         GOLD_MESH_TRAPDOOR = registerBlock("gold_mesh_trapdoor", MBlock.normal(MDL_TRAPDOOR, basicGoldTags, props -> new TrapDoorBlock(GOLD_SET.get(), props), trapdoorProps.strength(GLD_GRT).getCopy()));
@@ -867,7 +868,7 @@ public class MetallicsBlocks {
         NETHERITE_DOOR = registerBlock("netherite_door", MBlock.normal(MDL_DOOR, basicNetheriteTags, props -> new DoorBlock(NETHERITE_SET.get(), props), doorProps.strength(NTR_GRT).pushReaction(PushReaction.BLOCK).getCopy()));
         NETHERITE_TRAPDOOR = registerBlock("netherite_trapdoor", MBlock.normal(MDL_TRAPDOOR, basicNetheriteTags, props -> new TrapDoorBlock(NETHERITE_SET.get(), props), trapdoorProps.strength(NTR_GRT).getCopy()));
         NETHERITE_LADDER = registerBlock("netherite_ladder", MBlock.normal(MDL_LADDER, netheriteLadderTags, LadderBlock::new, ladderProps.strength(NTR_MSH).getCopy()));
-        NETHERITE_MESH = registerBlock("netherite_mesh", MBlock.normal(MDL_PANE, basicNetheriteTags, IronBarsBlock::new, meshProps.strength(NTR_MSH).getCopy()));
+        NETHERITE_MESH = registerBlock("netherite_mesh", MBlock.normal(MDL_MESH, basicNetheriteTags, IronBarsBlock::new, meshProps.strength(NTR_MSH).getCopy()));
         NETHERITE_MESH_FENCE = registerBlock("netherite_mesh_fence", MBlock.normal(MDL_MESH_FENCE, netheriteWallTags, MMeshFenceBlock::new, meshProps.strength(NTR_MSH).getCopy()));
         NETHERITE_MESH_GATE = registerBlock("netherite_mesh_gate", MBlock.normal(MDL_MESH_GATE, basicNetheriteTags, props -> new MMeshGate(NETHERITE_SET.get(), props), trapdoorProps.strength(NTR_GRT).getCopy()));
         NETHERITE_MESH_TRAPDOOR = registerBlock("netherite_mesh_trapdoor", MBlock.normal(MDL_TRAPDOOR, basicNetheriteTags, props -> new TrapDoorBlock(NETHERITE_SET.get(), props), trapdoorProps.strength(NTR_GRT).getCopy()));
