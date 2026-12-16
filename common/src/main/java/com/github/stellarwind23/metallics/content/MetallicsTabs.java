@@ -22,15 +22,14 @@ public class MetallicsTabs {
 
         //Register stuff here ▼▼▼
 
-        TAB = registerTab("main", CreativeTabRegistry.create(Component.translatable("tab." + Metallics.MOD_ID + ".main"), () -> new ItemStack(new DeferredItem<>(MetallicsItems.GOLD_LAMP))));
-        VARIANTS = registerTab("variants", CreativeTabRegistry.create(Component.translatable("tab." + Metallics.MOD_ID + "variants"), () -> new ItemStack(new DeferredItem<>(MetallicsItems.COPPER_GLASS))));
+        TAB = registerTab(CreativeTabRegistry.create(Component.translatable("tab." + Metallics.MOD_ID + ".main"), () -> new ItemStack(new DeferredItem<>(MetallicsItems.GOLD_LAMP))));
 
         //Register stuff here ▲▲▲
 
         TABS.register();
     }
 
-    private static RegistrySupplier<CreativeModeTab> registerTab(String name,CreativeModeTab tab) {
-        return TABS.register(name, () -> tab);
+    private static RegistrySupplier<CreativeModeTab> registerTab(CreativeModeTab tab) {
+        return TABS.register("main", () -> tab);
     }
 }
