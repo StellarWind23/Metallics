@@ -19,10 +19,8 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
-import org.apache.commons.lang3.function.TriFunction;
 
 import java.util.HashMap;
-import java.util.Optional;
 import java.util.function.BiFunction;
 import java.util.function.Function;
 import java.util.function.Supplier;
@@ -728,6 +726,142 @@ public class MetallicsBlocks {
     };
     public static HashMap<String, RegistrySupplier<StainedGlassBlock>> WAXED_COPPER_STAINED_GLASS_BLOCK_VARIANTS = new HashMap<>();
 
+    public static final String[] COPPER_STAINED_GLASS_PANE_LIST = new String[] {
+            "yellow_copper_stained_glass_pane",
+            "white_copper_stained_glass_pane",
+            "red_copper_stained_glass_pane",
+            "purple_copper_stained_glass_pane",
+            "pink_copper_stained_glass_pane",
+            "orange_copper_stained_glass_pane",
+            "magenta_copper_stained_glass_pane",
+            "lime_copper_stained_glass_pane",
+            "light_gray_copper_stained_glass_pane",
+            "light_blue_copper_stained_glass_pane",
+            "green_copper_stained_glass_pane",
+            "gray_copper_stained_glass_pane",
+            "cyan_copper_stained_glass_pane",
+            "brown_copper_stained_glass_pane",
+            "blue_copper_stained_glass_pane",
+            "black_copper_stained_glass_pane",
+            "yellow_exposed_copper_stained_glass_pane",
+            "white_exposed_copper_stained_glass_pane",
+            "red_exposed_copper_stained_glass_pane",
+            "purple_exposed_copper_stained_glass_pane",
+            "pink_exposed_copper_stained_glass_pane",
+            "orange_exposed_copper_stained_glass_pane",
+            "magenta_exposed_copper_stained_glass_pane",
+            "lime_exposed_copper_stained_glass_pane",
+            "light_gray_exposed_copper_stained_glass_pane",
+            "light_blue_exposed_copper_stained_glass_pane",
+            "green_exposed_copper_stained_glass_pane",
+            "gray_exposed_copper_stained_glass_pane",
+            "cyan_exposed_copper_stained_glass_pane",
+            "brown_exposed_copper_stained_glass_pane",
+            "blue_exposed_copper_stained_glass_pane",
+            "black_exposed_copper_stained_glass_pane",
+            "yellow_weathered_copper_stained_glass_pane",
+            "white_weathered_copper_stained_glass_pane",
+            "red_weathered_copper_stained_glass_pane",
+            "purple_weathered_copper_stained_glass_pane",
+            "pink_weathered_copper_stained_glass_pane",
+            "orange_weathered_copper_stained_glass_pane",
+            "magenta_weathered_copper_stained_glass_pane",
+            "lime_weathered_copper_stained_glass_pane",
+            "light_gray_weathered_copper_stained_glass_pane",
+            "light_blue_weathered_copper_stained_glass_pane",
+            "green_weathered_copper_stained_glass_pane",
+            "gray_weathered_copper_stained_glass_pane",
+            "cyan_weathered_copper_stained_glass_pane",
+            "brown_weathered_copper_stained_glass_pane",
+            "blue_weathered_copper_stained_glass_pane",
+            "black_weathered_copper_stained_glass_pane",
+            "yellow_oxidized_copper_stained_glass_pane",
+            "white_oxidized_copper_stained_glass_pane",
+            "red_oxidized_copper_stained_glass_pane",
+            "purple_oxidized_copper_stained_glass_pane",
+            "pink_oxidized_copper_stained_glass_pane",
+            "orange_oxidized_copper_stained_glass_pane",
+            "magenta_oxidized_copper_stained_glass_pane",
+            "lime_oxidized_copper_stained_glass_pane",
+            "light_gray_oxidized_copper_stained_glass_pane",
+            "light_blue_oxidized_copper_stained_glass_pane",
+            "green_oxidized_copper_stained_glass_pane",
+            "gray_oxidized_copper_stained_glass_pane",
+            "cyan_oxidized_copper_stained_glass_pane",
+            "brown_oxidized_copper_stained_glass_pane",
+            "blue_oxidized_copper_stained_glass_pane",
+            "black_oxidized_copper_stained_glass_pane"
+    };
+    public static HashMap<String, RegistrySupplier<MWeatheringStainedGlassPane>> COPPER_STAINED_GLASS_PANE_VARIANTS = new HashMap<>();
+
+    public static final String[] WAXED_COPPER_STAINED_GLASS_PANE_LIST = new String[] {
+            "yellow_waxed_copper_stained_glass_pane",
+            "white_waxed_copper_stained_glass_pane",
+            "red_waxed_copper_stained_glass_pane",
+            "purple_waxed_copper_stained_glass_pane",
+            "pink_waxed_copper_stained_glass_pane",
+            "orange_waxed_copper_stained_glass_pane",
+            "magenta_waxed_copper_stained_glass_pane",
+            "lime_waxed_copper_stained_glass_pane",
+            "light_gray_waxed_copper_stained_glass_pane",
+            "light_blue_waxed_copper_stained_glass_pane",
+            "green_waxed_copper_stained_glass_pane",
+            "gray_waxed_copper_stained_glass_pane",
+            "cyan_waxed_copper_stained_glass_pane",
+            "brown_waxed_copper_stained_glass_pane",
+            "blue_waxed_copper_stained_glass_pane",
+            "black_waxed_copper_stained_glass_pane",
+            "yellow_waxed_exposed_copper_stained_glass_pane",
+            "white_waxed_exposed_copper_stained_glass_pane",
+            "red_waxed_exposed_copper_stained_glass_pane",
+            "purple_waxed_exposed_copper_stained_glass_pane",
+            "pink_waxed_exposed_copper_stained_glass_pane",
+            "orange_waxed_exposed_copper_stained_glass_pane",
+            "magenta_waxed_exposed_copper_stained_glass_pane",
+            "lime_waxed_exposed_copper_stained_glass_pane",
+            "light_gray_waxed_exposed_copper_stained_glass_pane",
+            "light_blue_waxed_exposed_copper_stained_glass_pane",
+            "green_waxed_exposed_copper_stained_glass_pane",
+            "gray_waxed_exposed_copper_stained_glass_pane",
+            "cyan_waxed_exposed_copper_stained_glass_pane",
+            "brown_waxed_exposed_copper_stained_glass_pane",
+            "blue_waxed_exposed_copper_stained_glass_pane",
+            "black_waxed_exposed_copper_stained_glass_pane",
+            "yellow_waxed_weathered_copper_stained_glass_pane",
+            "white_waxed_weathered_copper_stained_glass_pane",
+            "red_waxed_weathered_copper_stained_glass_pane",
+            "purple_waxed_weathered_copper_stained_glass_pane",
+            "pink_waxed_weathered_copper_stained_glass_pane",
+            "orange_waxed_weathered_copper_stained_glass_pane",
+            "magenta_waxed_weathered_copper_stained_glass_pane",
+            "lime_waxed_weathered_copper_stained_glass_pane",
+            "light_gray_waxed_weathered_copper_stained_glass_pane",
+            "light_blue_waxed_weathered_copper_stained_glass_pane",
+            "green_waxed_weathered_copper_stained_glass_pane",
+            "gray_waxed_weathered_copper_stained_glass_pane",
+            "cyan_waxed_weathered_copper_stained_glass_pane",
+            "brown_waxed_weathered_copper_stained_glass_pane",
+            "blue_waxed_weathered_copper_stained_glass_pane",
+            "black_waxed_weathered_copper_stained_glass_pane",
+            "yellow_waxed_oxidized_copper_stained_glass_pane",
+            "white_waxed_oxidized_copper_stained_glass_pane",
+            "red_waxed_oxidized_copper_stained_glass_pane",
+            "purple_waxed_oxidized_copper_stained_glass_pane",
+            "pink_waxed_oxidized_copper_stained_glass_pane",
+            "orange_waxed_oxidized_copper_stained_glass_pane",
+            "magenta_waxed_oxidized_copper_stained_glass_pane",
+            "lime_waxed_oxidized_copper_stained_glass_pane",
+            "light_gray_waxed_oxidized_copper_stained_glass_pane",
+            "light_blue_waxed_oxidized_copper_stained_glass_pane",
+            "green_waxed_oxidized_copper_stained_glass_pane",
+            "gray_waxed_oxidized_copper_stained_glass_pane",
+            "cyan_waxed_oxidized_copper_stained_glass_pane",
+            "brown_waxed_oxidized_copper_stained_glass_pane",
+            "blue_waxed_oxidized_copper_stained_glass_pane",
+            "black_waxed_oxidized_copper_stained_glass_pane"
+    };
+    public static HashMap<String, RegistrySupplier<StainedGlassPaneBlock>> WAXED_COPPER_STAINED_GLASS_PANE_VARIANTS = new HashMap<>();
+
     public static final String[] STAINED_IRON_GLASS_LIST = {
             "yellow_stained_iron_glass",
             "white_stained_iron_glass",
@@ -1158,6 +1292,25 @@ public class MetallicsBlocks {
             var c = DyeColor.byName(s.replace(ws.name(), "").replace("_copper", ""), DyeColor.YELLOW);
 
             return new StainedGlassBlock(c, props);
+        }, glassProps.strength(CPR_MSH).getCopy(), name -> {
+            var s = name.replace("waxed_", "");
+            return ResourceLocation.fromNamespaceAndPath(Metallics.MOD_ID, s);
+        });
+
+        COPPER_STAINED_GLASS_PANE_VARIANTS = registerVariants(COPPER_STAINED_GLASS_PANE_LIST, MDL_PANE, basicCopperTags, (name, props) -> {
+            var s = name.replace("_stained", "").replace("_glass_pane", "");
+            var ws = getWState(s);
+            var c = DyeColor.byName(s.replace(ws.name(), "").replace("_copper", ""), DyeColor.YELLOW);
+
+            return new MWeatheringStainedGlassPane(c, props, ws);
+        }, glassProps.strength(CPR_MSH).getCopy());
+
+        WAXED_COPPER_STAINED_GLASS_PANE_VARIANTS = registerVariants(WAXED_COPPER_STAINED_GLASS_PANE_LIST, MDL_PANE, basicCopperTags, (name, props) -> {
+            var s = name.replace("_stained", "").replace("_glass_pane", "");
+            var ws = getWState(s);
+            var c = DyeColor.byName(s.replace(ws.name(), "").replace("_copper", ""), DyeColor.YELLOW);
+
+            return new StainedGlassPaneBlock(c, props);
         }, glassProps.strength(CPR_MSH).getCopy(), name -> {
             var s = name.replace("waxed_", "");
             return ResourceLocation.fromNamespaceAndPath(Metallics.MOD_ID, s);

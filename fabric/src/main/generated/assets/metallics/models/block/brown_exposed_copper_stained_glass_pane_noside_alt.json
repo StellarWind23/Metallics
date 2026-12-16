@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/template_glass_pane_noside_alt",
+  "textures": {
+    "pane": "metallics:block/brown_exposed_copper_stained_glass"
+  }
+}

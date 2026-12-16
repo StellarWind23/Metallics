@@ -274,6 +274,26 @@ public class MModelProvider extends FabricModelProvider {
         return path.substring(0, path.length() - suffix.length());
     }
 
+    private static String stripStain(String string) {
+        return string.replace("_stained", "")
+                .replace("yellow_","")
+                .replace("white_","")
+                .replace("red_","")
+                .replace("purple_","")
+                .replace("pink_","")
+                .replace("orange_","")
+                .replace("magenta_","")
+                .replace("lime_","")
+                .replace("light_gray_","")
+                .replace("light_blue_","")
+                .replace("green_","")
+                .replace("gray_","")
+                .replace("cyan_","")
+                .replace("brown_","")
+                .replace("blue_","")
+                .replace("black_","");
+    }
+
     private static ResourceLocation modTex(String path) {
         return mod("block/" + path);
     }
@@ -297,9 +317,10 @@ public class MModelProvider extends FabricModelProvider {
     }
 
     private static void pane(BlockModelGenerators gen, Ctx c) {
-        String metal = metalPrefix(c, "_glass_pane");
+        String glass = metalPrefix(c, "_glass_pane");
+        String metal = stripStain(metalPrefix(c, "_glass_pane"));
         TextureMapping textures = new TextureMapping()
-                .put(TextureSlot.PANE, modTex(metal + "_glass"))
+                .put(TextureSlot.PANE, modTex(glass + "_glass"))
                 .put(TextureSlot.EDGE, modTex(metal + "_misc"));
 
         MultiVariant post = plainVariant(make(gen, c, MTemplates.PANE_POST, "_post", textures));
@@ -479,14 +500,6 @@ public class MModelProvider extends FabricModelProvider {
     }
 
     // ---- items ----
-
-    /** Block items whose icon is a flat texture (generated as {@code metallics:item/<path>}); all other block items point at a block model. */
-    private static final Set<String> FLAT_BLOCK_ITEMS = Set.of(MDL_DOOR, MDL_LADDER, MDL_TORCH, MDL_BARS,
-            MDL_VANILLA_CHAIN, MDL_THICK_CHAIN, MDL_VANILLA_LANTERN, MDL_ALT_LANTERN, MDL_THICK_LANTERN, MDL_PANE, MDL_MESH);
-
-    /** Of the flat ones, these use a texture from {@code block/} (there is no {@code item/} texture for them). */
-    private static final Set<String> BLOCK_TEXTURE_ICONS = Set.of(MDL_LADDER, MDL_TORCH, MDL_BARS, MDL_PANE, MDL_MESH);
-
     /** Block types that are handled somewhere else (vanilla's campfire helper) or aren't items at all. */
     private static final Set<String> NO_GENERATED_ITEM = Set.of(MDL_CAMPFIRE, MDL_WALL_TORCH);
 
@@ -514,6 +527,7 @@ public class MModelProvider extends FabricModelProvider {
                 case MetallicsItems.MDL_FLAT -> flatItem(gen, id, item, m, ModelTemplates.FLAT_ITEM);
                 case MetallicsItems.MDL_FLAT_HANDHELD -> flatItem(gen, id, item, m, ModelTemplates.FLAT_HANDHELD_ITEM);
                 case MetallicsItems.MDL_BLOCK_ITEM -> blockItem(gen, id, item, m, blocks);
+                case MetallicsItems.MDL_FLAT_BLOCK -> flatItemBlock(gen, id, item, m, ModelTemplates.FLAT_ITEM);
                 default -> throw new IllegalStateException("No datagen for item model type '" + m.modelType() + "' (" + id + ")");
             }
         }
@@ -525,6 +539,14 @@ public class MModelProvider extends FabricModelProvider {
                 .map(other -> mod("item/" + other.getPath()))
                 .orElseGet(() -> template.create(mod("item/" + id.getPath()),
                         TextureMapping.layer0(m.textureOverride().orElse(id).withPrefix("item/")), gen.modelOutput));
+        gen.itemModelOutput.accept(item, ItemModelUtils.plainModel(model));
+    }
+
+    private static void flatItemBlock(ItemModelGenerators gen, ResourceLocation id, Item item, MItem<?> m, ModelTemplate template) {
+        ResourceLocation model = m.reuseModel()
+                .map(other -> mod("block/" + other.getPath()))
+                .orElseGet(() -> template.create(mod("block/" + id.getPath()),
+                        TextureMapping.layer0(m.textureOverride().orElse(id).withPrefix("block/")), gen.modelOutput));
         gen.itemModelOutput.accept(item, ItemModelUtils.plainModel(model));
     }
 
@@ -552,26 +574,15 @@ public class MModelProvider extends FabricModelProvider {
         }
 
         ResourceLocation model;
-        if (FLAT_BLOCK_ITEMS.contains(type)) {
-            model = m.reuseModel()
-                    .map(other -> mod("item/" + other.getPath()))
-                    .orElseGet(() -> {
-                        ResourceLocation base = m.textureOverride().orElse(id);
-                        ResourceLocation texture = type.equals(MDL_LADDER) ? MTextures.ladder(base.getPath())
-                                : BLOCK_TEXTURE_ICONS.contains(type) ? base.withPrefix("block/")
-                                : base.withPrefix("item/");
-                        return ModelTemplates.FLAT_ITEM.create(mod("item/" + id.getPath()), TextureMapping.layer0(texture), gen.modelOutput);
-                    });
-        } else {
-            if (m.textureOverride().isPresent()) {
-                throw new IllegalStateException("'" + id + "' is a " + type + " item, it uses the block's model so a texture override has no effect");
-            }
-            if (m.reuseModel().isEmpty() && block.reuseModel().isPresent()) {
-                throw new IllegalStateException("The block of '" + id + "' reuses models, so the item has to say which ones as well (.reusing)");
-            }
-            String path = m.reuseModel().map(ResourceLocation::getPath).orElse(blockId.getPath());
-            model = mod("block/" + path + blockModelSuffix(type));
+        if (m.textureOverride().isPresent()) {
+            throw new IllegalStateException("'" + id + "' is a " + type + " item, it uses the block's model so a texture override has no effect");
         }
+        if (m.reuseModel().isEmpty() && block.reuseModel().isPresent()) {
+            throw new IllegalStateException("The block of '" + id + "' reuses models, so the item has to say which ones as well (.reusing)");
+        }
+        String path = m.reuseModel().map(ResourceLocation::getPath).orElse(blockId.getPath());
+        model = mod("block/" + path + blockModelSuffix(type));
+
         gen.itemModelOutput.accept(item, ItemModelUtils.plainModel(model));
     }
 }
