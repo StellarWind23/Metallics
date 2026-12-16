@@ -665,12 +665,12 @@ public class MetallicsItems {
             return ResourceLocation.fromNamespaceAndPath(Metallics.MOD_ID, s);
         });
 
-        COPPER_STAINED_GLASS_PANE_VARIANTS = registerVariants(MetallicsBlocks.COPPER_STAINED_GLASS_PANE_LIST, MDL_FLAT, (name, props) -> {
+        COPPER_STAINED_GLASS_PANE_VARIANTS = registerVariants(MetallicsBlocks.COPPER_STAINED_GLASS_PANE_LIST, MDL_FLAT_BLOCK, (name, props) -> {
             var b = MBlock.REGISTERED_BLOCKS.get(MBlock.BLOCKS.get(ResourceLocation.fromNamespaceAndPath(Metallics.MOD_ID, name)));
             return new BlockItem(b, props);
         });
 
-        WAXED_COPPER_STAINED_GLASS_PANE_VARIANTS = registerVariants(MetallicsBlocks.WAXED_COPPER_STAINED_GLASS_PANE_LIST, MDL_FLAT, (name, props) -> {
+        WAXED_COPPER_STAINED_GLASS_PANE_VARIANTS = registerVariants(MetallicsBlocks.WAXED_COPPER_STAINED_GLASS_PANE_LIST, MDL_FLAT_BLOCK, (name, props) -> {
             var b = MBlock.REGISTERED_BLOCKS.get(MBlock.BLOCKS.get(ResourceLocation.fromNamespaceAndPath(Metallics.MOD_ID, name)));
             return new BlockItem(b, props);
         }, name -> {

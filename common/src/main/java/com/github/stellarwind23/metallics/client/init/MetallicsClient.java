@@ -3,11 +3,13 @@ package com.github.stellarwind23.metallics.client.init;
 import com.github.stellarwind23.metallics.content.MetallicsBlocks;
 import com.github.stellarwind23.metallics.init.Metallics;
 import com.github.stellarwind23.metallics.object.MWeatheringStainedGlassBlock;
+import com.github.stellarwind23.metallics.object.MWeatheringStainedGlassPane;
 import com.jcraft.jorbis.Block;
 import dev.architectury.registry.client.rendering.RenderTypeRegistry;
 import dev.architectury.registry.registries.RegistrySupplier;
 import net.minecraft.client.renderer.chunk.ChunkSectionLayer;
 import net.minecraft.world.level.block.StainedGlassBlock;
+import net.minecraft.world.level.block.StainedGlassPaneBlock;
 
 public class MetallicsClient {
 
@@ -168,6 +170,14 @@ public class MetallicsClient {
         }
 
         for(RegistrySupplier<StainedGlassBlock> b : MetallicsBlocks.WAXED_COPPER_STAINED_GLASS_BLOCK_VARIANTS.values()) {
+            RenderTypeRegistry.register(ChunkSectionLayer.TRANSLUCENT, b.get());
+        }
+
+        for(RegistrySupplier<MWeatheringStainedGlassPane> b : MetallicsBlocks.COPPER_STAINED_GLASS_PANE_VARIANTS.values()) {
+            RenderTypeRegistry.register(ChunkSectionLayer.TRANSLUCENT, b.get());
+        }
+
+        for(RegistrySupplier<StainedGlassPaneBlock> b : MetallicsBlocks.WAXED_COPPER_STAINED_GLASS_PANE_VARIANTS.values()) {
             RenderTypeRegistry.register(ChunkSectionLayer.TRANSLUCENT, b.get());
         }
 

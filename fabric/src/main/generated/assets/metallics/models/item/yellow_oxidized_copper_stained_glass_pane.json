@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "metallics:item/yellow_oxidized_copper_stained_glass_pane"
+    "layer0": "metallics:block/yellow_oxidized_copper_stained_glass"
   }
 }
