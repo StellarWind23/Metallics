@@ -5,7 +5,7 @@
     "#metallics:iron_blocks",
     "#metallics:gold_blocks",
     "#metallics:netherite_blocks",
-    "#minecraft:lanterns"
+    "#minecraft:lanterns",
     "metallics:vitralite_block"
   ]
 }
