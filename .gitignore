@@ -40,5 +40,6 @@ tmp/
 _*.json
 _*.png.mcmeta
 _*.bin
+leanify
 
 !scripts/*.py
