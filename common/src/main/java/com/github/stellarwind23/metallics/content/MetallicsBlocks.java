@@ -344,6 +344,8 @@ public class MetallicsBlocks {
     public static WeatheringCopperBlocks COPPER_TINTED_GLASS_BLOCKS;
 
     //Iron
+    public static Supplier<BlockSetType> IRON_SET;
+
     public static RegistrySupplier<LadderBlock> IRON_LADDER;
     public static RegistrySupplier<IronBarsBlock> IRON_MESH;
     public static RegistrySupplier<Block> IRON_MESH_FENCE;
@@ -376,6 +378,8 @@ public class MetallicsBlocks {
     public static RegistrySupplier<Block> FERROUS_LANTERN;
 
     //Blue Iron
+    public static Supplier<BlockSetType> BLUE_IRON_SET;
+
     public static RegistrySupplier<ChainBlock> BLUE_IRON_CHAIN;
     public static RegistrySupplier<TorchBlock> PALE_TORCH;
     public static RegistrySupplier<WallTorchBlock> PALE_WALL_TORCH;
@@ -542,6 +546,41 @@ public class MetallicsBlocks {
 
 
     public static void InitSetTypes() {
+
+        //Iron
+        IRON_SET = () -> new BlockSetType(
+                "iron",
+                true,
+                true,
+                false,
+                BlockSetType.PressurePlateSensitivity.MOBS,
+                SoundType.IRON,
+                SoundEvents.IRON_DOOR_CLOSE,
+                SoundEvents.IRON_DOOR_OPEN,
+                SoundEvents.IRON_TRAPDOOR_CLOSE,
+                SoundEvents.IRON_TRAPDOOR_OPEN,
+                SoundEvents.METAL_PRESSURE_PLATE_CLICK_OFF,
+                SoundEvents.METAL_PRESSURE_PLATE_CLICK_ON,
+                SoundEvents.STONE_BUTTON_CLICK_OFF,
+                SoundEvents.STONE_BUTTON_CLICK_ON);
+
+        //Iron
+        BLUE_IRON_SET = () -> new BlockSetType(
+                "blue_iron",
+                true,
+                true,
+                false,
+                BlockSetType.PressurePlateSensitivity.MOBS,
+                SoundType.IRON,
+                SoundEvents.IRON_DOOR_CLOSE,
+                SoundEvents.IRON_DOOR_OPEN,
+                SoundEvents.IRON_TRAPDOOR_CLOSE,
+                SoundEvents.IRON_TRAPDOOR_OPEN,
+                SoundEvents.METAL_PRESSURE_PLATE_CLICK_OFF,
+                SoundEvents.METAL_PRESSURE_PLATE_CLICK_ON,
+                SoundEvents.STONE_BUTTON_CLICK_OFF,
+                SoundEvents.STONE_BUTTON_CLICK_ON);
+
         //Gold
         GOLD_SET = () -> new BlockSetType(
                         "gold",
@@ -562,8 +601,8 @@ public class MetallicsBlocks {
         //Netherite
         NETHERITE_SET = () -> new BlockSetType(
                         "netherite",
-                        false,
-                        false,
+                        true,
+                        true,
                         false,
                         BlockSetType.PressurePlateSensitivity.MOBS,
                         SoundType.IRON,
@@ -799,17 +838,17 @@ public class MetallicsBlocks {
         IRON_LADDER = registerBlock("iron_ladder", MBlock.normal(MDL_LADDER, ironLadderTags, LadderBlock::new, ladderProps.strength(IRN_MSH).getCopy()));
         IRON_MESH = registerBlock("iron_mesh", MBlock.normal(MDL_MESH, basicIronTags, IronBarsBlock::new, meshProps.strength(IRN_MSH).getCopy()));
         IRON_MESH_FENCE = registerBlock("iron_mesh_fence", MBlock.normal(MDL_MESH_FENCE, ironWallTags, MMeshFenceBlock::new, meshProps.strength(IRN_MSH).getCopy()));
-        IRON_MESH_GATE = registerBlock("iron_mesh_gate", MBlock.normal(MDL_MESH_GATE, basicIronTags, props -> new MMeshGate(BlockSetType.IRON, props), meshProps.strength(CPR_GRT).getCopy()));
-        IRON_MESH_DOOR = registerBlock("iron_mesh_door", MBlock.normal(MDL_DOOR, basicIronTags, props -> new DoorBlock(BlockSetType.IRON, props), meshProps.strength(IRN_GRT).getCopy()));
-        IRON_MESH_TRAPDOOR = registerBlock("iron_mesh_trapdoor", MBlock.normal(MDL_TRAPDOOR, basicIronTags, props -> new TrapDoorBlock(BlockSetType.IRON, props), trapdoorProps.strength(IRN_GRT).getCopy()));
+        IRON_MESH_GATE = registerBlock("iron_mesh_gate", MBlock.normal(MDL_MESH_GATE, basicIronTags, props -> new MMeshGate(IRON_SET.get(), props), meshProps.strength(CPR_GRT).getCopy()));
+        IRON_MESH_DOOR = registerBlock("iron_mesh_door", MBlock.normal(MDL_DOOR, basicIronTags, props -> new DoorBlock(IRON_SET.get(), props), meshProps.strength(IRN_GRT).getCopy()));
+        IRON_MESH_TRAPDOOR = registerBlock("iron_mesh_trapdoor", MBlock.normal(MDL_TRAPDOOR, basicIronTags, props -> new TrapDoorBlock(IRON_SET.get(), props), trapdoorProps.strength(IRN_GRT).getCopy()));
         IRON_GRATE = registerBlock("iron_grate", MBlock.normal(MDL_CUBE, basicIronTags, MGrateBlock::new, grateProps.strength(IRN_GRT).getCopy()));
         IRON_LAMP = registerBlock("iron_lamp", MBlock.normal(MDL_LAMP, basicIronTags, RedstoneLampBlock::new, lampProps.strength(IRN_LNT).getCopy()));
         IRON_GLASS = registerBlock("iron_glass", MBlock.normal(MDL_CUBE, basicIronTags, TransparentBlock::new, glassProps.strength(IRN_MSH).getCopy()));
         IRON_GLASS_PANE = registerBlock("iron_glass_pane", MBlock.normal(MDL_PANE, basicIronTags, IronBarsBlock::new, glassProps.strength(IRN_MSH).getCopy()));
         IRON_TINTED_GLASS = registerBlock("iron_tinted_glass", MBlock.normal(MDL_CUBE, basicIronTags, TintedGlassBlock::new, glassProps.strength(IRN_GRT).getCopy()));
 
-        IRON_BUTTON = registerBlock("iron_button", MBlock.normal(MDL_BUTTON, basicIronTags, props -> new ButtonBlock(BlockSetType.IRON, 20, props), buttonProps.strength(IRN_GRT).getCopy()));
-        IRON_PRESSURE_PLATE = registerBlock("iron_pressure_plate", MBlock.normal(MDL_PRESSURE_PLATE, basicIronTags, props -> new PressurePlateBlock(BlockSetType.IRON, props), buttonProps.strength(IRN_GRT).getCopy()));
+        IRON_BUTTON = registerBlock("iron_button", MBlock.normal(MDL_BUTTON, basicIronTags, props -> new ButtonBlock(IRON_SET.get(), 20, props), buttonProps.strength(IRN_GRT).getCopy()));
+        IRON_PRESSURE_PLATE = registerBlock("iron_pressure_plate", MBlock.normal(MDL_PRESSURE_PLATE, basicIronTags, props -> new PressurePlateBlock(IRON_SET.get(), props), buttonProps.strength(IRN_GRT).getCopy()));
 
         FERROUS_TORCH = registerBlock("ferrous_torch", MBlock.normalNoTags(MDL_TORCH, props -> new TorchBlock(MetallicsParticleTypes.FERROUS_FLAME.get(), props), torchProps.getCopy()));
         FERROUS_WALL_TORCH = registerBlock("ferrous_wall_torch", MBlock.normalNoTags(MDL_WALL_TORCH, props -> new WallTorchBlock(MetallicsParticleTypes.FERROUS_FLAME.get(), props), torchProps.getCopy()).texture(modLoc("ferrous_torch")));
@@ -833,22 +872,22 @@ public class MetallicsBlocks {
         CUT_BLUE_IRON_STAIRS = registerBlock("cut_blue_iron_stairs", MBlock.normal(MDL_STAIRS, basicIronTags, props -> new StairBlock(Blocks.IRON_BLOCK.defaultBlockState(), props), stairSlabProps.strength(IRN_GRT).getCopy()));
         CUT_BLUE_IRON_SLAB = registerBlock("cut_blue_iron_slab", MBlock.normal(MDL_SLAB, basicIronTags, SlabBlock::new, stairSlabProps.strength(IRN_GRT).getCopy()));
         CHISELED_BLUE_IRON_BLOCK = registerBlock("chiseled_blue_iron_block", MBlock.normal(MDL_CUBE, basicIronTags, Block::new, blockProps.strength(IRN_GRT).getCopy()));
-        BLUE_IRON_DOOR = registerBlock("blue_iron_door", MBlock.normal(MDL_DOOR, basicIronTags, props -> new DoorBlock(BlockSetType.IRON, props), doorProps.strength(IRN_GRT).getCopy()));
-        BLUE_IRON_TRAPDOOR = registerBlock("blue_iron_trapdoor", MBlock.normal(MDL_TRAPDOOR, basicIronTags, props -> new TrapDoorBlock(BlockSetType.IRON, props), trapdoorProps.strength(IRN_GRT).getCopy()));
+        BLUE_IRON_DOOR = registerBlock("blue_iron_door", MBlock.normal(MDL_DOOR, basicIronTags, props -> new DoorBlock(BLUE_IRON_SET.get(), props), doorProps.strength(IRN_GRT).getCopy()));
+        BLUE_IRON_TRAPDOOR = registerBlock("blue_iron_trapdoor", MBlock.normal(MDL_TRAPDOOR, basicIronTags, props -> new TrapDoorBlock(BLUE_IRON_SET.get(), props), trapdoorProps.strength(IRN_GRT).getCopy()));
         BLUE_IRON_LADDER = registerBlock("blue_iron_ladder", MBlock.normal(MDL_LADDER, ironLadderTags, LadderBlock::new, ladderProps.strength(IRN_MSH).getCopy()));
         BLUE_IRON_MESH = registerBlock("blue_iron_mesh", MBlock.normal(MDL_MESH, basicIronTags, IronBarsBlock::new, meshProps.strength(IRN_MSH).getCopy()));
         BLUE_IRON_MESH_FENCE = registerBlock("blue_iron_mesh_fence", MBlock.normal(MDL_MESH_FENCE, ironWallTags, MMeshFenceBlock::new, meshProps.strength(IRN_MSH).getCopy()));
-        BLUE_IRON_MESH_GATE = registerBlock("blue_iron_mesh_gate", MBlock.normal(MDL_MESH_GATE, basicIronTags, props -> new MMeshGate(BlockSetType.IRON, props), meshProps.strength(CPR_GRT).getCopy()));
-        BLUE_IRON_MESH_DOOR = registerBlock("blue_iron_mesh_door", MBlock.normal(MDL_DOOR, basicIronTags, props -> new DoorBlock(BlockSetType.IRON, props), doorProps.strength(IRN_GRT).getCopy()));
-        BLUE_IRON_MESH_TRAPDOOR = registerBlock("blue_iron_mesh_trapdoor", MBlock.normal(MDL_TRAPDOOR, basicIronTags, props -> new TrapDoorBlock(BlockSetType.IRON, props), trapdoorProps.strength(IRN_GRT).getCopy()));
+        BLUE_IRON_MESH_GATE = registerBlock("blue_iron_mesh_gate", MBlock.normal(MDL_MESH_GATE, basicIronTags, props -> new MMeshGate(BLUE_IRON_SET.get(), props), meshProps.strength(CPR_GRT).getCopy()));
+        BLUE_IRON_MESH_DOOR = registerBlock("blue_iron_mesh_door", MBlock.normal(MDL_DOOR, basicIronTags, props -> new DoorBlock(BLUE_IRON_SET.get(), props), doorProps.strength(IRN_GRT).getCopy()));
+        BLUE_IRON_MESH_TRAPDOOR = registerBlock("blue_iron_mesh_trapdoor", MBlock.normal(MDL_TRAPDOOR, basicIronTags, props -> new TrapDoorBlock(BLUE_IRON_SET.get(), props), trapdoorProps.strength(IRN_GRT).getCopy()));
         BLUE_IRON_GRATE = registerBlock("blue_iron_grate", MBlock.normal(MDL_CUBE, basicIronTags, MGrateBlock::new, grateProps.strength(IRN_GRT).getCopy()));
         BLUE_IRON_LAMP = registerBlock("blue_iron_lamp", MBlock.normal(MDL_LAMP, basicIronTags, RedstoneLampBlock::new, lampProps.strength(IRN_LNT).getCopy()));
         BLUE_IRON_GLASS = registerBlock("blue_iron_glass", MBlock.normal(MDL_CUBE, basicIronTags, TransparentBlock::new, glassProps.strength(IRN_MSH).getCopy()));
         BLUE_IRON_GLASS_PANE = registerBlock("blue_iron_glass_pane", MBlock.normal(MDL_PANE, basicIronTags, IronBarsBlock::new, glassProps.strength(IRN_MSH).getCopy()));
         BLUE_IRON_TINTED_GLASS = registerBlock("blue_iron_tinted_glass", MBlock.normal(MDL_CUBE, basicIronTags, TintedGlassBlock::new, glassProps.strength(IRN_GRT).getCopy()));
 
-        BLUE_IRON_BUTTON = registerBlock("blue_iron_button", MBlock.normal(MDL_BUTTON, basicIronTags, props -> new ButtonBlock(BlockSetType.IRON, 20, props), buttonProps.strength(IRN_GRT).getCopy()));
-        BLUE_IRON_PRESSURE_PLATE = registerBlock("blue_iron_pressure_plate", MBlock.normal(MDL_PRESSURE_PLATE, basicIronTags, props -> new PressurePlateBlock(BlockSetType.IRON, props), buttonProps.strength(IRN_GRT).getCopy()));
+        BLUE_IRON_BUTTON = registerBlock("blue_iron_button", MBlock.normal(MDL_BUTTON, basicIronTags, props -> new ButtonBlock(BLUE_IRON_SET.get(), 20, props), buttonProps.strength(IRN_GRT).getCopy()));
+        BLUE_IRON_PRESSURE_PLATE = registerBlock("blue_iron_pressure_plate", MBlock.normal(MDL_PRESSURE_PLATE, basicIronTags, props -> new PressurePlateBlock(BLUE_IRON_SET.get(), props), buttonProps.strength(IRN_GRT).getCopy()));
 
         PALE_TORCH = registerBlock("pale_torch", MBlock.normalNoTags(MDL_TORCH, props -> new TorchBlock(MetallicsParticleTypes.PALE_FLAME.get(), props), torchProps.getCopy()));
         PALE_WALL_TORCH = registerBlock("pale_wall_torch", MBlock.normalNoTags(MDL_WALL_TORCH, props -> new WallTorchBlock(MetallicsParticleTypes.PALE_FLAME.get(), props), torchProps.getCopy()).texture(modLoc("pale_torch")));
