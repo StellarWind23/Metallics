@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "metallics:item/waxed_copper_soul_lantern"
+    "layer0": "metallics:item/netherite_soul_lantern"
   }
 }

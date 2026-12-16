@@ -1,14 +1,14 @@
 // 1.21.10	-999999999-01-01T00:00:00	Metallics/Tags for minecraft:block
 c467d222d2d1486c0b23c7c47f8f50ad2c6af8e7 data/c/tags/block/chains.json
-75f54f83bd3e2ba90aa8f4475bbda66b5f7d8317 data/metallics/tags/block/copper_blocks.json
-7925b3e214bf06966792de04f1d90780404f6272 data/metallics/tags/block/gold_blocks.json
+0b8d70ba9ea1b9a0f9253549edfe918dc65bbd4f data/metallics/tags/block/copper_blocks.json
+0c159f409aee228954acc1dae2ca805cbb8aaa16 data/metallics/tags/block/gold_blocks.json
 14aa64d2fb2cfc5769b56c15f3231fc86489e3db data/metallics/tags/block/iron_blocks.json
 f69a827eb1db51049a1941832e0b7fa4b8d20297 data/metallics/tags/block/jack_o_lanterns.json
-e530c2db9dce1ba3f7f3f26a90d15d27903f0d10 data/metallics/tags/block/netherite_blocks.json
+57f5b91825406f452cea8562a8db421b241f9d11 data/metallics/tags/block/netherite_blocks.json
 637500fc8959995499a5afbbac72f2fb6aefab8a data/minecraft/tags/block/bars.json
 539278b75b5043546632cd0bd0480ba07a1a655d data/minecraft/tags/block/campfires.json
 c467d222d2d1486c0b23c7c47f8f50ad2c6af8e7 data/minecraft/tags/block/chains.json
 f15dd22227a20733f48e4cdc0b2f650dc55142f6 data/minecraft/tags/block/climbable.json
-163362b09a775746bd69ea71942ad908ce4b2656 data/minecraft/tags/block/lanterns.json
-4e757a9e3694330e2e61d584ddb5a72d23c48695 data/minecraft/tags/block/piglin_repellents.json
+f5bafe5bb9cace63e31e3138056f0fb6253bbfd1 data/minecraft/tags/block/lanterns.json
+eda49f74643b14fd59396efa77348f33504c624c data/minecraft/tags/block/piglin_repellents.json
 5e18a3ddabbb13a1eb33c65237fce6eeb1d8948e data/minecraft/tags/block/walls.json
