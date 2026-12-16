@@ -1,10 +1,10 @@
 {
   "variants": {
     "hanging=false": {
-      "model": "metallics:block/lantern"
+      "model": "metallics:block/vanilla/lantern"
     },
     "hanging=true": {
-      "model": "metallics:block/lantern_hanging"
+      "model": "metallics:block/vanilla/lantern_hanging"
     }
   }
 }

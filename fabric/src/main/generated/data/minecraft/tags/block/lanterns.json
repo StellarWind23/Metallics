@@ -1,5 +1,13 @@
 {
   "values": [
+    "metallics:copper_lantern",
+    "metallics:exposed_copper_lantern",
+    "metallics:weathered_copper_lantern",
+    "metallics:oxidized_copper_lantern",
+    "metallics:waxed_copper_lantern",
+    "metallics:waxed_exposed_copper_lantern",
+    "metallics:waxed_weathered_copper_lantern",
+    "metallics:waxed_oxidized_copper_lantern",
     "metallics:copper_soul_lantern",
     "metallics:exposed_copper_soul_lantern",
     "metallics:weathered_copper_soul_lantern",

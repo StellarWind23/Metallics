@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "metallics:block/iron_trapdoor_bottom"
+    "model": "metallics:block/vanilla/iron_trapdoor_bottom"
   }
 }
