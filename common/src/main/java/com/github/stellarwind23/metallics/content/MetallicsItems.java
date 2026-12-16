@@ -127,6 +127,15 @@ public class MetallicsItems {
     public static RegistrySupplier<BlockItem> COPPER_CAMPFIRE;
     public static RegistrySupplier<BlockItem> COPPER_JACK_O_LANTERN;
 
+    public static RegistrySupplier<BlockItem> COPPER_LANTERN;
+    public static RegistrySupplier<BlockItem> EXPOSED_COPPER_LANTERN;
+    public static RegistrySupplier<BlockItem> WEATHERED_COPPER_LANTERN;
+    public static RegistrySupplier<BlockItem> OXIDIZED_COPPER_LANTERN;
+    public static RegistrySupplier<BlockItem> WAXED_COPPER_LANTERN;
+    public static RegistrySupplier<BlockItem> WAXED_EXPOSED_COPPER_LANTERN;
+    public static RegistrySupplier<BlockItem> WAXED_WEATHERED_COPPER_LANTERN;
+    public static RegistrySupplier<BlockItem> WAXED_OXIDIZED_COPPER_LANTERN;
+
     public static RegistrySupplier<BlockItem> COPPER_SOUL_LANTERN;
     public static RegistrySupplier<BlockItem> EXPOSED_COPPER_SOUL_LANTERN;
     public static RegistrySupplier<BlockItem> WEATHERED_COPPER_SOUL_LANTERN;
@@ -368,6 +377,15 @@ public class MetallicsItems {
         EXPOSED_COPPER_INGOT = registerItem("exposed_copper_ingot", MItem.withTags(MDL_FLAT, copperIngotsTags, props -> new Item(props.trimMaterial(EXPOSED_COPPER_TRIM))));
         WEATHERED_COPPER_INGOT = registerItem("weathered_copper_ingot", MItem.withTags(MDL_FLAT, copperIngotsTags, props -> new Item(props.trimMaterial(WEATHERED_COPPER_TRIM))));
         OXIDIZED_COPPER_INGOT = registerItem("oxidized_copper_ingot", MItem.withTags(MDL_FLAT, copperIngotsTags, props -> new Item(props.trimMaterial(OXIDIZED_COPPER_TRIM))));
+
+        COPPER_LANTERN = registerItem("copper_lantern", MItem.normal(MDL_FLAT, props -> new BlockItem(MetallicsBlocks.COPPER_LANTERN.get(), props)));
+        EXPOSED_COPPER_LANTERN = registerItem("exposed_copper_lantern", MItem.normal(MDL_FLAT, props -> new BlockItem(MetallicsBlocks.EXPOSED_COPPER_LANTERN.get(), props)));
+        WEATHERED_COPPER_LANTERN = registerItem("weathered_copper_lantern", MItem.normal(MDL_FLAT, props -> new BlockItem(MetallicsBlocks.WEATHERED_COPPER_LANTERN.get(), props)));
+        OXIDIZED_COPPER_LANTERN = registerItem("oxidized_copper_lantern", MItem.normal(MDL_FLAT, props -> new BlockItem(MetallicsBlocks.OXIDIZED_COPPER_LANTERN.get(), props)));
+        WAXED_COPPER_LANTERN = registerItem("waxed_copper_lantern", MItem.normal(MDL_FLAT, props -> new BlockItem(MetallicsBlocks.WAXED_COPPER_LANTERN.get(), props)).reusing(modLoc("copper_lantern")));
+        WAXED_EXPOSED_COPPER_LANTERN = registerItem("waxed_exposed_copper_lantern", MItem.normal(MDL_FLAT, props -> new BlockItem(MetallicsBlocks.WAXED_EXPOSED_COPPER_LANTERN.get(), props)).reusing(modLoc("exposed_copper_lantern")));
+        WAXED_WEATHERED_COPPER_LANTERN = registerItem("waxed_weathered_copper_lantern", MItem.normal(MDL_FLAT, props -> new BlockItem(MetallicsBlocks.WAXED_WEATHERED_COPPER_LANTERN.get(), props)).reusing(modLoc("weathered_copper_lantern")));
+        WAXED_OXIDIZED_COPPER_LANTERN = registerItem("waxed_oxidized_copper_lantern", MItem.normal(MDL_FLAT, props -> new BlockItem(MetallicsBlocks.WAXED_OXIDIZED_COPPER_LANTERN.get(), props)).reusing(modLoc("oxidized_copper_lantern")));
 
         COPPER_SOUL_LANTERN = registerItem("copper_soul_lantern", MItem.normal(MDL_FLAT, props -> new BlockItem(MetallicsBlocks.COPPER_SOUL_LANTERN.get(), props)));
         EXPOSED_COPPER_SOUL_LANTERN = registerItem("exposed_copper_soul_lantern", MItem.normal(MDL_FLAT, props -> new BlockItem(MetallicsBlocks.EXPOSED_COPPER_SOUL_LANTERN.get(), props)));
