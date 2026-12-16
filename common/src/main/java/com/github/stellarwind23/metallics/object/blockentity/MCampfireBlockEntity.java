@@ -41,6 +41,7 @@ import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.NonNull;
 import org.slf4j.Logger;
 
 public class MCampfireBlockEntity extends BlockEntity implements Clearable {
@@ -129,7 +130,7 @@ public class MCampfireBlockEntity extends BlockEntity implements Clearable {
         return this.items;
     }
 
-    protected void loadAdditional(ValueInput valueInput) {
+    protected void loadAdditional(@NonNull ValueInput valueInput) {
         super.loadAdditional(valueInput);
         this.items.clear();
         ContainerHelper.loadAllItems(valueInput, this.items);
@@ -137,7 +138,7 @@ public class MCampfireBlockEntity extends BlockEntity implements Clearable {
         valueInput.getIntArray("CookingTotalTimes").ifPresentOrElse((is) -> System.arraycopy(is, 0, this.cookingTime, 0, Math.min(this.cookingTime.length, is.length)), () -> Arrays.fill(this.cookingTime, 0));
     }
 
-    protected void saveAdditional(ValueOutput valueOutput) {
+    protected void saveAdditional(@NonNull ValueOutput valueOutput) {
         super.saveAdditional(valueOutput);
         ContainerHelper.saveAllItems(valueOutput, this.items, true);
         valueOutput.putIntArray("CookingTimes", this.cookingProgress);
@@ -148,7 +149,7 @@ public class MCampfireBlockEntity extends BlockEntity implements Clearable {
         return ClientboundBlockEntityDataPacket.create(this);
     }
 
-    public @NotNull CompoundTag getUpdateTag(HolderLookup.Provider provider) {
+    public @NotNull CompoundTag getUpdateTag(HolderLookup.@NonNull Provider provider) {
         try (ProblemReporter.ScopedCollector scopedCollector = new ProblemReporter.ScopedCollector(this.problemPath(), LOGGER)) {
             TagValueOutput tagValueOutput = TagValueOutput.createWithContext(scopedCollector, provider);
             ContainerHelper.saveAllItems(tagValueOutput, this.items, true);
@@ -187,18 +188,18 @@ public class MCampfireBlockEntity extends BlockEntity implements Clearable {
         this.items.clear();
     }
 
-    public void preRemoveSideEffects(BlockPos blockPos, BlockState blockState) {
+    public void preRemoveSideEffects(@NonNull BlockPos blockPos, @NonNull BlockState blockState) {
         if (this.level != null) {
             Containers.dropContents(this.level, blockPos, this.getItems());
         }
     }
 
-    protected void applyImplicitComponents(DataComponentGetter dataComponentGetter) {
+    protected void applyImplicitComponents(@NonNull DataComponentGetter dataComponentGetter) {
         super.applyImplicitComponents(dataComponentGetter);
         dataComponentGetter.getOrDefault(DataComponents.CONTAINER, ItemContainerContents.EMPTY).copyInto(this.getItems());
     }
 
-    protected void collectImplicitComponents(DataComponentMap.Builder builder) {
+    protected void collectImplicitComponents(DataComponentMap.@NonNull Builder builder) {
         super.collectImplicitComponents(builder);
         builder.set(DataComponents.CONTAINER, ItemContainerContents.fromItems(this.getItems()));
     }

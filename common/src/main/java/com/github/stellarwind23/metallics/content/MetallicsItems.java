@@ -1,7 +1,6 @@
 package com.github.stellarwind23.metallics.content;
 
 import com.github.stellarwind23.metallics.init.Metallics;
-import com.github.stellarwind23.metallics.util.MBlock;
 import com.github.stellarwind23.metallics.util.MItem;
 import dev.architectury.registry.registries.DeferredRegister;
 import dev.architectury.registry.registries.RegistrySupplier;
@@ -10,15 +9,12 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.component.ItemContainerContents;
 import net.minecraft.world.item.equipment.trim.TrimMaterial;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.state.BlockBehaviour;
 
 import java.util.HashMap;
-import java.util.Optional;
 import java.util.function.BiFunction;
 import java.util.function.Function;
 
@@ -344,9 +340,9 @@ public class MetallicsItems {
 
         ITEMS = DeferredRegister.create(Metallics.MOD_ID, Registries.ITEM);
 
-        EXPOSED_COPPER_TRIM = ResourceKey.create(Registries.TRIM_MATERIAL, ResourceLocation.fromNamespaceAndPath(Metallics.MOD_ID, "exposed_copper"));
-        WEATHERED_COPPER_TRIM = ResourceKey.create(Registries.TRIM_MATERIAL, ResourceLocation.fromNamespaceAndPath(Metallics.MOD_ID, "weathered_copper"));
-        OXIDIZED_COPPER_TRIM = ResourceKey.create(Registries.TRIM_MATERIAL, ResourceLocation.fromNamespaceAndPath(Metallics.MOD_ID, "oxidized_copper"));
+        EXPOSED_COPPER_TRIM = ResourceKey.create(Registries.TRIM_MATERIAL, Identifier.fromNamespaceAndPath(Metallics.MOD_ID, "exposed_copper"));
+        WEATHERED_COPPER_TRIM = ResourceKey.create(Registries.TRIM_MATERIAL, Identifier.fromNamespaceAndPath(Metallics.MOD_ID, "weathered_copper"));
+        OXIDIZED_COPPER_TRIM = ResourceKey.create(Registries.TRIM_MATERIAL, Identifier.fromNamespaceAndPath(Metallics.MOD_ID, "oxidized_copper"));
 
         //Register stuff here ▼▼▼
         VITRALITE = registerItem("vitralite", MItem.normal(MDL_FLAT, Item::new));
@@ -675,7 +671,7 @@ public class MetallicsItems {
 
     @SuppressWarnings("UnstableApiUsage")
     private static <T extends Item> RegistrySupplier<T> registerItem(String name, MItem<T> mItem) {
-        ResourceLocation id = ResourceLocation.fromNamespaceAndPath(Metallics.MOD_ID, name);
+        Identifier id = Identifier.fromNamespaceAndPath(Metallics.MOD_ID, name);
         ResourceKey<Item> key = ResourceKey.create(Registries.ITEM, id);
 
         mItem.declare(id);
@@ -691,7 +687,7 @@ public class MetallicsItems {
     private static <T extends Item> HashMap<String, RegistrySupplier<T>> registerVariants(String[] names, String modelType, BiFunction<String, Item.Properties, T> constructor) {
         HashMap<String, RegistrySupplier<T>> r = new HashMap<>();
         for(String name : names) {
-            ResourceLocation id = ResourceLocation.fromNamespaceAndPath(Metallics.MOD_ID, name);
+            Identifier id = Identifier.fromNamespaceAndPath(Metallics.MOD_ID, name);
             ResourceKey<Item> key = ResourceKey.create(Registries.ITEM, id);
 
             MItem<T> mItem = MItem.normal(modelType, props -> constructor.apply(name, props));
@@ -706,10 +702,10 @@ public class MetallicsItems {
     }
 
     @SuppressWarnings("UnstableApiUsage")
-    private static <T extends Item> HashMap<String, RegistrySupplier<T>> registerVariants(String[] names, String modelType, BiFunction<String, Item.Properties, T> constructor, Function<String, ResourceLocation> reuseFunction) {
+    private static <T extends Item> HashMap<String, RegistrySupplier<T>> registerVariants(String[] names, String modelType, BiFunction<String, Item.Properties, T> constructor, Function<String, Identifier> reuseFunction) {
         HashMap<String, RegistrySupplier<T>> r = new HashMap<>();
         for(String name : names) {
-            ResourceLocation id = ResourceLocation.fromNamespaceAndPath(Metallics.MOD_ID, name);
+            Identifier id = Identifier.fromNamespaceAndPath(Metallics.MOD_ID, name);
             ResourceKey<Item> key = ResourceKey.create(Registries.ITEM, id);
 
             MItem<T> mItem = MItem.normal(modelType, props -> constructor.apply(name, props)).reusing(reuseFunction.apply(name));
@@ -723,17 +719,17 @@ public class MetallicsItems {
         return r;
     }
 
-    private static ResourceLocation vanLoc(String path) {
-        return ResourceLocation.withDefaultNamespace(path);
+    private static Identifier vanLoc(String path) {
+        return Identifier.withDefaultNamespace(path);
     }
 
-    private static ResourceLocation modLoc(String path) {
-        return ResourceLocation.fromNamespaceAndPath(Metallics.MOD_ID, path);
+    private static Identifier modLoc(String path) {
+        return Identifier.fromNamespaceAndPath(Metallics.MOD_ID, path);
     }
 
     // Items.COPPER_CHAIN etc. may be bundles rather than Items, so variants are looked up by registry id.
     private static Item vanillaItem(String name) {
-        ResourceLocation id = vanLoc(name);
+        Identifier id = vanLoc(name);
         if(!BuiltInRegistries.ITEM.containsKey(id)) {
             throw new IllegalStateException("There is no vanilla item " + id);
         }
@@ -742,7 +738,7 @@ public class MetallicsItems {
 
     /** Registers a vanilla item that this mod re-textures, so datagen treats it like one of the mod's own items. */
     private static <T extends Item> void overrideItem(String name, MItem<T> mItem) {
-        ResourceLocation id = ResourceLocation.withDefaultNamespace(name);
+        Identifier id = Identifier.withDefaultNamespace(name);
         if(!BuiltInRegistries.ITEM.containsKey(id)) {
             throw new IllegalStateException("There is no vanilla item " + id);
         }
