@@ -1,7 +1,0 @@
-{
-  "parent": "minecraft:block/template_glass_pane_side",
-  "textures": {
-    "edge": "metallics:block/copper_misc",
-    "pane": "metallics:block/brown_copper_stained_glass"
-  }
-}

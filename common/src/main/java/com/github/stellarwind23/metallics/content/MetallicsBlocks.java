@@ -21,8 +21,6 @@ import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
 
 import java.util.HashMap;
-import java.util.function.BiFunction;
-import java.util.function.Function;
 import java.util.function.Supplier;
 
 public class MetallicsBlocks {
@@ -589,356 +587,6 @@ public class MetallicsBlocks {
     static final String[] netheriteChainTags =             new String[]{"metallics:netherite_blocks", "minecraft:chains", "c:chains"};
     static final String[] netheriteBarsTags =              new String[]{"metallics:netherite_blocks", "minecraft:bars"};
 
-    //Variants
-    public static final String[] COPPER_STAINED_GLASS_LIST = new String[] {
-            "yellow_copper_stained_glass",
-            "white_copper_stained_glass",
-            "red_copper_stained_glass",
-            "purple_copper_stained_glass",
-            "pink_copper_stained_glass",
-            "orange_copper_stained_glass",
-            "magenta_copper_stained_glass",
-            "lime_copper_stained_glass",
-            "light_gray_copper_stained_glass",
-            "light_blue_copper_stained_glass",
-            "green_copper_stained_glass",
-            "gray_copper_stained_glass",
-            "cyan_copper_stained_glass",
-            "brown_copper_stained_glass",
-            "blue_copper_stained_glass",
-            "black_copper_stained_glass",
-            "yellow_exposed_copper_stained_glass",
-            "white_exposed_copper_stained_glass",
-            "red_exposed_copper_stained_glass",
-            "purple_exposed_copper_stained_glass",
-            "pink_exposed_copper_stained_glass",
-            "orange_exposed_copper_stained_glass",
-            "magenta_exposed_copper_stained_glass",
-            "lime_exposed_copper_stained_glass",
-            "light_gray_exposed_copper_stained_glass",
-            "light_blue_exposed_copper_stained_glass",
-            "green_exposed_copper_stained_glass",
-            "gray_exposed_copper_stained_glass",
-            "cyan_exposed_copper_stained_glass",
-            "brown_exposed_copper_stained_glass",
-            "blue_exposed_copper_stained_glass",
-            "black_exposed_copper_stained_glass",
-            "yellow_weathered_copper_stained_glass",
-            "white_weathered_copper_stained_glass",
-            "red_weathered_copper_stained_glass",
-            "purple_weathered_copper_stained_glass",
-            "pink_weathered_copper_stained_glass",
-            "orange_weathered_copper_stained_glass",
-            "magenta_weathered_copper_stained_glass",
-            "lime_weathered_copper_stained_glass",
-            "light_gray_weathered_copper_stained_glass",
-            "light_blue_weathered_copper_stained_glass",
-            "green_weathered_copper_stained_glass",
-            "gray_weathered_copper_stained_glass",
-            "cyan_weathered_copper_stained_glass",
-            "brown_weathered_copper_stained_glass",
-            "blue_weathered_copper_stained_glass",
-            "black_weathered_copper_stained_glass",
-            "yellow_oxidized_copper_stained_glass",
-            "white_oxidized_copper_stained_glass",
-            "red_oxidized_copper_stained_glass",
-            "purple_oxidized_copper_stained_glass",
-            "pink_oxidized_copper_stained_glass",
-            "orange_oxidized_copper_stained_glass",
-            "magenta_oxidized_copper_stained_glass",
-            "lime_oxidized_copper_stained_glass",
-            "light_gray_oxidized_copper_stained_glass",
-            "light_blue_oxidized_copper_stained_glass",
-            "green_oxidized_copper_stained_glass",
-            "gray_oxidized_copper_stained_glass",
-            "cyan_oxidized_copper_stained_glass",
-            "brown_oxidized_copper_stained_glass",
-            "blue_oxidized_copper_stained_glass",
-            "black_oxidized_copper_stained_glass"
-    };
-    public static HashMap<String, RegistrySupplier<MWeatheringStainedGlassBlock>> COPPER_STAINED_GLASS_BLOCK_VARIANTS = new HashMap<>();
-
-    public static final String[] WAXED_COPPER_STAINED_GLASS_LIST = new String[] {
-            "yellow_waxed_copper_stained_glass",
-            "white_waxed_copper_stained_glass",
-            "red_waxed_copper_stained_glass",
-            "purple_waxed_copper_stained_glass",
-            "pink_waxed_copper_stained_glass",
-            "orange_waxed_copper_stained_glass",
-            "magenta_waxed_copper_stained_glass",
-            "lime_waxed_copper_stained_glass",
-            "light_gray_waxed_copper_stained_glass",
-            "light_blue_waxed_copper_stained_glass",
-            "green_waxed_copper_stained_glass",
-            "gray_waxed_copper_stained_glass",
-            "cyan_waxed_copper_stained_glass",
-            "brown_waxed_copper_stained_glass",
-            "blue_waxed_copper_stained_glass",
-            "black_waxed_copper_stained_glass",
-            "yellow_waxed_exposed_copper_stained_glass",
-            "white_waxed_exposed_copper_stained_glass",
-            "red_waxed_exposed_copper_stained_glass",
-            "purple_waxed_exposed_copper_stained_glass",
-            "pink_waxed_exposed_copper_stained_glass",
-            "orange_waxed_exposed_copper_stained_glass",
-            "magenta_waxed_exposed_copper_stained_glass",
-            "lime_waxed_exposed_copper_stained_glass",
-            "light_gray_waxed_exposed_copper_stained_glass",
-            "light_blue_waxed_exposed_copper_stained_glass",
-            "green_waxed_exposed_copper_stained_glass",
-            "gray_waxed_exposed_copper_stained_glass",
-            "cyan_waxed_exposed_copper_stained_glass",
-            "brown_waxed_exposed_copper_stained_glass",
-            "blue_waxed_exposed_copper_stained_glass",
-            "black_waxed_exposed_copper_stained_glass",
-            "yellow_waxed_weathered_copper_stained_glass",
-            "white_waxed_weathered_copper_stained_glass",
-            "red_waxed_weathered_copper_stained_glass",
-            "purple_waxed_weathered_copper_stained_glass",
-            "pink_waxed_weathered_copper_stained_glass",
-            "orange_waxed_weathered_copper_stained_glass",
-            "magenta_waxed_weathered_copper_stained_glass",
-            "lime_waxed_weathered_copper_stained_glass",
-            "light_gray_waxed_weathered_copper_stained_glass",
-            "light_blue_waxed_weathered_copper_stained_glass",
-            "green_waxed_weathered_copper_stained_glass",
-            "gray_waxed_weathered_copper_stained_glass",
-            "cyan_waxed_weathered_copper_stained_glass",
-            "brown_waxed_weathered_copper_stained_glass",
-            "blue_waxed_weathered_copper_stained_glass",
-            "black_waxed_weathered_copper_stained_glass",
-            "yellow_waxed_oxidized_copper_stained_glass",
-            "white_waxed_oxidized_copper_stained_glass",
-            "red_waxed_oxidized_copper_stained_glass",
-            "purple_waxed_oxidized_copper_stained_glass",
-            "pink_waxed_oxidized_copper_stained_glass",
-            "orange_waxed_oxidized_copper_stained_glass",
-            "magenta_waxed_oxidized_copper_stained_glass",
-            "lime_waxed_oxidized_copper_stained_glass",
-            "light_gray_waxed_oxidized_copper_stained_glass",
-            "light_blue_waxed_oxidized_copper_stained_glass",
-            "green_waxed_oxidized_copper_stained_glass",
-            "gray_waxed_oxidized_copper_stained_glass",
-            "cyan_waxed_oxidized_copper_stained_glass",
-            "brown_waxed_oxidized_copper_stained_glass",
-            "blue_waxed_oxidized_copper_stained_glass",
-            "black_waxed_oxidized_copper_stained_glass"
-    };
-    public static HashMap<String, RegistrySupplier<StainedGlassBlock>> WAXED_COPPER_STAINED_GLASS_BLOCK_VARIANTS = new HashMap<>();
-
-    public static final String[] COPPER_STAINED_GLASS_PANE_LIST = new String[] {
-            "yellow_copper_stained_glass_pane",
-            "white_copper_stained_glass_pane",
-            "red_copper_stained_glass_pane",
-            "purple_copper_stained_glass_pane",
-            "pink_copper_stained_glass_pane",
-            "orange_copper_stained_glass_pane",
-            "magenta_copper_stained_glass_pane",
-            "lime_copper_stained_glass_pane",
-            "light_gray_copper_stained_glass_pane",
-            "light_blue_copper_stained_glass_pane",
-            "green_copper_stained_glass_pane",
-            "gray_copper_stained_glass_pane",
-            "cyan_copper_stained_glass_pane",
-            "brown_copper_stained_glass_pane",
-            "blue_copper_stained_glass_pane",
-            "black_copper_stained_glass_pane",
-            "yellow_exposed_copper_stained_glass_pane",
-            "white_exposed_copper_stained_glass_pane",
-            "red_exposed_copper_stained_glass_pane",
-            "purple_exposed_copper_stained_glass_pane",
-            "pink_exposed_copper_stained_glass_pane",
-            "orange_exposed_copper_stained_glass_pane",
-            "magenta_exposed_copper_stained_glass_pane",
-            "lime_exposed_copper_stained_glass_pane",
-            "light_gray_exposed_copper_stained_glass_pane",
-            "light_blue_exposed_copper_stained_glass_pane",
-            "green_exposed_copper_stained_glass_pane",
-            "gray_exposed_copper_stained_glass_pane",
-            "cyan_exposed_copper_stained_glass_pane",
-            "brown_exposed_copper_stained_glass_pane",
-            "blue_exposed_copper_stained_glass_pane",
-            "black_exposed_copper_stained_glass_pane",
-            "yellow_weathered_copper_stained_glass_pane",
-            "white_weathered_copper_stained_glass_pane",
-            "red_weathered_copper_stained_glass_pane",
-            "purple_weathered_copper_stained_glass_pane",
-            "pink_weathered_copper_stained_glass_pane",
-            "orange_weathered_copper_stained_glass_pane",
-            "magenta_weathered_copper_stained_glass_pane",
-            "lime_weathered_copper_stained_glass_pane",
-            "light_gray_weathered_copper_stained_glass_pane",
-            "light_blue_weathered_copper_stained_glass_pane",
-            "green_weathered_copper_stained_glass_pane",
-            "gray_weathered_copper_stained_glass_pane",
-            "cyan_weathered_copper_stained_glass_pane",
-            "brown_weathered_copper_stained_glass_pane",
-            "blue_weathered_copper_stained_glass_pane",
-            "black_weathered_copper_stained_glass_pane",
-            "yellow_oxidized_copper_stained_glass_pane",
-            "white_oxidized_copper_stained_glass_pane",
-            "red_oxidized_copper_stained_glass_pane",
-            "purple_oxidized_copper_stained_glass_pane",
-            "pink_oxidized_copper_stained_glass_pane",
-            "orange_oxidized_copper_stained_glass_pane",
-            "magenta_oxidized_copper_stained_glass_pane",
-            "lime_oxidized_copper_stained_glass_pane",
-            "light_gray_oxidized_copper_stained_glass_pane",
-            "light_blue_oxidized_copper_stained_glass_pane",
-            "green_oxidized_copper_stained_glass_pane",
-            "gray_oxidized_copper_stained_glass_pane",
-            "cyan_oxidized_copper_stained_glass_pane",
-            "brown_oxidized_copper_stained_glass_pane",
-            "blue_oxidized_copper_stained_glass_pane",
-            "black_oxidized_copper_stained_glass_pane"
-    };
-    public static HashMap<String, RegistrySupplier<MWeatheringStainedGlassPane>> COPPER_STAINED_GLASS_PANE_VARIANTS = new HashMap<>();
-
-    public static final String[] WAXED_COPPER_STAINED_GLASS_PANE_LIST = new String[] {
-            "yellow_waxed_copper_stained_glass_pane",
-            "white_waxed_copper_stained_glass_pane",
-            "red_waxed_copper_stained_glass_pane",
-            "purple_waxed_copper_stained_glass_pane",
-            "pink_waxed_copper_stained_glass_pane",
-            "orange_waxed_copper_stained_glass_pane",
-            "magenta_waxed_copper_stained_glass_pane",
-            "lime_waxed_copper_stained_glass_pane",
-            "light_gray_waxed_copper_stained_glass_pane",
-            "light_blue_waxed_copper_stained_glass_pane",
-            "green_waxed_copper_stained_glass_pane",
-            "gray_waxed_copper_stained_glass_pane",
-            "cyan_waxed_copper_stained_glass_pane",
-            "brown_waxed_copper_stained_glass_pane",
-            "blue_waxed_copper_stained_glass_pane",
-            "black_waxed_copper_stained_glass_pane",
-            "yellow_waxed_exposed_copper_stained_glass_pane",
-            "white_waxed_exposed_copper_stained_glass_pane",
-            "red_waxed_exposed_copper_stained_glass_pane",
-            "purple_waxed_exposed_copper_stained_glass_pane",
-            "pink_waxed_exposed_copper_stained_glass_pane",
-            "orange_waxed_exposed_copper_stained_glass_pane",
-            "magenta_waxed_exposed_copper_stained_glass_pane",
-            "lime_waxed_exposed_copper_stained_glass_pane",
-            "light_gray_waxed_exposed_copper_stained_glass_pane",
-            "light_blue_waxed_exposed_copper_stained_glass_pane",
-            "green_waxed_exposed_copper_stained_glass_pane",
-            "gray_waxed_exposed_copper_stained_glass_pane",
-            "cyan_waxed_exposed_copper_stained_glass_pane",
-            "brown_waxed_exposed_copper_stained_glass_pane",
-            "blue_waxed_exposed_copper_stained_glass_pane",
-            "black_waxed_exposed_copper_stained_glass_pane",
-            "yellow_waxed_weathered_copper_stained_glass_pane",
-            "white_waxed_weathered_copper_stained_glass_pane",
-            "red_waxed_weathered_copper_stained_glass_pane",
-            "purple_waxed_weathered_copper_stained_glass_pane",
-            "pink_waxed_weathered_copper_stained_glass_pane",
-            "orange_waxed_weathered_copper_stained_glass_pane",
-            "magenta_waxed_weathered_copper_stained_glass_pane",
-            "lime_waxed_weathered_copper_stained_glass_pane",
-            "light_gray_waxed_weathered_copper_stained_glass_pane",
-            "light_blue_waxed_weathered_copper_stained_glass_pane",
-            "green_waxed_weathered_copper_stained_glass_pane",
-            "gray_waxed_weathered_copper_stained_glass_pane",
-            "cyan_waxed_weathered_copper_stained_glass_pane",
-            "brown_waxed_weathered_copper_stained_glass_pane",
-            "blue_waxed_weathered_copper_stained_glass_pane",
-            "black_waxed_weathered_copper_stained_glass_pane",
-            "yellow_waxed_oxidized_copper_stained_glass_pane",
-            "white_waxed_oxidized_copper_stained_glass_pane",
-            "red_waxed_oxidized_copper_stained_glass_pane",
-            "purple_waxed_oxidized_copper_stained_glass_pane",
-            "pink_waxed_oxidized_copper_stained_glass_pane",
-            "orange_waxed_oxidized_copper_stained_glass_pane",
-            "magenta_waxed_oxidized_copper_stained_glass_pane",
-            "lime_waxed_oxidized_copper_stained_glass_pane",
-            "light_gray_waxed_oxidized_copper_stained_glass_pane",
-            "light_blue_waxed_oxidized_copper_stained_glass_pane",
-            "green_waxed_oxidized_copper_stained_glass_pane",
-            "gray_waxed_oxidized_copper_stained_glass_pane",
-            "cyan_waxed_oxidized_copper_stained_glass_pane",
-            "brown_waxed_oxidized_copper_stained_glass_pane",
-            "blue_waxed_oxidized_copper_stained_glass_pane",
-            "black_waxed_oxidized_copper_stained_glass_pane"
-    };
-    public static HashMap<String, RegistrySupplier<StainedGlassPaneBlock>> WAXED_COPPER_STAINED_GLASS_PANE_VARIANTS = new HashMap<>();
-
-    public static final String[] STAINED_IRON_GLASS_LIST = {
-            "yellow_stained_iron_glass",
-            "white_stained_iron_glass",
-            "red_stained_iron_glass",
-            "purple_stained_iron_glass",
-            "pink_stained_iron_glass",
-            "orange_stained_iron_glass",
-            "magenta_stained_iron_glass",
-            "lime_stained_iron_glass",
-            "light_gray_stained_iron_glass",
-            "light_blue_stained_iron_glass",
-            "green_stained_iron_glass",
-            "gray_stained_iron_glass",
-            "cyan_stained_iron_glass",
-            "brown_stained_iron_glass",
-            "blue_stained_iron_glass",
-            "black_stained_iron_glass",
-    };
-
-    public static final String[] STAINED_BLUE_IRON_GLASS_LIST = {
-            "yellow_stained_blue_iron_glass",
-            "white_stained_blue_iron_glass",
-            "red_stained_blue_iron_glass",
-            "purple_stained_blue_iron_glass",
-            "pink_stained_blue_iron_glass",
-            "orange_stained_blue_iron_glass",
-            "magenta_stained_blue_iron_glass",
-            "lime_stained_blue_iron_glass",
-            "light_gray_stained_blue_iron_glass",
-            "light_blue_stained_blue_iron_glass",
-            "green_stained_blue_iron_glass",
-            "gray_stained_blue_iron_glass",
-            "cyan_stained_blue_iron_glass",
-            "brown_stained_blue_iron_glass",
-            "blue_stained_blue_iron_glass",
-            "black_stained_blue_iron_glass",
-    };
-
-    public static final String[] STAINED_GOLD_GLASS_LIST = {
-            "yellow_stained_gold_glass",
-            "white_stained_gold_glass",
-            "red_stained_gold_glass",
-            "purple_stained_gold_glass",
-            "pink_stained_gold_glass",
-            "orange_stained_gold_glass",
-            "magenta_stained_gold_glass",
-            "lime_stained_gold_glass",
-            "light_gray_stained_gold_glass",
-            "light_blue_stained_gold_glass",
-            "green_stained_gold_glass",
-            "gray_stained_gold_glass",
-            "cyan_stained_gold_glass",
-            "brown_stained_gold_glass",
-            "blue_stained_gold_glass",
-            "black_stained_gold_glass",
-    };
-
-    public static final String[] STAINED_NETHERITE_GLASS_LIST = {
-            "yellow_stained_netherite_glass",
-            "white_stained_netherite_glass",
-            "red_stained_netherite_glass",
-            "purple_stained_netherite_glass",
-            "pink_stained_netherite_glass",
-            "orange_stained_netherite_glass",
-            "magenta_stained_netherite_glass",
-            "lime_stained_netherite_glass",
-            "light_gray_stained_netherite_glass",
-            "light_blue_stained_netherite_glass",
-            "green_stained_netherite_glass",
-            "gray_stained_netherite_glass",
-            "cyan_stained_netherite_glass",
-            "brown_stained_netherite_glass",
-            "blue_stained_netherite_glass",
-            "black_stained_netherite_glass",
-    };
-
-
     public static void init() {
         BLOCKS = DeferredRegister.create(Metallics.MOD_ID, Registries.BLOCK);
 
@@ -1278,43 +926,7 @@ public class MetallicsBlocks {
 
     public static void variantsInit() {
 
-        COPPER_STAINED_GLASS_BLOCK_VARIANTS = registerVariants(COPPER_STAINED_GLASS_LIST, MDL_CUBE, basicCopperTags, (name, props) -> {
-            var s = name.replace("_stained", "").replace("_glass", "");
-            var ws = getWState(s);
-            var c = DyeColor.byName(s.replace(ws.name(), "").replace("_copper", ""), DyeColor.YELLOW);
 
-            return new MWeatheringStainedGlassBlock(c, props, ws);
-        }, glassProps.strength(CPR_MSH).getCopy());
-
-        WAXED_COPPER_STAINED_GLASS_BLOCK_VARIANTS = registerVariants(WAXED_COPPER_STAINED_GLASS_LIST, MDL_CUBE, basicCopperTags, (name, props) -> {
-            var s = name.replace("_stained", "").replace("_glass", "");
-            var ws = getWState(s);
-            var c = DyeColor.byName(s.replace(ws.name(), "").replace("_copper", ""), DyeColor.YELLOW);
-
-            return new StainedGlassBlock(c, props);
-        }, glassProps.strength(CPR_MSH).getCopy(), name -> {
-            var s = name.replace("waxed_", "");
-            return ResourceLocation.fromNamespaceAndPath(Metallics.MOD_ID, s);
-        });
-
-        COPPER_STAINED_GLASS_PANE_VARIANTS = registerVariants(COPPER_STAINED_GLASS_PANE_LIST, MDL_PANE, basicCopperTags, (name, props) -> {
-            var s = name.replace("_stained", "").replace("_glass_pane", "");
-            var ws = getWState(s);
-            var c = DyeColor.byName(s.replace(ws.name(), "").replace("_copper", ""), DyeColor.YELLOW);
-
-            return new MWeatheringStainedGlassPane(c, props, ws);
-        }, glassProps.strength(CPR_MSH).getCopy());
-
-        WAXED_COPPER_STAINED_GLASS_PANE_VARIANTS = registerVariants(WAXED_COPPER_STAINED_GLASS_PANE_LIST, MDL_PANE, basicCopperTags, (name, props) -> {
-            var s = name.replace("_stained", "").replace("_glass_pane", "");
-            var ws = getWState(s);
-            var c = DyeColor.byName(s.replace(ws.name(), "").replace("_copper", ""), DyeColor.YELLOW);
-
-            return new StainedGlassPaneBlock(c, props);
-        }, glassProps.strength(CPR_MSH).getCopy(), name -> {
-            var s = name.replace("waxed_", "");
-            return ResourceLocation.fromNamespaceAndPath(Metallics.MOD_ID, s);
-        });
     }
 
     private static WeatheringCopper.WeatherState getWState(String string) {
@@ -1544,35 +1156,37 @@ public class MetallicsBlocks {
 
     //Variants MUST BE registered after the blocks they are based on.
     //Variants are individually accessible given the name(resource location minus namespace)
-    private static <T extends Block> HashMap<String, RegistrySupplier<T>> registerVariants(String[] names, String modelType, String[] tags, BiFunction<String, BlockBehaviour.Properties, T> constructor, BlockBehaviour.Properties feedInProps) {
-        HashMap<String, RegistrySupplier<T>> r = new HashMap<>();
-        for(String name : names) {
-            ResourceLocation id = ResourceLocation.fromNamespaceAndPath(Metallics.MOD_ID, name);
-            ResourceKey<Block> key = ResourceKey.create(Registries.BLOCK, id);
+    //TODO: MOVE THESE TO THEIR OWN ADDON
+//    private static <T extends Block> HashMap<String, RegistrySupplier<T>> registerVariants(String[] names, String modelType, String[] tags, BiFunction<String, BlockBehaviour.Properties, T> constructor, BlockBehaviour.Properties feedInProps) {
+//        HashMap<String, RegistrySupplier<T>> r = new HashMap<>();
+//        for(String name : names) {
+//            ResourceLocation id = ResourceLocation.fromNamespaceAndPath(Metallics.MOD_ID, name);
+//            ResourceKey<Block> key = ResourceKey.create(Registries.BLOCK, id);
+//
+//            MBlock<T> mBlock = MBlock.normal(modelType, tags, props -> constructor.apply(name, props), feedInProps.setId(key));
+//            T block = mBlock.blockSource().resolve(mBlock.feedInProps().orElseThrow());
+//            mBlock.handOverInstance(id, block);
+//
+//            r.put(name, BLOCKS.register(id, () -> block));
+//        }
+//        return r;
+//    }
 
-            MBlock<T> mBlock = MBlock.normal(modelType, tags, props -> constructor.apply(name, props), feedInProps.setId(key));
-            T block = mBlock.blockSource().resolve(mBlock.feedInProps().orElseThrow());
-            mBlock.handOverInstance(id, block);
 
-            r.put(name, BLOCKS.register(id, () -> block));
-        }
-        return r;
-    }
-
-    private static <T extends Block> HashMap<String, RegistrySupplier<T>> registerVariants(String[] names, String modelType, String[] tags, BiFunction<String, BlockBehaviour.Properties, T> constructor, BlockBehaviour.Properties feedInProps, Function<String, ResourceLocation> reuseFunction) {
-        HashMap<String, RegistrySupplier<T>> r = new HashMap<>();
-        for(String name : names) {
-            ResourceLocation id = ResourceLocation.fromNamespaceAndPath(Metallics.MOD_ID, name);
-            ResourceKey<Block> key = ResourceKey.create(Registries.BLOCK, id);
-
-            MBlock<T> mBlock = MBlock.normal(modelType, tags, props -> constructor.apply(name, props), feedInProps.setId(key)).reusing(reuseFunction.apply(name));
-            T block = mBlock.blockSource().resolve(mBlock.feedInProps().orElseThrow());
-            mBlock.handOverInstance(id, block);
-
-            r.put(name, BLOCKS.register(id, () -> block));
-        }
-        return r;
-    }
+//    private static <T extends Block> HashMap<String, RegistrySupplier<T>> registerVariants(String[] names, String modelType, String[] tags, BiFunction<String, BlockBehaviour.Properties, T> constructor, BlockBehaviour.Properties feedInProps, Function<String, ResourceLocation> reuseFunction) {
+//        HashMap<String, RegistrySupplier<T>> r = new HashMap<>();
+//        for(String name : names) {
+//            ResourceLocation id = ResourceLocation.fromNamespaceAndPath(Metallics.MOD_ID, name);
+//            ResourceKey<Block> key = ResourceKey.create(Registries.BLOCK, id);
+//
+//            MBlock<T> mBlock = MBlock.normal(modelType, tags, props -> constructor.apply(name, props), feedInProps.setId(key)).reusing(reuseFunction.apply(name));
+//            T block = mBlock.blockSource().resolve(mBlock.feedInProps().orElseThrow());
+//            mBlock.handOverInstance(id, block);
+//
+//            r.put(name, BLOCKS.register(id, () -> block));
+//        }
+//        return r;
+//    }
 
     /** Registers a vanilla block that this mod re-textures, so datagen treats it like one of the mod's own blocks. */
     private static <T extends Block> void overrideBlock(String name, MBlock<T> mBlock) {

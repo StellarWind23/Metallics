@@ -327,10 +327,6 @@ public class MetallicsItems {
     public static final String MDL_BLOCK_ITEM = "block_item";
 
     //Variants
-    public static HashMap<String, RegistrySupplier<BlockItem>> COPPER_STAINED_GLASS_VARIANTS;
-    public static HashMap<String, RegistrySupplier<BlockItem>> WAXED_COPPER_STAINED_GLASS_VARIANTS;
-    public static HashMap<String, RegistrySupplier<BlockItem>> COPPER_STAINED_GLASS_PANE_VARIANTS;
-    public static HashMap<String, RegistrySupplier<BlockItem>> WAXED_COPPER_STAINED_GLASS_PANE_VARIANTS;
 
     public static void init() {
 
@@ -652,31 +648,7 @@ public class MetallicsItems {
     }
 
     private static void variantsInit() {
-        COPPER_STAINED_GLASS_VARIANTS = registerVariants(MetallicsBlocks.COPPER_STAINED_GLASS_LIST, MDL_BLOCK_ITEM, (name, props) -> {
-            var b = MBlock.REGISTERED_BLOCKS.get(MBlock.BLOCKS.get(ResourceLocation.fromNamespaceAndPath(Metallics.MOD_ID, name)));
-            return new BlockItem(b, props);
-        });
 
-        WAXED_COPPER_STAINED_GLASS_VARIANTS = registerVariants(MetallicsBlocks.WAXED_COPPER_STAINED_GLASS_LIST, MDL_BLOCK_ITEM, (name, props) -> {
-            var b = MBlock.REGISTERED_BLOCKS.get(MBlock.BLOCKS.get(ResourceLocation.fromNamespaceAndPath(Metallics.MOD_ID, name)));
-            return new BlockItem(b, props);
-        }, name -> {
-            var s = name.replace("waxed_", "");
-            return ResourceLocation.fromNamespaceAndPath(Metallics.MOD_ID, s);
-        });
-
-        COPPER_STAINED_GLASS_PANE_VARIANTS = registerVariants(MetallicsBlocks.COPPER_STAINED_GLASS_PANE_LIST, MDL_FLAT_BLOCK, (name, props) -> {
-            var b = MBlock.REGISTERED_BLOCKS.get(MBlock.BLOCKS.get(ResourceLocation.fromNamespaceAndPath(Metallics.MOD_ID, name)));
-            return new BlockItem(b, props);
-        });
-
-        WAXED_COPPER_STAINED_GLASS_PANE_VARIANTS = registerVariants(MetallicsBlocks.WAXED_COPPER_STAINED_GLASS_PANE_LIST, MDL_FLAT_BLOCK, (name, props) -> {
-            var b = MBlock.REGISTERED_BLOCKS.get(MBlock.BLOCKS.get(ResourceLocation.fromNamespaceAndPath(Metallics.MOD_ID, name)));
-            return new BlockItem(b, props);
-        }, name -> {
-            var s = name.replace("waxed_", "");
-            return ResourceLocation.fromNamespaceAndPath(Metallics.MOD_ID, s);
-        });
     }
 
     @SuppressWarnings("UnstableApiUsage")
