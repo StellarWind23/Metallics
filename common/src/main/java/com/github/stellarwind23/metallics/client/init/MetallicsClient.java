@@ -163,11 +163,11 @@ public class MetallicsClient {
         RenderTypeRegistry.register(ChunkSectionLayer.CUTOUT, MetallicsBlocks.NETHERITE_GLASS_PANE.get());
         RenderTypeRegistry.register(ChunkSectionLayer.TRANSLUCENT, MetallicsBlocks.NETHERITE_TINTED_GLASS.get());
 
-        for(RegistrySupplier<MWeatheringStainedGlassBlock> b : MetallicsBlocks.STAINED_COPPER_GLASS_BLOCK_VARIANTS.values()) {
+        for(RegistrySupplier<MWeatheringStainedGlassBlock> b : MetallicsBlocks.COPPER_STAINED_GLASS_BLOCK_VARIANTS.values()) {
             RenderTypeRegistry.register(ChunkSectionLayer.TRANSLUCENT, b.get());
         }
 
-        for(RegistrySupplier<StainedGlassBlock> b : MetallicsBlocks.WAXED_STAINED_COPPER_GLASS_BLOCK_VARIANTS.values()) {
+        for(RegistrySupplier<StainedGlassBlock> b : MetallicsBlocks.WAXED_COPPER_STAINED_GLASS_BLOCK_VARIANTS.values()) {
             RenderTypeRegistry.register(ChunkSectionLayer.TRANSLUCENT, b.get());
         }
 

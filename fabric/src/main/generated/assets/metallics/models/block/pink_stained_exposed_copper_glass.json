@@ -1,6 +1,0 @@
-{
-  "parent": "minecraft:block/cube_all",
-  "textures": {
-    "all": "metallics:block/pink_stained_exposed_copper_glass"
-  }
-}
