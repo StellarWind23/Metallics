@@ -1,7 +1,6 @@
 {
   "values": [
     "metallics:netherite_chain",
-    "metallics:netherite_soul_lantern",
     "metallics:netherite_bars",
     "metallics:netherite_plated_block",
     "metallics:netherite_slab",
@@ -27,7 +26,6 @@
     "metallics:netherite_pressure_plate",
     "metallics:netherite_glass",
     "metallics:netherite_glass_pane",
-    "metallics:netherite_tinted_glass",
-    "metallics:infernal_lantern"
+    "metallics:netherite_tinted_glass"
   ]
 }

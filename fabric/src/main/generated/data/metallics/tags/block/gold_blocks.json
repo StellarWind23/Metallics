@@ -2,7 +2,6 @@
   "values": [
     "metallics:gold_chain",
     "metallics:gold_bars",
-    "metallics:gold_soul_lantern",
     "metallics:gold_plated_block",
     "metallics:gold_slab",
     "metallics:brushing_gold_block",
@@ -27,7 +26,6 @@
     "metallics:gold_pressure_plate",
     "metallics:gold_glass",
     "metallics:gold_glass_pane",
-    "metallics:gold_tinted_glass",
-    "metallics:azure_lantern"
+    "metallics:gold_tinted_glass"
   ]
 }

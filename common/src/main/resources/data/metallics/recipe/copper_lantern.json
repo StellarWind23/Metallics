@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "buiding",
+  "key": {
+    ".": "minecraft:copper_nugget",
+    "i": "minecraft:torch"
+  },
+  "pattern": [
+    " . ",
+    ".i.",
+    " . "
+  ],
+  "result": {
+    "id": "metallics:copper_lantern"
+  }
+}

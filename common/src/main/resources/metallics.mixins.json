@@ -6,6 +6,7 @@
   "mixins": [
     "BrushItemMixin",
     "FenceBlockMixin",
+    "LanternTranslationRedirectMixin",
     "WallBlockMixin"
   ],
   "injectors": {

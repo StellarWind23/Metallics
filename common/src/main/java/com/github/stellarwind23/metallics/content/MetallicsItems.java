@@ -270,9 +270,15 @@ public class MetallicsItems {
 
     //Gold
     public static RegistrySupplier<Item> GOLD_SALT;
+    public static RegistrySupplier<BlockItem> AZURE_TORCH;
+    public static RegistrySupplier<BlockItem> AZURE_CAMPFIRE;
+    public static RegistrySupplier<BlockItem> AZURE_JACK_O_LANTERN;
     public static RegistrySupplier<BlockItem> GOLD_CHAIN;
     public static RegistrySupplier<BlockItem> GOLD_BARS;
+    public static RegistrySupplier<BlockItem> GOLD_LANTERN;
     public static RegistrySupplier<BlockItem> GOLD_SOUL_LANTERN;
+    public static RegistrySupplier<BlockItem> AZURE_LANTERN;
+
     public static RegistrySupplier<BlockItem> GOLD_PLATED_BLOCK;
     public static RegistrySupplier<BlockItem> GOLD_SLAB;
     public static RegistrySupplier<BlockItem> BRUSHED_GOLD_BLOCK;
@@ -297,18 +303,17 @@ public class MetallicsItems {
     public static RegistrySupplier<BlockItem> GOLD_GLASS_PANE;
     public static RegistrySupplier<BlockItem> GOLD_TINTED_GLASS;
 
-    public static RegistrySupplier<BlockItem> AZURE_TORCH;
-    public static RegistrySupplier<BlockItem> AZURE_CAMPFIRE;
-    public static RegistrySupplier<BlockItem> AZURE_JACK_O_LANTERN;
-    public static RegistrySupplier<BlockItem> AZURE_LANTERN;
-
     //Netherite
     public static RegistrySupplier<Item> NETHERITE_NUGGET;
     public static RegistrySupplier<Item> NETHERITE_SALT;
-    public static RegistrySupplier<BlockItem> NETHERITE_CHAIN;
-    public static RegistrySupplier<BlockItem> INFERNAL_LANTERN;
-    public static RegistrySupplier<BlockItem> NETHERITE_BARS;
+    public static RegistrySupplier<BlockItem> INFERNAL_TORCH;
+    public static RegistrySupplier<BlockItem> INFERNAL_CAMPFIRE;
+    public static RegistrySupplier<BlockItem> INFERNAL_JACK_O_LANTERN;
+    public static RegistrySupplier<BlockItem> NETHERITE_LANTERN;
     public static RegistrySupplier<BlockItem> NETHERITE_SOUL_LANTERN;
+    public static RegistrySupplier<BlockItem> INFERNAL_LANTERN;
+    public static RegistrySupplier<BlockItem> NETHERITE_CHAIN;
+    public static RegistrySupplier<BlockItem> NETHERITE_BARS;
     public static RegistrySupplier<BlockItem> NETHERITE_PLATED_BLOCK;
     public static RegistrySupplier<BlockItem> NETHERITE_SLAB;
     public static RegistrySupplier<BlockItem> BRUSHED_NETHERITE_BLOCK;
@@ -332,10 +337,6 @@ public class MetallicsItems {
     public static RegistrySupplier<BlockItem> NETHERITE_GLASS;
     public static RegistrySupplier<BlockItem> NETHERITE_GLASS_PANE;
     public static RegistrySupplier<BlockItem> NETHERITE_TINTED_GLASS;
-
-    public static RegistrySupplier<BlockItem> INFERNAL_TORCH;
-    public static RegistrySupplier<BlockItem> INFERNAL_CAMPFIRE;
-    public static RegistrySupplier<BlockItem> INFERNAL_JACK_O_LANTERN;
 
     //Model Types
     public static final String MDL_FLAT = "flat";
@@ -562,6 +563,7 @@ public class MetallicsItems {
         PALE_TORCH = registerItem("pale_torch", MItem.normal(MDL_FLAT_BLOCK, props -> new StandingAndWallBlockItem(MetallicsBlocks.PALE_TORCH.get(), MetallicsBlocks.PALE_WALL_TORCH.get(), Direction.DOWN, props)));
         PALE_CAMPFIRE = registerItem("pale_campfire", MItem.normal(MDL_BLOCK_ITEM,props -> new BlockItem(MetallicsBlocks.PALE_CAMPFIRE.get(), props.component(DataComponents.CONTAINER, ItemContainerContents.EMPTY))));
         PALE_JACK_O_LANTERN = registerItem("pale_jack_o_lantern", MItem.normal(MDL_BLOCK_ITEM,props -> new BlockItem(MetallicsBlocks.PALE_JACK_O_LANTERN.get(), props)));
+        BLUE_IRON_LANTERN = registerItem("blue_iron_lantern", MItem.normal(MDL_FLAT,props -> new BlockItem(MetallicsBlocks.BLUE_IRON_LANTERN.get(), props)).texture(vanLoc("lantern")));
         BLUE_IRON_SOUL_LANTERN = registerItem("blue_iron_soul_lantern", MItem.normal(MDL_FLAT,props -> new BlockItem(MetallicsBlocks.BLUE_IRON_SOUL_LANTERN.get(), props)).texture(vanLoc("soul_lantern")));
         PALE_LANTERN = registerItem("pale_lantern", MItem.normal(MDL_FLAT,props -> new BlockItem(MetallicsBlocks.PALE_LANTERN.get(), props)));
 
@@ -569,7 +571,6 @@ public class MetallicsItems {
         BLUE_IRON_BLOCK = registerItem("blue_iron_block", MItem.normal(MDL_BLOCK_ITEM,props -> new BlockItem(MetallicsBlocks.BLUE_IRON_BLOCK.get(), props)));
         BLUE_IRON_CHAIN = registerItem("blue_iron_chain", MItem.normal(MDL_FLAT,props -> new BlockItem(MetallicsBlocks.BLUE_IRON_CHAIN.get(), props)).texture(vanLoc("iron_chain")));
         BLUE_IRON_BARS = registerItem("blue_iron_bars", MItem.normal(MDL_FLAT_BLOCK,props -> new BlockItem(MetallicsBlocks.BLUE_IRON_BARS.get(), props)));
-        BLUE_IRON_LANTERN = registerItem("blue_iron_lantern", MItem.normal(MDL_FLAT,props -> new BlockItem(MetallicsBlocks.BLUE_IRON_LANTERN.get(), props)).texture(vanLoc("lantern")));
         BLUE_IRON_DOOR = registerItem("blue_iron_door", MItem.normal(MDL_FLAT, props -> new DoubleHighBlockItem(MetallicsBlocks.BLUE_IRON_DOOR.get(), props)));
         BLUE_IRON_TRAPDOOR = registerItem("blue_iron_trapdoor", MItem.normal(MDL_BLOCK_ITEM,props -> new BlockItem(MetallicsBlocks.BLUE_IRON_TRAPDOOR.get(), props)));
         BLUE_IRON_LADDER = registerItem("blue_iron_ladder", MItem.normal(MDL_FLAT_BLOCK,props -> new BlockItem(MetallicsBlocks.BLUE_IRON_LADDER.get(), props)));
@@ -599,6 +600,7 @@ public class MetallicsItems {
         AZURE_TORCH = registerItem("azure_torch", MItem.normal(MDL_FLAT_BLOCK, props -> new StandingAndWallBlockItem(MetallicsBlocks.AZURE_TORCH.get(), MetallicsBlocks.AZURE_WALL_TORCH.get(), Direction.DOWN, props)));
         AZURE_CAMPFIRE = registerItem("azure_campfire", MItem.normal(MDL_BLOCK_ITEM,props -> new BlockItem(MetallicsBlocks.AZURE_CAMPFIRE.get(), props.component(DataComponents.CONTAINER, ItemContainerContents.EMPTY))));
         AZURE_JACK_O_LANTERN = registerItem("azure_jack_o_lantern", MItem.normal(MDL_BLOCK_ITEM,props -> new BlockItem(MetallicsBlocks.AZURE_JACK_O_LANTERN.get(), props)));
+        GOLD_LANTERN = registerItem("gold_lantern", MItem.normal(MDL_FLAT, props -> new BlockItem(MetallicsBlocks.GOLD_LANTERN.get(), props)));
         GOLD_SOUL_LANTERN = registerItem("gold_soul_lantern", MItem.withTags(MDL_FLAT, goldItemTags, props -> new BlockItem(MetallicsBlocks.GOLD_SOUL_LANTERN.get(), props)));
         AZURE_LANTERN = registerItem("azure_lantern", MItem.normal(MDL_FLAT, props -> new BlockItem(MetallicsBlocks.AZURE_LANTERN.get(), props)));
 
@@ -633,14 +635,15 @@ public class MetallicsItems {
         NETHERITE_SALT = registerItem("netherite_salt", MItem.normal(MDL_FLAT, Item::new));
         INFERNAL_TORCH = registerItem("infernal_torch", MItem.normal(MDL_FLAT_BLOCK, props -> new StandingAndWallBlockItem(MetallicsBlocks.INFERNAL_TORCH.get(), MetallicsBlocks.INFERNAL_WALL_TORCH.get(), Direction.DOWN, props)));
         INFERNAL_CAMPFIRE = registerItem("infernal_campfire", MItem.normal(MDL_BLOCK_ITEM,props -> new BlockItem(MetallicsBlocks.INFERNAL_CAMPFIRE.get(), props.component(DataComponents.CONTAINER, ItemContainerContents.EMPTY))));
-        INFERNAL_JACK_O_LANTERN = registerItem("infernal_jack_o_lantern", MItem.normal(MDL_BLOCK_ITEM,props -> new BlockItem(MetallicsBlocks.INFERNAL_JACK_O_LANTERN.get(), props)));
+        INFERNAL_JACK_O_LANTERN = registerItem("infernal_jack_o_lantern", MItem.normal(MDL_BLOCK_ITEM,props -> new BlockItem(MetallicsBlocks.INFERNAL_JACK_O_LANTERN.get(), props.fireResistant())));
+        NETHERITE_LANTERN = registerItem("netherite_lantern", MItem.normal(MDL_FLAT, props -> new BlockItem(MetallicsBlocks.NETHERITE_LANTERN.get(), props.fireResistant())));
         NETHERITE_SOUL_LANTERN = registerItem("netherite_soul_lantern", MItem.normal(MDL_FLAT, props -> new BlockItem(MetallicsBlocks.NETHERITE_SOUL_LANTERN.get(), props.fireResistant())));
         INFERNAL_LANTERN = registerItem("infernal_lantern", MItem.normal(MDL_FLAT,props -> new BlockItem(MetallicsBlocks.INFERNAL_LANTERN.get(), props.fireResistant())));
         NETHERITE_CHAIN = registerItem("netherite_chain", MItem.normal(MDL_FLAT,props -> new BlockItem(MetallicsBlocks.NETHERITE_CHAIN.get(), props.fireResistant())));
         NETHERITE_BARS = registerItem("netherite_bars", MItem.normal(MDL_FLAT_BLOCK,props -> new BlockItem(MetallicsBlocks.NETHERITE_BARS.get(), props.fireResistant())));
         NETHERITE_DOOR = registerItem("netherite_door", MItem.normal(MDL_FLAT, props -> new DoubleHighBlockItem(MetallicsBlocks.NETHERITE_DOOR.get(), props.fireResistant())));
         NETHERITE_TRAPDOOR = registerItem("netherite_trapdoor", MItem.normal(MDL_BLOCK_ITEM,props -> new BlockItem(MetallicsBlocks.NETHERITE_TRAPDOOR.get(), props.fireResistant())));
-        NETHERITE_LADDER = registerItem("netherite_ladder", MItem.normal(MDL_FLAT_BLOCK,props -> new BlockItem(MetallicsBlocks.NETHERITE_LADDER.get(), props)));
+        NETHERITE_LADDER = registerItem("netherite_ladder", MItem.normal(MDL_FLAT_BLOCK,props -> new BlockItem(MetallicsBlocks.NETHERITE_LADDER.get(), props.fireResistant())));
         NETHERITE_MESH = registerItem("netherite_mesh", MItem.normal(MDL_FLAT_BLOCK,props -> new BlockItem(MetallicsBlocks.NETHERITE_MESH.get(), props.fireResistant())).texture(modLoc("netherite_grate")));
         NETHERITE_MESH_FENCE = registerItem("netherite_mesh_fence", MItem.normal(MDL_BLOCK_ITEM,props -> new BlockItem(MetallicsBlocks.NETHERITE_MESH_FENCE.get(), props.fireResistant())));
         NETHERITE_MESH_GATE = registerItem("netherite_mesh_gate", MItem.normal(MDL_BLOCK_ITEM,props -> new BlockItem(MetallicsBlocks.NETHERITE_MESH_GATE.get(), props.fireResistant())));
@@ -658,9 +661,9 @@ public class MetallicsItems {
         NETHERITE_LAMP = registerItem("netherite_lamp", MItem.normal(MDL_BLOCK_ITEM,props -> new BlockItem(MetallicsBlocks.NETHERITE_LAMP.get(), props.fireResistant())));
         NETHERITE_BUTTON = registerItem("netherite_button", MItem.normal(MDL_BLOCK_ITEM,props -> new BlockItem(MetallicsBlocks.NETHERITE_BUTTON.get(), props.fireResistant())));
         NETHERITE_PRESSURE_PLATE = registerItem("netherite_pressure_plate", MItem.normal(MDL_BLOCK_ITEM,props -> new BlockItem(MetallicsBlocks.NETHERITE_PRESSURE_PLATE.get(), props.fireResistant())));
-        NETHERITE_GLASS = registerItem("netherite_glass", MItem.normal(MDL_BLOCK_ITEM,props -> new BlockItem(MetallicsBlocks.NETHERITE_GLASS.get(), props)));
-        NETHERITE_GLASS_PANE = registerItem("netherite_glass_pane", MItem.normal(MDL_FLAT_BLOCK,props -> new BlockItem(MetallicsBlocks.NETHERITE_GLASS_PANE.get(), props)).texture(modLoc("netherite_glass")));
-        NETHERITE_TINTED_GLASS = registerItem("netherite_tinted_glass", MItem.normal(MDL_BLOCK_ITEM,props -> new BlockItem(MetallicsBlocks.NETHERITE_TINTED_GLASS.get(), props)));
+        NETHERITE_GLASS = registerItem("netherite_glass", MItem.normal(MDL_BLOCK_ITEM,props -> new BlockItem(MetallicsBlocks.NETHERITE_GLASS.get(), props.fireResistant())));
+        NETHERITE_GLASS_PANE = registerItem("netherite_glass_pane", MItem.normal(MDL_FLAT_BLOCK,props -> new BlockItem(MetallicsBlocks.NETHERITE_GLASS_PANE.get(), props.fireResistant())).texture(modLoc("netherite_glass")));
+        NETHERITE_TINTED_GLASS = registerItem("netherite_tinted_glass", MItem.normal(MDL_BLOCK_ITEM,props -> new BlockItem(MetallicsBlocks.NETHERITE_TINTED_GLASS.get(), props.fireResistant())));
 
         variantsInit();
 

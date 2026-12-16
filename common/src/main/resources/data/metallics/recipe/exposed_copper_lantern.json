@@ -1,16 +1,16 @@
 {
   "type": "minecraft:crafting_shaped",
-  "category": "misc",
+  "category": "buiding",
   "key": {
-    "#": "minecraft:copper_torch",
-    "X": "metallics:exposed_copper_nugget"
+    ".": "metallics:exposed_copper_nugget",
+    "i": "minecraft:torch"
   },
   "pattern": [
-    " X ",
-    "X#X",
-    " X "
+    " . ",
+    ".i.",
+    " . "
   ],
   "result": {
-    "id": "minecraft:exposed_copper_lantern"
+    "id": "metallics:exposed_copper_lantern"
   }
 }

@@ -23,10 +23,7 @@
     "metallics:iron_tinted_glass",
     "metallics:iron_button",
     "metallics:iron_pressure_plate",
-    "metallics:ferrous_lantern",
     "metallics:blue_iron_chain",
-    "metallics:blue_iron_lantern",
-    "metallics:blue_iron_soul_lantern",
     "metallics:blue_iron_bars",
     "metallics:blue_iron_block",
     "metallics:blue_iron_plated_block",
@@ -53,7 +50,6 @@
     "metallics:blue_iron_glass_pane",
     "metallics:blue_iron_tinted_glass",
     "metallics:blue_iron_button",
-    "metallics:blue_iron_pressure_plate",
-    "metallics:pale_lantern"
+    "metallics:blue_iron_pressure_plate"
   ]
 }
