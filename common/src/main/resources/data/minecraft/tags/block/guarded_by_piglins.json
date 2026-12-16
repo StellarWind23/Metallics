@@ -1,7 +1,6 @@
 {
   "replace": false,
   "values": [
-    "#metallics:gold_blocks",
-    "metallics:azure_lantern"
+    "#metallics:gold_blocks"
   ]
 }

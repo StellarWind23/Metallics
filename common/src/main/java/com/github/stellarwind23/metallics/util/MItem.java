@@ -23,7 +23,7 @@ public record MItem<T extends Item>(String modelType, Optional<Identifier> textu
         return new MItem<>(modelType, Optional.empty(), Optional.empty(), Optional.empty(), new MItemSource.C<>(itemConstructor));
     }
 
-    public static <I extends Item> MItem<I> normalWithTags(String modelType, String[] tags, Function<Item.Properties, I> itemConstructor) {
+    public static <I extends Item> MItem<I> withTags(String modelType, String[] tags, Function<Item.Properties, I> itemConstructor) {
         return new MItem<>(modelType, Optional.empty(), Optional.empty(), Optional.of(tags), new MItemSource.C<>(itemConstructor));
     }
 

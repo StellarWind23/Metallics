@@ -1,2 +1,5 @@
-// 1.21.10	-999999999-01-01T00:00:00	Metallics/Tags for minecraft:item
+// 1.21.11	-999999999-01-01T00:00:00	Metallics/Tags for minecraft:item
+d224b520d6e9b22ada5513942a39a7c0d0ffb84c data/metallics/tags/item/copper_ingots.json
+ea528fa3292f6fb332d22cf4dd2518283d2e798f data/metallics/tags/item/copper_nuggets.json
+7bd47e4c28ba9eab7520df2d836f01f32c9a5e2d data/metallics/tags/item/gold_items.json
 d224b520d6e9b22ada5513942a39a7c0d0ffb84c data/minecraft/tags/item/trim_materials.json
