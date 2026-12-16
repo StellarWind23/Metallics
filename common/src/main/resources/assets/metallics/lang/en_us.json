@@ -254,5 +254,15 @@
     "item.metallics.waxed_copper_glass_pane": "Waxed Copper Glass Pane",
     "item.metallics.waxed_exposed_copper_glass_pane": "Waxed Exposed Copper Glass Pane",
     "item.metallics.waxed_weathered_copper_glass_pane": "Waxed Weathered Copper Glass Pane",
-    "item.metallics.waxed_oxidized_copper_glass_pane": "Waxed Oxidized Copper Glass Pane"
+    "item.metallics.waxed_oxidized_copper_glass_pane": "Waxed Oxidized Copper Glass Pane",
+    "item.metallics.copper_soul_lantern": "Copper Soul Lantern",
+    "item.metallics.exposed_copper_soul_lantern": "Exposed Copper Soul Lantern",
+    "item.metallics.weathered_copper_soul_lantern": "Weathered Copper Soul Lantern",
+    "item.metallics.oxidized_copper_soul_lantern": "Oxidized Copper Soul Lantern",
+    "item.metallics.waxed_copper_soul_lantern": "Waxed Copper Soul Lantern",
+    "item.metallics.waxed_exposed_copper_soul_lantern": "Waxed Exposed Copper Soul Lantern",
+    "item.metallics.waxed_weathered_copper_soul_lantern": "Waxed Weathered Copper Soul Lantern",
+    "item.metallics.waxed_oxidized_copper_soul_lantern": "Waxed Oxidized Copper Soul Lantern",
+    "item.metallics.gold_soul_lantern": "Gold Soul Lantern",
+    "item.metallics.netherite_soul_lantern": "Netherite Soul Lantern"
 }

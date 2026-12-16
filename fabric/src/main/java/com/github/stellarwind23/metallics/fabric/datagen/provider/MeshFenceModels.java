@@ -11,7 +11,7 @@ import net.minecraft.client.data.models.model.TextureMapping;
 import net.minecraft.client.data.models.model.TextureSlot;
 import net.minecraft.client.renderer.block.model.VariantMutator;
 import net.minecraft.core.Direction;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.level.block.state.properties.WallSide;
@@ -58,20 +58,20 @@ public final class MeshFenceModels {
 
     private static ModelTemplate template(String suffix, TextureSlot... slots) {
         return new ModelTemplate(
-                Optional.of(ResourceLocation.fromNamespaceAndPath(Metallics.MOD_ID, "block/template_mesh_fence" + suffix)),
+                Optional.of(Identifier.fromNamespaceAndPath(Metallics.MOD_ID, "block/template_mesh_fence" + suffix)),
                 Optional.of(suffix),
                 slots
         );
     }
 
     /** Texture set for one metal. */
-    private record Metal(ResourceLocation mesh, ResourceLocation tallMesh, ResourceLocation post, ResourceLocation particle) {
+    private record Metal(Identifier mesh, Identifier tallMesh, Identifier post, Identifier particle) {
         static Metal copperFamily(String prefix) {
             return new Metal(
                     mod("block/" + prefix + "_mesh_short"),
-                    ResourceLocation.withDefaultNamespace("block/" + prefix + "_grate"),
+                    Identifier.withDefaultNamespace("block/" + prefix + "_grate"),
                     mod("block/" + prefix + "_misc"),
-                    ResourceLocation.withDefaultNamespace("block/" + (prefix.equals("copper") ? "copper_block" : prefix))
+                    Identifier.withDefaultNamespace("block/" + (prefix.equals("copper") ? "copper_block" : prefix))
             );
         }
 
@@ -85,8 +85,8 @@ public final class MeshFenceModels {
         }
     }
 
-    private static ResourceLocation mod(String path) {
-        return ResourceLocation.fromNamespaceAndPath(Metallics.MOD_ID, path);
+    private static Identifier mod(String path) {
+        return Identifier.fromNamespaceAndPath(Metallics.MOD_ID, path);
     }
 
     private static Metal metalFor(String unwaxedPath) {
@@ -101,7 +101,7 @@ public final class MeshFenceModels {
     /**
      * @param modelOwner the block whose models this fence uses: the fence itself, or (waxed fences) its un-waxed counterpart.
      */
-    public static void generate(BlockModelGenerators gen, ResourceLocation id, Block block, Block modelOwner) {
+    public static void generate(BlockModelGenerators gen, Identifier id, Block block, Block modelOwner) {
         if (modelOwner == block) {
             generateModels(gen, block, metalFor(id.getPath()));
         }

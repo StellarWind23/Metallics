@@ -7,9 +7,10 @@ import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagProvider;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
+import org.jspecify.annotations.NonNull;
 
 import java.util.concurrent.CompletableFuture;
 
@@ -24,7 +25,7 @@ public class MItemTagProvider extends FabricTagProvider.ItemTagProvider {
     }
 
     @Override
-    protected void addTags(HolderLookup.Provider wrapperLookup) {
+    protected void addTags(HolderLookup.@NonNull Provider wrapperLookup) {
         // tag id -> every item in it
         Multimap<String, Item> members = LinkedHashMultimap.create();
 
@@ -38,7 +39,7 @@ public class MItemTagProvider extends FabricTagProvider.ItemTagProvider {
         }
 
         for (String tag : members.keySet()) {
-            var builder = valueLookupBuilder(TagKey.create(Registries.ITEM, ResourceLocation.parse(tag)));
+            var builder = valueLookupBuilder(TagKey.create(Registries.ITEM, Identifier.parse(tag)));
             builder.setReplace(false);
             for (Item value : members.get(tag)) {
                 builder.add(value);

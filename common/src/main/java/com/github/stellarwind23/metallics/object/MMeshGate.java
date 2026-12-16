@@ -1,6 +1,5 @@
 package com.github.stellarwind23.metallics.object;
 
-import com.google.common.collect.ImmutableMap;
 import com.google.common.collect.Maps;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -13,6 +12,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.util.RandomSource;
+import net.minecraft.util.Util;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -191,6 +191,6 @@ public class MMeshGate extends HorizontalDirectionalBlock {
         SHAPE_COLLISION = Shapes.rotateHorizontalAxis(Block.column(16.0F, 2.0F, 0.0F, 24.0F));
         SHAPE_SUPPORT = Shapes.rotateHorizontalAxis(Block.column(16.0F, 2.0F, 5.0F, 24.0F));
         SHAPE_OCCLUSION = Shapes.rotateHorizontalAxis(Shapes.or(Block.box(0.0F, 5.0F, 7.0F, 2.0F, 16.0F, 9.0F), Block.box(14.0F, 5.0F, 7.0F, 16.0F, 16.0F, 9.0F)));
-        SHAPE_OCCLUSION_WALL = ImmutableMap.copyOf(Maps.newEnumMap(Map.of(SHAPE_OCCLUSION, (voxelShape) -> voxelShape.move(0.0F, -0.1875F, 0.0F).optimize()));
+        SHAPE_OCCLUSION_WALL = Maps.newEnumMap(Util.mapValues(SHAPE_OCCLUSION, (voxelShape) -> voxelShape.move(0.0F, -0.1875F, 0.0F).optimize()));
     }
 }

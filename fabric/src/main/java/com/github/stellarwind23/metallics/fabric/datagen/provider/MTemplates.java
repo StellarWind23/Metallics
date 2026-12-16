@@ -3,7 +3,7 @@ package com.github.stellarwind23.metallics.fabric.datagen.provider;
 import com.github.stellarwind23.metallics.init.Metallics;
 import net.minecraft.client.data.models.model.ModelTemplate;
 import net.minecraft.client.data.models.model.TextureSlot;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 
 import java.util.Optional;
 
@@ -73,10 +73,10 @@ public final class MTemplates {
     private MTemplates() {}
 
     private static ModelTemplate vanilla(String parent, TextureSlot... slots) {
-        return new ModelTemplate(Optional.of(ResourceLocation.withDefaultNamespace(parent)), Optional.empty(), slots);
+        return new ModelTemplate(Optional.of(Identifier.withDefaultNamespace(parent)), Optional.empty(), slots);
     }
 
     private static ModelTemplate mod(String parent, TextureSlot... slots) {
-        return new ModelTemplate(Optional.of(ResourceLocation.fromNamespaceAndPath(Metallics.MOD_ID, parent)), Optional.empty(), slots);
+        return new ModelTemplate(Optional.of(Identifier.fromNamespaceAndPath(Metallics.MOD_ID, parent)), Optional.empty(), slots);
     }
 }
