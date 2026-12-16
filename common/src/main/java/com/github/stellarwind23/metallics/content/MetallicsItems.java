@@ -644,7 +644,7 @@ public class MetallicsItems {
             overrideItem("waxed_" + name, MItem.vanillaOverride(MDL_FLAT, vanillaItem("waxed_" + name)).reusing(vanLoc(name)));
         }
 
-        Metallics.LOGGER.info("Registered {} items...", MItem.REGISTERED_MOD_ITEMS.size());
+        Metallics.LOGGER.info("Declared {} items...", MItem.MOD_ITEMS.size());
     }
 
     private static void variantsInit() {
@@ -656,10 +656,13 @@ public class MetallicsItems {
         ResourceLocation id = ResourceLocation.fromNamespaceAndPath(Metallics.MOD_ID, name);
         ResourceKey<Item> key = ResourceKey.create(Registries.ITEM, id);
 
-        T item = mItem.itemSource().resolve(new Item.Properties().setId(key).arch$tab(MetallicsTabs.TAB));
-        mItem.handOverInstance(id, item);
-
-        return ITEMS.register(id, () -> item);
+        mItem.declare(id);
+        // Constructed inside the supplier so that it runs during the registry event (BlockItems need their block to be registered).
+        return ITEMS.register(id, () -> {
+            T item = mItem.itemSource().resolve(new Item.Properties().setId(key).arch$tab(MetallicsTabs.TAB));
+            mItem.setInstance(item);
+            return item;
+        });
     }
 
     @SuppressWarnings("UnstableApiUsage")
@@ -670,10 +673,12 @@ public class MetallicsItems {
             ResourceKey<Item> key = ResourceKey.create(Registries.ITEM, id);
 
             MItem<T> mItem = MItem.normal(modelType, props -> constructor.apply(name, props));
-            T item = mItem.itemSource().resolve(new Item.Properties().setId(key).arch$tab(MetallicsTabs.VARIANTS));
-            mItem.handOverInstance(id, item);
-
-            r.put(name, ITEMS.register(id, () -> item));
+            mItem.declare(id);
+            r.put(name, ITEMS.register(id, () -> {
+                T item = mItem.itemSource().resolve(new Item.Properties().setId(key).arch$tab(MetallicsTabs.VARIANTS));
+                mItem.setInstance(item);
+                return item;
+            }));
         }
         return r;
     }
@@ -686,10 +691,12 @@ public class MetallicsItems {
             ResourceKey<Item> key = ResourceKey.create(Registries.ITEM, id);
 
             MItem<T> mItem = MItem.normal(modelType, props -> constructor.apply(name, props)).reusing(reuseFunction.apply(name));
-            T item = mItem.itemSource().resolve(new Item.Properties().setId(key).arch$tab(MetallicsTabs.VARIANTS));
-            mItem.handOverInstance(id, item);
-
-            r.put(name, ITEMS.register(id, () -> item));
+            mItem.declare(id);
+            r.put(name, ITEMS.register(id, () -> {
+                T item = mItem.itemSource().resolve(new Item.Properties().setId(key).arch$tab(MetallicsTabs.VARIANTS));
+                mItem.setInstance(item);
+                return item;
+            }));
         }
         return r;
     }

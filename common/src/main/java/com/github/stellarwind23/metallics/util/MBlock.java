@@ -57,9 +57,18 @@ public record MBlock<T extends Block>(String modelType, Optional<ResourceLocatio
         return new MBlock<>(modelType, textureOverride, Optional.of(id), tags, blockSource, feedInProps);
     }
 
-    public void handOverInstance(ResourceLocation resourceLocation, T block) {
+    /** Known from the moment the block is declared, the instance only exists once the registry event ran ({@link #setInstance}). */
+    public void declare(ResourceLocation resourceLocation) {
         BLOCKS.put(resourceLocation, this);
+    }
+
+    public void setInstance(T block) {
         REGISTERED_BLOCKS.put(this, block);
+    }
+
+    public void handOverInstance(ResourceLocation resourceLocation, T block) {
+        declare(resourceLocation);
+        setInstance(block);
     }
 
     @Override

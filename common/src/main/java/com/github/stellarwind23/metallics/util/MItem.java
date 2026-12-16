@@ -43,9 +43,18 @@ public record MItem<T extends Item>(String modelType, Optional<ResourceLocation>
         return new MItem<>(modelType, textureOverride, Optional.of(id), tags, itemSource);
     }
 
-    public void handOverInstance(ResourceLocation resourceLocation, T item) {
+    /** Known from the moment the item is declared, the instance only exists once the registry event ran ({@link #setInstance}). */
+    public void declare(ResourceLocation resourceLocation) {
         MOD_ITEMS.put(resourceLocation, this);
+    }
+
+    public void setInstance(T item) {
         REGISTERED_MOD_ITEMS.put(this, item);
+    }
+
+    public void handOverInstance(ResourceLocation resourceLocation, T item) {
+        declare(resourceLocation);
+        setInstance(item);
     }
 
     @Override

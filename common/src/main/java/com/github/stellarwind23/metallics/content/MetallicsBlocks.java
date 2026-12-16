@@ -917,11 +917,7 @@ public class MetallicsBlocks {
             overrideBlock("waxed_" + lantern, MBlock.vanillaOverride(MDL_THICK_LANTERN, vanillaBlock("waxed_" + lantern)).reusing(vanLoc(lantern)));
         }
 
-        if(MBlock.REGISTERED_BLOCKS.size() != MBlock.BLOCKS.size()) {
-            Metallics.LOGGER.warn("Count mismatch! {}/{} blocks registered!", MBlock.BLOCKS.size(), MBlock.REGISTERED_BLOCKS.size());
-        } else {
-            Metallics.LOGGER.info("Registered {} blocks...", MBlock.REGISTERED_BLOCKS.size());
-        }
+        Metallics.LOGGER.info("Declared {} blocks...", MBlock.BLOCKS.size());
     }
 
     public static void variantsInit() {
@@ -948,6 +944,13 @@ public class MetallicsBlocks {
         registerBrushable(BLUE_IRON_SLAB.get(), BRUSHING_BLUE_IRON_SLAB.get());
         registerBrushable(GOLD_SLAB.get(), BRUSHING_GOLD_SLAB.get());
         registerBrushable(NETHERITE_SLAB.get(), BRUSHING_NETHERITE_SLAB.get());
+
+        // Everything is registered by now.
+        if(MBlock.REGISTERED_BLOCKS.size() != MBlock.BLOCKS.size()) {
+            Metallics.LOGGER.warn("Count mismatch! {}/{} blocks registered!", MBlock.REGISTERED_BLOCKS.size(), MBlock.BLOCKS.size());
+        } else {
+            Metallics.LOGGER.info("Registered {} blocks...", MBlock.REGISTERED_BLOCKS.size());
+        }
     }
 
     private static void registerBrushable(Block block, Block brushable) {
@@ -1143,15 +1146,19 @@ public class MetallicsBlocks {
         ResourceLocation id = ResourceLocation.fromNamespaceAndPath(Metallics.MOD_ID, name);
         ResourceKey<Block> key = ResourceKey.create(Registries.BLOCK, id);
 
-        T block;
-        if(mBlock.feedInProps().isPresent()) {
-            block = mBlock.blockSource().resolve(mBlock.feedInProps().orElseThrow().setId(key));
-        } else {
-            block = mBlock.blockSource().resolve(BlockBehaviour.Properties.of().setId(key));
-        }
-
-        mBlock.handOverInstance(id, block);
-        return BLOCKS.register(id, () -> block);
+        mBlock.declare(id);
+        // The block is only constructed inside the supplier: Block's constructor writes to the (frozen once loading is done) block registry,
+        // so on NeoForge it has to happen during the registry event, not while the mod is being constructed.
+        return BLOCKS.register(id, () -> {
+            T block;
+            if(mBlock.feedInProps().isPresent()) {
+                block = mBlock.blockSource().resolve(mBlock.feedInProps().orElseThrow().setId(key));
+            } else {
+                block = mBlock.blockSource().resolve(BlockBehaviour.Properties.of().setId(key));
+            }
+            mBlock.setInstance(block);
+            return block;
+        });
     }
 
     //Variants MUST BE registered after the blocks they are based on.
