@@ -542,10 +542,14 @@ public class MModelProvider extends FabricModelProvider {
         gen.itemModelOutput.accept(item, ItemModelUtils.plainModel(model));
     }
 
+    /**
+     * A flat item that takes its icon from the {@code block/} texture directory. The model itself is written to
+     * {@code item/<path>}: {@code block/<path>} is the block's own model (e.g. the ladder), writing there would be a duplicate.
+     */
     private static void flatItemBlock(ItemModelGenerators gen, ResourceLocation id, Item item, MItem<?> m, ModelTemplate template) {
         ResourceLocation model = m.reuseModel()
-                .map(other -> mod("block/" + other.getPath()))
-                .orElseGet(() -> template.create(mod("block/" + id.getPath()),
+                .map(other -> mod("item/" + other.getPath()))
+                .orElseGet(() -> template.create(mod("item/" + id.getPath()),
                         TextureMapping.layer0(m.textureOverride().orElse(id).withPrefix("block/")), gen.modelOutput));
         gen.itemModelOutput.accept(item, ItemModelUtils.plainModel(model));
     }
