@@ -274,26 +274,6 @@ public class MModelProvider extends FabricModelProvider {
         return path.substring(0, path.length() - suffix.length());
     }
 
-    private static String stripStain(String string) {
-        return string.replace("_stained", "")
-                .replace("yellow_","")
-                .replace("white_","")
-                .replace("red_","")
-                .replace("purple_","")
-                .replace("pink_","")
-                .replace("orange_","")
-                .replace("magenta_","")
-                .replace("lime_","")
-                .replace("light_gray_","")
-                .replace("light_blue_","")
-                .replace("green_","")
-                .replace("gray_","")
-                .replace("cyan_","")
-                .replace("brown_","")
-                .replace("blue_","")
-                .replace("black_","");
-    }
-
     private static ResourceLocation modTex(String path) {
         return mod("block/" + path);
     }
@@ -318,10 +298,9 @@ public class MModelProvider extends FabricModelProvider {
 
     private static void pane(BlockModelGenerators gen, Ctx c) {
         String glass = metalPrefix(c, "_glass_pane");
-        String metal = stripStain(metalPrefix(c, "_glass_pane"));
         TextureMapping textures = new TextureMapping()
                 .put(TextureSlot.PANE, modTex(glass + "_glass"))
-                .put(TextureSlot.EDGE, modTex(metal + "_misc"));
+                .put(TextureSlot.EDGE, modTex(glass + "_misc"));
 
         MultiVariant post = plainVariant(make(gen, c, MTemplates.PANE_POST, "_post", textures));
         MultiVariant side = plainVariant(make(gen, c, MTemplates.PANE_SIDE, "_side", textures));
