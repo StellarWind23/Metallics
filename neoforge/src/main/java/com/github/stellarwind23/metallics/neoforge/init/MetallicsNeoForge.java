@@ -18,6 +18,7 @@ import net.minecraft.world.level.block.state.properties.BlockSetType;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
+import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.RegisterEvent;
@@ -36,6 +37,32 @@ public final class MetallicsNeoForge {
                 Metallics.MOD_ID
         );
 
+        modEventBus.addListener(this::commonSetup);
+        modEventBus.addListener(this::clientSetup);
+        modEventBus.addListener(this::registerParticleProviders);
+        modEventBus.addListener(this::onRegisterEvent);
+
+        BLOCK_ENTITY_TYPES.register(modEventBus);
+    }
+
+    public void onRegisterEvent(RegisterEvent event) {
+        if(event.getRegistryKey().equals(Registries.BLOCK)) {
+            MetallicsBlocks.postInit();
+        }
+    }
+
+    // Accept Suppliers instead of Block instances so .get() is deferred
+    @SafeVarargs
+    public static <E extends BlockEntity> Supplier<BlockEntityType<E>> registerBlockEntity(String name, BlockEntityType.BlockEntitySupplier<E> supplier, Supplier<? extends Block>... blocks) {
+        return BLOCK_ENTITY_TYPES.register(name, () -> {
+            // .get() is called here, inside the supplier, which runs after registration
+            HashSet<Block> blocksIn = new HashSet<>();
+            for (Supplier<? extends Block> b : blocks) blocksIn.add(b.get());
+            return new BlockEntityType<>(supplier, blocksIn);
+        });
+    }
+
+    private void commonSetup(FMLCommonSetupEvent event) {
         MetallicsBlocks.InitSetTypes();
         BlockSetType.register(MetallicsBlocks.GOLD_SET.get());
         BlockSetType.register(MetallicsBlocks.NETHERITE_SET.get());
@@ -67,30 +94,6 @@ public final class MetallicsNeoForge {
                 MetallicsBlocks.BRUSHING_GOLD_SLAB,
                 MetallicsBlocks.BRUSHING_NETHERITE_SLAB
         );
-
-        BLOCK_ENTITY_TYPES.register(modEventBus);
-
-        modEventBus.addListener(this::clientSetup);
-        modEventBus.addListener(this::registerParticleProviders);
-        modEventBus.addListener(this::onRegisterEvent);
-    }
-
-    public void onRegisterEvent(RegisterEvent event) {
-        if(event.getRegistryKey().equals(Registries.BLOCK)) {
-            MetallicsBlocks.postInit();
-        }
-    }
-
-    // Accept Suppliers instead of Block instances so .get() is deferred
-    @SafeVarargs
-    public static <E extends BlockEntity> Supplier<BlockEntityType<E>> registerBlockEntity(
-            String name, BlockEntityType.BlockEntitySupplier<E> supplier, Supplier<? extends Block>... blocks) {
-        return BLOCK_ENTITY_TYPES.register(name, () -> {
-            // .get() is called here, inside the supplier, which runs after registration
-            HashSet<Block> blocksIn = new HashSet<>();
-            for (Supplier<? extends Block> b : blocks) blocksIn.add(b.get());
-            return new BlockEntityType<>(supplier, blocksIn);
-        });
     }
 
     private void clientSetup(FMLClientSetupEvent event) {
