@@ -98,12 +98,12 @@ public class MModelProvider extends FabricModelProvider {
 
         /** The model this block would generate itself. */
         Identifier model(String suffix) {
-            return mod("block/" + id.getPath() + suffix);
+            return mod("block/" + modelPath(id) + suffix);
         }
 
         /** The model the blockstate points at: the reused block's, or this block's own. */
         Identifier usedModel(String suffix) {
-            return m.reuseModel().map(r -> mod("block/" + r.getPath() + suffix)).orElseGet(() -> model(suffix));
+            return m.reuseModel().map(r -> mod("block/" + modelPath(r) + suffix)).orElseGet(() -> model(suffix));
         }
     }
 
@@ -272,6 +272,14 @@ public class MModelProvider extends FabricModelProvider {
             throw new IllegalStateException("'" + c.id() + "' (" + c.type() + ") should end with '" + suffix + "'");
         }
         return path.substring(0, path.length() - suffix.length());
+    }
+
+    /**
+     * Models are always written to the metallics namespace, so a vanilla block that this mod overrides would land on the same path as a
+     * mod block of the same name (minecraft:copper_lantern vs metallics:copper_lantern). Vanilla ids get their own folder.
+     */
+    static String modelPath(Identifier blockId) {
+        return blockId.getNamespace().equals("minecraft") ? "vanilla/" + blockId.getPath() : blockId.getPath();
     }
 
     private static Identifier modTex(String path) {
@@ -564,7 +572,7 @@ public class MModelProvider extends FabricModelProvider {
         if (m.reuseModel().isEmpty() && block.reuseModel().isPresent()) {
             throw new IllegalStateException("The block of '" + id + "' reuses models, so the item has to say which ones as well (.reusing)");
         }
-        String path = m.reuseModel().map(Identifier::getPath).orElse(blockId.getPath());
+        String path = m.reuseModel().map(MModelProvider::modelPath).orElseGet(() -> modelPath(blockId));
         model = mod("block/" + path + blockModelSuffix(type));
 
         gen.itemModelOutput.accept(item, ItemModelUtils.plainModel(model));
