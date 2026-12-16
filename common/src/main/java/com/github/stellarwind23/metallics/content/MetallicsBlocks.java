@@ -255,6 +255,17 @@ public class MetallicsBlocks {
     public static RegistrySupplier<MCampfireBlock> COPPER_CAMPFIRE;
     public static RegistrySupplier<Block> COPPER_JACK_O_LANTERN;
 
+    public static RegistrySupplier<WeatheringLanternBlock> COPPER_SOUL_LANTERN;
+    public static RegistrySupplier<WeatheringLanternBlock> EXPOSED_COPPER_SOUL_LANTERN;
+    public static RegistrySupplier<WeatheringLanternBlock> WEATHERED_COPPER_SOUL_LANTERN;
+    public static RegistrySupplier<WeatheringLanternBlock> OXIDIZED_COPPER_SOUL_LANTERN;
+    public static RegistrySupplier<LanternBlock> WAXED_COPPER_SOUL_LANTERN;
+    public static RegistrySupplier<LanternBlock> WAXED_EXPOSED_COPPER_SOUL_LANTERN;
+    public static RegistrySupplier<LanternBlock> WAXED_WEATHERED_COPPER_SOUL_LANTERN;
+    public static RegistrySupplier<LanternBlock> WAXED_OXIDIZED_COPPER_SOUL_LANTERN;
+
+    public static WeatheringCopperBlocks COPPER_SOUL_LANTERNS;
+
     public static RegistrySupplier<Block> COPPER_LAMP;
     public static RegistrySupplier<Block> EXPOSED_COPPER_LAMP;
     public static RegistrySupplier<Block> WEATHERED_COPPER_LAMP;
@@ -562,6 +573,7 @@ public class MetallicsBlocks {
     static final String[] basicCopperTags =           new String[]{"metallics:copper_blocks"};
     static final String[] copperLadderTags =          new String[]{"metallics:copper_blocks", "minecraft:climbable"};
     static final String[] copperWallTags =            new String[]{"metallics:copper_blocks", "minecraft:walls"};
+    static final String[] copperSoulLanternTags =     new String[]{"metallics:copper_blocks", "minecraft:lanterns", "minecraft:piglin_repellents"};
         //Iron
     static final String[] basicIronTags =             new String[]{"metallics:iron_blocks"};
     static final String[] ironLadderTags =            new String[]{"metallics:iron_blocks", "minecraft:climbable"};
@@ -591,13 +603,15 @@ public class MetallicsBlocks {
         BLOCKS = DeferredRegister.create(Metallics.MOD_ID, Registries.BLOCK);
 
         //Register stuff here ▼▼▼
+        var soulLL = 10;
+
         VITRALITE_BLOCK = registerBlock("vitralite_block", MBlock.normal(MDL_CUBE, new String[0], Block::new, saltBlockProps.getCopy()));
 
         //Soul
         SOUL_JACK_O_LANTERN = registerBlock("soul_jack_o_lantern", MBlock.normal(
                 MDL_JACK_O_LANTERN,
                 new String[]{ "metallics:jack_o_lanterns", "minecraft:piglin_repellents"},
-                props -> new CarvedPumpkinBlock(props.lightLevel((state) -> 10)),
+                props -> new CarvedPumpkinBlock(props.lightLevel((state) -> soulLL)),
                 jackOLanternProps.getCopy()
         ));
 
@@ -688,6 +702,15 @@ public class MetallicsBlocks {
 
         COPPER_CAMPFIRE = registerBlock("copper_campfire", MBlock.normal(MDL_CAMPFIRE, campfireTags, props -> new MCampfireBlock(1, MetallicsParticleTypes.COPPER_EMBER.get(), props), campfireProps.getCopy()));
         COPPER_JACK_O_LANTERN = registerBlock("copper_jack_o_lantern", MBlock.normal(MDL_JACK_O_LANTERN, jackOLanternTags, CarvedPumpkinBlock::new, jackOLanternProps.getCopy()));
+
+        COPPER_SOUL_LANTERN = registerBlock("copper_soul_lantern", MBlock.normal(MDL_THICK_LANTERN, copperSoulLanternTags, props -> new WeatheringLanternBlock(WeatheringCopper.WeatherState.UNAFFECTED, props.lightLevel((state) -> soulLL)), lanternProps.strength(CPR_LNT).getCopy()));
+        EXPOSED_COPPER_SOUL_LANTERN = registerBlock("exposed_copper_soul_lantern", MBlock.normal(MDL_THICK_LANTERN, copperSoulLanternTags, props -> new WeatheringLanternBlock(WeatheringCopper.WeatherState.EXPOSED, props.lightLevel((state) -> soulLL)), lanternProps.strength(CPR_LNT).getCopy()));
+        WEATHERED_COPPER_SOUL_LANTERN = registerBlock("weathered_copper_soul_lantern", MBlock.normal(MDL_THICK_LANTERN, copperSoulLanternTags, props -> new WeatheringLanternBlock(WeatheringCopper.WeatherState.WEATHERED, props.lightLevel((state) -> soulLL)), lanternProps.strength(CPR_LNT).getCopy()));
+        OXIDIZED_COPPER_SOUL_LANTERN = registerBlock("oxidized_copper_soul_lantern", MBlock.normal(MDL_THICK_LANTERN, copperSoulLanternTags, props -> new WeatheringLanternBlock(WeatheringCopper.WeatherState.OXIDIZED, props.lightLevel((state) -> soulLL)), lanternProps.strength(CPR_LNT).getCopy()));
+        WAXED_COPPER_SOUL_LANTERN = registerBlock("waxed_copper_soul_lantern", MBlock.normal(MDL_THICK_LANTERN, copperSoulLanternTags, props -> new LanternBlock(props.lightLevel((state) -> soulLL)), lanternProps.strength(CPR_LNT).getCopy()));
+        WAXED_EXPOSED_COPPER_SOUL_LANTERN = registerBlock("waxed_exposed_copper_soul_lantern", MBlock.normal(MDL_THICK_LANTERN, copperSoulLanternTags, props -> new LanternBlock(props.lightLevel((state) -> soulLL)), lanternProps.strength(CPR_LNT).getCopy()));
+        WAXED_WEATHERED_COPPER_SOUL_LANTERN = registerBlock("waxed_weathered_copper_soul_lantern", MBlock.normal(MDL_THICK_LANTERN, copperSoulLanternTags, props -> new LanternBlock(props.lightLevel((state) -> soulLL)), lanternProps.strength(CPR_LNT).getCopy()));
+        WAXED_OXIDIZED_COPPER_SOUL_LANTERN = registerBlock("waxed_oxidized_copper_soul_lantern", MBlock.normal(MDL_THICK_LANTERN, copperSoulLanternTags, props -> new LanternBlock(props.lightLevel((state) -> soulLL)), lanternProps.strength(CPR_LNT).getCopy()));
 
         COPPER_LAMP = registerBlock("copper_lamp", MBlock.normal(MDL_LAMP, basicCopperTags, props -> new MWeatheringLampBlock(props, WeatheringCopper.WeatherState.UNAFFECTED), lampProps.strength(CPR_LNT).getCopy()));
         EXPOSED_COPPER_LAMP = registerBlock("exposed_copper_lamp", MBlock.normal(MDL_LAMP, basicCopperTags, props -> new MWeatheringLampBlock(props, WeatheringCopper.WeatherState.EXPOSED), lampProps.strength(CPR_LNT).getCopy()));
@@ -1065,6 +1088,17 @@ public class MetallicsBlocks {
                 WAXED_EXPOSED_COPPER_SLAB.get(),
                 WAXED_WEATHERED_COPPER_SLAB.get(),
                 WAXED_OXIDIZED_COPPER_SLAB.get()
+        );
+
+        COPPER_SOUL_LANTERNS = new WeatheringCopperBlocks(
+                COPPER_SOUL_LANTERN.get(),
+                EXPOSED_COPPER_SOUL_LANTERN.get(),
+                WEATHERED_COPPER_SOUL_LANTERN.get(),
+                OXIDIZED_COPPER_SOUL_LANTERN.get(),
+                WAXED_COPPER_SOUL_LANTERN.get(),
+                WAXED_EXPOSED_COPPER_SOUL_LANTERN.get(),
+                WAXED_WEATHERED_COPPER_SOUL_LANTERN.get(),
+                WAXED_OXIDIZED_COPPER_SOUL_LANTERN.get()
         );
 
         COPPER_LAMPS = new WeatheringCopperBlocks(

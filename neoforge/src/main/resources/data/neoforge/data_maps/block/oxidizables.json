@@ -19,6 +19,15 @@
     "metallics:weathered_copper_lamp": {
       "next_oxidation_stage": "metallics:oxidized_copper_lamp"
     },
+    "metallics:copper_soul_lantern": {
+      "next_oxidation_stage": "metallics:exposed_copper_soul_lantern"
+    },
+    "metallics:exposed_copper_soul_lantern": {
+      "next_oxidation_stage": "metallics:weathered_copper_soul_lantern"
+    },
+    "metallics:weathered_copper_soul_lantern": {
+      "next_oxidation_stage": "metallics:oxidized_copper_soul_lantern"
+    },
     "metallics:copper_mesh_fence": {
       "next_oxidation_stage": "metallics:exposed_copper_mesh_fence"
     },
