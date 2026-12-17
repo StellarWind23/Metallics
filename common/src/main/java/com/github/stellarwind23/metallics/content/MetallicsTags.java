@@ -3,7 +3,6 @@ package com.github.stellarwind23.metallics.content;
 import com.github.stellarwind23.metallics.util.MTag;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Block;
 
 public class MetallicsTags {

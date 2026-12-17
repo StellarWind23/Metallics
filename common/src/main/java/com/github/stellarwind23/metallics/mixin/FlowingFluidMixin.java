@@ -27,39 +27,39 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class FlowingFluidMixin {
 
     @Shadow
-    protected abstract FluidState getNewLiquid(ServerLevel level, BlockPos pos, BlockState state);
+    protected abstract FluidState getNewLiquid(ServerLevel serverLevel, BlockPos blockPos, BlockState blockState);
 
     @Shadow
-    protected abstract int getSpreadDelay(net.minecraft.world.level.Level level, BlockPos pos, FluidState current, FluidState next);
+    protected abstract int getSpreadDelay(net.minecraft.world.level.Level level, BlockPos blockPos, FluidState fluidState, FluidState fluidState2);
 
     @Shadow
-    protected abstract void spread(ServerLevel level, BlockPos pos, BlockState state, FluidState fluidState);
+    protected abstract void spread(ServerLevel serverLevel, BlockPos blockPos, BlockState blockState, FluidState fluidState);
 
     @Inject(method = "tick", at = @At("HEAD"), cancellable = true)
-    private void metallics$tickGrate(ServerLevel level, BlockPos pos, BlockState state, FluidState fluidState, CallbackInfo ci) {
+    private void metallics$tickGrate(ServerLevel serverLevel, BlockPos blockPos, BlockState state, FluidState fluidState, CallbackInfo ci) {
         if (!(state.getBlock() instanceof GrateFluidHolder holder)) return;
         ci.cancel();
 
         if (!fluidState.isSource()) {
-            FluidState newState = this.getNewLiquid(level, pos, state);
-            int delay = this.getSpreadDelay(level, pos, fluidState, newState);
+            FluidState newState = this.getNewLiquid(serverLevel, blockPos, state);
+            int delay = this.getSpreadDelay(serverLevel, blockPos, fluidState, newState);
 
             if (newState.isEmpty()) {
                 // Dried up. Clear the fluid but never the grate
                 fluidState = newState;
-                level.setBlock(pos, holder.withFluid(state, newState), 3);
-                state = level.getBlockState(pos);
+                serverLevel.setBlock(blockPos, holder.withFluid(state, newState), 3);
+                state = serverLevel.getBlockState(blockPos);
             } else if (!newState.equals(fluidState)) {
                 fluidState = newState;
                 state = holder.withFluid(state, newState);
-                level.setBlock(pos, state, 3);
-                level.scheduleTick(pos, newState.getType(), delay);
-                level.updateNeighborsAt(pos, state.getBlock());
+                serverLevel.setBlock(blockPos, state, 3);
+                serverLevel.scheduleTick(blockPos, newState.getType(), delay);
+                serverLevel.updateNeighborsAt(blockPos, state.getBlock());
             }
         }
 
         if (!fluidState.isEmpty()) {
-            this.spread(level, pos, state, fluidState);
+            this.spread(serverLevel, blockPos, state, fluidState);
         }
     }
 
