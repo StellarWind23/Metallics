@@ -73,7 +73,8 @@ public final class MTextures {
         String stem = stem(path, "_slab"); // exposed_copper_grate_slab -> exposed_copper_grate || gold_grate_slab -> gold_grate
 
         Identifier grate;
-        if(isCopper(stem)) { //Is copper
+        // stem is "<metal>_grate": the metal is what says whether it is copper (isCopper wants a stem that ends with "copper")
+        if(isCopper(stem.substring(0, stem.length() - "_grate".length()))) { //Is copper
             grate = vanilla("block/" + stem); // exposed_copper_grate -> minecraft:block/exposed_copper_grate
         } else {
             grate = mod("block/" + stem); // gold_grate -> metallics:block/gold_grate

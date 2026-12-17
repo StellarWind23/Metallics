@@ -61,6 +61,26 @@ public class MGrateSlabBlock extends TransparentBlock implements SimpleWaterlogg
         return blockState.getValue(TYPE) != SlabType.DOUBLE;
     }
 
+    /**
+     * TransparentBlock hides every face that touches the same block, whatever its state. For slabs that is wrong: a double slab next to
+     * a bottom slab would lose the upper half of its side. A face is only skipped when the neighbouring slab really covers it.
+     */
+    @Override
+    protected boolean skipRendering(BlockState state, BlockState adjacentState, Direction direction) {
+        if (!adjacentState.is(this)) return super.skipRendering(state, adjacentState, direction);
+
+        SlabType mine = state.getValue(TYPE);
+        SlabType theirs = adjacentState.getValue(TYPE);
+
+        return switch (direction) {
+            // my top face is on the block edge unless I'm a bottom slab, it is covered if the slab above has material at its bottom
+            case UP -> mine != SlabType.BOTTOM && theirs != SlabType.TOP;
+            case DOWN -> mine != SlabType.TOP && theirs != SlabType.BOTTOM;
+            // the side faces: covered if the neighbour is a double slab, or the same half as me
+            default -> theirs == SlabType.DOUBLE || theirs == mine;
+        };
+    }
+
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         builder.add(TYPE, WATERLOGGED);
     }
