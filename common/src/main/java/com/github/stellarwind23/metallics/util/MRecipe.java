@@ -4,10 +4,11 @@ import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.resources.Identifier;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
 
-public record MRecipe(RecipeCategory category, Identifier id, Identifier result, int count, String recipeType, Optional<String> group, Identifier[] items) {
+public record MRecipe(RecipeCategory category, Identifier id, Identifier result, int count, String recipeType, Optional<String> group, String[] items) {
 
     public static List<MRecipe> RECIPES = new ArrayList<>();
 
@@ -30,32 +31,37 @@ public record MRecipe(RecipeCategory category, Identifier id, Identifier result,
     public static final String RCT_STAIRS =         "stairs";
     public static final String RCT_LADDER =         "ladder";
     public static final String RCT_CAMPFIRE =       "campfire";
+    public static final String RCT_COL_TORCH =      "colored_torch";
 
     public MRecipe {
         RECIPES.add(this);
     }
 
-    public static  MRecipe normal(RecipeCategory category, Identifier id, Identifier result, int count, String recipeType, Identifier...items) {
-        ArrayList<Identifier> l = new ArrayList<>(List.of(items));
-        var a = l.toArray(new Identifier[0]);
+    public static MRecipe normal(RecipeCategory category, Identifier id, Identifier result, int count, String recipeType, Identifier...items) {
+        ArrayList<String> l = new ArrayList<>();
+        for(Identifier i : items) l.add(i.toString());
+        var a = l.toArray(new String[0]);
         return new MRecipe(category, id, result, count, recipeType, Optional.empty(), a);
     }
 
-    public static  MRecipe group(RecipeCategory category, Identifier id, Identifier result, int count, String recipeType, String group, Identifier...items) {
-        ArrayList<Identifier> l = new ArrayList<>(List.of(items));
-        var a = l.toArray(new Identifier[0]);
+    public static MRecipe group(RecipeCategory category, Identifier id, Identifier result, int count, String recipeType, String group, Identifier...items) {
+        ArrayList<String> l = new ArrayList<>();
+        for(Identifier i : items) l.add(i.toString());
+        var a = l.toArray(new String[0]);
         return new MRecipe(category, id, result, count, recipeType, Optional.of(group), a);
     }
 
-    public static  MRecipe vanillaOverride(RecipeCategory category, Identifier id, Identifier result, int count, String recipeType, Identifier...items) {
-        ArrayList<Identifier> l = new ArrayList<>(List.of(items));
-        var a = l.toArray(new Identifier[0]);
-        return new MRecipe(category, id, result, count, recipeType, Optional.empty(), a);
+    public static MRecipe vanillaOverride(RecipeCategory category, Identifier id, Identifier result, int count, String recipeType, Identifier...items) {
+        ArrayList<String> l = new ArrayList<>();
+        for(Identifier i : items) l.add(i.toString());
+        var a = l.toArray(new String[0]);
+        return new MRecipe(category, Identifier.withDefaultNamespace(id.getPath()), result, count, recipeType, Optional.empty(), a);
     }
 
-    public static  MRecipe vanillaOverrideWithGroup(RecipeCategory category, Identifier id, Identifier result, int count, String recipeType, String group, Identifier...items) {
-        ArrayList<Identifier> l = new ArrayList<>(List.of(items));
-        var a = l.toArray(new Identifier[0]);
+    public static MRecipe vanillaOverrideWithGroup(RecipeCategory category, Identifier id, Identifier result, int count, String recipeType, String group, Identifier...items) {
+        ArrayList<String> l = new ArrayList<>();
+        for(Identifier i : items) l.add(i.toString());
+        var a = l.toArray(new String[0]);
         return new MRecipe(category, id, result, count, recipeType, Optional.of(group), a);
     }
 }

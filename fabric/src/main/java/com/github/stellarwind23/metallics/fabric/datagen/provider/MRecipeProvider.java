@@ -13,7 +13,6 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.crafting.Recipe;
-import net.minecraft.world.level.block.CraftingTableBlock;
 import org.jspecify.annotations.NonNull;
 
 import java.util.concurrent.CompletableFuture;
@@ -362,7 +361,7 @@ public class MRecipeProvider extends FabricRecipeProvider {
                             r.save(exporter, rId(recipe.id()));
                         }
 
-                        //Handle door
+                        //Handle campfire
                         case MRecipe.RCT_CAMPFIRE -> {
                             var r = shaped(recipe.category(), itemLookup.getOrThrow(rKey(recipe.result())).value(), recipe.count());
 
@@ -377,6 +376,26 @@ public class MRecipeProvider extends FabricRecipeProvider {
                             r.define('m', m);
                             r.define('/', tKey(comLoc("rods/wooden")));
                             r.define('#', tKey(vanLoc("logs")));
+
+                            r.unlockedBy(getHasName(m), has(m));
+                            r.save(exporter, rId(recipe.id()));
+                        }
+
+                        //Handle campfire
+                        case MRecipe.RCT_COL_TORCH -> {
+                            var r = shaped(recipe.category(), itemLookup.getOrThrow(rKey(recipe.result())).value(), recipe.count());
+
+                            //Add group
+                            if(recipe.group().isPresent()) r.group(recipe.group().get());
+
+                            r.pattern("m");
+                            r.pattern(".");
+                            r.pattern("/");
+
+                            var m = itemLookup.getOrThrow(rKey(recipe.items()[0])).value(); // 0 = fire item
+                            r.define('m', m);
+                            r.define('/', tKey(comLoc("rods/wooden")));
+                            r.define('.', tKey(comLoc("coal")));
 
                             r.unlockedBy(getHasName(m), has(m));
                             r.save(exporter, rId(recipe.id()));
