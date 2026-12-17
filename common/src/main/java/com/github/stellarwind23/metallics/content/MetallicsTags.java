@@ -52,17 +52,17 @@ public class MetallicsTags {
         mineable_axe = MTag.vanilla(Registries.BLOCK, "mineable/axe");
 
         needs_stone_tool = MTag.vanilla(Registries.BLOCK, "needs_stone_tool", "#metallics:copper_blocks", "#metallics:iron_blocks");
-        needs_iron_tool = MTag.vanilla(Registries.BLOCK, "needs_stone_tool", "#metallics:gold_blocks");
-        needs_diamond_tool = MTag.vanilla(Registries.BLOCK, "needs_stone_tool", "#metallics:netherite_blocks");
+        needs_iron_tool = MTag.vanilla(Registries.BLOCK, "needs_iron_tool", "#metallics:gold_blocks");
+        needs_diamond_tool = MTag.vanilla(Registries.BLOCK, "needs_diamond_tool", "#metallics:netherite_blocks");
 
         incorrect_for_wooden_tool = MTag.vanilla(Registries.BLOCK, "incorrect_for_wooden_tool", "#metallics:copper_blocks", "#metallics:iron_blocks", "#metallics:gold_blocks", "#metallics:netherite_blocks");
-        incorrect_for_stone_tool = MTag.vanilla(Registries.BLOCK, "incorrect_for_wooden_tool", "#metallics:gold_blocks", "#metallics:netherite_blocks");
+        incorrect_for_stone_tool = MTag.vanilla(Registries.BLOCK, "incorrect_for_stone_tool", "#metallics:gold_blocks", "#metallics:netherite_blocks");
         incorrect_for_copper_tool = MTag.vanilla(Registries.BLOCK, "incorrect_for_copper_tool", "#metallics:netherite_blocks");
-        incorrect_for_gold_tool = MTag.vanilla(Registries.BLOCK, "incorrect_for_iron_tool", "#metallics:netherite_blocks");
+        incorrect_for_gold_tool = MTag.vanilla(Registries.BLOCK, "incorrect_for_gold_tool", "#metallics:netherite_blocks");
         incorrect_for_iron_tool = MTag.vanilla(Registries.BLOCK, "incorrect_for_iron_tool","#metallics:netherite_blocks");
 
         guarded_by_piglins = MTag.vanilla(Registries.BLOCK, "guarded_by_piglins", "#metallics:gold_blocks");
-        piglin_repellents = MTag.vanilla(Registries.BLOCK,  "piglin_repellants");
+        piglin_repellents = MTag.vanilla(Registries.BLOCK,  "piglin_repellents");
 
         //Metallics
         copper_nuggets = MTag.normal(Registries.ITEM, "copper_nuggets");

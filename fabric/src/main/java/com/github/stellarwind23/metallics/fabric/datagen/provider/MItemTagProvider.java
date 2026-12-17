@@ -14,6 +14,9 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import org.jspecify.annotations.NonNull;
 
+import java.util.LinkedHashSet;
+import java.util.List;
+import java.util.Set;
 import java.util.concurrent.CompletableFuture;
 
 /**
@@ -33,7 +36,7 @@ public class MItemTagProvider extends FabricTagProvider.ItemTagProvider {
         Multimap<String, Item> items = LinkedHashMultimap.create();
         Multimap<String, TagKey<Item>> tagRefs = LinkedHashMultimap.create();
 
-        for(MTag<?> mTag : MTag.TAGS.get(Registries.ITEM.registryKey())) {
+        for(MTag<?> mTag : MTag.TAGS.getOrDefault(Registries.ITEM, List.of())) {
             MTag<Item> iTag = (MTag<Item>) mTag;
             String id = iTag.tagKey().location().toString();
 
@@ -42,7 +45,11 @@ public class MItemTagProvider extends FabricTagProvider.ItemTagProvider {
                 if(entry.startsWith("#")) {
                     tagRefs.put(id, TagKey.create(Registries.ITEM, Identifier.parse(entry.replace("#",""))));
                 } else {
-                    items.put(id, BuiltInRegistries.ITEM.getValue(Identifier.parse(entry)));
+                    Identifier entryId = Identifier.parse(entry);
+                    if (!BuiltInRegistries.ITEM.containsKey(entryId)) {
+                        throw new IllegalStateException("Tag '" + id + "' lists '" + entry + "', which isn't a registered item");
+                    }
+                    items.put(id, BuiltInRegistries.ITEM.getValue(entryId));
                 }
             }
         }
@@ -57,7 +64,11 @@ public class MItemTagProvider extends FabricTagProvider.ItemTagProvider {
             }
         }
 
-        for (String tag : items.keySet()) {
+        // A tag can consist of nothing but references to other tags, so it has to be created for those as well
+        Set<String> allTags = new LinkedHashSet<>(items.keySet());
+        allTags.addAll(tagRefs.keySet());
+
+        for (String tag : allTags) {
             var builder = valueLookupBuilder(TagKey.create(Registries.ITEM, Identifier.parse(tag)));
             builder.setReplace(false);
 

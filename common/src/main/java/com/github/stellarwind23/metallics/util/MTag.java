@@ -15,7 +15,8 @@ public record MTag<T>(TagKey<T> tagKey, String[] values) {
     public static HashMap<ResourceKey<?>, List<MTag<?>>> TAGS = new HashMap<>();
 
     public MTag {
-        var key = tagKey.registry().registryKey();
+        // keyed by the registry the tag belongs to (minecraft:block, minecraft:item, ...)
+        var key = tagKey.registry();
 
         //Ensure list exists
         if(!TAGS.containsKey(key)) TAGS.put(key, new ArrayList<>());

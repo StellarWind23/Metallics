@@ -15,6 +15,9 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import org.jspecify.annotations.NonNull;
 
+import java.util.LinkedHashSet;
+import java.util.List;
+import java.util.Set;
 import java.util.concurrent.CompletableFuture;
 
 /**
@@ -34,7 +37,7 @@ public class MBlockTagProvider extends FabricTagProvider.BlockTagProvider {
         Multimap<String, Block> blocks = LinkedHashMultimap.create();
         Multimap<String, TagKey<Block>> tagRefs = LinkedHashMultimap.create();
 
-        for(MTag<?> mTag : MTag.TAGS.get(Registries.BLOCK.registryKey())) {
+        for(MTag<?> mTag : MTag.TAGS.getOrDefault(Registries.BLOCK, List.of())) {
             MTag<Block> iTag = (MTag<Block>) mTag;
             String id = iTag.tagKey().location().toString();
 
@@ -44,7 +47,11 @@ public class MBlockTagProvider extends FabricTagProvider.BlockTagProvider {
                 if(entry.startsWith("#")) {
                     tagRefs.put(id, TagKey.create(Registries.BLOCK, Identifier.parse(entry.replace("#",""))));
                 } else {
-                    blocks.put(id, BuiltInRegistries.BLOCK.getValue(Identifier.parse(entry)));
+                    Identifier entryId = Identifier.parse(entry);
+                    if (!BuiltInRegistries.BLOCK.containsKey(entryId)) {
+                        throw new IllegalStateException("Tag '" + id + "' lists '" + entry + "', which isn't a registered block");
+                    }
+                    blocks.put(id, BuiltInRegistries.BLOCK.getValue(entryId));
                 }
             }
         }
@@ -59,7 +66,11 @@ public class MBlockTagProvider extends FabricTagProvider.BlockTagProvider {
             }
         }
 
-        for (String tag : blocks.keySet()) {
+        // A tag can consist of nothing but references to other tags, so it has to be created for those as well
+        Set<String> allTags = new LinkedHashSet<>(blocks.keySet());
+        allTags.addAll(tagRefs.keySet());
+
+        for (String tag : allTags) {
             var builder = valueLookupBuilder(TagKey.create(Registries.BLOCK, Identifier.parse(tag)));
             builder.setReplace(false);
 
