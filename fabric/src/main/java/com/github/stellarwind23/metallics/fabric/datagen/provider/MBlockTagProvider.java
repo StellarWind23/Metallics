@@ -1,14 +1,17 @@
 package com.github.stellarwind23.metallics.fabric.datagen.provider;
 
 import com.github.stellarwind23.metallics.util.MBlock;
+import com.github.stellarwind23.metallics.util.MTag;
 import com.google.common.collect.LinkedHashMultimap;
 import com.google.common.collect.Multimap;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagProvider;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.tags.TagKey;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import org.jspecify.annotations.NonNull;
 
@@ -24,25 +27,50 @@ public class MBlockTagProvider extends FabricTagProvider.BlockTagProvider {
         super(output, registriesFuture);
     }
 
+    @SuppressWarnings("unchecked")
     @Override
     protected void addTags(HolderLookup.@NonNull Provider wrapperLookup) {
         // tag id -> every block in it
-        Multimap<String, Block> members = LinkedHashMultimap.create();
+        Multimap<String, Block> blocks = LinkedHashMultimap.create();
+        Multimap<String, TagKey<Block>> tagRefs = LinkedHashMultimap.create();
+
+        for(MTag<?> mTag : MTag.TAGS.get(Registries.BLOCK.registryKey())) {
+            MTag<Block> iTag = (MTag<Block>) mTag;
+            String id = iTag.tagKey().toString();
+
+            for(String entry : iTag.values()) {
+
+                //Handle values/tag refs differently
+                if(entry.startsWith("#")) {
+                    tagRefs.put(id, TagKey.create(Registries.BLOCK, Identifier.parse(entry.replace("#",""))));
+                } else {
+                    blocks.put(id, BuiltInRegistries.BLOCK.getValue(Identifier.parse(entry)));
+                }
+            }
+        }
 
         for (MBlock<?> entry : MBlock.BLOCKS.values()) {
             Block value = MBlock.REGISTERED_BLOCKS.get(entry);
             if (value == null) continue;
 
+            assert entry != null;
             for (String tag : entry.tags().orElse(new String[0])) {
-                members.put(tag, value);
+                blocks.put(tag, value);
             }
         }
 
-        for (String tag : members.keySet()) {
+        for (String tag : blocks.keySet()) {
             var builder = valueLookupBuilder(TagKey.create(Registries.BLOCK, Identifier.parse(tag)));
             builder.setReplace(false);
-            for (Block value : members.get(tag)) {
+
+            //Add all the blocks
+            for(Block value : blocks.get(tag)) {
                 builder.add(value);
+            }
+
+            //Add all tag refs
+            for(TagKey<Block> tagRef : tagRefs.get(tag)) {
+                builder.addTag(tagRef);
             }
         }
     }

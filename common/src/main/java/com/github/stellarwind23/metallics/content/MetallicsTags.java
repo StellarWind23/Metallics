@@ -61,7 +61,7 @@ public class MetallicsTags {
         incorrect_for_gold_tool = MTag.vanilla(Registries.BLOCK, "incorrect_for_iron_tool", "#metallics:netherite_blocks");
         incorrect_for_iron_tool = MTag.vanilla(Registries.BLOCK, "incorrect_for_iron_tool","#metallics:netherite_blocks");
 
-        guarded_by_piglins = MTag.vanilla(Registries.BLOCK, "guarded_by_piglins", "metallics:gold_blocks");
+        guarded_by_piglins = MTag.vanilla(Registries.BLOCK, "guarded_by_piglins", "#metallics:gold_blocks");
         piglin_repellents = MTag.vanilla(Registries.BLOCK,  "piglin_repellants");
 
         //Metallics
