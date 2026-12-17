@@ -3,10 +3,12 @@ package com.github.stellarwind23.metallics.object;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.LevelAccessor;
@@ -27,6 +29,8 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import java.util.Optional;
+
 /**
  * <p>Kind of a mix between:<p/>
  * {@link WaterloggedTransparentBlock} {@link SlabBlock}
@@ -34,7 +38,7 @@ import org.jspecify.annotations.Nullable;
  * <p>Using:<p/>
  * {@link TransparentBlock} {@link SimpleWaterloggedBlock}
  */
-public class MGrateSlabBlock extends TransparentBlock implements SimpleWaterloggedBlock {
+public class MGrateSlabBlock extends TransparentBlock implements BucketPickup, LiquidBlockContainer {
     public static final MapCodec<MGrateSlabBlock> CODEC = simpleCodec(MGrateSlabBlock::new);
     public static final EnumProperty<SlabType> TYPE;
     public static final BooleanProperty WATERLOGGED;
@@ -61,12 +65,8 @@ public class MGrateSlabBlock extends TransparentBlock implements SimpleWaterlogg
         return blockState.getValue(TYPE) != SlabType.DOUBLE;
     }
 
-    /**
-     * TransparentBlock hides every face that touches the same block, whatever its state. For slabs that is wrong: a double slab next to
-     * a bottom slab would lose the upper half of its side. A face is only skipped when the neighbouring slab really covers it.
-     */
     @Override
-    protected boolean skipRendering(BlockState state, BlockState adjacentState, Direction direction) {
+    protected boolean skipRendering(@NonNull BlockState state, BlockState adjacentState, @NonNull Direction direction) {
         if (!adjacentState.is(this)) return super.skipRendering(state, adjacentState, direction);
 
         SlabType mine = state.getValue(TYPE);
@@ -131,14 +131,6 @@ public class MGrateSlabBlock extends TransparentBlock implements SimpleWaterlogg
         return blockState.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(blockState);
     }
 
-    public boolean placeLiquid(@NonNull LevelAccessor levelAccessor, @NonNull BlockPos blockPos, @NonNull BlockState blockState, @NonNull FluidState fluidState) {
-        return SimpleWaterloggedBlock.super.placeLiquid(levelAccessor, blockPos, blockState, fluidState);
-    }
-
-    public boolean canPlaceLiquid(@Nullable LivingEntity livingEntity, @NonNull BlockGetter blockGetter, @NonNull BlockPos blockPos, @NonNull BlockState blockState, @NonNull Fluid fluid) {
-        return SimpleWaterloggedBlock.super.canPlaceLiquid(livingEntity, blockGetter, blockPos, blockState, fluid);
-    }
-
     protected @NonNull BlockState updateShape(BlockState blockState, @NonNull LevelReader levelReader, @NonNull ScheduledTickAccess scheduledTickAccess, @NonNull BlockPos blockPos, @NonNull Direction direction, @NonNull BlockPos blockPos2, @NonNull BlockState blockState2, @NonNull RandomSource randomSource) {
         if (blockState.getValue(WATERLOGGED)) {
             scheduledTickAccess.scheduleTick(blockPos, Fluids.WATER, Fluids.WATER.getTickDelay(levelReader));
@@ -158,5 +150,43 @@ public class MGrateSlabBlock extends TransparentBlock implements SimpleWaterlogg
                 return false;
             }
         }
+    }
+
+    /*
+    FLUID STUFF HERE!
+     */
+
+    public boolean canPlaceLiquid(@Nullable LivingEntity livingEntity, @NonNull BlockGetter blockGetter, @NonNull BlockPos blockPos, @NonNull BlockState blockState, @NonNull Fluid fluid) {
+        return fluid == Fluids.WATER;
+    }
+
+    public boolean placeLiquid(@NonNull LevelAccessor levelAccessor, @NonNull BlockPos blockPos, BlockState blockState, @NonNull FluidState fluidState) {
+        if (!(Boolean)blockState.getValue(BlockStateProperties.WATERLOGGED) && fluidState.getType() == Fluids.WATER) {
+            if (!levelAccessor.isClientSide()) {
+                levelAccessor.setBlock(blockPos, blockState.setValue(BlockStateProperties.WATERLOGGED, true), 3);
+                levelAccessor.scheduleTick(blockPos, fluidState.getType(), fluidState.getType().getTickDelay(levelAccessor));
+            }
+
+            return true;
+        } else {
+            return false;
+        }
+    }
+
+    public @NonNull ItemStack pickupBlock(@Nullable LivingEntity livingEntity, @NonNull LevelAccessor levelAccessor, @NonNull BlockPos blockPos, BlockState blockState) {
+        if (blockState.getValue(BlockStateProperties.WATERLOGGED)) {
+            levelAccessor.setBlock(blockPos, (BlockState)blockState.setValue(BlockStateProperties.WATERLOGGED, false), 3);
+            if (!blockState.canSurvive(levelAccessor, blockPos)) {
+                levelAccessor.destroyBlock(blockPos, true);
+            }
+
+            return new ItemStack(Items.WATER_BUCKET);
+        } else {
+            return ItemStack.EMPTY;
+        }
+    }
+
+    public @NonNull Optional<SoundEvent> getPickupSound() {
+        return Fluids.WATER.getPickupSound();
     }
 }

@@ -735,6 +735,9 @@ public class MetallicsBlocks {
 
 
         COPPER_GRATE_SLAB = registerBlock("copper_grate_slab", MBlock.normal(MDL_GRATE_SLAB, basicCopperTags, props -> new MWeatheringGrateSlabBlock(props, WeatheringCopper.WeatherState.UNAFFECTED), grateProps.strength(CPR_GRT).getCopy()));
+        EXPOSED_COPPER_GRATE_SLAB = registerBlock("exposed_copper_grate_slab", MBlock.normal(MDL_GRATE_SLAB, basicCopperTags, props -> new MWeatheringGrateSlabBlock(props, WeatheringCopper.WeatherState.EXPOSED), grateProps.strength(CPR_GRT).getCopy()));
+        WEATHERED_COPPER_GRATE_SLAB = registerBlock("weathered_copper_grate_slab", MBlock.normal(MDL_GRATE_SLAB, basicCopperTags, props -> new MWeatheringGrateSlabBlock(props, WeatheringCopper.WeatherState.WEATHERED), grateProps.strength(CPR_GRT).getCopy()));
+        OXIDIZED_COPPER_GRATE_SLAB = registerBlock("oxidized_copper_grate_slab", MBlock.normal(MDL_GRATE_SLAB, basicCopperTags, props -> new MWeatheringGrateSlabBlock(props, WeatheringCopper.WeatherState.OXIDIZED), grateProps.strength(CPR_GRT).getCopy()));
 
 
 
@@ -1017,6 +1020,11 @@ public class MetallicsBlocks {
             String newLantern = lantern.replace("copper", "veridian");
             overrideBlock(lantern,            MBlock.vanillaOverride(MDL_THICK_LANTERN, vanillaBlock(lantern)).texture(modLoc(newLantern)));
             overrideBlock("waxed_" + lantern, MBlock.vanillaOverride(MDL_THICK_LANTERN, vanillaBlock("waxed_" + lantern)).reusing(vanLoc(lantern)));
+
+            //Bars
+            String bars = stage + "copper_bars";
+            overrideBlock(bars,            MBlock.vanillaOverride(MDL_BARS, vanillaBlock(bars)).texture(modLoc(bars)));
+            overrideBlock("waxed_" + bars, MBlock.vanillaOverride(MDL_BARS, vanillaBlock("waxed_" + bars)).reusing(vanLoc(bars)));
         }
 
         Metallics.LOGGER.info("Declared {} blocks...", MBlock.BLOCKS.size());

@@ -518,6 +518,9 @@ public class MetallicsItems {
 
 
         COPPER_GRATE_SLAB = registerItem("copper_grate_slab", MItem.normal(MDL_BLOCK_ITEM, props -> new BlockItem(MetallicsBlocks.COPPER_GRATE_SLAB.get(), props)));
+        EXPOSED_COPPER_GRATE_SLAB = registerItem("exposed_copper_grate_slab", MItem.normal(MDL_BLOCK_ITEM, props -> new BlockItem(MetallicsBlocks.EXPOSED_COPPER_GRATE_SLAB.get(), props)));
+        WEATHERED_COPPER_GRATE_SLAB = registerItem("weathered_copper_grate_slab", MItem.normal(MDL_BLOCK_ITEM, props -> new BlockItem(MetallicsBlocks.WEATHERED_COPPER_GRATE_SLAB.get(), props)));
+        OXIDIZED_COPPER_GRATE_SLAB = registerItem("oxidized_copper_grate_slab", MItem.normal(MDL_BLOCK_ITEM, props -> new BlockItem(MetallicsBlocks.OXIDIZED_COPPER_GRATE_SLAB.get(), props)));
 
 
 
@@ -725,6 +728,11 @@ public class MetallicsItems {
             String name = stage + "copper_chain";
             overrideItem(name,            MItem.vanillaOverride(MDL_FLAT, vanillaItem(name)).texture(modLoc(name)));
             overrideItem("waxed_" + name, MItem.vanillaOverride(MDL_FLAT, vanillaItem("waxed_" + name)).reusing(vanLoc(name)));
+
+            //Bars
+            String bars = stage + "copper_bars";
+            overrideItem(bars,            MItem.vanillaOverride(MDL_FLAT_BLOCK, vanillaItem(bars)).texture(modLoc(bars)));
+            overrideItem("waxed_" + bars, MItem.vanillaOverride(MDL_FLAT_BLOCK, vanillaItem("waxed_" + bars)).reusing(vanLoc(bars)));
         }
 
         Metallics.LOGGER.info("Declared {} items...", MItem.MOD_ITEMS.size());
