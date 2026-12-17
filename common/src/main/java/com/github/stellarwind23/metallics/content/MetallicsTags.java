@@ -74,7 +74,5 @@ public class MetallicsTags {
         netherite_blocks = MTag.normal(Registries.BLOCK, "netherite_blocks");
 
         nitre_ore_replaceables = MTag.normal(Registries.BLOCK, "nitre_ore_replaceables",  "minecraft:sandstone", "minecraft:red_sandstone", "minecraft:stone", "minecraft:deepslate", "minecraft:netherrack", "minecraft:blackstone", "minecraft:basalt");
-
-        nitre_ore_biomes = MTag.normal(Registries.BIOME, "nitre_ore_biomes", "#c:is_deep_ocean", "#c:is_ocean", "#c:is_desert", "#c:is_dry/overworld", "#c:is_nether", "minecraft:river");
     }
 }
