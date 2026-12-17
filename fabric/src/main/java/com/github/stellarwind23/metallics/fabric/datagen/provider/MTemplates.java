@@ -15,6 +15,30 @@ public final class MTemplates {
     public static final TextureSlot EDGE_SLOT = TextureSlot.create("edge");
     public static final TextureSlot MESH_SLOT = TextureSlot.create("mesh");
 
+    public static final TextureSlot GRATE = TextureSlot.create("grate");
+    public static final TextureSlot DOUBLE_GRATE = TextureSlot.create("double_grate");
+
+    public static final ModelTemplate GRATE_SLAB_TOP = new ModelTemplate(
+            Optional.of(Identifier.fromNamespaceAndPath(Metallics.MOD_ID, "block/template_grate_slab_top")),
+            Optional.of("_top"),
+            GRATE,
+            DOUBLE_GRATE
+    );
+
+    public static final ModelTemplate GRATE_SLAB_BOTTOM = new ModelTemplate(
+            Optional.of(Identifier.fromNamespaceAndPath(Metallics.MOD_ID, "block/template_grate_slab")),
+            Optional.empty(),
+            GRATE,
+            DOUBLE_GRATE
+    );
+
+    public static final ModelTemplate GRATE_SLAB_DOUBLE = new ModelTemplate(
+            Optional.of(Identifier.fromNamespaceAndPath(Metallics.MOD_ID, "block/template_grate_slab_double")),
+            Optional.of("_double"),
+            GRATE,
+            DOUBLE_GRATE
+    );
+
     // cube with a different location than the slab bottom (both would otherwise be block/<slab>)
     public static final ModelTemplate CUBE_ALL_FACES = vanilla("block/cube",
             TextureSlot.PARTICLE, TextureSlot.DOWN, TextureSlot.UP, TextureSlot.NORTH, TextureSlot.SOUTH, TextureSlot.EAST, TextureSlot.WEST);

@@ -152,7 +152,7 @@ public class MModelProvider extends FabricModelProvider {
                 case MDL_DOOR -> door(gen, c);
                 case MDL_BUTTON -> button(gen, c);
                 case MDL_PRESSURE_PLATE -> pressurePlate(gen, c);
-                case MDL_BARS -> bars(gen, c);
+                case MDL_VANILLA_BARS -> bars(gen, c);
                 case MDL_CAMPFIRE -> gen.createCampfires(block);
                 case MDL_VANILLA_CHAIN -> chain(gen, c, false);
                 case MDL_THICK_CHAIN -> chain(gen, c, true);
@@ -577,40 +577,16 @@ public class MModelProvider extends FabricModelProvider {
         gen.itemModelOutput.accept(item, ItemModelUtils.plainModel(model));
     }
 
-    private static final TextureSlot GRATE = TextureSlot.create("grate");
-    private static final TextureSlot DOUBLE_GRATE = TextureSlot.create("double_grate");
-
-    private static final ModelTemplate GRATE_SLAB_TOP = new ModelTemplate(
-            Optional.of(Identifier.fromNamespaceAndPath(Metallics.MOD_ID, "block/template_grate_slab_top")),
-            Optional.of("_top"),
-            GRATE,
-            DOUBLE_GRATE
-    );
-
-    private static final ModelTemplate GRATE_SLAB_BOTTOM = new ModelTemplate(
-            Optional.of(Identifier.fromNamespaceAndPath(Metallics.MOD_ID, "block/template_grate_slab")),
-            Optional.empty(),
-            GRATE,
-            DOUBLE_GRATE
-    );
-
-    private static final ModelTemplate GRATE_SLAB_DOUBLE = new ModelTemplate(
-            Optional.of(Identifier.fromNamespaceAndPath(Metallics.MOD_ID, "block/template_grate_slab_double")),
-            Optional.of("_double"),
-            GRATE,
-            DOUBLE_GRATE
-    );
-
 
     private static void grateSlab(BlockModelGenerators gen, Ctx c) {
         MTextures.Slab s = MTextures.grateSlab(c.texId().getPath());
         TextureMapping textures = new TextureMapping()
-                .put(GRATE, s.topBottom())
-                .put(DOUBLE_GRATE,  s.side());
+                .put(MTemplates.GRATE, s.topBottom())
+                .put(MTemplates.DOUBLE_GRATE,  s.side());
 
-        Identifier bottom = make(gen, c, GRATE_SLAB_BOTTOM, "", textures);
-        Identifier top = make(gen, c,    GRATE_SLAB_TOP, "_top", textures);
-        Identifier dbl = make(gen, c,    GRATE_SLAB_DOUBLE, "_double", textures);
+        Identifier bottom = make(gen, c, MTemplates.GRATE_SLAB_BOTTOM, "", textures);
+        Identifier top = make(gen, c,    MTemplates.GRATE_SLAB_TOP, "_top", textures);
+        Identifier dbl = make(gen, c,    MTemplates.GRATE_SLAB_DOUBLE, "_double", textures);
 
         gen.blockStateOutput.accept(BlockModelGenerators.createSlab(c.block(), plainVariant(bottom), plainVariant(top), plainVariant(dbl)));
     }
