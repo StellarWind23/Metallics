@@ -637,8 +637,8 @@ public class MetallicsBlocks {
     static final String[] goldWallTags =                   new String[]{"metallics:gold_blocks", "minecraft:walls"};
     static final String[] goldChainTags =                  new String[]{"metallics:gold_blocks", "minecraft:chains", "c:chains"};
     static final String[] goldBarsTags =                   new String[]{"metallics:gold_blocks", "minecraft:bars"};
-    static final String[] goldLanternTags =                new String[]{"minecraft:mineable/pickaxe", "minecraft:lanterns"};
-    static final String[] goldSoulLanternTags =            new String[]{"minecraft:mineable/pickaxe", "minecraft:lanterns", "minecraft:piglin_repellents"};
+    static final String[] goldLanternTags =                new String[]{"minecraft:mineable/pickaxe", "minecraft:lanterns", "minecraft:guarded_by_piglins"};
+    static final String[] goldSoulLanternTags =            new String[]{"minecraft:mineable/pickaxe", "minecraft:lanterns", "minecraft:piglin_repellents", "minecraft:guarded_by_piglins"};
         //Netherite
     static final String[] basicNetheriteTags =             new String[]{"metallics:netherite_blocks"};
     static final String[] netheriteLadderTags =            new String[]{"metallics:netherite_blocks", "minecraft:climbable"};

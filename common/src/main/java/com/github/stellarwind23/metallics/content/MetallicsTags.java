@@ -45,8 +45,8 @@ public class MetallicsTags {
     public static void init() {
         //Vanilla
         piglin_loved = MTag.vanilla(Registries.ITEM, "piglin_loved");
-        trim_materials = MTag.vanilla(Registries.ITEM, "trim_materials", "#metallics:copper_ingots");
-        copper_tool_materials = MTag.vanilla(Registries.ITEM, "copper_tool_materials", "#metallics:copper_ingots");
+        trim_materials = MTag.vanilla(Registries.ITEM, "trim_materials");
+        copper_tool_materials = MTag.vanilla(Registries.ITEM, "copper_tool_materials");
 
         mineable_pickaxe = MTag.vanilla(Registries.BLOCK, "mineable/pickaxe", "#metallics:copper_blocks", "#metallics:iron_blocks", "#metallics:gold_blocks", "#metallics:netherite_blocks");
         mineable_axe = MTag.vanilla(Registries.BLOCK, "mineable/axe");
