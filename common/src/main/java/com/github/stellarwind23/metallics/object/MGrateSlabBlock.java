@@ -73,11 +73,8 @@ public class MGrateSlabBlock extends TransparentBlock implements SimpleWaterlogg
         SlabType theirs = adjacentState.getValue(TYPE);
 
         return switch (direction) {
-            // my top face is on the block edge unless I'm a bottom slab, it is covered if the slab above has material at its bottom
-            case UP -> mine != SlabType.BOTTOM && theirs != SlabType.TOP;
-            case DOWN -> mine != SlabType.TOP && theirs != SlabType.BOTTOM;
-            // the side faces: covered if the neighbour is a double slab, or the same half as me
-            default -> theirs == SlabType.DOUBLE || theirs == mine;
+            case UP, DOWN -> false;                                   // always draw the seam, even against another grate slab
+            default -> theirs == SlabType.DOUBLE || theirs == mine;   // sides stay as they are
         };
     }
 
