@@ -1,0 +1,22 @@
+{
+	"parent": "block/block",
+	"textures": {
+		"particle": "#grate",
+		"grate": "#grate",
+		"double_grate": "#double_grate"
+	},
+	"elements": [
+		{
+			"from": [ 0, 8, 0 ],
+            "to": [ 16, 16, 16 ],
+            "faces": {
+                "down":  { "texture": "#grate", "cullface": "down" },
+                "up":    { "texture": "#grate", "cullface": "up" },
+                "north": { "texture": "#double_grate", "cullface": "north" },
+                "south": { "texture": "#double_grate", "cullface": "south" },
+                "west":  { "texture": "#double_grate",  "cullface": "west" },
+                "east":  { "texture": "#double_grate",  "cullface": "east" }
+            }
+		}
+	]
+}
