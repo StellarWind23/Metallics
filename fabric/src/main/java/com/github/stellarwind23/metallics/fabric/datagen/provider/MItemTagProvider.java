@@ -35,7 +35,7 @@ public class MItemTagProvider extends FabricTagProvider.ItemTagProvider {
 
         for(MTag<?> mTag : MTag.TAGS.get(Registries.ITEM.registryKey())) {
             MTag<Item> iTag = (MTag<Item>) mTag;
-            String id = iTag.tagKey().toString();
+            String id = iTag.tagKey().location().toString();
 
             for(String entry : iTag.values()) {
                 //Handle values/tag refs differently

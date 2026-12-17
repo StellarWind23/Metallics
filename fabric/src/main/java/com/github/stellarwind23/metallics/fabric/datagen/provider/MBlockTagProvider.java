@@ -36,7 +36,7 @@ public class MBlockTagProvider extends FabricTagProvider.BlockTagProvider {
 
         for(MTag<?> mTag : MTag.TAGS.get(Registries.BLOCK.registryKey())) {
             MTag<Block> iTag = (MTag<Block>) mTag;
-            String id = iTag.tagKey().toString();
+            String id = iTag.tagKey().location().toString();
 
             for(String entry : iTag.values()) {
 
