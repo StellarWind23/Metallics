@@ -21,18 +21,13 @@ public record MLootTable(String lootType, int count, Optional<Integer> max, Iden
 
     public static List<MLootTable> LOOT_TABLES = new ArrayList<>();
 
-    /** Drops itself, or the item in {@code blocks[1]} if there is one. */
     public static final String LTT_SIMPLE   = "simple";
-    /** Drops {@code count} of {@code blocks[1]} (or of itself). */
     public static final String LTT_COUNT    = "count";
-    /** Drops {@code count}..{@code max} of {@code blocks[1]} (or of itself). */
     public static final String LTT_RANGE    = "range";
     public static final String LTT_SLAB     = "slab";
     public static final String LTT_DOOR     = "door";
     public static final String LTT_CAMPFIRE = "campfire";
-    /** {@code blocks[0]} when mined with silk touch, else {@code count}..{@code max} of {@code blocks[1]} (affected by fortune). */
     public static final String LTT_ORE      = "ore";
-    /** An empty table. */
     public static final String LTT_NONE     = "none";
 
     public MLootTable {

@@ -37,30 +37,26 @@ public record MRecipe(RecipeCategory category, Identifier id, Identifier result,
         RECIPES.add(this);
     }
 
-    public static MRecipe normal(RecipeCategory category, Identifier id, Identifier result, int count, String recipeType, Identifier...items) {
-        ArrayList<String> l = new ArrayList<>();
-        for(Identifier i : items) l.add(i.toString());
+    public static MRecipe normal(RecipeCategory category, Identifier id, Identifier result, int count, String recipeType, String...items) {
+        List<String> l = Arrays.stream(items).toList();
         var a = l.toArray(new String[0]);
         return new MRecipe(category, id, result, count, recipeType, Optional.empty(), a);
     }
 
-    public static MRecipe group(RecipeCategory category, Identifier id, Identifier result, int count, String recipeType, String group, Identifier...items) {
-        ArrayList<String> l = new ArrayList<>();
-        for(Identifier i : items) l.add(i.toString());
+    public static MRecipe group(RecipeCategory category, Identifier id, Identifier result, int count, String recipeType, String group, String...items) {
+        List<String> l = Arrays.stream(items).toList();
         var a = l.toArray(new String[0]);
         return new MRecipe(category, id, result, count, recipeType, Optional.of(group), a);
     }
 
-    public static MRecipe vanillaOverride(RecipeCategory category, Identifier id, Identifier result, int count, String recipeType, Identifier...items) {
-        ArrayList<String> l = new ArrayList<>();
-        for(Identifier i : items) l.add(i.toString());
+    public static MRecipe vanillaOverride(RecipeCategory category, Identifier id, Identifier result, int count, String recipeType, String...items) {
+        List<String> l = Arrays.stream(items).toList();
         var a = l.toArray(new String[0]);
         return new MRecipe(category, Identifier.withDefaultNamespace(id.getPath()), result, count, recipeType, Optional.empty(), a);
     }
 
-    public static MRecipe vanillaOverrideWithGroup(RecipeCategory category, Identifier id, Identifier result, int count, String recipeType, String group, Identifier...items) {
-        ArrayList<String> l = new ArrayList<>();
-        for(Identifier i : items) l.add(i.toString());
+    public static MRecipe vanillaOverrideWithGroup(RecipeCategory category, Identifier id, Identifier result, int count, String recipeType, String group, String...items) {
+        List<String> l = Arrays.stream(items).toList();
         var a = l.toArray(new String[0]);
         return new MRecipe(category, id, result, count, recipeType, Optional.of(group), a);
     }

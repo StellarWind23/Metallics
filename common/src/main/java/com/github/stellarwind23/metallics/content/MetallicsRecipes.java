@@ -10,7 +10,7 @@ public class MetallicsRecipes {
 
     /**
      * Has to run after the blocks & items are declared. Blocks that need something special are listed first, then every other block
-     * of the mod gets the table that fits its model type (slabs, doors and campfires have their own, the rest drops itself).
+     * of the mod gets the table that fits its model type (slabs, i( doors and campfires have their own), the rest drops itself).
      */
     public static void init() {
 
@@ -23,386 +23,398 @@ public class MetallicsRecipes {
             assert id != null;
 
             if(id.getPath().startsWith("waxed_") && id.getNamespace().equals(Metallics.MOD_ID)) {
-                MRecipe.group(RecipeCategory.BUILDING_BLOCKS, id.withSuffix("_from_honeycomb"), id, 1, MRecipe.RCT_SHAPELESS, id.getPath(), id, vanLoc("honeycomb"));
+                MRecipe.group(RecipeCategory.BUILDING_BLOCKS, id.withSuffix("_from_honeycomb"), id, 1, MRecipe.RCT_SHAPELESS, id.getPath(), id.toString(), vanLoc("honeycomb"));
             }
         }
 
         //Vitralite
-        Identifier vit = modLoc("vitralite");
-        Identifier vitB = modLoc("vitralite_block");
-        MRecipe.normal(RecipeCategory.MISC, vitB, vitB, 1, MRecipe.RCT_RECT_2_2, vit);
+        String vit = modLoc("vitralite");
+        String vitB = modLoc("vitralite_block");
+        MRecipe.normal(RecipeCategory.MISC, i(vitB), i(vitB), 1, MRecipe.RCT_RECT_2_2, vit);
 
         //Vanilla Soul
-        Identifier soTor =   vanLoc("soul_torch");
-        Identifier cPmk = vanLoc("carved_pumpkin");
-        Identifier sJLnt = modLoc("soul_jack_o_lantern");
-        MRecipe.normal(RecipeCategory.DECORATIONS, sJLnt, sJLnt, 1, MRecipe.RTC_VERT_COMBINE, cPmk, soTor);
+        String soTor =   vanLoc("soul_torch");
+        String cPmk = vanLoc("carved_pumpkin");
+        String sJLnt = modLoc("soul_jack_o_lantern");
+        MRecipe.normal(RecipeCategory.DECORATIONS, i(sJLnt), i(sJLnt), 1, MRecipe.RTC_VERT_COMBINE, soTor);
 
         //Copper
-        Identifier coNug = vanLoc("copper_nugget");
-        Identifier exNug = modLoc("exposed_copper_nugget");
-        Identifier weNug = modLoc("weathered_copper_nugget");
-        Identifier oxNug = modLoc("oxidized_copper_nugget");
-        Identifier coIng = vanLoc("copper_ingot");
-        Identifier exIng = modLoc("exposed_copper_ingot");
-        Identifier weIng = modLoc("weathered_copper_ingot");
-        Identifier oxIng = modLoc("oxidized_copper_ingot");
+        String coNug = vanLoc("copper_nugget");
+        String exNug = modLoc("exposed_copper_nugget");
+        String weNug = modLoc("weathered_copper_nugget");
+        String oxNug = modLoc("oxidized_copper_nugget");
+        String coIng = vanLoc("copper_ingot");
+        String exIng = modLoc("exposed_copper_ingot");
+        String weIng = modLoc("weathered_copper_ingot");
+        String oxIng = modLoc("oxidized_copper_ingot");
             //Nuggets
-        MRecipe.normal(RecipeCategory.MISC, exNug.withSuffix("_from_ingot"), exNug, 9, MRecipe.RCT_SHAPELESS, exIng);
-        MRecipe.normal(RecipeCategory.MISC, weNug.withSuffix("_from_ingot"), weNug, 9, MRecipe.RCT_SHAPELESS, weIng);
-        MRecipe.normal(RecipeCategory.MISC, oxNug.withSuffix("_from_ingot"), oxNug, 9, MRecipe.RCT_SHAPELESS, oxIng);
+        MRecipe.normal(RecipeCategory.MISC, i(exNug).withSuffix("_from_ingot"), i(exNug), 9, MRecipe.RCT_SHAPELESS, exIng);
+        MRecipe.normal(RecipeCategory.MISC, i(weNug).withSuffix("_from_ingot"), i(weNug), 9, MRecipe.RCT_SHAPELESS, weIng);
+        MRecipe.normal(RecipeCategory.MISC, i(oxNug).withSuffix("_from_ingot"), i(oxNug), 9, MRecipe.RCT_SHAPELESS, oxIng);
             //Salt
-        Identifier coSlt = modLoc("copper_salt");
-        MRecipe.normal(RecipeCategory.MISC, coSlt, coSlt, 3, MRecipe.RCT_SHAPELESS, vit, modLoc("#metallics:copper_nuggets"));
+        String coSlt = modLoc("copper_salt");
+        MRecipe.normal(RecipeCategory.MISC, i(coSlt), i(coSlt), 3, MRecipe.RCT_SHAPELESS, modLoc("#metallics:copper_nuggets"));
             //Veridian jack o’lantern
-        Identifier vJLnt = modLoc("viridian_jack_o_lantern");
-        Identifier cTor = vanLoc("copper_torch");
-        MRecipe.normal(RecipeCategory.DECORATIONS, vJLnt, vJLnt, 1, MRecipe.RTC_VERT_COMBINE, cPmk, cTor);
+        String vJLnt = modLoc("viridian_jack_o_lantern");
+        String cTor = vanLoc("copper_torch");
+        MRecipe.normal(RecipeCategory.DECORATIONS, i(vJLnt), i(vJLnt), 1, MRecipe.RTC_VERT_COMBINE, cTor);
             //Campfire
-        Identifier vCam = modLoc("viridian_campfire");
-        MRecipe.normal(RecipeCategory.DECORATIONS, vCam, vCam, 1, MRecipe.RCT_CAMPFIRE, coSlt);
+        String vCam = modLoc("viridian_campfire");
+        MRecipe.normal(RecipeCategory.DECORATIONS, i(vCam), i(vCam), 1, MRecipe.RCT_CAMPFIRE, coSlt);
             //Ingots
-        MRecipe.normal(RecipeCategory.MISC, exIng.withSuffix("_from_nugget"), exIng, 1, MRecipe.RCT_RECT_3_3, exNug);
-        MRecipe.normal(RecipeCategory.MISC, weIng.withSuffix("_from_nugget"), weIng, 1, MRecipe.RCT_RECT_3_3, weNug);
-        MRecipe.normal(RecipeCategory.MISC, oxIng.withSuffix("_from_nugget"), oxIng, 1, MRecipe.RCT_RECT_3_3, oxNug);
+        MRecipe.normal(RecipeCategory.MISC, i(exIng).withSuffix("_from_nugget"), i(exIng), 1, MRecipe.RCT_RECT_3_3, exNug);
+        MRecipe.normal(RecipeCategory.MISC, i(weIng).withSuffix("_from_nugget"), i(weIng), 1, MRecipe.RCT_RECT_3_3, weNug);
+        MRecipe.normal(RecipeCategory.MISC, i(oxIng).withSuffix("_from_nugget"), i(oxIng), 1, MRecipe.RCT_RECT_3_3, oxNug);
             //Lantern
-        Identifier coLan = modLoc("copper_lantern");
-        Identifier exLan = modLoc("exposed_copper_lantern");
-        Identifier weLan = modLoc("weathered_copper_lantern");
-        Identifier oxLan = modLoc("oxidized_copper_lantern");
-        Identifier vaTor = vanLoc("torch");
-        MRecipe.normal(RecipeCategory.DECORATIONS, coLan, coLan, 1, MRecipe.RCT_SURROUND_ADJ, vaTor, coNug);
-        MRecipe.normal(RecipeCategory.DECORATIONS, exLan, exLan, 1, MRecipe.RCT_SURROUND_ADJ, vaTor, exNug);
-        MRecipe.normal(RecipeCategory.DECORATIONS, weLan, weLan, 1, MRecipe.RCT_SURROUND_ADJ, vaTor, weNug);
-        MRecipe.normal(RecipeCategory.DECORATIONS, oxLan, oxLan, 1, MRecipe.RCT_SURROUND_ADJ, vaTor, oxNug);
+        String coLan = modLoc("copper_lantern");
+        String exLan = modLoc("exposed_copper_lantern");
+        String weLan = modLoc("weathered_copper_lantern");
+        String oxLan = modLoc("oxidized_copper_lantern");
+        String vaTor = vanLoc("torch");
+        MRecipe.normal(RecipeCategory.DECORATIONS, i(coLan), i(coLan), 1, MRecipe.RCT_SURROUND_ADJ, coNug);
+        MRecipe.normal(RecipeCategory.DECORATIONS, i(exLan), i(exLan), 1, MRecipe.RCT_SURROUND_ADJ, exNug);
+        MRecipe.normal(RecipeCategory.DECORATIONS, i(weLan), i(weLan), 1, MRecipe.RCT_SURROUND_ADJ, weNug);
+        MRecipe.normal(RecipeCategory.DECORATIONS, i(oxLan), i(oxLan), 1, MRecipe.RCT_SURROUND_ADJ, oxNug);
             //Soul Lantern
-        Identifier coSoLan = modLoc("copper_soul_lantern");
-        Identifier exSoLan = modLoc("exposed_copper_soul_lantern");
-        Identifier weSoLan = modLoc("weathered_copper_soul_lantern");
-        Identifier oxSoLan = modLoc("oxidized_copper_soul_lantern");
-        MRecipe.normal(RecipeCategory.DECORATIONS, coSoLan, coSoLan, 1, MRecipe.RCT_SURROUND_ADJ, soTor, coNug);
-        MRecipe.normal(RecipeCategory.DECORATIONS, exSoLan, exSoLan, 1, MRecipe.RCT_SURROUND_ADJ, soTor, exNug);
-        MRecipe.normal(RecipeCategory.DECORATIONS, weSoLan, weSoLan, 1, MRecipe.RCT_SURROUND_ADJ, soTor, weNug);
-        MRecipe.normal(RecipeCategory.DECORATIONS, oxSoLan, oxSoLan, 1, MRecipe.RCT_SURROUND_ADJ, soTor, oxNug);
+        String coSoLan = modLoc("copper_soul_lantern");
+        String exSoLan = modLoc("exposed_copper_soul_lantern");
+        String weSoLan = modLoc("weathered_copper_soul_lantern");
+        String oxSoLan = modLoc("oxidized_copper_soul_lantern");
+        MRecipe.normal(RecipeCategory.DECORATIONS, i(coSoLan), i(coSoLan), 1, MRecipe.RCT_SURROUND_ADJ, coNug);
+        MRecipe.normal(RecipeCategory.DECORATIONS, i(exSoLan), i(exSoLan), 1, MRecipe.RCT_SURROUND_ADJ, exNug);
+        MRecipe.normal(RecipeCategory.DECORATIONS, i(weSoLan), i(weSoLan), 1, MRecipe.RCT_SURROUND_ADJ, weNug);
+        MRecipe.normal(RecipeCategory.DECORATIONS, i(oxSoLan), i(oxSoLan), 1, MRecipe.RCT_SURROUND_ADJ, oxNug);
             //Bars
-        Identifier coBar = vanLoc("copper_bars");
-        Identifier exBar = vanLoc("exposed_copper_bars");
-        Identifier weBar = vanLoc("weathered_copper_bars");
-        Identifier oxBar = vanLoc("oxidized_copper_bars");
-        MRecipe.vanillaOverride(RecipeCategory.BUILDING_BLOCKS, coBar, coBar, 2, MRecipe.RCT_RECT_3_2, coNug);
-        MRecipe.vanillaOverride(RecipeCategory.BUILDING_BLOCKS, exBar, exBar, 2, MRecipe.RCT_RECT_3_2, exNug);
-        MRecipe.vanillaOverride(RecipeCategory.BUILDING_BLOCKS, weBar, weBar, 2, MRecipe.RCT_RECT_3_2, weNug);
-        MRecipe.vanillaOverride(RecipeCategory.BUILDING_BLOCKS, oxBar, oxBar, 2, MRecipe.RCT_RECT_3_2, oxNug);
+        String coBar = vanLoc("copper_bars");
+        String exBar = vanLoc("exposed_copper_bars");
+        String weBar = vanLoc("weathered_copper_bars");
+        String oxBar = vanLoc("oxidized_copper_bars");
+        MRecipe.vanillaOverride(RecipeCategory.BUILDING_BLOCKS, i(coBar), i(coBar), 2, MRecipe.RCT_RECT_3_2, coNug);
+        MRecipe.vanillaOverride(RecipeCategory.BUILDING_BLOCKS, i(exBar), i(exBar), 2, MRecipe.RCT_RECT_3_2, exNug);
+        MRecipe.vanillaOverride(RecipeCategory.BUILDING_BLOCKS, i(weBar), i(weBar), 2, MRecipe.RCT_RECT_3_2, weNug);
+        MRecipe.vanillaOverride(RecipeCategory.BUILDING_BLOCKS, i(oxBar), i(oxBar), 2, MRecipe.RCT_RECT_3_2, oxNug);
             //Ladder
-        Identifier coLad = modLoc("copper_ladder");
-        Identifier exLad = modLoc("exposed_copper_ladder");
-        Identifier weLad = modLoc("weathered_copper_ladder");
-        Identifier oxLad = modLoc("oxidized_copper_ladder");
-        MRecipe.normal(RecipeCategory.BUILDING_BLOCKS, coLad, coLad, 3, MRecipe.RCT_LADDER, coBar);
-        MRecipe.normal(RecipeCategory.BUILDING_BLOCKS, exLad, exLad, 3, MRecipe.RCT_LADDER, exBar);
-        MRecipe.normal(RecipeCategory.BUILDING_BLOCKS, weLad, weLad, 3, MRecipe.RCT_LADDER, weBar);
-        MRecipe.normal(RecipeCategory.BUILDING_BLOCKS, oxLad, oxLad, 3, MRecipe.RCT_LADDER, oxBar);
+        String coLad = modLoc("copper_ladder");
+        String exLad = modLoc("exposed_copper_ladder");
+        String weLad = modLoc("weathered_copper_ladder");
+        String oxLad = modLoc("oxidized_copper_ladder");
+        MRecipe.normal(RecipeCategory.BUILDING_BLOCKS, i(coLad), i(coLad), 3, MRecipe.RCT_LADDER, coBar);
+        MRecipe.normal(RecipeCategory.BUILDING_BLOCKS, i(exLad), i(exLad), 3, MRecipe.RCT_LADDER, exBar);
+        MRecipe.normal(RecipeCategory.BUILDING_BLOCKS, i(weLad), i(weLad), 3, MRecipe.RCT_LADDER, weBar);
+        MRecipe.normal(RecipeCategory.BUILDING_BLOCKS, i(oxLad), i(oxLad), 3, MRecipe.RCT_LADDER, oxBar);
             //Waxed Ladder
-        Identifier wCoBar = vanLoc("waxed_copper_bars");
-        Identifier wExBar = vanLoc("waxed_exposed_copper_bars");
-        Identifier wWeBar = vanLoc("waxed_weathered_copper_bars");
-        Identifier wOxBar = vanLoc("waxed_oxidized_copper_bars");
-        Identifier wCoLad = modLoc("waxed_copper_ladder");
-        Identifier wExLad = modLoc("waxed_exposed_copper_ladder");
-        Identifier wWeLad = modLoc("waxed_weathered_copper_ladder");
-        Identifier wOxLad = modLoc("waxed_oxidized_copper_ladder");
-        MRecipe.group(RecipeCategory.BUILDING_BLOCKS, wCoLad, wCoLad, 3, wCoLad.getPath(), MRecipe.RCT_LADDER, wCoLad);
-        MRecipe.group(RecipeCategory.BUILDING_BLOCKS, wExLad, wExLad, 3, wExLad.getPath(), MRecipe.RCT_LADDER, wExLad);
-        MRecipe.group(RecipeCategory.BUILDING_BLOCKS, wWeLad, wWeLad, 3, wWeLad.getPath(), MRecipe.RCT_LADDER, wWeLad);
-        MRecipe.group(RecipeCategory.BUILDING_BLOCKS, wOxLad, wOxLad, 3, wOxLad.getPath(), MRecipe.RCT_LADDER, wOxLad);
+        String wCoBar = vanLoc("waxed_copper_bars");
+        String wExBar = vanLoc("waxed_exposed_copper_bars");
+        String wWeBar = vanLoc("waxed_weathered_copper_bars");
+        String wOxBar = vanLoc("waxed_oxidized_copper_bars");
+        String wCoLad = modLoc("waxed_copper_ladder");
+        String wExLad = modLoc("waxed_exposed_copper_ladder");
+        String wWeLad = modLoc("waxed_weathered_copper_ladder");
+        String wOxLad = modLoc("waxed_oxidized_copper_ladder");
+        MRecipe.group(RecipeCategory.BUILDING_BLOCKS, i(wCoLad), i(wCoLad), 3, i(wCoLad).getPath(), MRecipe.RCT_LADDER, wCoLad);
+        MRecipe.group(RecipeCategory.BUILDING_BLOCKS, i(wExLad), i(wExLad), 3, i(wExLad).getPath(), MRecipe.RCT_LADDER, wExLad);
+        MRecipe.group(RecipeCategory.BUILDING_BLOCKS, i(wWeLad), i(wWeLad), 3, i(wWeLad).getPath(), MRecipe.RCT_LADDER, wWeLad);
+        MRecipe.group(RecipeCategory.BUILDING_BLOCKS, i(wOxLad), i(wOxLad), 3, i(wOxLad).getPath(), MRecipe.RCT_LADDER, wOxLad);
             //Glass
-        Identifier coGla = modLoc("copper_glass");
-        Identifier exGla = modLoc("exposed_copper_glass");
-        Identifier weGla = modLoc("weathered_copper_glass");
-        Identifier oxGla = modLoc("oxidized_copper_glass");
-        Identifier wCoGla = modLoc("waxed_copper_glass");
-        Identifier wExGla = modLoc("waxed_exposed_copper_glass");
-        Identifier wWeGla = modLoc("waxed_weathered_copper_glass");
-        Identifier wOxGla = modLoc("waxed_oxidized_copper_glass");
-        Identifier gla = vanLoc("glass");
-        MRecipe.normal(RecipeCategory.BUILDING_BLOCKS, coGla, coGla, 2, MRecipe.RCT_SURROUND_ADJ, gla, coNug);
-        MRecipe.normal(RecipeCategory.BUILDING_BLOCKS, exGla, exGla, 2, MRecipe.RCT_SURROUND_ADJ, gla, exNug);
-        MRecipe.normal(RecipeCategory.BUILDING_BLOCKS, weGla, weGla, 2, MRecipe.RCT_SURROUND_ADJ, gla, weNug);
-        MRecipe.normal(RecipeCategory.BUILDING_BLOCKS, oxGla, oxGla, 2, MRecipe.RCT_SURROUND_ADJ, gla, oxNug);
+        String coGla = modLoc("copper_glass");
+        String exGla = modLoc("exposed_copper_glass");
+        String weGla = modLoc("weathered_copper_glass");
+        String oxGla = modLoc("oxidized_copper_glass");
+        String wCoGla = modLoc("waxed_copper_glass");
+        String wExGla = modLoc("waxed_exposed_copper_glass");
+        String wWeGla = modLoc("waxed_weathered_copper_glass");
+        String wOxGla = modLoc("waxed_oxidized_copper_glass");
+        String gla = vanLoc("glass");
+        MRecipe.normal(RecipeCategory.BUILDING_BLOCKS, i(coGla), i(coGla), 2, MRecipe.RCT_SURROUND_ADJ, coNug);
+        MRecipe.normal(RecipeCategory.BUILDING_BLOCKS, i(exGla), i(exGla), 2, MRecipe.RCT_SURROUND_ADJ, exNug);
+        MRecipe.normal(RecipeCategory.BUILDING_BLOCKS, i(weGla), i(weGla), 2, MRecipe.RCT_SURROUND_ADJ, weNug);
+        MRecipe.normal(RecipeCategory.BUILDING_BLOCKS, i(oxGla), i(oxGla), 2, MRecipe.RCT_SURROUND_ADJ, oxNug);
             //Glass Pane
-        Identifier coGlaPa = modLoc("copper_glass_pane");
-        Identifier exGlaPa = modLoc("exposed_copper_glass_pane");
-        Identifier weGlaPa = modLoc("weathered_copper_glass_pane");
-        Identifier oxGlaPa = modLoc("oxidized_copper_glass_pane");
-        MRecipe.normal(RecipeCategory.BUILDING_BLOCKS, coGlaPa, coGlaPa, 16, MRecipe.RCT_RECT_3_2, coGla);
-        MRecipe.normal(RecipeCategory.BUILDING_BLOCKS, exGlaPa, exGlaPa, 16, MRecipe.RCT_RECT_3_2, exGla);
-        MRecipe.normal(RecipeCategory.BUILDING_BLOCKS, weGlaPa, weGlaPa, 16, MRecipe.RCT_RECT_3_2, weGla);
-        MRecipe.normal(RecipeCategory.BUILDING_BLOCKS, oxGlaPa, oxGlaPa, 16, MRecipe.RCT_RECT_3_2, oxGla);
+        String coGlaPa = modLoc("copper_glass_pane");
+        String exGlaPa = modLoc("exposed_copper_glass_pane");
+        String weGlaPa = modLoc("weathered_copper_glass_pane");
+        String oxGlaPa = modLoc("oxidized_copper_glass_pane");
+        MRecipe.normal(RecipeCategory.BUILDING_BLOCKS, i(coGlaPa), i(coGlaPa), 16, MRecipe.RCT_RECT_3_2, coGla);
+        MRecipe.normal(RecipeCategory.BUILDING_BLOCKS, i(exGlaPa), i(exGlaPa), 16, MRecipe.RCT_RECT_3_2, exGla);
+        MRecipe.normal(RecipeCategory.BUILDING_BLOCKS, i(weGlaPa), i(weGlaPa), 16, MRecipe.RCT_RECT_3_2, weGla);
+        MRecipe.normal(RecipeCategory.BUILDING_BLOCKS, i(oxGlaPa), i(oxGlaPa), 16, MRecipe.RCT_RECT_3_2, oxGla);
             //Waxed Glass Pane
-        Identifier wCoGlaPa = modLoc("waxed_copper_glass_pane");
-        Identifier wExGlaPa = modLoc("waxed_exposed_copper_glass_pane");
-        Identifier wWeGlaPa = modLoc("waxed_weathered_copper_glass_pane");
-        Identifier wOxGlaPa = modLoc("waxed_oxidized_copper_glass_pane");
-        MRecipe.group(RecipeCategory.BUILDING_BLOCKS, wCoGlaPa, wCoGlaPa, 16, wCoGlaPa.getPath(), MRecipe.RCT_RECT_3_2, wCoGla);
-        MRecipe.group(RecipeCategory.BUILDING_BLOCKS, wExGlaPa, wExGlaPa, 16, wExGlaPa.getPath(), MRecipe.RCT_RECT_3_2, wExGla);
-        MRecipe.group(RecipeCategory.BUILDING_BLOCKS, wWeGlaPa, wWeGlaPa, 16, wWeGlaPa.getPath(), MRecipe.RCT_RECT_3_2, wWeGla);
-        MRecipe.group(RecipeCategory.BUILDING_BLOCKS, wOxGlaPa, wOxGlaPa, 16, wOxGlaPa.getPath(), MRecipe.RCT_RECT_3_2, wOxGla);
+        String wCoGlaPa = modLoc("waxed_copper_glass_pane");
+        String wExGlaPa = modLoc("waxed_exposed_copper_glass_pane");
+        String wWeGlaPa = modLoc("waxed_weathered_copper_glass_pane");
+        String wOxGlaPa = modLoc("waxed_oxidized_copper_glass_pane");
+        MRecipe.group(RecipeCategory.BUILDING_BLOCKS, i(wCoGlaPa), i(wCoGlaPa), 16, i(wCoGlaPa).getPath(), MRecipe.RCT_RECT_3_2, wCoGla);
+        MRecipe.group(RecipeCategory.BUILDING_BLOCKS, i(wExGlaPa), i(wExGlaPa), 16, i(wExGlaPa).getPath(), MRecipe.RCT_RECT_3_2, wExGla);
+        MRecipe.group(RecipeCategory.BUILDING_BLOCKS, i(wWeGlaPa), i(wWeGlaPa), 16, i(wWeGlaPa).getPath(), MRecipe.RCT_RECT_3_2, wWeGla);
+        MRecipe.group(RecipeCategory.BUILDING_BLOCKS, i(wOxGlaPa), i(wOxGlaPa), 16, i(wOxGlaPa).getPath(), MRecipe.RCT_RECT_3_2, wOxGla);
             //Tinted Glass
-        Identifier coTiGla = modLoc("copper_tinted_glass");
-        Identifier exTiGla = modLoc("exposed_copper_tinted_glass");
-        Identifier weTiGla = modLoc("weathered_copper_tinted_glass");
-        Identifier oxTiGla = modLoc("oxidized_copper_tinted_glass");
-        Identifier tiGla = vanLoc("tinted_glass");
-        MRecipe.normal(RecipeCategory.BUILDING_BLOCKS, coTiGla, coTiGla, 2, MRecipe.RCT_SURROUND_ADJ, tiGla, coNug);
-        MRecipe.normal(RecipeCategory.BUILDING_BLOCKS, exTiGla, exTiGla, 2, MRecipe.RCT_SURROUND_ADJ, tiGla, exNug);
-        MRecipe.normal(RecipeCategory.BUILDING_BLOCKS, weTiGla, weTiGla, 2, MRecipe.RCT_SURROUND_ADJ, tiGla, weNug);
-        MRecipe.normal(RecipeCategory.BUILDING_BLOCKS, oxTiGla, oxTiGla, 2, MRecipe.RCT_SURROUND_ADJ, tiGla, oxNug);
+        String coTiGla = modLoc("copper_tinted_glass");
+        String exTiGla = modLoc("exposed_copper_tinted_glass");
+        String weTiGla = modLoc("weathered_copper_tinted_glass");
+        String oxTiGla = modLoc("oxidized_copper_tinted_glass");
+        String tiGla = vanLoc("tinted_glass");
+        MRecipe.normal(RecipeCategory.BUILDING_BLOCKS, i(coTiGla), i(coTiGla), 2, MRecipe.RCT_SURROUND_ADJ, coNug);
+        MRecipe.normal(RecipeCategory.BUILDING_BLOCKS, i(exTiGla), i(exTiGla), 2, MRecipe.RCT_SURROUND_ADJ, exNug);
+        MRecipe.normal(RecipeCategory.BUILDING_BLOCKS, i(weTiGla), i(weTiGla), 2, MRecipe.RCT_SURROUND_ADJ, weNug);
+        MRecipe.normal(RecipeCategory.BUILDING_BLOCKS, i(oxTiGla), i(oxTiGla), 2, MRecipe.RCT_SURROUND_ADJ, oxNug);
             //Mesh
-        Identifier coMsh = modLoc("copper_mesh");
-        Identifier exMsh = modLoc("exposed_copper_mesh");
-        Identifier weMsh = modLoc("weathered_copper_mesh");
-        Identifier oxMsh = modLoc("oxidized_copper_mesh");
-        MRecipe.normal(RecipeCategory.BUILDING_BLOCKS, coMsh, coMsh, 4, MRecipe.RCT_HOLLOW_ADJ, coBar);
-        MRecipe.normal(RecipeCategory.BUILDING_BLOCKS, exMsh, exMsh, 4, MRecipe.RCT_HOLLOW_ADJ, exBar);
-        MRecipe.normal(RecipeCategory.BUILDING_BLOCKS, weMsh, weMsh, 4, MRecipe.RCT_HOLLOW_ADJ, weBar);
-        MRecipe.normal(RecipeCategory.BUILDING_BLOCKS, oxMsh, oxMsh, 4, MRecipe.RCT_HOLLOW_ADJ, oxBar);
+        String coMsh = modLoc("copper_mesh");
+        String exMsh = modLoc("exposed_copper_mesh");
+        String weMsh = modLoc("weathered_copper_mesh");
+        String oxMsh = modLoc("oxidized_copper_mesh");
+        MRecipe.normal(RecipeCategory.BUILDING_BLOCKS, i(coMsh), i(coMsh), 4, MRecipe.RCT_HOLLOW_ADJ, coBar);
+        MRecipe.normal(RecipeCategory.BUILDING_BLOCKS, i(exMsh), i(exMsh), 4, MRecipe.RCT_HOLLOW_ADJ, exBar);
+        MRecipe.normal(RecipeCategory.BUILDING_BLOCKS, i(weMsh), i(weMsh), 4, MRecipe.RCT_HOLLOW_ADJ, weBar);
+        MRecipe.normal(RecipeCategory.BUILDING_BLOCKS, i(oxMsh), i(oxMsh), 4, MRecipe.RCT_HOLLOW_ADJ, oxBar);
             //Waxed Mesh
-        Identifier wCoMsh = modLoc("waxed_copper_mesh");
-        Identifier wExMsh = modLoc("waxed_exposed_copper_mesh");
-        Identifier wWeMsh = modLoc("waxed_weathered_copper_mesh");
-        Identifier wOxMsh = modLoc("waxed_oxidized_copper_mesh");
-        MRecipe.group(RecipeCategory.BUILDING_BLOCKS, wCoMsh, wCoMsh, 4, wCoMsh.getPath(), MRecipe.RCT_HOLLOW_ADJ, wCoBar);
-        MRecipe.group(RecipeCategory.BUILDING_BLOCKS, wExMsh, wExMsh, 4, wExMsh.getPath(), MRecipe.RCT_HOLLOW_ADJ, wExBar);
-        MRecipe.group(RecipeCategory.BUILDING_BLOCKS, wWeMsh, wWeMsh, 4, wWeMsh.getPath(), MRecipe.RCT_HOLLOW_ADJ, wWeBar);
-        MRecipe.group(RecipeCategory.BUILDING_BLOCKS, wOxMsh, wOxMsh, 4, wOxMsh.getPath(), MRecipe.RCT_HOLLOW_ADJ, wOxBar);
+        String wCoMsh = modLoc("waxed_copper_mesh");
+        String wExMsh = modLoc("waxed_exposed_copper_mesh");
+        String wWeMsh = modLoc("waxed_weathered_copper_mesh");
+        String wOxMsh = modLoc("waxed_oxidized_copper_mesh");
+        MRecipe.group(RecipeCategory.BUILDING_BLOCKS, i(wCoMsh), i(wCoMsh), 4, i(wCoMsh).getPath(), MRecipe.RCT_HOLLOW_ADJ, wCoBar);
+        MRecipe.group(RecipeCategory.BUILDING_BLOCKS, i(wExMsh), i(wExMsh), 4, i(wExMsh).getPath(), MRecipe.RCT_HOLLOW_ADJ, wExBar);
+        MRecipe.group(RecipeCategory.BUILDING_BLOCKS, i(wWeMsh), i(wWeMsh), 4, i(wWeMsh).getPath(), MRecipe.RCT_HOLLOW_ADJ, wWeBar);
+        MRecipe.group(RecipeCategory.BUILDING_BLOCKS, i(wOxMsh), i(wOxMsh), 4, i(wOxMsh).getPath(), MRecipe.RCT_HOLLOW_ADJ, wOxBar);
             //Lamp
-        Identifier coLmp = modLoc("copper_lamp");
-        Identifier exLmp = modLoc("exposed_copper_lamp");
-        Identifier weLmp = modLoc("weathered_copper_lamp");
-        Identifier oxLmp = modLoc("oxidized_copper_lamp");
-        Identifier reLmp = vanLoc("redstone_lamp");
-        MRecipe.normal(RecipeCategory.BUILDING_BLOCKS, coLmp, coLmp, 2, MRecipe.RCT_SURROUND_ADJ, reLmp, coMsh);
-        MRecipe.normal(RecipeCategory.BUILDING_BLOCKS, exLmp, exLmp, 2, MRecipe.RCT_SURROUND_ADJ, reLmp, exMsh);
-        MRecipe.normal(RecipeCategory.BUILDING_BLOCKS, weLmp, weLmp, 2, MRecipe.RCT_SURROUND_ADJ, reLmp, weMsh);
-        MRecipe.normal(RecipeCategory.BUILDING_BLOCKS, oxLmp, oxLmp, 2, MRecipe.RCT_SURROUND_ADJ, reLmp, oxMsh);
+        String coLmp = modLoc("copper_lamp");
+        String exLmp = modLoc("exposed_copper_lamp");
+        String weLmp = modLoc("weathered_copper_lamp");
+        String oxLmp = modLoc("oxidized_copper_lamp");
+        String reLmp = vanLoc("redstone_lamp");
+        MRecipe.normal(RecipeCategory.BUILDING_BLOCKS, i(coLmp), i(coLmp), 2, MRecipe.RCT_SURROUND_ADJ, coMsh);
+        MRecipe.normal(RecipeCategory.BUILDING_BLOCKS, i(exLmp), i(exLmp), 2, MRecipe.RCT_SURROUND_ADJ, exMsh);
+        MRecipe.normal(RecipeCategory.BUILDING_BLOCKS, i(weLmp), i(weLmp), 2, MRecipe.RCT_SURROUND_ADJ, weMsh);
+        MRecipe.normal(RecipeCategory.BUILDING_BLOCKS, i(oxLmp), i(oxLmp), 2, MRecipe.RCT_SURROUND_ADJ, oxMsh);
             //Waxed Lamp
-        Identifier wCoLmp = modLoc("waxed_copper_lamp");
-        Identifier wExLmp = modLoc("waxed_exposed_copper_lamp");
-        Identifier wWeLmp = modLoc("waxed_weathered_copper_lamp");
-        Identifier wOxLmp = modLoc("waxed_oxidized_copper_lamp");
-        MRecipe.group(RecipeCategory.BUILDING_BLOCKS, wCoLmp, wCoLmp, 4, wCoLmp.getPath(), MRecipe.RCT_HOLLOW_ADJ, wCoLmp);
-        MRecipe.group(RecipeCategory.BUILDING_BLOCKS, wExLmp, wExLmp, 4, wExLmp.getPath(), MRecipe.RCT_HOLLOW_ADJ, wExLmp);
-        MRecipe.group(RecipeCategory.BUILDING_BLOCKS, wWeLmp, wWeLmp, 4, wWeLmp.getPath(), MRecipe.RCT_HOLLOW_ADJ, wWeLmp);
-        MRecipe.group(RecipeCategory.BUILDING_BLOCKS, wOxLmp, wOxLmp, 4, wOxLmp.getPath(), MRecipe.RCT_HOLLOW_ADJ, wOxLmp);
+        String wCoLmp = modLoc("waxed_copper_lamp");
+        String wExLmp = modLoc("waxed_exposed_copper_lamp");
+        String wWeLmp = modLoc("waxed_weathered_copper_lamp");
+        String wOxLmp = modLoc("waxed_oxidized_copper_lamp");
+        MRecipe.group(RecipeCategory.BUILDING_BLOCKS, i(wCoLmp), i(wCoLmp), 4, i(wCoLmp).getPath(), MRecipe.RCT_HOLLOW_ADJ, wCoLmp);
+        MRecipe.group(RecipeCategory.BUILDING_BLOCKS, i(wExLmp), i(wExLmp), 4, i(wExLmp).getPath(), MRecipe.RCT_HOLLOW_ADJ, wExLmp);
+        MRecipe.group(RecipeCategory.BUILDING_BLOCKS, i(wWeLmp), i(wWeLmp), 4, i(wWeLmp).getPath(), MRecipe.RCT_HOLLOW_ADJ, wWeLmp);
+        MRecipe.group(RecipeCategory.BUILDING_BLOCKS, i(wOxLmp), i(wOxLmp), 4, i(wOxLmp).getPath(), MRecipe.RCT_HOLLOW_ADJ, wOxLmp);
             //Mesh Fence
-        Identifier coMshF = modLoc("copper_mesh_fence");
-        Identifier exMshF = modLoc("exposed_copper_mesh_fence");
-        Identifier weMshF = modLoc("weathered_copper_mesh_fence");
-        Identifier oxMshF = modLoc("oxidized_copper_mesh_fence");
-        Identifier coBlk = vanLoc("copper_block");
-        Identifier exBlk = vanLoc("exposed_copper_block");
-        Identifier weBlk = vanLoc("weathered_copper_block");
-        Identifier oxBlk = vanLoc("oxidized_copper_block");
-        MRecipe.normal(RecipeCategory.BUILDING_BLOCKS, coMshF, coMshF, 4, MRecipe.RCT_MESH_FENCE, coBlk, coMsh);
-        MRecipe.normal(RecipeCategory.BUILDING_BLOCKS, exMshF, exMshF, 4, MRecipe.RCT_MESH_FENCE, exBlk, exMsh);
-        MRecipe.normal(RecipeCategory.BUILDING_BLOCKS, weMshF, weMshF, 4, MRecipe.RCT_MESH_FENCE, weBlk, weMsh);
-        MRecipe.normal(RecipeCategory.BUILDING_BLOCKS, oxMshF, oxMshF, 4, MRecipe.RCT_MESH_FENCE, oxBlk, oxMsh);
+        String coMshF = modLoc("copper_mesh_fence");
+        String exMshF = modLoc("exposed_copper_mesh_fence");
+        String weMshF = modLoc("weathered_copper_mesh_fence");
+        String oxMshF = modLoc("oxidized_copper_mesh_fence");
+        String coBlk = vanLoc("copper_block");
+        String exBlk = vanLoc("exposed_copper_block");
+        String weBlk = vanLoc("weathered_copper_block");
+        String oxBlk = vanLoc("oxidized_copper_block");
+        MRecipe.normal(RecipeCategory.BUILDING_BLOCKS, i(coMshF), i(coMshF), 4, MRecipe.RCT_MESH_FENCE, coMsh);
+        MRecipe.normal(RecipeCategory.BUILDING_BLOCKS, i(exMshF), i(exMshF), 4, MRecipe.RCT_MESH_FENCE, exMsh);
+        MRecipe.normal(RecipeCategory.BUILDING_BLOCKS, i(weMshF), i(weMshF), 4, MRecipe.RCT_MESH_FENCE, weMsh);
+        MRecipe.normal(RecipeCategory.BUILDING_BLOCKS, i(oxMshF), i(oxMshF), 4, MRecipe.RCT_MESH_FENCE, oxMsh);
             //Waxed Mesh Fence
-        Identifier wCoMshF = modLoc("copper_mesh_fence");
-        Identifier wExMshF = modLoc("exposed_copper_mesh_fence");
-        Identifier wWeMshF = modLoc("weathered_copper_mesh_fence");
-        Identifier wOxMshF = modLoc("oxidized_copper_mesh_fence");
-        Identifier wCoBlk = vanLoc("copper_block");
-        Identifier wExBlk = vanLoc("exposed_copper_block");
-        Identifier wWeBlk = vanLoc("weathered_copper_block");
-        Identifier wOxBlk = vanLoc("oxidized_copper_block");
-        MRecipe.group(RecipeCategory.BUILDING_BLOCKS, wCoMshF, wCoMshF, 4, wCoMshF.getPath(), MRecipe.RCT_MESH_FENCE, wCoBlk, wCoMsh);
-        MRecipe.group(RecipeCategory.BUILDING_BLOCKS, wExMshF, wExMshF, 4, wExMshF.getPath(), MRecipe.RCT_MESH_FENCE, wExBlk, wExMsh);
-        MRecipe.group(RecipeCategory.BUILDING_BLOCKS, wWeMshF, wWeMshF, 4, wWeMshF.getPath(), MRecipe.RCT_MESH_FENCE, wWeBlk, wWeMsh);
-        MRecipe.group(RecipeCategory.BUILDING_BLOCKS, wOxMshF, wOxMshF, 4, wOxMshF.getPath(), MRecipe.RCT_MESH_FENCE, wOxBlk, wOxMsh);
+        String wCoMshF = modLoc("copper_mesh_fence");
+        String wExMshF = modLoc("exposed_copper_mesh_fence");
+        String wWeMshF = modLoc("weathered_copper_mesh_fence");
+        String wOxMshF = modLoc("oxidized_copper_mesh_fence");
+        String wCoBlk = vanLoc("copper_block");
+        String wExBlk = vanLoc("exposed_copper_block");
+        String wWeBlk = vanLoc("weathered_copper_block");
+        String wOxBlk = vanLoc("oxidized_copper_block");
+        MRecipe.group(RecipeCategory.BUILDING_BLOCKS, i(wCoMshF), i(wCoMshF), 4, i(wCoMshF).getPath(), MRecipe.RCT_MESH_FENCE, wCoBlk, wCoMsh);
+        MRecipe.group(RecipeCategory.BUILDING_BLOCKS, i(wExMshF), i(wExMshF), 4, i(wExMshF).getPath(), MRecipe.RCT_MESH_FENCE, wExBlk, wExMsh);
+        MRecipe.group(RecipeCategory.BUILDING_BLOCKS, i(wWeMshF), i(wWeMshF), 4, i(wWeMshF).getPath(), MRecipe.RCT_MESH_FENCE, wWeBlk, wWeMsh);
+        MRecipe.group(RecipeCategory.BUILDING_BLOCKS, i(wOxMshF), i(wOxMshF), 4, i(wOxMshF).getPath(), MRecipe.RCT_MESH_FENCE, wOxBlk, wOxMsh);
             //Mesh Fence Gate
-        Identifier coMshFG = modLoc("copper_mesh_fence_gate");
-        Identifier exMshFG = modLoc("exposed_copper_mesh_fence_gate");
-        Identifier weMshFG = modLoc("weathered_copper_mesh_fence_gate");
-        Identifier oxMshFG = modLoc("oxidized_copper_mesh_fence_gate");
-        MRecipe.normal(RecipeCategory.BUILDING_BLOCKS, coMshFG, coMshFG, 4, MRecipe.RCT_MESH_FENCE, coMsh, coBlk);
-        MRecipe.normal(RecipeCategory.BUILDING_BLOCKS, exMshFG, exMshFG, 4, MRecipe.RCT_MESH_FENCE, exMsh, exBlk);
-        MRecipe.normal(RecipeCategory.BUILDING_BLOCKS, weMshFG, weMshFG, 4, MRecipe.RCT_MESH_FENCE, weMsh, weBlk);
-        MRecipe.normal(RecipeCategory.BUILDING_BLOCKS, oxMshFG, oxMshFG, 4, MRecipe.RCT_MESH_FENCE, oxMsh, oxBlk);
+        String coMshFG = modLoc("copper_mesh_fence_gate");
+        String exMshFG = modLoc("exposed_copper_mesh_fence_gate");
+        String weMshFG = modLoc("weathered_copper_mesh_fence_gate");
+        String oxMshFG = modLoc("oxidized_copper_mesh_fence_gate");
+        MRecipe.normal(RecipeCategory.BUILDING_BLOCKS, i(coMshFG), i(coMshFG), 4, MRecipe.RCT_MESH_FENCE, coBlk);
+        MRecipe.normal(RecipeCategory.BUILDING_BLOCKS, i(exMshFG), i(exMshFG), 4, MRecipe.RCT_MESH_FENCE, exBlk);
+        MRecipe.normal(RecipeCategory.BUILDING_BLOCKS, i(weMshFG), i(weMshFG), 4, MRecipe.RCT_MESH_FENCE, weBlk);
+        MRecipe.normal(RecipeCategory.BUILDING_BLOCKS, i(oxMshFG), i(oxMshFG), 4, MRecipe.RCT_MESH_FENCE, oxBlk);
             //Waxed Mesh Fence Gate
-        Identifier wCoMshFG = modLoc("waxed_copper_mesh_fence_gate");
-        Identifier wExMshFG = modLoc("waxed_exposed_copper_mesh_fence_gate");
-        Identifier wWeMshFG = modLoc("waxed_weathered_copper_mesh_fence_gate");
-        Identifier wOxMshFG = modLoc("waxed_oxidized_copper_mesh_fence_gate");
-        MRecipe.group(RecipeCategory.BUILDING_BLOCKS, wCoMshFG, wCoMshFG, 4, wCoMshFG.getPath(), MRecipe.RCT_MESH_FENCE, wCoMsh, wCoBlk);
-        MRecipe.group(RecipeCategory.BUILDING_BLOCKS, wExMshFG, wExMshFG, 4, wExMshFG.getPath(), MRecipe.RCT_MESH_FENCE, wExMsh, wExBlk);
-        MRecipe.group(RecipeCategory.BUILDING_BLOCKS, wWeMshFG, wWeMshFG, 4, wWeMshFG.getPath(), MRecipe.RCT_MESH_FENCE, wWeMsh, wWeBlk);
-        MRecipe.group(RecipeCategory.BUILDING_BLOCKS, wOxMshFG, wOxMshFG, 4, wOxMshFG.getPath(), MRecipe.RCT_MESH_FENCE, wOxMsh, wOxBlk);
+        String wCoMshFG = modLoc("waxed_copper_mesh_fence_gate");
+        String wExMshFG = modLoc("waxed_exposed_copper_mesh_fence_gate");
+        String wWeMshFG = modLoc("waxed_weathered_copper_mesh_fence_gate");
+        String wOxMshFG = modLoc("waxed_oxidized_copper_mesh_fence_gate");
+        MRecipe.group(RecipeCategory.BUILDING_BLOCKS, i(wCoMshFG), i(wCoMshFG), 4, i(wCoMshFG).getPath(), MRecipe.RCT_MESH_FENCE, wCoMsh, wCoBlk);
+        MRecipe.group(RecipeCategory.BUILDING_BLOCKS, i(wExMshFG), i(wExMshFG), 4, i(wExMshFG).getPath(), MRecipe.RCT_MESH_FENCE, wExMsh, wExBlk);
+        MRecipe.group(RecipeCategory.BUILDING_BLOCKS, i(wWeMshFG), i(wWeMshFG), 4, i(wWeMshFG).getPath(), MRecipe.RCT_MESH_FENCE, wWeMsh, wWeBlk);
+        MRecipe.group(RecipeCategory.BUILDING_BLOCKS, i(wOxMshFG), i(wOxMshFG), 4, i(wOxMshFG).getPath(), MRecipe.RCT_MESH_FENCE, wOxMsh, wOxBlk);
             //Door
-        Identifier coDor = vanLoc("copper_door");
-        Identifier exDor = vanLoc("exposed_copper_door");
-        Identifier weDor = vanLoc("weathered_copper_door");
-        Identifier oxDor = vanLoc("oxidized_copper_door");
-        MRecipe.normal(RecipeCategory.BUILDING_BLOCKS, coDor, coDor, 3, MRecipe.RCT_RECT_2_3, coIng);
-        MRecipe.normal(RecipeCategory.BUILDING_BLOCKS, exDor, exDor, 3, MRecipe.RCT_RECT_2_3, exIng);
-        MRecipe.normal(RecipeCategory.BUILDING_BLOCKS, weDor, weDor, 3, MRecipe.RCT_RECT_2_3, weIng);
-        MRecipe.normal(RecipeCategory.BUILDING_BLOCKS, oxDor, oxDor, 3, MRecipe.RCT_RECT_2_3, oxIng);
+        String coDor = vanLoc("copper_door");
+        String exDor = vanLoc("exposed_copper_door");
+        String weDor = vanLoc("weathered_copper_door");
+        String oxDor = vanLoc("oxidized_copper_door");
+        MRecipe.normal(RecipeCategory.BUILDING_BLOCKS, i(coDor), i(coDor), 3, MRecipe.RCT_RECT_2_3, coIng);
+        MRecipe.normal(RecipeCategory.BUILDING_BLOCKS, i(exDor), i(exDor), 3, MRecipe.RCT_RECT_2_3, exIng);
+        MRecipe.normal(RecipeCategory.BUILDING_BLOCKS, i(weDor), i(weDor), 3, MRecipe.RCT_RECT_2_3, weIng);
+        MRecipe.normal(RecipeCategory.BUILDING_BLOCKS, i(oxDor), i(oxDor), 3, MRecipe.RCT_RECT_2_3, oxIng);
             //Mesh Door
-        Identifier coMshD = modLoc("copper_mesh_door");
-        Identifier exMshD = modLoc("exposed_copper_mesh_door");
-        Identifier weMshD = modLoc("weathered_copper_mesh_door");
-        Identifier oxMshD = modLoc("oxidized_copper_mesh_door");
-        MRecipe.normal(RecipeCategory.BUILDING_BLOCKS, coMshD, coMshD, 3, MRecipe.RTC_MESH_DOOR, coIng, coMsh);
-        MRecipe.normal(RecipeCategory.BUILDING_BLOCKS, exMshD, exMshD, 3, MRecipe.RTC_MESH_DOOR, exIng, exMsh);
-        MRecipe.normal(RecipeCategory.BUILDING_BLOCKS, weMshD, weMshD, 3, MRecipe.RTC_MESH_DOOR, weIng, weMsh);
-        MRecipe.normal(RecipeCategory.BUILDING_BLOCKS, oxMshD, oxMshD, 3, MRecipe.RTC_MESH_DOOR, oxIng, oxMsh);
+        String coMshD = modLoc("copper_mesh_door");
+        String exMshD = modLoc("exposed_copper_mesh_door");
+        String weMshD = modLoc("weathered_copper_mesh_door");
+        String oxMshD = modLoc("oxidized_copper_mesh_door");
+        MRecipe.normal(RecipeCategory.BUILDING_BLOCKS, i(coMshD), i(coMshD), 3, MRecipe.RTC_MESH_DOOR, coMsh);
+        MRecipe.normal(RecipeCategory.BUILDING_BLOCKS, i(exMshD), i(exMshD), 3, MRecipe.RTC_MESH_DOOR, exMsh);
+        MRecipe.normal(RecipeCategory.BUILDING_BLOCKS, i(weMshD), i(weMshD), 3, MRecipe.RTC_MESH_DOOR, weMsh);
+        MRecipe.normal(RecipeCategory.BUILDING_BLOCKS, i(oxMshD), i(oxMshD), 3, MRecipe.RTC_MESH_DOOR, oxMsh);
             //Chain
-        Identifier coChn = vanLoc("copper_chain");
-        Identifier exChn = vanLoc("exposed_copper_chain");
-        Identifier weChn = vanLoc("weathered_copper_chain");
-        Identifier oxChn = vanLoc("oxidized_copper_chain");
-        MRecipe.vanillaOverride(RecipeCategory.BUILDING_BLOCKS, coChn, coChn, 2, MRecipe.RCT_LINE_VERT, coNug);
-        MRecipe.vanillaOverride(RecipeCategory.BUILDING_BLOCKS, exChn, exChn, 2, MRecipe.RCT_LINE_VERT, exNug);
-        MRecipe.vanillaOverride(RecipeCategory.BUILDING_BLOCKS, weChn, weChn, 2, MRecipe.RCT_LINE_VERT, weNug);
-        MRecipe.vanillaOverride(RecipeCategory.BUILDING_BLOCKS, oxChn, oxChn, 2, MRecipe.RCT_LINE_VERT, oxNug);
+        String coChn = vanLoc("copper_chain");
+        String exChn = vanLoc("exposed_copper_chain");
+        String weChn = vanLoc("weathered_copper_chain");
+        String oxChn = vanLoc("oxidized_copper_chain");
+        MRecipe.vanillaOverride(RecipeCategory.BUILDING_BLOCKS, i(coChn), i(coChn), 2, MRecipe.RCT_LINE_VERT, coNug);
+        MRecipe.vanillaOverride(RecipeCategory.BUILDING_BLOCKS, i(exChn), i(exChn), 2, MRecipe.RCT_LINE_VERT, exNug);
+        MRecipe.vanillaOverride(RecipeCategory.BUILDING_BLOCKS, i(weChn), i(weChn), 2, MRecipe.RCT_LINE_VERT, weNug);
+        MRecipe.vanillaOverride(RecipeCategory.BUILDING_BLOCKS, i(oxChn), i(oxChn), 2, MRecipe.RCT_LINE_VERT, oxNug);
             //Grate
-        Identifier coGrt = vanLoc("copper_grate");
-        Identifier exGrt = vanLoc("exposed_copper_grate");
-        Identifier weGrt = vanLoc("weathered_copper_grate");
-        Identifier oxGrt = vanLoc("oxidized_copper_grate");
-        MRecipe.vanillaOverride(RecipeCategory.BUILDING_BLOCKS, coGrt, coGrt, 2,MRecipe.RCT_HOLLOW_ADJ, coMsh);
-        MRecipe.vanillaOverride(RecipeCategory.BUILDING_BLOCKS, exGrt, exGrt, 2,MRecipe.RCT_HOLLOW_ADJ, exMsh);
-        MRecipe.vanillaOverride(RecipeCategory.BUILDING_BLOCKS, weGrt, weGrt, 2,MRecipe.RCT_HOLLOW_ADJ, weMsh);
-        MRecipe.vanillaOverride(RecipeCategory.BUILDING_BLOCKS, oxGrt, oxGrt, 2,MRecipe.RCT_HOLLOW_ADJ, oxMsh);
+        String coGrt = vanLoc("copper_grate");
+        String exGrt = vanLoc("exposed_copper_grate");
+        String weGrt = vanLoc("weathered_copper_grate");
+        String oxGrt = vanLoc("oxidized_copper_grate");
+        MRecipe.vanillaOverride(RecipeCategory.BUILDING_BLOCKS, i(coGrt), i(coGrt), 2,MRecipe.RCT_HOLLOW_ADJ, coMsh);
+        MRecipe.vanillaOverride(RecipeCategory.BUILDING_BLOCKS, i(exGrt), i(exGrt), 2,MRecipe.RCT_HOLLOW_ADJ, exMsh);
+        MRecipe.vanillaOverride(RecipeCategory.BUILDING_BLOCKS, i(weGrt), i(weGrt), 2,MRecipe.RCT_HOLLOW_ADJ, weMsh);
+        MRecipe.vanillaOverride(RecipeCategory.BUILDING_BLOCKS, i(oxGrt), i(oxGrt), 2,MRecipe.RCT_HOLLOW_ADJ, oxMsh);
             //Waxed Grate
-        Identifier wCoGrt = vanLoc("waxed_copper_grate");
-        Identifier wExGrt = vanLoc("waxed_exposed_copper_grate");
-        Identifier wWeGrt = vanLoc("waxed_weathered_copper_grate");
-        Identifier wOxGrt = vanLoc("waxed_oxidized_copper_grate");
-        MRecipe.vanillaOverrideWithGroup(RecipeCategory.BUILDING_BLOCKS, wCoGrt, wCoGrt, 2, wCoGrt.getPath(), MRecipe.RCT_HOLLOW_ADJ, wCoMsh);
-        MRecipe.vanillaOverrideWithGroup(RecipeCategory.BUILDING_BLOCKS, wExGrt, wExGrt, 2, wExGrt.getPath(), MRecipe.RCT_HOLLOW_ADJ, wExMsh);
-        MRecipe.vanillaOverrideWithGroup(RecipeCategory.BUILDING_BLOCKS, wWeGrt, wWeGrt, 2, wWeGrt.getPath(), MRecipe.RCT_HOLLOW_ADJ, wWeMsh);
-        MRecipe.vanillaOverrideWithGroup(RecipeCategory.BUILDING_BLOCKS, wOxGrt, wOxGrt, 2, wOxGrt.getPath(), MRecipe.RCT_HOLLOW_ADJ, wOxMsh);
+        String wCoGrt = vanLoc("waxed_copper_grate");
+        String wExGrt = vanLoc("waxed_exposed_copper_grate");
+        String wWeGrt = vanLoc("waxed_weathered_copper_grate");
+        String wOxGrt = vanLoc("waxed_oxidized_copper_grate");
+        MRecipe.vanillaOverrideWithGroup(RecipeCategory.BUILDING_BLOCKS, i(wCoGrt), i(wCoGrt), 2, i(wCoGrt).getPath(), MRecipe.RCT_HOLLOW_ADJ, wCoMsh);
+        MRecipe.vanillaOverrideWithGroup(RecipeCategory.BUILDING_BLOCKS, i(wExGrt), i(wExGrt), 2, i(wExGrt).getPath(), MRecipe.RCT_HOLLOW_ADJ, wExMsh);
+        MRecipe.vanillaOverrideWithGroup(RecipeCategory.BUILDING_BLOCKS, i(wWeGrt), i(wWeGrt), 2, i(wWeGrt).getPath(), MRecipe.RCT_HOLLOW_ADJ, wWeMsh);
+        MRecipe.vanillaOverrideWithGroup(RecipeCategory.BUILDING_BLOCKS, i(wOxGrt), i(wOxGrt), 2, i(wOxGrt).getPath(), MRecipe.RCT_HOLLOW_ADJ, wOxMsh);
             //Mesh Trapdoor
-        Identifier coMshT = modLoc("copper_mesh_trapdoor");
-        Identifier exMshT = modLoc("exposed_copper_mesh_trapdoor");
-        Identifier weMshT = modLoc("weathered_copper_mesh_trapdoor");
-        Identifier oxMshT = modLoc("oxidized_copper_mesh_trapdoor");
-        MRecipe.normal(RecipeCategory.BUILDING_BLOCKS, coMshT, coMshT, 2, MRecipe.RTC_MESH_TRAPDOOR, coIng, coMsh);
-        MRecipe.normal(RecipeCategory.BUILDING_BLOCKS, exMshT, exMshT, 2, MRecipe.RTC_MESH_TRAPDOOR, exIng, exMsh);
-        MRecipe.normal(RecipeCategory.BUILDING_BLOCKS, weMshT, weMshT, 2, MRecipe.RTC_MESH_TRAPDOOR, weIng, weMsh);
-        MRecipe.normal(RecipeCategory.BUILDING_BLOCKS, oxMshT, oxMshT, 2, MRecipe.RTC_MESH_TRAPDOOR, oxIng, oxMsh);
+        String coMshT = modLoc("copper_mesh_trapdoor");
+        String exMshT = modLoc("exposed_copper_mesh_trapdoor");
+        String weMshT = modLoc("weathered_copper_mesh_trapdoor");
+        String oxMshT = modLoc("oxidized_copper_mesh_trapdoor");
+        MRecipe.normal(RecipeCategory.BUILDING_BLOCKS, i(coMshT), i(coMshT), 2, MRecipe.RTC_MESH_TRAPDOOR, coMsh);
+        MRecipe.normal(RecipeCategory.BUILDING_BLOCKS, i(exMshT), i(exMshT), 2, MRecipe.RTC_MESH_TRAPDOOR, exMsh);
+        MRecipe.normal(RecipeCategory.BUILDING_BLOCKS, i(weMshT), i(weMshT), 2, MRecipe.RTC_MESH_TRAPDOOR, weMsh);
+        MRecipe.normal(RecipeCategory.BUILDING_BLOCKS, i(oxMshT), i(oxMshT), 2, MRecipe.RTC_MESH_TRAPDOOR, oxMsh);
             //Slab
-        Identifier coSlb = modLoc("copper_slab");
-        Identifier exSlb = modLoc("exposed_copper_slab");
-        Identifier weSlb = modLoc("weathered_copper_slab");
-        Identifier oxSlb = modLoc("oxidized_copper_slab");
-        MRecipe.normal(RecipeCategory.BUILDING_BLOCKS, coSlb, coSlb, 6, MRecipe.RCT_LINE_HOR, coBlk);
-        MRecipe.normal(RecipeCategory.BUILDING_BLOCKS, exSlb, exSlb, 6, MRecipe.RCT_LINE_HOR, exBlk);
-        MRecipe.normal(RecipeCategory.BUILDING_BLOCKS, weSlb, weSlb, 6, MRecipe.RCT_LINE_HOR, weBlk);
-        MRecipe.normal(RecipeCategory.BUILDING_BLOCKS, oxSlb, oxSlb, 6, MRecipe.RCT_LINE_HOR, oxBlk);
+        String coSlb = modLoc("copper_slab");
+        String exSlb = modLoc("exposed_copper_slab");
+        String weSlb = modLoc("weathered_copper_slab");
+        String oxSlb = modLoc("oxidized_copper_slab");
+        MRecipe.normal(RecipeCategory.BUILDING_BLOCKS, i(coSlb), i(coSlb), 6, MRecipe.RCT_LINE_HOR, coBlk);
+        MRecipe.normal(RecipeCategory.BUILDING_BLOCKS, i(exSlb), i(exSlb), 6, MRecipe.RCT_LINE_HOR, exBlk);
+        MRecipe.normal(RecipeCategory.BUILDING_BLOCKS, i(weSlb), i(weSlb), 6, MRecipe.RCT_LINE_HOR, weBlk);
+        MRecipe.normal(RecipeCategory.BUILDING_BLOCKS, i(oxSlb), i(oxSlb), 6, MRecipe.RCT_LINE_HOR, oxBlk);
             //Waxed Slab
-        Identifier wCoSlb = modLoc("waxed_copper_slab");
-        Identifier wExSlb = modLoc("waxed_exposed_copper_slab");
-        Identifier wWeSlb = modLoc("waxed_weathered_copper_slab");
-        Identifier wOxSlb = modLoc("waxed_oxidized_copper_slab");
-        MRecipe.group(RecipeCategory.BUILDING_BLOCKS, wCoSlb, wCoSlb, 6, wCoSlb.getPath(), MRecipe.RCT_LINE_HOR, wCoSlb);
-        MRecipe.group(RecipeCategory.BUILDING_BLOCKS, wExSlb, wExSlb, 6, wExSlb.getPath(), MRecipe.RCT_LINE_HOR, wExSlb);
-        MRecipe.group(RecipeCategory.BUILDING_BLOCKS, wWeSlb, wWeSlb, 6, wWeSlb.getPath(), MRecipe.RCT_LINE_HOR, wWeSlb);
-        MRecipe.group(RecipeCategory.BUILDING_BLOCKS, wOxSlb, wOxSlb, 6, wOxSlb.getPath(), MRecipe.RCT_LINE_HOR, wOxSlb);
+        String wCoSlb = modLoc("waxed_copper_slab");
+        String wExSlb = modLoc("waxed_exposed_copper_slab");
+        String wWeSlb = modLoc("waxed_weathered_copper_slab");
+        String wOxSlb = modLoc("waxed_oxidized_copper_slab");
+        MRecipe.group(RecipeCategory.BUILDING_BLOCKS, i(wCoSlb), i(wCoSlb), 6, i(wCoSlb).getPath(), MRecipe.RCT_LINE_HOR, wCoSlb);
+        MRecipe.group(RecipeCategory.BUILDING_BLOCKS, i(wExSlb), i(wExSlb), 6, i(wExSlb).getPath(), MRecipe.RCT_LINE_HOR, wExSlb);
+        MRecipe.group(RecipeCategory.BUILDING_BLOCKS, i(wWeSlb), i(wWeSlb), 6, i(wWeSlb).getPath(), MRecipe.RCT_LINE_HOR, wWeSlb);
+        MRecipe.group(RecipeCategory.BUILDING_BLOCKS, i(wOxSlb), i(wOxSlb), 6, i(wOxSlb).getPath(), MRecipe.RCT_LINE_HOR, wOxSlb);
             //Brushed Slab
-        Identifier coBshBlk = modLoc("brushed_copper_block");
-        Identifier exBshBlk = modLoc("oxidized_brushed_copper_block");
-        Identifier weBshBlk = modLoc("weathered_brushed_copper_block");
-        Identifier oxBshBlk = modLoc("oxidized_brushed_copper_block");
-        Identifier coBshSlb = modLoc("brushed_copper_slab");
-        Identifier exBshSlb = modLoc("oxidized_brushed_copper_slab");
-        Identifier weBshSlb = modLoc("weathered_brushed_copper_slab");
-        Identifier oxBshSlb = modLoc("oxidized_brushed_copper_slab");
-        MRecipe.normal(RecipeCategory.BUILDING_BLOCKS, coBshSlb, coBshSlb, 6, MRecipe.RCT_LINE_HOR, coBshBlk);
-        MRecipe.normal(RecipeCategory.BUILDING_BLOCKS, exBshSlb, exBshSlb, 6, MRecipe.RCT_LINE_HOR, exBshBlk);
-        MRecipe.normal(RecipeCategory.BUILDING_BLOCKS, weBshSlb, weBshSlb, 6, MRecipe.RCT_LINE_HOR, weBshBlk);
-        MRecipe.normal(RecipeCategory.BUILDING_BLOCKS, oxBshSlb, oxBshSlb, 6, MRecipe.RCT_LINE_HOR, oxBshBlk);
+        String coBshBlk = modLoc("brushed_copper_block");
+        String exBshBlk = modLoc("oxidized_brushed_copper_block");
+        String weBshBlk = modLoc("weathered_brushed_copper_block");
+        String oxBshBlk = modLoc("oxidized_brushed_copper_block");
+        String coBshSlb = modLoc("brushed_copper_slab");
+        String exBshSlb = modLoc("oxidized_brushed_copper_slab");
+        String weBshSlb = modLoc("weathered_brushed_copper_slab");
+        String oxBshSlb = modLoc("oxidized_brushed_copper_slab");
+        MRecipe.normal(RecipeCategory.BUILDING_BLOCKS, i(coBshSlb), i(coBshSlb), 6, MRecipe.RCT_LINE_HOR, coBshBlk);
+        MRecipe.normal(RecipeCategory.BUILDING_BLOCKS, i(exBshSlb), i(exBshSlb), 6, MRecipe.RCT_LINE_HOR, exBshBlk);
+        MRecipe.normal(RecipeCategory.BUILDING_BLOCKS, i(weBshSlb), i(weBshSlb), 6, MRecipe.RCT_LINE_HOR, weBshBlk);
+        MRecipe.normal(RecipeCategory.BUILDING_BLOCKS, i(oxBshSlb), i(oxBshSlb), 6, MRecipe.RCT_LINE_HOR, oxBshBlk);
             //Waxed Brushed Slab
-        Identifier wCoBshBlk = modLoc("waxed_brushed_copper_block");
-        Identifier wExBshBlk = modLoc("waxed_oxidized_brushed_copper_block");
-        Identifier wWeBshBlk = modLoc("waxed_weathered_brushed_copper_block");
-        Identifier wOxBshBlk = modLoc("waxed_oxidized_brushed_copper_block");
-        Identifier wCoBshSlb = modLoc("waxed_brushed_copper_slab");
-        Identifier wExBshSlb = modLoc("waxed_oxidized_brushed_copper_slab");
-        Identifier wWeBshSlb = modLoc("waxed_weathered_brushed_copper_slab");
-        Identifier wOxBshSlb = modLoc("waxed_oxidized_brushed_copper_slab");
-        MRecipe.group(RecipeCategory.BUILDING_BLOCKS, wCoBshSlb, wCoBshSlb, 6, wCoBshSlb.getPath(), MRecipe.RCT_LINE_HOR, wCoBshBlk);
-        MRecipe.group(RecipeCategory.BUILDING_BLOCKS, wExBshSlb, wExBshSlb, 6, wExBshSlb.getPath(), MRecipe.RCT_LINE_HOR, wExBshBlk);
-        MRecipe.group(RecipeCategory.BUILDING_BLOCKS, wWeBshSlb, wWeBshSlb, 6, wWeBshSlb.getPath(), MRecipe.RCT_LINE_HOR, wWeBshBlk);
-        MRecipe.group(RecipeCategory.BUILDING_BLOCKS, wOxBshSlb, wOxBshSlb, 6, wOxBshSlb.getPath(), MRecipe.RCT_LINE_HOR, wOxBshBlk);
+        String wCoBshBlk = modLoc("waxed_brushed_copper_block");
+        String wExBshBlk = modLoc("waxed_oxidized_brushed_copper_block");
+        String wWeBshBlk = modLoc("waxed_weathered_brushed_copper_block");
+        String wOxBshBlk = modLoc("waxed_oxidized_brushed_copper_block");
+        String wCoBshSlb = modLoc("waxed_brushed_copper_slab");
+        String wExBshSlb = modLoc("waxed_oxidized_brushed_copper_slab");
+        String wWeBshSlb = modLoc("waxed_weathered_brushed_copper_slab");
+        String wOxBshSlb = modLoc("waxed_oxidized_brushed_copper_slab");
+        MRecipe.group(RecipeCategory.BUILDING_BLOCKS, i(wCoBshSlb), i(wCoBshSlb), 6, i(wCoBshSlb).getPath(), MRecipe.RCT_LINE_HOR, wCoBshBlk);
+        MRecipe.group(RecipeCategory.BUILDING_BLOCKS, i(wExBshSlb), i(wExBshSlb), 6, i(wExBshSlb).getPath(), MRecipe.RCT_LINE_HOR, wExBshBlk);
+        MRecipe.group(RecipeCategory.BUILDING_BLOCKS, i(wWeBshSlb), i(wWeBshSlb), 6, i(wWeBshSlb).getPath(), MRecipe.RCT_LINE_HOR, wWeBshBlk);
+        MRecipe.group(RecipeCategory.BUILDING_BLOCKS, i(wOxBshSlb), i(wOxBshSlb), 6, i(wOxBshSlb).getPath(), MRecipe.RCT_LINE_HOR, wOxBshBlk);
             //Button
-        Identifier coBut = modLoc("copper_button");
-        Identifier exBut = modLoc("exposed_copper_button");
-        Identifier weBut = modLoc("weathered_copper_button");
-        Identifier oxBut = modLoc("oxidized_copper_button");
-        MRecipe.normal(RecipeCategory.REDSTONE, coBut, coBut, 1, MRecipe.RCT_SHAPELESS, coBshBlk);
-        MRecipe.normal(RecipeCategory.REDSTONE, exBut, exBut, 1, MRecipe.RCT_SHAPELESS, exBshBlk);
-        MRecipe.normal(RecipeCategory.REDSTONE, weBut, weBut, 1, MRecipe.RCT_SHAPELESS, weBshBlk);
-        MRecipe.normal(RecipeCategory.REDSTONE, oxBut, oxBut, 1, MRecipe.RCT_SHAPELESS, oxBshBlk);
+        String coBut = modLoc("copper_button");
+        String exBut = modLoc("exposed_copper_button");
+        String weBut = modLoc("weathered_copper_button");
+        String oxBut = modLoc("oxidized_copper_button");
+        MRecipe.normal(RecipeCategory.REDSTONE, i(coBut), i(coBut), 1, MRecipe.RCT_SHAPELESS, coBshBlk);
+        MRecipe.normal(RecipeCategory.REDSTONE, i(exBut), i(exBut), 1, MRecipe.RCT_SHAPELESS, exBshBlk);
+        MRecipe.normal(RecipeCategory.REDSTONE, i(weBut), i(weBut), 1, MRecipe.RCT_SHAPELESS, weBshBlk);
+        MRecipe.normal(RecipeCategory.REDSTONE, i(oxBut), i(oxBut), 1, MRecipe.RCT_SHAPELESS, oxBshBlk);
             //Waxed Button
-        Identifier wCoBut = modLoc("waxed_copper_button");
-        Identifier wExBut = modLoc("waxed_exposed_copper_button");
-        Identifier wWeBut = modLoc("waxed_weathered_copper_button");
-        Identifier wOxBut = modLoc("waxed_oxidized_copper_button");
-        MRecipe.group(RecipeCategory.REDSTONE, wCoBut, wCoBut, 1, wCoBut.getPath(), MRecipe.RCT_SHAPELESS, wCoBut);
-        MRecipe.group(RecipeCategory.REDSTONE, wExBut, wExBut, 1, wExBut.getPath(), MRecipe.RCT_SHAPELESS, wExBut);
-        MRecipe.group(RecipeCategory.REDSTONE, wWeBut, wWeBut, 1, wWeBut.getPath(), MRecipe.RCT_SHAPELESS, wWeBut);
-        MRecipe.group(RecipeCategory.REDSTONE, wOxBut, wOxBut, 1, wOxBut.getPath(), MRecipe.RCT_SHAPELESS, wOxBut);
+        String wCoBut = modLoc("waxed_copper_button");
+        String wExBut = modLoc("waxed_exposed_copper_button");
+        String wWeBut = modLoc("waxed_weathered_copper_button");
+        String wOxBut = modLoc("waxed_oxidized_copper_button");
+        MRecipe.group(RecipeCategory.REDSTONE, i(wCoBut), i(wCoBut), 1, i(wCoBut).getPath(), MRecipe.RCT_SHAPELESS, wCoBut);
+        MRecipe.group(RecipeCategory.REDSTONE, i(wExBut), i(wExBut), 1, i(wExBut).getPath(), MRecipe.RCT_SHAPELESS, wExBut);
+        MRecipe.group(RecipeCategory.REDSTONE, i(wWeBut), i(wWeBut), 1, i(wWeBut).getPath(), MRecipe.RCT_SHAPELESS, wWeBut);
+        MRecipe.group(RecipeCategory.REDSTONE, i(wOxBut), i(wOxBut), 1, i(wOxBut).getPath(), MRecipe.RCT_SHAPELESS, wOxBut);
             //Pressure Plate
-        Identifier coPre = modLoc("copper_pressure_plate");
-        Identifier exPre = modLoc("exposed_copper_pressure_plate");
-        Identifier wePre = modLoc("weathered_copper_pressure_plate");
-        Identifier oxPre = modLoc("oxidized_copper_pressure_plate");
-        MRecipe.normal(RecipeCategory.REDSTONE, coPre, coPre, 1, MRecipe.RCT_RECT_2_1, coBlk);
-        MRecipe.normal(RecipeCategory.REDSTONE, exPre, exPre, 1, MRecipe.RCT_RECT_2_1, exBlk);
-        MRecipe.normal(RecipeCategory.REDSTONE, wePre, wePre, 1, MRecipe.RCT_RECT_2_1, weBlk);
-        MRecipe.normal(RecipeCategory.REDSTONE, oxPre, oxPre, 1, MRecipe.RCT_RECT_2_1, oxBlk);
+        String coPre = modLoc("copper_pressure_plate");
+        String exPre = modLoc("exposed_copper_pressure_plate");
+        String wePre = modLoc("weathered_copper_pressure_plate");
+        String oxPre = modLoc("oxidized_copper_pressure_plate");
+        MRecipe.normal(RecipeCategory.REDSTONE, i(coPre), i(coPre), 1, MRecipe.RCT_RECT_2_1, coBlk);
+        MRecipe.normal(RecipeCategory.REDSTONE, i(exPre), i(exPre), 1, MRecipe.RCT_RECT_2_1, exBlk);
+        MRecipe.normal(RecipeCategory.REDSTONE, i(wePre), i(wePre), 1, MRecipe.RCT_RECT_2_1, weBlk);
+        MRecipe.normal(RecipeCategory.REDSTONE, i(oxPre), i(oxPre), 1, MRecipe.RCT_RECT_2_1, oxBlk);
             //Waxed Pressure Plate
-        Identifier wCoPre = modLoc("waxed_copper_pressure_plate");
-        Identifier wExPre = modLoc("waxed_exposed_copper_pressure_plate");
-        Identifier wWePre = modLoc("waxed_weathered_copper_pressure_plate");
-        Identifier wOxPre = modLoc("waxed_oxidized_copper_pressure_plate");
-        MRecipe.group(RecipeCategory.REDSTONE, wCoPre, wCoPre, 1, wCoPre.getPath(), MRecipe.RCT_RECT_2_1, wCoBlk);
-        MRecipe.group(RecipeCategory.REDSTONE, wExPre, wExPre, 1, wExPre.getPath(), MRecipe.RCT_RECT_2_1, wExBlk);
-        MRecipe.group(RecipeCategory.REDSTONE, wWePre, wWePre, 1, wWePre.getPath(), MRecipe.RCT_RECT_2_1, wWeBlk);
-        MRecipe.group(RecipeCategory.REDSTONE, wOxPre, wOxPre, 1, wOxPre.getPath(), MRecipe.RCT_RECT_2_1, wOxBlk);
+        String wCoPre = modLoc("waxed_copper_pressure_plate");
+        String wExPre = modLoc("waxed_exposed_copper_pressure_plate");
+        String wWePre = modLoc("waxed_weathered_copper_pressure_plate");
+        String wOxPre = modLoc("waxed_oxidized_copper_pressure_plate");
+        MRecipe.group(RecipeCategory.REDSTONE, i(wCoPre), i(wCoPre), 1, i(wCoPre).getPath(), MRecipe.RCT_RECT_2_1, wCoBlk);
+        MRecipe.group(RecipeCategory.REDSTONE, i(wExPre), i(wExPre), 1, i(wExPre).getPath(), MRecipe.RCT_RECT_2_1, wExBlk);
+        MRecipe.group(RecipeCategory.REDSTONE, i(wWePre), i(wWePre), 1, i(wWePre).getPath(), MRecipe.RCT_RECT_2_1, wWeBlk);
+        MRecipe.group(RecipeCategory.REDSTONE, i(wOxPre), i(wOxPre), 1, i(wOxPre).getPath(), MRecipe.RCT_RECT_2_1, wOxBlk);
 
         //Iron
-        Identifier irNug = vanLoc("iron_nugget");
-        Identifier irSlt = modLoc("iron_salt");
-        Identifier feTor = modLoc("ferrous_torch");
-        MRecipe.normal(RecipeCategory.MISC, irSlt, irSlt, 3, MRecipe.RCT_SHAPELESS, vit, irNug);
-        MRecipe.normal(RecipeCategory.DECORATIONS, feTor, feTor, 4, MRecipe.RCT_COL_TORCH, irSlt);
-        Identifier feCam = modLoc("ferrous_campfire");
-        MRecipe.normal(RecipeCategory.DECORATIONS, feCam, feCam, 1, MRecipe.RCT_CAMPFIRE, irSlt);
-        Identifier feJLnt = modLoc("ferrous_jack_o_lantern");
-        MRecipe.normal(RecipeCategory.DECORATIONS, feJLnt, feJLnt, 1, MRecipe.RTC_VERT_COMBINE, cPmk, feTor);
-        Identifier feLnt = modLoc("ferrous_lantern");
-        MRecipe.normal(RecipeCategory.DECORATIONS, feLnt, feLnt, 1, MRecipe.RCT_SURROUND_ADJ, feTor, irNug);
+        String irNug = vanLoc("iron_nugget");
+        String irSlt = modLoc("iron_salt");
+        String feTor = modLoc("ferrous_torch");
+        MRecipe.normal(RecipeCategory.MISC, i(irSlt), i(irSlt), 3, MRecipe.RCT_SHAPELESS, irNug);
+        MRecipe.normal(RecipeCategory.DECORATIONS, i(feTor), i(feTor), 4, MRecipe.RCT_COL_TORCH, irSlt);
+        String feCam = modLoc("ferrous_campfire");
+        MRecipe.normal(RecipeCategory.DECORATIONS, i(feCam), i(feCam), 1, MRecipe.RCT_CAMPFIRE, irSlt);
+        String feJLnt = modLoc("ferrous_jack_o_lantern");
+        MRecipe.normal(RecipeCategory.DECORATIONS, i(feJLnt), i(feJLnt), 1, MRecipe.RTC_VERT_COMBINE, feTor);
+        String feLnt = modLoc("ferrous_lantern");
+        MRecipe.normal(RecipeCategory.DECORATIONS, i(feLnt), i(feLnt), 1, MRecipe.RCT_SURROUND_ADJ, irNug);
             
-        Identifier irBar = vanLoc("iron_bars");
-        Identifier irLad = modLoc("iron_ladder");
-        MRecipe.normal(RecipeCategory.DECORATIONS, irLad, irLad, 3, MRecipe.RCT_LADDER, irBar);
-        Identifier irMsh = modLoc("iron_mesh");
-        MRecipe.normal(RecipeCategory.BUILDING_BLOCKS, irMsh, irMsh, 4, MRecipe.RCT_HOLLOW_ADJ, irBar);
-        Identifier irGrt = modLoc("iron_grate");
-        MRecipe.normal(RecipeCategory.BUILDING_BLOCKS, irGrt, irGrt, 2, MRecipe.RCT_HOLLOW_ADJ, irMsh);
-        Identifier irIng = vanLoc("iron_ingot");
-        Identifier irBlk = modLoc("iron_plated_block");
-        MRecipe.normal(RecipeCategory.BUILDING_BLOCKS, irBlk, irBar, 6, MRecipe.RCT_SHAPELESS, irIng, vanLoc(""));
+        String irBar = vanLoc("iron_bars");
+        String irLad = modLoc("iron_ladder");
+        MRecipe.normal(RecipeCategory.DECORATIONS, i(irLad), i(irLad), 3, MRecipe.RCT_LADDER, irBar);
+        String irMsh = modLoc("iron_mesh");
+        MRecipe.normal(RecipeCategory.BUILDING_BLOCKS, i(irMsh), i(irMsh), 4, MRecipe.RCT_HOLLOW_ADJ, irBar);
+        String irGrt = modLoc("iron_grate");
+        MRecipe.normal(RecipeCategory.BUILDING_BLOCKS, i(irGrt), i(irGrt), 2, MRecipe.RCT_HOLLOW_ADJ, irMsh);
+        String irIng = vanLoc("iron_ingot");
+        String irBlk = modLoc("iron_plated_block");
+        MRecipe.normal(RecipeCategory.BUILDING_BLOCKS, i(irBlk), i(irBar), 6, MRecipe.RCT_SHAPELESS, vanLoc(""));
+    }
+    
+    private static Identifier i(String raw) {
+        return Identifier.parse(raw);
     }
 
-    private static Identifier modLoc(String path) {
-        return Identifier.fromNamespaceAndPath(Metallics.MOD_ID, path);
+    private static String modLoc(String path) {
+        if(path.startsWith("#")) {
+            return "#" + Metallics.MOD_ID + ":" + path.replace("#", "");
+        } else {
+            return Metallics.MOD_ID + ":" + path;
+        }
     }
 
-    private static Identifier vanLoc(String path) {
-        return Identifier.withDefaultNamespace(path);
+    private static String vanLoc(String path) {
+        if(path.startsWith("#")) {
+            return "#minecraft:" + path.replace("#", "");
+        } else {
+            return "minecraft:" + path;
+        }
     }
 }
