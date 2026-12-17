@@ -6,7 +6,6 @@
   "mixins": [
     "BrushItemMixin",
     "FenceBlockMixin",
-    "FlowingFluidMixin",
     "LanternTranslationRedirectMixin",
     "WallBlockMixin"
   ],

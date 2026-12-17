@@ -38,14 +38,16 @@ import java.util.Optional;
  * <p>Using:<p/>
  * {@link TransparentBlock} {@link SimpleWaterloggedBlock}
  */
-public class MGrateSlabBlock extends TransparentBlock implements GrateFluidHolder {
+public class MGrateSlabBlock extends TransparentBlock implements BucketPickup, LiquidBlockContainer {
     public static final MapCodec<MGrateSlabBlock> CODEC = simpleCodec(MGrateSlabBlock::new);
     public static final EnumProperty<SlabType> TYPE;
+    public static final BooleanProperty WATERLOGGED;
     private static final VoxelShape SHAPE_BOTTOM;
     private static final VoxelShape SHAPE_TOP;
 
     static {
         TYPE = BlockStateProperties.SLAB_TYPE;
+        WATERLOGGED = BlockStateProperties.WATERLOGGED;
         SHAPE_BOTTOM = Block.column(16.0F, 0.0F, 8.0F);
         SHAPE_TOP = Block.column(16.0F, 8.0F, 16.0F);
     }
@@ -56,7 +58,7 @@ public class MGrateSlabBlock extends TransparentBlock implements GrateFluidHolde
 
     public MGrateSlabBlock(BlockBehaviour.Properties properties) {
         super(properties);
-        this.registerDefaultState(this.defaultBlockState().setValue(TYPE, SlabType.BOTTOM).setValue(FLUID, GrateFluidState.NONE));
+        this.registerDefaultState(this.defaultBlockState().setValue(TYPE, SlabType.BOTTOM).setValue(WATERLOGGED, false));
     }
 
     protected boolean useShapeForLightOcclusion(BlockState blockState) {
@@ -77,7 +79,7 @@ public class MGrateSlabBlock extends TransparentBlock implements GrateFluidHolde
     }
 
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(TYPE, FLUID);
+        builder.add(TYPE, WATERLOGGED);
     }
 
     protected @NonNull VoxelShape getShape(BlockState blockState, @NonNull BlockGetter blockGetter, @NonNull BlockPos blockPos, @NonNull CollisionContext collisionContext) {
@@ -97,9 +99,9 @@ public class MGrateSlabBlock extends TransparentBlock implements GrateFluidHolde
         BlockState blockState = blockPlaceContext.getLevel().getBlockState(blockPos);
         FluidState fluidState = blockPlaceContext.getLevel().getFluidState(blockPos);
         if (blockState.is(this)) {
-            return withFluid(blockState.setValue(TYPE, SlabType.DOUBLE), fluidState);
+            return blockState.setValue(TYPE, SlabType.DOUBLE).setValue(WATERLOGGED, fluidState.getType() == Fluids.WATER);
         } else {
-            BlockState blockState2 = withFluid(this.defaultBlockState().setValue(TYPE, SlabType.BOTTOM), fluidState);
+            BlockState blockState2 = this.defaultBlockState().setValue(TYPE, SlabType.BOTTOM).setValue(WATERLOGGED, fluidState.getType() == Fluids.WATER);
             Direction direction = blockPlaceContext.getClickedFace();
             return direction != Direction.DOWN && (direction == Direction.UP || !(blockPlaceContext.getClickLocation().y - (double)blockPos.getY() > (double)0.5F)) ? blockState2 : blockState2.setValue(TYPE, SlabType.TOP);
         }
@@ -126,13 +128,12 @@ public class MGrateSlabBlock extends TransparentBlock implements GrateFluidHolde
     }
 
     protected @NonNull FluidState getFluidState(BlockState blockState) {
-        return blockState.getValue(FLUID).toFluidState();
+        return blockState.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(blockState);
     }
 
     protected @NonNull BlockState updateShape(BlockState blockState, @NonNull LevelReader levelReader, @NonNull ScheduledTickAccess scheduledTickAccess, @NonNull BlockPos blockPos, @NonNull Direction direction, @NonNull BlockPos blockPos2, @NonNull BlockState blockState2, @NonNull RandomSource randomSource) {
-        FluidState fluid = blockState.getFluidState();
-        if (!fluid.isEmpty()) {
-            scheduledTickAccess.scheduleTick(blockPos, fluid.getType(), fluid.getType().getTickDelay(levelReader));
+        if (blockState.getValue(WATERLOGGED)) {
+            scheduledTickAccess.scheduleTick(blockPos, Fluids.WATER, Fluids.WATER.getTickDelay(levelReader));
         }
         return super.updateShape(blockState, levelReader, scheduledTickAccess, blockPos, direction, blockPos2, blockState2, randomSource);
     }
@@ -149,5 +150,43 @@ public class MGrateSlabBlock extends TransparentBlock implements GrateFluidHolde
                 return false;
             }
         }
+    }
+
+    /*
+    FLUID STUFF HERE!
+     */
+
+    public boolean canPlaceLiquid(@Nullable LivingEntity livingEntity, @NonNull BlockGetter blockGetter, @NonNull BlockPos blockPos, @NonNull BlockState blockState, @NonNull Fluid fluid) {
+        return fluid == Fluids.WATER;
+    }
+
+    public boolean placeLiquid(@NonNull LevelAccessor levelAccessor, @NonNull BlockPos blockPos, BlockState blockState, @NonNull FluidState fluidState) {
+        if (!(Boolean)blockState.getValue(BlockStateProperties.WATERLOGGED) && fluidState.getType() == Fluids.WATER) {
+            if (!levelAccessor.isClientSide()) {
+                levelAccessor.setBlock(blockPos, blockState.setValue(BlockStateProperties.WATERLOGGED, true), 3);
+                levelAccessor.scheduleTick(blockPos, fluidState.getType(), fluidState.getType().getTickDelay(levelAccessor));
+            }
+
+            return true;
+        } else {
+            return false;
+        }
+    }
+
+    public @NonNull ItemStack pickupBlock(@Nullable LivingEntity livingEntity, @NonNull LevelAccessor levelAccessor, @NonNull BlockPos blockPos, BlockState blockState) {
+        if (blockState.getValue(BlockStateProperties.WATERLOGGED)) {
+            levelAccessor.setBlock(blockPos, (BlockState)blockState.setValue(BlockStateProperties.WATERLOGGED, false), 3);
+            if (!blockState.canSurvive(levelAccessor, blockPos)) {
+                levelAccessor.destroyBlock(blockPos, true);
+            }
+
+            return new ItemStack(Items.WATER_BUCKET);
+        } else {
+            return ItemStack.EMPTY;
+        }
+    }
+
+    public @NonNull Optional<SoundEvent> getPickupSound() {
+        return Fluids.WATER.getPickupSound();
     }
 }
