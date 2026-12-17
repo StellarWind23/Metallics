@@ -542,6 +542,7 @@ public class MetallicsBlocks {
     public static final String MDL_ALT_LANTERN =                "alt_lantern";
     public static final String MDL_THICK_LANTERN =              "thick_lantern";
     public static final String MDL_VANILLA_LANTERN =            "vanilla_lantern";
+    public static final String MDL_GRATE_SLAB =                 "grate_slab";
 
 
     public static void InitSetTypes() {

@@ -26,14 +26,12 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
+import org.jspecify.annotations.NonNull;
 
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.Set;
+import java.util.*;
 
 import static com.github.stellarwind23.metallics.content.MetallicsBlocks.*;
-import static net.minecraft.client.data.models.BlockModelGenerators.plainVariant;
+import static net.minecraft.client.data.models.BlockModelGenerators.*;
 
 /**
  * Generates blockstates, models and item models for every {@link MBlock} / {@link MItem} and for the vanilla
@@ -136,7 +134,7 @@ public class MModelProvider extends FabricModelProvider {
     }
 
     @Override
-    public void generateBlockStateModels(BlockModelGenerators gen) {
+    public void generateBlockStateModels(@NonNull BlockModelGenerators gen) {
         for (var entry : MBlock.BLOCKS.entrySet()) {
             MBlock<?> m = entry.getValue();
             Block block = MBlock.REGISTERED_BLOCKS.get(m);
@@ -169,6 +167,7 @@ public class MModelProvider extends FabricModelProvider {
                 case MDL_MESH -> mesh(gen, c);
                 case MDL_LAMP -> lamp(gen, c);
                 case MDL_MESH_GATE -> meshGate(gen, c);
+                case MDL_GRATE_SLAB -> grateSlab(gen, c);
                 default -> throw new IllegalStateException("No datagen for model type '" + c.type() + "' (" + c.id() + ")");
             }
         }
@@ -576,5 +575,43 @@ public class MModelProvider extends FabricModelProvider {
         model = mod("block/" + path + blockModelSuffix(type));
 
         gen.itemModelOutput.accept(item, ItemModelUtils.plainModel(model));
+    }
+
+    private static final TextureSlot GRATE = TextureSlot.create("grate");
+    private static final TextureSlot DOUBLE_GRATE = TextureSlot.create("double_grate");
+
+    private static final ModelTemplate GRATE_SLAB_TOP = new ModelTemplate(
+            Optional.of(Identifier.fromNamespaceAndPath(Metallics.MOD_ID, "block/template_grate_slab_top")),
+            Optional.of("_top"),
+            GRATE,
+            DOUBLE_GRATE
+    );
+
+    private static final ModelTemplate GRATE_SLAB_BOTTOM = new ModelTemplate(
+            Optional.of(Identifier.fromNamespaceAndPath(Metallics.MOD_ID, "block/template_grate_slab")),
+            Optional.empty(),
+            GRATE,
+            DOUBLE_GRATE
+    );
+
+    private static final ModelTemplate GRATE_SLAB_DOUBLE = new ModelTemplate(
+            Optional.of(Identifier.fromNamespaceAndPath(Metallics.MOD_ID, "block/template_grate_slab_double")),
+            Optional.of("_double"),
+            GRATE,
+            DOUBLE_GRATE
+    );
+
+
+    private static void grateSlab(BlockModelGenerators gen, Ctx c) {
+        MTextures.Slab s = MTextures.grateSlab(c.texId().getPath());
+        TextureMapping textures = new TextureMapping()
+                .put(GRATE, s.topBottom())
+                .put(DOUBLE_GRATE,  s.side());
+
+        Identifier bottom = make(gen, c, GRATE_SLAB_BOTTOM, "", textures);
+        Identifier top = make(gen, c,    GRATE_SLAB_TOP, "_top", textures);
+        Identifier dbl = make(gen, c,    GRATE_SLAB_DOUBLE, "_double", textures);
+
+        gen.blockStateOutput.accept(BlockModelGenerators.createSlab(c.block(), plainVariant(bottom), plainVariant(top), plainVariant(dbl)));
     }
 }

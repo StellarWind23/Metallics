@@ -3,16 +3,27 @@ package com.github.stellarwind23.metallics.fabric.datagen.provider;
 import com.github.stellarwind23.metallics.init.Metallics;
 import com.github.stellarwind23.metallics.object.MMeshFenceBlock;
 import net.minecraft.client.data.models.BlockModelGenerators;
+import net.minecraft.client.data.models.MultiVariant;
+import net.minecraft.client.data.models.blockstates.BlockModelDefinitionGenerator;
 import net.minecraft.client.data.models.blockstates.MultiPartGenerator;
+import net.minecraft.client.data.models.blockstates.MultiVariantGenerator;
+import net.minecraft.client.data.models.blockstates.PropertyDispatch;
 import net.minecraft.client.data.models.model.ModelTemplate;
+import net.minecraft.client.data.models.model.ModelTemplates;
+import net.minecraft.client.data.models.model.TextureMapping;
 import net.minecraft.client.data.models.model.TextureSlot;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
+import net.minecraft.world.level.block.state.properties.SlabType;
 import net.minecraft.world.level.block.state.properties.WallSide;
 
 import java.util.Optional;
+
+import static net.minecraft.client.data.models.BlockModelGenerators.plainVariant;
 
 public class MGrateSlabModels {
 
@@ -24,8 +35,21 @@ public class MGrateSlabModels {
         );
     }
 
-    private static final TextureSlot GRATE = TextureSlot.create("grate");
-    private static final TextureSlot DOUBLE_GRATE = TextureSlot.create("double_grate");
+
+
+    private static MultiPartGenerator createBlockState(Block block, Block owner) {
+
+    }
+
+    private void createSmoothStoneSlab() {
+        TextureMapping textureMapping = TextureMapping.cube(Blocks.SMOOTH_STONE);
+        TextureMapping textureMapping2 = TextureMapping.column(TextureMapping.getBlockTexture(Blocks.SMOOTH_STONE_SLAB, "_side"), textureMapping.get(TextureSlot.TOP));
+        MultiVariant multiVariant = plainVariant(ModelTemplates.SLAB_BOTTOM.create(Blocks.SMOOTH_STONE_SLAB, textureMapping2, this.modelOutput));
+        MultiVariant multiVariant2 = plainVariant(ModelTemplates.SLAB_TOP.create(Blocks.SMOOTH_STONE_SLAB, textureMapping2, this.modelOutput));
+        MultiVariant multiVariant3 = plainVariant(ModelTemplates.CUBE_COLUMN.createWithOverride(Blocks.SMOOTH_STONE_SLAB, "_double", textureMapping2, this.modelOutput));
+        this.blockStateOutput.accept(createSlab(Blocks.SMOOTH_STONE_SLAB, multiVariant, multiVariant2, multiVariant3));
+        this.blockStateOutput.accept(createSimpleBlock(Blocks.SMOOTH_STONE, plainVariant(ModelTemplates.CUBE_ALL.create(Blocks.SMOOTH_STONE, textureMapping, this.modelOutput))));
+    }
 
     /*
      *

@@ -69,6 +69,21 @@ public final class MTextures {
         return mod("block/" + stem + "_plated_block");
     }
 
+    public static Slab grateSlab(String path) {
+        String stem = stem(path, "_slab"); // exposed_copper_grate_slab -> exposed_copper_grate || gold_grate_slab -> gold_grate
+
+        Identifier grate;
+        if(isCopper(stem)) { //Is copper
+            grate = vanilla("block/" + stem); // exposed_copper_grate -> minecraft:block/exposed_copper_grate
+        } else {
+            grate = mod("block/" + stem); // gold_grate -> metallics:block/gold_grate
+        }
+
+        Identifier doubleGrate = mod("block/" + path + "_double"); // gold_grate_slab -> block/gold_grate_slab_double
+
+        return new Slab(grate, doubleGrate);
+    }
+
     public static Slab slab(String path) {
         String stem = stem(path, "_slab");
 
