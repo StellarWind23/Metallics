@@ -10,6 +10,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.block.Block;
@@ -48,12 +49,18 @@ public class MLootTableProvider extends FabricBlockLootTableProvider {
                 case MLootTable.LTT_RANGE -> add(block, drop(dropItem(table), UniformGenerator.between(table.count(), max(table))));
                 case MLootTable.LTT_SLAB -> add(block, createSlabItemTable(block));
                 case MLootTable.LTT_DOOR -> add(block, createDoorTable(block));
-                case MLootTable.LTT_CAMPFIRE -> add(block, createCampfireDrops(block));
+                case MLootTable.LTT_CAMPFIRE -> add(block, campfire(block));
                 case MLootTable.LTT_ORE -> ore(table, block);
                 case MLootTable.LTT_NONE -> add(block, noDrop());
                 default -> throw new IllegalStateException("Unknown loot type '" + table.lootType() + "' for " + table.blocks()[0]);
             }
         }
+    }
+
+    /** Like vanilla's campfires: silk touch gives the campfire, otherwise 2 charcoal. */
+    private LootTable.Builder campfire(Block block) {
+        return createSilkTouchDispatchTable(block, applyExplosionCondition(block,
+                LootItem.lootTableItem(Items.CHARCOAL).apply(SetItemCountFunction.setCount(ConstantValue.exactly(2.0F)))));
     }
 
     private void ore(MLootTable table, Block block) {
