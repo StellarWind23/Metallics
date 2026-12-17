@@ -39,8 +39,7 @@ public class MetallicsTags {
     public static MTag<Block> gold_blocks;
     public static MTag<Block> netherite_blocks;
     public static MTag<Block> nitre_ore_replaceables;
-        //Biome
-    public static MTag<Biome> nitre_ore_biomes;
+    public static MTag<Block> filler_blocks;
 
     public static void init() {
         //Vanilla
@@ -74,5 +73,6 @@ public class MetallicsTags {
         netherite_blocks = MTag.normal(Registries.BLOCK, "netherite_blocks");
 
         nitre_ore_replaceables = MTag.normal(Registries.BLOCK, "nitre_ore_replaceables",  "minecraft:sandstone", "minecraft:red_sandstone", "minecraft:stone", "minecraft:deepslate", "minecraft:netherrack", "minecraft:blackstone", "minecraft:basalt");
+        filler_blocks = MTag.normal(Registries.BLOCK, "filler_blocks", "#minecraft:stone_crafting_materials", "#c:stones", "#forge:stone");
     }
 }

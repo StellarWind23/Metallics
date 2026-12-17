@@ -395,7 +395,7 @@ public class MetallicsRecipes {
         MRecipe.normal(RecipeCategory.BUILDING_BLOCKS, i(irGrt), i(irGrt), 2, MRecipe.RCT_HOLLOW_ADJ, irMsh);
         String irIng = vanLoc("iron_ingot");
         String irBlk = modLoc("iron_plated_block");
-        MRecipe.normal(RecipeCategory.BUILDING_BLOCKS, i(irBlk), i(irBar), 6, MRecipe.RCT_SHAPELESS, vanLoc(""));
+        MRecipe.normal(RecipeCategory.BUILDING_BLOCKS, i(irBlk), i(irBar), 6, MRecipe.RCT_SHAPELESS, modLoc("#filler_materials"));
     }
     
     private static Identifier i(String raw) {
