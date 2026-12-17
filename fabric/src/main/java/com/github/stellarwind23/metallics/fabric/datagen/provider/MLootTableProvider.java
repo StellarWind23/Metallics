@@ -1,157 +1,104 @@
 package com.github.stellarwind23.metallics.fabric.datagen.provider;
 
 import com.github.stellarwind23.metallics.util.MBlock;
+import com.github.stellarwind23.metallics.util.MItem;
 import com.github.stellarwind23.metallics.util.MLootTable;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricBlockLootTableProvider;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.enchantment.Enchantment;
+import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
+import net.minecraft.world.level.storage.loot.functions.ApplyBonusCount;
+import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction;
 import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
+import net.minecraft.world.level.storage.loot.providers.number.NumberProvider;
 import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
 
 import java.util.concurrent.CompletableFuture;
 
+/**
+ * Generates the block loot table of every {@link MLootTable}, see there for what the ids in it mean.
+ * Blocks without an MLootTable get no table (and the provider complains about them).
+ */
 public class MLootTableProvider extends FabricBlockLootTableProvider {
 
-    protected MLootTableProvider(FabricDataOutput dataOutput, CompletableFuture<HolderLookup.Provider> registryLookup) {
+    public MLootTableProvider(FabricDataOutput dataOutput, CompletableFuture<HolderLookup.Provider> registryLookup) {
         super(dataOutput, registryLookup);
     }
 
     @Override
     public void generate() {
-        for(MLootTable table : MLootTable.LOOT_TABLES) {
-            switch(table.lootType()) {
-                case MLootTable.LTT_COUNT   -> count(table);
-                case MLootTable.LTT_RANGE   -> range(table);
-                case MLootTable.LTT_SLAB    -> slab(table);
-                case MLootTable.LTT_DOOR    -> door(table);
-                case MLootTable.LTT_CAMPFIRE -> campfire(table);
-                default -> simple(table);
+        for (MLootTable table : MLootTable.LOOT_TABLES) {
+            Block block = block(table.blocks()[0]);
+
+            switch (table.lootType()) {
+                case MLootTable.LTT_SIMPLE -> {
+                    if (table.blocks().length > 1) add(block, drop(item(table.blocks()[1]), ConstantValue.exactly(1)));
+                    else dropSelf(block);
+                }
+                case MLootTable.LTT_COUNT -> add(block, drop(dropItem(table), ConstantValue.exactly(table.count())));
+                case MLootTable.LTT_RANGE -> add(block, drop(dropItem(table), UniformGenerator.between(table.count(), max(table))));
+                case MLootTable.LTT_SLAB -> add(block, createSlabItemTable(block));
+                case MLootTable.LTT_DOOR -> add(block, createDoorTable(block));
+                case MLootTable.LTT_CAMPFIRE -> add(block, createCampfireDrops(block));
+                case MLootTable.LTT_ORE -> ore(table, block);
+                case MLootTable.LTT_NONE -> add(block, noDrop());
+                default -> throw new IllegalStateException("Unknown loot type '" + table.lootType() + "' for " + table.blocks()[0]);
             }
         }
     }
 
-    private void ore(MLootTable table) {
-        createOreDrop()
+    private void ore(MLootTable table, Block block) {
+        if (table.blocks().length < 2) throw new IllegalStateException("The ore table of " + table.blocks()[0] + " needs a drop as its second id");
+
+        HolderLookup.RegistryLookup<Enchantment> enchantments = registries.lookupOrThrow(Registries.ENCHANTMENT);
+        add(block, createSilkTouchDispatchTable(block, applyExplosionDecay(block,
+                LootItem.lootTableItem(item(table.blocks()[1]))
+                        .apply(SetItemCountFunction.setCount(UniformGenerator.between(table.count(), max(table))))
+                        .apply(ApplyBonusCount.addOreBonusCount(enchantments.getOrThrow(Enchantments.FORTUNE))))));
     }
 
-    private void campfire(MLootTable table) {
-
+    /** An item with a count, that explosions can destroy. */
+    private LootTable.Builder drop(Item item, NumberProvider count) {
+        return LootTable.lootTable().withPool(applyExplosionCondition(item, LootPool.lootPool()
+                .setRolls(ConstantValue.exactly(1))
+                .add(LootItem.lootTableItem(item).apply(SetItemCountFunction.setCount(count)))));
     }
 
-    private void door(MLootTable table) {
-        Identifier id = table.blocks()[0];
-        Block b = Blocks.AIR;
+    private static int max(MLootTable table) {
+        return table.max().orElseThrow(() -> new IllegalStateException("The range table of " + table.blocks()[0] + " has no max"));
+    }
 
-        if(MBlock.BLOCKS.containsKey(id)) {
+    /** The second id if there is one, otherwise the block's own item. */
+    private static Item dropItem(MLootTable table) {
+        return table.blocks().length > 1 ? item(table.blocks()[1]) : block(table.blocks()[0]).asItem();
+    }
 
-            var mb = MBlock.BLOCKS.get(id);
-
-            if(MBlock.REGISTERED_BLOCKS.containsKey(mb)) {
-                b = MBlock.REGISTERED_BLOCKS.get(mb);
-            }
-        } else {
-            if(BuiltInRegistries.BLOCK.containsKey(id)) {
-                b = BuiltInRegistries.BLOCK.get(id).orElseThrow().value();
-            }
+    private static Block block(Identifier id) {
+        MBlock<?> mBlock = MBlock.BLOCKS.get(id);
+        if (mBlock != null) {
+            Block block = MBlock.REGISTERED_BLOCKS.get(mBlock);
+            if (block == null) throw new IllegalStateException("Block '" + id + "' is declared, but has no instance");
+            return block;
         }
-
-        add(b, createDoorTable(b));
+        return BuiltInRegistries.BLOCK.get(id).orElseThrow(() -> new IllegalStateException("Loot table for unknown block '" + id + "'")).value();
     }
 
-    private void slab(MLootTable table) {
-        Identifier id = table.blocks()[0];
-        Block b = Blocks.AIR;
-
-        if(MBlock.BLOCKS.containsKey(id)) {
-
-            var mb = MBlock.BLOCKS.get(id);
-
-            if(MBlock.REGISTERED_BLOCKS.containsKey(mb)) {
-                b = MBlock.REGISTERED_BLOCKS.get(mb);
-            }
-        } else {
-            if(BuiltInRegistries.BLOCK.containsKey(id)) {
-                b = BuiltInRegistries.BLOCK.get(id).orElseThrow().value();
-            }
+    private static Item item(Identifier id) {
+        MItem<?> mItem = MItem.MOD_ITEMS.get(id);
+        if (mItem != null) {
+            Item item = MItem.REGISTERED_MOD_ITEMS.get(mItem);
+            if (item == null) throw new IllegalStateException("Item '" + id + "' is declared, but has no instance");
+            return item;
         }
-
-        add(b, createSlabItemTable(b));
-    }
-
-    private void range(MLootTable table) {
-        Identifier id = table.blocks()[0];
-        Block b = Blocks.AIR;
-
-        if(MBlock.BLOCKS.containsKey(id)) {
-
-            var mb = MBlock.BLOCKS.get(id);
-
-            if(MBlock.REGISTERED_BLOCKS.containsKey(mb)) {
-                b = MBlock.REGISTERED_BLOCKS.get(mb);
-            }
-        } else {
-            if(BuiltInRegistries.BLOCK.containsKey(id)) {
-                b = BuiltInRegistries.BLOCK.get(id).orElseThrow().value();
-            }
-        }
-
-        add(b, LootTable.lootTable().withPool(
-                LootPool.lootPool()
-                        .add(LootItem.lootTableItem(b.asItem()))
-                        .setRolls(
-                                new UniformGenerator(
-                                        new ConstantValue(table.count()),
-                                        new ConstantValue(table.max().orElse(1))
-                                )
-                        ))
-        );
-    }
-
-    private void count(MLootTable table) {
-        Identifier id = table.blocks()[0];
-        Block b = Blocks.AIR;
-
-        if(MBlock.BLOCKS.containsKey(id)) {
-
-            var mb = MBlock.BLOCKS.get(id);
-
-            if(MBlock.REGISTERED_BLOCKS.containsKey(mb)) {
-                b = MBlock.REGISTERED_BLOCKS.get(mb);
-            }
-        } else {
-            if(BuiltInRegistries.BLOCK.containsKey(id)) {
-                b = BuiltInRegistries.BLOCK.get(id).orElseThrow().value();
-            }
-        }
-
-        add(b, LootTable.lootTable().withPool(
-                LootPool.lootPool()
-                        .add(LootItem.lootTableItem(b.asItem()))
-                        .setRolls((new ConstantValue(table.count()))
-        )));
-    }
-
-    private void simple(MLootTable table) {
-        var id = table.blocks()[0];
-
-        if(MBlock.BLOCKS.containsKey(id)) {
-
-            var b = MBlock.BLOCKS.get(id);
-
-            if(MBlock.REGISTERED_BLOCKS.containsKey(b)) {
-                dropSelf(MBlock.REGISTERED_BLOCKS.get(b));
-            }
-        } else {
-            if(BuiltInRegistries.BLOCK.containsKey(id)) {
-                dropSelf(BuiltInRegistries.BLOCK.get(id).orElseThrow().value());
-            }
-        }
+        return BuiltInRegistries.ITEM.get(id).orElseThrow(() -> new IllegalStateException("Loot table drops unknown item '" + id + "'")).value();
     }
 }
