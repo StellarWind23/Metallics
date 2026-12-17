@@ -617,10 +617,10 @@ public class MetallicsBlocks {
 
     //Tag groups
         //Common
-    static final String[] jackOLanternTags =               new String[]{ "metallics:jack_o_lanterns"};
-    static final String[] campfireTags =                   new String[]{"minecraft:campfires"};
-    static final String[] lanternTags =                    new String[]{"minecraft:lanterns"};
-    static final String[] soulLanternTags =                new String[]{"minecraft:lanterns", "minecraft:piglin_repellents"};
+    static final String[] jackOLanternTags =               new String[]{"minecraft:mineable/axe"};
+    static final String[] campfireTags =                   new String[]{"minecraft:mineable/axe", "minecraft:campfires"};
+    static final String[] lanternTags =                    new String[]{"minecraft:mineable/pickaxe", "minecraft:lanterns"};
+    static final String[] soulLanternTags =                new String[]{"minecraft:mineable/pickaxe", "minecraft:lanterns", "minecraft:piglin_repellents"};
         //Copper
     static final String[] basicCopperTags =                new String[]{"metallics:copper_blocks"};
     static final String[] copperLadderTags =               new String[]{"metallics:copper_blocks", "minecraft:climbable"};
@@ -637,8 +637,8 @@ public class MetallicsBlocks {
     static final String[] goldWallTags =                   new String[]{"metallics:gold_blocks", "minecraft:walls"};
     static final String[] goldChainTags =                  new String[]{"metallics:gold_blocks", "minecraft:chains", "c:chains"};
     static final String[] goldBarsTags =                   new String[]{"metallics:gold_blocks", "minecraft:bars"};
-    static final String[] goldLanternTags =                new String[]{"metallics:gold_lanterns", "minecraft:lanterns"};
-    static final String[] goldSoulLanternTags =            new String[]{"metallics:gold_lanterns", "minecraft:lanterns", "minecraft:piglin_repellents"};
+    static final String[] goldLanternTags =                new String[]{"minecraft:mineable/pickaxe", "minecraft:lanterns"};
+    static final String[] goldSoulLanternTags =            new String[]{"minecraft:mineable/pickaxe", "minecraft:lanterns", "minecraft:piglin_repellents"};
         //Netherite
     static final String[] basicNetheriteTags =             new String[]{"metallics:netherite_blocks"};
     static final String[] netheriteLadderTags =            new String[]{"metallics:netherite_blocks", "minecraft:climbable"};
@@ -652,7 +652,7 @@ public class MetallicsBlocks {
         //Register stuff here ▼▼▼
         var soulLL = 10;
 
-        VITRALITE_BLOCK = registerBlock("vitralite_block", MBlock.normal(MDL_CUBE, new String[0], Block::new, saltBlockProps.getCopy()));
+        VITRALITE_BLOCK = registerBlock("vitralite_block", MBlock.normal(MDL_CUBE, new String[]{"minecraft:mineable/pickaxe"}, Block::new, saltBlockProps.getCopy()));
 
         //Soul
         SOUL_JACK_O_LANTERN = registerBlock("soul_jack_o_lantern", MBlock.normal(

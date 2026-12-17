@@ -8,11 +8,21 @@ import net.minecraft.tags.TagKey;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.HashMap;
 import java.util.List;
 
 public record MTag<T>(TagKey<T> tagKey, boolean replace, String[] values) {
 
-    public static List<MTag<?>> TAGS = new ArrayList<>();
+    public static HashMap<ResourceKey<?>, List<MTag<?>>> TAGS = new HashMap<>();
+
+    public MTag {
+        var key = tagKey.registry().registryKey();
+
+        //Ensure list exists
+        if(!TAGS.containsKey(key)) TAGS.put(key, new ArrayList<>());
+
+        TAGS.get(key).add(this);
+    }
 
     public static <O> MTag<O> normal(ResourceKey<Registry<O>> resourceKey, String name, String...values) {
         return new MTag<>(TagKey.create(resourceKey, Identifier.fromNamespaceAndPath(Metallics.MOD_ID, name)), false, (String[]) Arrays.stream(values).toArray());
@@ -20,5 +30,9 @@ public record MTag<T>(TagKey<T> tagKey, boolean replace, String[] values) {
 
     public static <O> MTag<O> replace(ResourceKey<Registry<O>> resourceKey, String name, String...values) {
         return new MTag<>(TagKey.create(resourceKey, Identifier.fromNamespaceAndPath(Metallics.MOD_ID, name)), true, (String[]) Arrays.stream(values).toArray());
+    }
+
+    public static <O> MTag<O> vanilla(ResourceKey<Registry<O>> resourceKey, String name, String...values) {
+        return new MTag<>(TagKey.create(resourceKey, Identifier.withDefaultNamespace(name)), false, (String[]) Arrays.stream(values).toArray());
     }
 }

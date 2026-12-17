@@ -359,9 +359,9 @@ public class MetallicsItems {
         VITRALITE_BLOCK = registerItem("vitralite_block", MItem.normal(MDL_BLOCK_ITEM, props -> new BlockItem(MetallicsBlocks.VITRALITE_BLOCK.get(), props)));
 
         //Tags
-        var copperNuggetTags = new String[]{"metallics:copper_nuggets"};
-        var copperIngotsTags = new String[]{"minecraft:trim_materials", "metallics:copper_ingots"};
-        var goldItemTags = new String[]{"metallics:gold_items"};
+        var copperNuggetTags =  new String[]{"metallics:copper_nuggets"};
+        var copperIngotsTags =  new String[]{"minecraft:trim_materials", "minecraft:copper_tool_materials", "metallics:copper_ingots"};
+        var goldItemTags =      new String[]{"minecraft:piglin_loved"};
 
         //Soul
         SOUL_JACK_O_LANTERN = registerItem("soul_jack_o_lantern", MItem.normal(MDL_BLOCK_ITEM,props -> new BlockItem(MetallicsBlocks.SOUL_JACK_O_LANTERN.get(), props)));
