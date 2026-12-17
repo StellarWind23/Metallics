@@ -79,6 +79,15 @@ public class MetallicsItems {
     public static RegistrySupplier<BlockItem> WAXED_WEATHERED_COPPER_MESH;
     public static RegistrySupplier<BlockItem> WAXED_OXIDIZED_COPPER_MESH;
 
+    public static RegistrySupplier<BlockItem> COPPER_GRATE_SLAB;
+    public static RegistrySupplier<BlockItem> EXPOSED_COPPER_GRATE_SLAB;
+    public static RegistrySupplier<BlockItem> WEATHERED_COPPER_GRATE_SLAB;
+    public static RegistrySupplier<BlockItem> OXIDIZED_COPPER_GRATE_SLAB;
+    public static RegistrySupplier<BlockItem> WAXED_COPPER_GRATE_SLAB;
+    public static RegistrySupplier<BlockItem> WAXED_EXPOSED_COPPER_GRATE_SLAB;
+    public static RegistrySupplier<BlockItem> WAXED_WEATHERED_COPPER_GRATE_SLAB;
+    public static RegistrySupplier<BlockItem> WAXED_OXIDIZED_COPPER_GRATE_SLAB;
+
     public static RegistrySupplier<BlockItem> COPPER_MESH_TRAPDOOR;
     public static RegistrySupplier<BlockItem> EXPOSED_COPPER_MESH_TRAPDOOR;
     public static RegistrySupplier<BlockItem> WEATHERED_COPPER_MESH_TRAPDOOR;
@@ -504,6 +513,13 @@ public class MetallicsItems {
         WAXED_EXPOSED_COPPER_MESH = registerItem("waxed_exposed_copper_mesh", MItem.normal(MDL_FLAT_BLOCK,props -> new BlockItem(MetallicsBlocks.WAXED_EXPOSED_COPPER_MESH.get(), props)).reusing(modLoc("exposed_copper_mesh")));
         WAXED_WEATHERED_COPPER_MESH = registerItem("waxed_weathered_copper_mesh", MItem.normal(MDL_FLAT_BLOCK,props -> new BlockItem(MetallicsBlocks.WAXED_WEATHERED_COPPER_MESH.get(), props)).reusing(modLoc("weathered_copper_mesh")));
         WAXED_OXIDIZED_COPPER_MESH = registerItem("waxed_oxidized_copper_mesh", MItem.normal(MDL_FLAT_BLOCK,props -> new BlockItem(MetallicsBlocks.WAXED_OXIDIZED_COPPER_MESH.get(), props)).reusing(modLoc("oxidized_copper_mesh")));
+
+
+
+
+        COPPER_GRATE_SLAB = registerItem("copper_grate_slab", MItem.normal(MDL_BLOCK_ITEM, props -> new BlockItem(MetallicsBlocks.COPPER_GRATE_SLAB.get(), props)));
+
+
 
         WAXED_COPPER_MESH_FENCE = registerItem("waxed_copper_mesh_fence", MItem.normal(MDL_BLOCK_ITEM,props -> new BlockItem(MetallicsBlocks.WAXED_COPPER_MESH_FENCE.get(), props)).reusing(modLoc("copper_mesh_fence")));
         WAXED_EXPOSED_COPPER_MESH_FENCE = registerItem("waxed_exposed_copper_mesh_fence", MItem.normal(MDL_BLOCK_ITEM,props -> new BlockItem(MetallicsBlocks.WAXED_EXPOSED_COPPER_MESH_FENCE.get(), props)).reusing(modLoc("exposed_copper_mesh_fence")));

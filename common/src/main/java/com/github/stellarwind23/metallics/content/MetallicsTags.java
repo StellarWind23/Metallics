@@ -33,13 +33,13 @@ public class MetallicsTags {
         //Item
     public static MTag<Item> copper_nuggets;
     public static MTag<Item> copper_ingots;
+    public static MTag<Item> filler_blocks;
         //Block
     public static MTag<Block> copper_blocks;
     public static MTag<Block> iron_blocks;
     public static MTag<Block> gold_blocks;
     public static MTag<Block> netherite_blocks;
     public static MTag<Block> nitre_ore_replaceables;
-    public static MTag<Block> filler_blocks;
 
     public static void init() {
         //Vanilla
@@ -66,6 +66,7 @@ public class MetallicsTags {
         //Metallics
         copper_nuggets = MTag.normal(Registries.ITEM, "copper_nuggets");
         copper_ingots = MTag.normal(Registries.ITEM, "copper_ingots");
+        //filler_blocks = MTag.normal(Registries.ITEM, "filler_blocks", "#minecraft:stone_crafting_material");
 
         copper_blocks = MTag.normal(Registries.BLOCK, "copper_blocks");
         iron_blocks = MTag.normal(Registries.BLOCK, "iron_blocks");
@@ -73,6 +74,5 @@ public class MetallicsTags {
         netherite_blocks = MTag.normal(Registries.BLOCK, "netherite_blocks");
 
         nitre_ore_replaceables = MTag.normal(Registries.BLOCK, "nitre_ore_replaceables",  "minecraft:sandstone", "minecraft:red_sandstone", "minecraft:stone", "minecraft:deepslate", "minecraft:netherrack", "minecraft:blackstone", "minecraft:basalt");
-        filler_blocks = MTag.normal(Registries.BLOCK, "filler_blocks", "#minecraft:stone_crafting_materials", "#c:stones", "#forge:stone");
     }
 }

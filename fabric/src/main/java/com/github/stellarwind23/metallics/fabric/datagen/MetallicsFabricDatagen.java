@@ -24,6 +24,7 @@ public class MetallicsFabricDatagen implements DataGeneratorEntrypoint {
         pack.addProvider(MBlockTagProvider::new);
         pack.addProvider(MItemTagProvider::new);
         pack.addProvider(MLootTableProvider::new);
-        pack.addProvider(MRecipeProvider::new);
+        //TODO: uncomment after finishing recipe gen
+        //pack.addProvider(MRecipeProvider::new);
     }
 }

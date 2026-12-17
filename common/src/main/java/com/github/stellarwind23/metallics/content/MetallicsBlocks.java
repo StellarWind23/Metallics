@@ -186,6 +186,17 @@ public class MetallicsBlocks {
 
     public static WeatheringCopperBlocks COPPER_MESHES;
 
+    public static RegistrySupplier<MWeatheringGrateSlabBlock> COPPER_GRATE_SLAB;
+    public static RegistrySupplier<MWeatheringGrateSlabBlock> EXPOSED_COPPER_GRATE_SLAB;
+    public static RegistrySupplier<MWeatheringGrateSlabBlock> WEATHERED_COPPER_GRATE_SLAB;
+    public static RegistrySupplier<MWeatheringGrateSlabBlock> OXIDIZED_COPPER_GRATE_SLAB;
+    public static RegistrySupplier<MGrateSlabBlock> WAXED_COPPER_GRATE_SLAB;
+    public static RegistrySupplier<MGrateSlabBlock> WAXED_EXPOSED_COPPER_GRATE_SLAB;
+    public static RegistrySupplier<MGrateSlabBlock> WAXED_WEATHERED_COPPER_GRATE_SLAB;
+    public static RegistrySupplier<MGrateSlabBlock> WAXED_OXIDIZED_COPPER_GRATE_SLAB;
+
+    public static WeatheringCopperBlocks COPPER_GRATE_SLABS;
+
     public static RegistrySupplier<MWeatheringMeshFenceBlock> COPPER_MESH_FENCE;
     public static RegistrySupplier<MWeatheringMeshFenceBlock> EXPOSED_COPPER_MESH_FENCE;
     public static RegistrySupplier<MWeatheringMeshFenceBlock> WEATHERED_COPPER_MESH_FENCE;
@@ -720,7 +731,14 @@ public class MetallicsBlocks {
         WAXED_EXPOSED_COPPER_MESH = registerBlock("waxed_exposed_copper_mesh", MBlock.normal(MDL_MESH, basicCopperTags, IronBarsBlock::new, meshProps.strength(CPR_MSH).getCopy()).reusing(modLoc("exposed_copper_mesh")));
         WAXED_WEATHERED_COPPER_MESH = registerBlock("waxed_weathered_copper_mesh", MBlock.normal(MDL_MESH, basicCopperTags, IronBarsBlock::new, meshProps.strength(CPR_MSH).getCopy()).reusing(modLoc("weathered_copper_mesh")));
         WAXED_OXIDIZED_COPPER_MESH = registerBlock("waxed_oxidized_copper_mesh", MBlock.normal(MDL_MESH, basicCopperTags, IronBarsBlock::new, meshProps.strength(CPR_MSH).getCopy()).reusing(modLoc("oxidized_copper_mesh")));
-        
+
+
+
+        COPPER_GRATE_SLAB = registerBlock("copper_grate_slab", MBlock.normal(MDL_GRATE_SLAB, basicCopperTags, props -> new MWeatheringGrateSlabBlock(props, WeatheringCopper.WeatherState.UNAFFECTED), grateProps.strength(CPR_GRT).getCopy()));
+
+
+
+
         COPPER_MESH_FENCE = registerBlock("copper_mesh_fence", MBlock.normal(MDL_MESH_FENCE, copperWallTags, props -> new MWeatheringMeshFenceBlock(props, WeatheringCopper.WeatherState.UNAFFECTED), meshProps.strength(CPR_MSH).getCopy()));
         EXPOSED_COPPER_MESH_FENCE = registerBlock("exposed_copper_mesh_fence", MBlock.normal(MDL_MESH_FENCE, copperWallTags, props -> new MWeatheringMeshFenceBlock(props, WeatheringCopper.WeatherState.EXPOSED), meshProps.strength(CPR_MSH).getCopy()));
         WEATHERED_COPPER_MESH_FENCE = registerBlock("weathered_copper_mesh_fence", MBlock.normal(MDL_MESH_FENCE, copperWallTags, props -> new MWeatheringMeshFenceBlock(props, WeatheringCopper.WeatherState.WEATHERED), meshProps.strength(CPR_MSH).getCopy()));
