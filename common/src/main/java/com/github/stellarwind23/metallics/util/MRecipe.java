@@ -19,6 +19,7 @@ public record MRecipe(RecipeCategory category, Identifier id, Identifier result,
     public static final String RCT_HOLLOW_FULL =    "hollow_full";
     public static final String RCT_HOLLOW_ADJ =     "hollow_adjacent";
     public static final String RCT_RECT_2_2 =       "rectangle_2_2";
+    public static final String RCT_RECT_2_1 =       "rectangle_2_1";
     public static final String RCT_RECT_3_3 =       "rectangle_3_3";
     public static final String RCT_RECT_3_2 =       "rectangle_3_2";
     public static final String RCT_RECT_2_3 =       "rectangle_2_3";
@@ -29,7 +30,6 @@ public record MRecipe(RecipeCategory category, Identifier id, Identifier result,
     public static final String RCT_STAIRS =         "stairs";
     public static final String RCT_LADDER =         "ladder";
     public static final String RCT_CAMPFIRE =       "campfire";
-
 
     public MRecipe {
         RECIPES.add(this);

@@ -247,6 +247,95 @@ public class MetallicsRecipes {
         MRecipe.vanillaOverride(RecipeCategory.BUILDING_BLOCKS, exChn, exChn, 2, MRecipe.RCT_LINE_VERT, exNug);
         MRecipe.vanillaOverride(RecipeCategory.BUILDING_BLOCKS, weChn, weChn, 2, MRecipe.RCT_LINE_VERT, weNug);
         MRecipe.vanillaOverride(RecipeCategory.BUILDING_BLOCKS, oxChn, oxChn, 2, MRecipe.RCT_LINE_VERT, oxNug);
+            //Mesh Trapdoor
+        var coMshT = modLoc("copper_mesh_trapdoor");
+        var exMshT = modLoc("exposed_copper_mesh_trapdoor");
+        var weMshT = modLoc("weathered_copper_mesh_trapdoor");
+        var oxMshT = modLoc("oxidized_copper_mesh_trapdoor");
+        MRecipe.normal(RecipeCategory.BUILDING_BLOCKS, coMshT, coMshT, 2, MRecipe.RTC_MESH_TRAPDOOR, coIng, coMsh);
+        MRecipe.normal(RecipeCategory.BUILDING_BLOCKS, exMshT, exMshT, 2, MRecipe.RTC_MESH_TRAPDOOR, exIng, exMsh);
+        MRecipe.normal(RecipeCategory.BUILDING_BLOCKS, weMshT, weMshT, 2, MRecipe.RTC_MESH_TRAPDOOR, weIng, weMsh);
+        MRecipe.normal(RecipeCategory.BUILDING_BLOCKS, oxMshT, oxMshT, 2, MRecipe.RTC_MESH_TRAPDOOR, oxIng, oxMsh);
+            //Slab
+        var coSlb = modLoc("copper_slab");
+        var exSlb = modLoc("exposed_copper_slab");
+        var weSlb = modLoc("weathered_copper_slab");
+        var oxSlb = modLoc("oxidized_copper_slab");
+        MRecipe.normal(RecipeCategory.BUILDING_BLOCKS, coSlb, coSlb, 6, MRecipe.RCT_LINE_HOR, coBlk);
+        MRecipe.normal(RecipeCategory.BUILDING_BLOCKS, exSlb, exSlb, 6, MRecipe.RCT_LINE_HOR, exBlk);
+        MRecipe.normal(RecipeCategory.BUILDING_BLOCKS, weSlb, weSlb, 6, MRecipe.RCT_LINE_HOR, weBlk);
+        MRecipe.normal(RecipeCategory.BUILDING_BLOCKS, oxSlb, oxSlb, 6, MRecipe.RCT_LINE_HOR, oxBlk);
+            //Waxed Slab
+        var wCoSlb = modLoc("waxed_copper_slab");
+        var wExSlb = modLoc("waxed_exposed_copper_slab");
+        var wWeSlb = modLoc("waxed_weathered_copper_slab");
+        var wOxSlb = modLoc("waxed_oxidized_copper_slab");
+        MRecipe.group(RecipeCategory.BUILDING_BLOCKS, wCoSlb, wCoSlb, 6, wCoSlb.getPath(), MRecipe.RCT_LINE_HOR, wCoSlb);
+        MRecipe.group(RecipeCategory.BUILDING_BLOCKS, wExSlb, wExSlb, 6, wExSlb.getPath(), MRecipe.RCT_LINE_HOR, wExSlb);
+        MRecipe.group(RecipeCategory.BUILDING_BLOCKS, wWeSlb, wWeSlb, 6, wWeSlb.getPath(), MRecipe.RCT_LINE_HOR, wWeSlb);
+        MRecipe.group(RecipeCategory.BUILDING_BLOCKS, wOxSlb, wOxSlb, 6, wOxSlb.getPath(), MRecipe.RCT_LINE_HOR, wOxSlb);
+            //Brushed Slab
+        var coBshBlk = modLoc("brushed_copper_block");
+        var exBshBlk = modLoc("oxidized_brushed_copper_block");
+        var weBshBlk = modLoc("weathered_brushed_copper_block");
+        var oxBshBlk = modLoc("oxidized_brushed_copper_block");
+        var coBshSlb = modLoc("brushed_copper_slab");
+        var exBshSlb = modLoc("oxidized_brushed_copper_slab");
+        var weBshSlb = modLoc("weathered_brushed_copper_slab");
+        var oxBshSlb = modLoc("oxidized_brushed_copper_slab");
+        MRecipe.normal(RecipeCategory.BUILDING_BLOCKS, coBshSlb, coBshSlb, 6, MRecipe.RCT_LINE_HOR, coBshBlk);
+        MRecipe.normal(RecipeCategory.BUILDING_BLOCKS, exBshSlb, exBshSlb, 6, MRecipe.RCT_LINE_HOR, exBshBlk);
+        MRecipe.normal(RecipeCategory.BUILDING_BLOCKS, weBshSlb, weBshSlb, 6, MRecipe.RCT_LINE_HOR, weBshBlk);
+        MRecipe.normal(RecipeCategory.BUILDING_BLOCKS, oxBshSlb, oxBshSlb, 6, MRecipe.RCT_LINE_HOR, oxBshBlk);
+            //Waxed Brushed Slab
+        var wCoBshBlk = modLoc("waxed_brushed_copper_block");
+        var wExBshBlk = modLoc("waxed_oxidized_brushed_copper_block");
+        var wWeBshBlk = modLoc("waxed_weathered_brushed_copper_block");
+        var wOxBshBlk = modLoc("waxed_oxidized_brushed_copper_block");
+        var wCoBshSlb = modLoc("waxed_brushed_copper_slab");
+        var wExBshSlb = modLoc("waxed_oxidized_brushed_copper_slab");
+        var wWeBshSlb = modLoc("waxed_weathered_brushed_copper_slab");
+        var wOxBshSlb = modLoc("waxed_oxidized_brushed_copper_slab");
+        MRecipe.group(RecipeCategory.BUILDING_BLOCKS, wCoBshSlb, wCoBshSlb, 6, wCoBshSlb.getPath(), MRecipe.RCT_LINE_HOR, wCoBshBlk);
+        MRecipe.group(RecipeCategory.BUILDING_BLOCKS, wExBshSlb, wExBshSlb, 6, wExBshSlb.getPath(), MRecipe.RCT_LINE_HOR, wExBshBlk);
+        MRecipe.group(RecipeCategory.BUILDING_BLOCKS, wWeBshSlb, wWeBshSlb, 6, wWeBshSlb.getPath(), MRecipe.RCT_LINE_HOR, wWeBshBlk);
+        MRecipe.group(RecipeCategory.BUILDING_BLOCKS, wOxBshSlb, wOxBshSlb, 6, wOxBshSlb.getPath(), MRecipe.RCT_LINE_HOR, wOxBshBlk);
+            //Button
+        var coBut = modLoc("copper_button");
+        var exBut = modLoc("exposed_copper_button");
+        var weBut = modLoc("weathered_copper_button");
+        var oxBut = modLoc("oxidized_copper_button");
+        MRecipe.normal(RecipeCategory.REDSTONE, coBut, coBut, 1, MRecipe.RCT_SHAPELESS, coBshBlk);
+        MRecipe.normal(RecipeCategory.REDSTONE, exBut, exBut, 1, MRecipe.RCT_SHAPELESS, exBshBlk);
+        MRecipe.normal(RecipeCategory.REDSTONE, weBut, weBut, 1, MRecipe.RCT_SHAPELESS, weBshBlk);
+        MRecipe.normal(RecipeCategory.REDSTONE, oxBut, oxBut, 1, MRecipe.RCT_SHAPELESS, oxBshBlk);
+            //Waxed Button
+        var wCoBut = modLoc("waxed_copper_button");
+        var wExBut = modLoc("waxed_exposed_copper_button");
+        var wWeBut = modLoc("waxed_weathered_copper_button");
+        var wOxBut = modLoc("waxed_oxidized_copper_button");
+        MRecipe.group(RecipeCategory.REDSTONE, wCoBut, wCoBut, 1, wCoBut.getPath(), MRecipe.RCT_SHAPELESS, wCoBut);
+        MRecipe.group(RecipeCategory.REDSTONE, wExBut, wExBut, 1, wExBut.getPath(), MRecipe.RCT_SHAPELESS, wExBut);
+        MRecipe.group(RecipeCategory.REDSTONE, wWeBut, wWeBut, 1, wWeBut.getPath(), MRecipe.RCT_SHAPELESS, wWeBut);
+        MRecipe.group(RecipeCategory.REDSTONE, wOxBut, wOxBut, 1, wOxBut.getPath(), MRecipe.RCT_SHAPELESS, wOxBut);
+            //Pressure Plate
+        var coPre = modLoc("copper_pressure_plate");
+        var exPre = modLoc("exposed_copper_pressure_plate");
+        var wePre = modLoc("weathered_copper_pressure_plate");
+        var oxPre = modLoc("oxidized_copper_pressure_plate");
+        MRecipe.normal(RecipeCategory.REDSTONE, coPre, coPre, 1, MRecipe.RCT_RECT_2_1, coBlk);
+        MRecipe.normal(RecipeCategory.REDSTONE, exPre, exPre, 1, MRecipe.RCT_RECT_2_1, exBlk);
+        MRecipe.normal(RecipeCategory.REDSTONE, wePre, wePre, 1, MRecipe.RCT_RECT_2_1, weBlk);
+        MRecipe.normal(RecipeCategory.REDSTONE, oxPre, oxPre, 1, MRecipe.RCT_RECT_2_1, oxBlk);
+            //Waxed Pressure Plate
+        var wCoPre = modLoc("waxed_copper_pressure_plate");
+        var wExPre = modLoc("waxed_exposed_copper_pressure_plate");
+        var wWePre = modLoc("waxed_weathered_copper_pressure_plate");
+        var wOxPre = modLoc("waxed_oxidized_copper_pressure_plate");
+        MRecipe.group(RecipeCategory.REDSTONE, wCoPre, wCoPre, 1, wCoPre.getPath(), MRecipe.RCT_RECT_2_1, wCoBlk);
+        MRecipe.group(RecipeCategory.REDSTONE, wExPre, wExPre, 1, wExPre.getPath(), MRecipe.RCT_RECT_2_1, wExBlk);
+        MRecipe.group(RecipeCategory.REDSTONE, wWePre, wWePre, 1, wWePre.getPath(), MRecipe.RCT_RECT_2_1, wWeBlk);
+        MRecipe.group(RecipeCategory.REDSTONE, wOxPre, wOxPre, 1, wOxPre.getPath(), MRecipe.RCT_RECT_2_1, wOxBlk);
     }
 
     private static Identifier modLoc(String path) {

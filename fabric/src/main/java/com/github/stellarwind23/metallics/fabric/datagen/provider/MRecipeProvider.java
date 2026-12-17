@@ -180,6 +180,22 @@ public class MRecipeProvider extends FabricRecipeProvider {
                             r.save(exporter, rId(recipe.id()));
                         }
 
+                        //Handle rect 2x1
+                        case MRecipe.RCT_RECT_2_1 -> {
+                            var r = shaped(recipe.category(), itemLookup.getOrThrow(rKey(recipe.result())).value(), recipe.count());
+
+                            //Add group
+                            if(recipe.group().isPresent()) r.group(recipe.group().get());
+
+                            r.pattern("##");
+
+                            var m = itemLookup.getOrThrow(rKey(recipe.items()[0])).value(); // 0 = middle
+                            r.define('#', m);
+
+                            r.unlockedBy(getHasName(m), has(m));
+                            r.save(exporter, rId(recipe.id()));
+                        }
+
                         //Handle rect 3x3
                         case MRecipe.RCT_RECT_3_3 -> {
                             var r = shaped(recipe.category(), itemLookup.getOrThrow(rKey(recipe.result())).value(), recipe.count());
