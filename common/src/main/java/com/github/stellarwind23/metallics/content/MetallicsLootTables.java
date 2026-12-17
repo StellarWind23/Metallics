@@ -26,6 +26,7 @@ public class MetallicsLootTables {
         for (MLootTable table : MLootTable.LOOT_TABLES) covered.add(table.blocks()[0]);
 
         for (Identifier id : MBlock.BLOCKS.keySet()) {
+            assert id != null;
             if (!id.getNamespace().equals(Metallics.MOD_ID) || covered.contains(id)) continue;
 
             String path = id.getPath();
