@@ -6,13 +6,10 @@ import com.github.stellarwind23.metallics.util.MLootTable;
 import net.minecraft.resources.Identifier;
 
 import java.util.HashSet;
+import java.util.Objects;
 import java.util.Set;
 
 public class MetallicsLootTables {
-
-    private static Identifier modLoc(String path) {
-        return Identifier.fromNamespaceAndPath(Metallics.MOD_ID, path);
-    }
 
     /**
      * Has to run after the blocks are declared. Blocks that need something special are listed first, then every other block
@@ -39,7 +36,7 @@ public class MetallicsLootTables {
                 // A wall torch drops the torch item, it has none of its own
                 MLootTable.drops(id, modLoc(path.replace("_wall_torch", "_torch")));
             } else {
-                switch (block.modelType()) {
+                switch (Objects.requireNonNull(block).modelType()) {
                     case MetallicsBlocks.MDL_SLAB -> MLootTable.slab(id);
                     case MetallicsBlocks.MDL_DOOR -> MLootTable.door(id);
                     case MetallicsBlocks.MDL_CAMPFIRE -> MLootTable.campfire(id);
@@ -47,5 +44,9 @@ public class MetallicsLootTables {
                 }
             }
         }
+    }
+
+    private static Identifier modLoc(String path) {
+        return Identifier.fromNamespaceAndPath(Metallics.MOD_ID, path);
     }
 }
