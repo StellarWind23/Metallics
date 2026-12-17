@@ -252,8 +252,8 @@ public class MetallicsBlocks {
 
     public static WeatheringCopperBlocks COPPER_SLABS;
 
-    public static RegistrySupplier<MCampfireBlock> COPPER_CAMPFIRE;
-    public static RegistrySupplier<Block> COPPER_JACK_O_LANTERN;
+    public static RegistrySupplier<MCampfireBlock> VIRIDIAN_CAMPFIRE;
+    public static RegistrySupplier<Block> VIRIDIAN_JACK_O_LANTERN;
 
     public static RegistrySupplier<WeatheringLanternBlock> COPPER_LANTERN;
     public static RegistrySupplier<WeatheringLanternBlock> EXPOSED_COPPER_LANTERN;
@@ -765,8 +765,8 @@ public class MetallicsBlocks {
         WAXED_WEATHERED_COPPER_SLAB = registerBlock("waxed_weathered_copper_slab", MBlock.normal(MDL_SLAB, basicCopperTags, SlabBlock::new, stairSlabProps.strength(CPR_GRT).getCopy()).reusing(modLoc("weathered_copper_slab")));
         WAXED_OXIDIZED_COPPER_SLAB = registerBlock("waxed_oxidized_copper_slab", MBlock.normal(MDL_SLAB, basicCopperTags, SlabBlock::new, stairSlabProps.strength(CPR_GRT).getCopy()).reusing(modLoc("oxidized_copper_slab")));
 
-        COPPER_CAMPFIRE = registerBlock("copper_campfire", MBlock.normal(MDL_CAMPFIRE, campfireTags, props -> new MCampfireBlock(1, MetallicsParticleTypes.COPPER_EMBER.get(), props), campfireProps.getCopy()));
-        COPPER_JACK_O_LANTERN = registerBlock("copper_jack_o_lantern", MBlock.normal(MDL_JACK_O_LANTERN, jackOLanternTags, CarvedPumpkinBlock::new, jackOLanternProps.getCopy()));
+        VIRIDIAN_CAMPFIRE = registerBlock("viridian_campfire", MBlock.normal(MDL_CAMPFIRE, campfireTags, props -> new MCampfireBlock(1, MetallicsParticleTypes.COPPER_EMBER.get(), props), campfireProps.getCopy()));
+        VIRIDIAN_JACK_O_LANTERN = registerBlock("viridian_jack_o_lantern", MBlock.normal(MDL_JACK_O_LANTERN, jackOLanternTags, CarvedPumpkinBlock::new, jackOLanternProps.getCopy()));
 
         COPPER_LAMP = registerBlock("copper_lamp", MBlock.normal(MDL_LAMP, basicCopperTags, props -> new MWeatheringLampBlock(props, WeatheringCopper.WeatherState.UNAFFECTED), lampProps.strength(CPR_LNT).getCopy()));
         EXPOSED_COPPER_LAMP = registerBlock("exposed_copper_lamp", MBlock.normal(MDL_LAMP, basicCopperTags, props -> new MWeatheringLampBlock(props, WeatheringCopper.WeatherState.EXPOSED), lampProps.strength(CPR_LNT).getCopy()));

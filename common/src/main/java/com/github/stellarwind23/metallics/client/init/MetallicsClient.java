@@ -110,7 +110,7 @@ public class MetallicsClient {
         RenderTypeRegistry.register(ChunkSectionLayer.TRANSLUCENT, MetallicsBlocks.WAXED_WEATHERED_COPPER_TINTED_GLASS.get());
         RenderTypeRegistry.register(ChunkSectionLayer.TRANSLUCENT, MetallicsBlocks.WAXED_OXIDIZED_COPPER_TINTED_GLASS.get());
 
-        RenderTypeRegistry.register(ChunkSectionLayer.CUTOUT, MetallicsBlocks.COPPER_CAMPFIRE.get());
+        RenderTypeRegistry.register(ChunkSectionLayer.CUTOUT, MetallicsBlocks.VIRIDIAN_CAMPFIRE.get());
 
         RenderTypeRegistry.register(ChunkSectionLayer.CUTOUT, MetallicsBlocks.IRON_LADDER.get());
         RenderTypeRegistry.register(ChunkSectionLayer.CUTOUT, MetallicsBlocks.IRON_MESH.get());

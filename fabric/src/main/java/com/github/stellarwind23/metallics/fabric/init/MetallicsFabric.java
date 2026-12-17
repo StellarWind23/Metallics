@@ -50,7 +50,7 @@ public final class MetallicsFabric implements ModInitializer {
         MetallicsBlockEntityTypes.CAMPFIRE = registerBlockEntity(
                 "campfire",
                 MCampfireBlockEntity::new,
-                MetallicsBlocks.COPPER_CAMPFIRE.get(),
+                MetallicsBlocks.VIRIDIAN_CAMPFIRE.get(),
                 MetallicsBlocks.FERROUS_CAMPFIRE.get(),
                 MetallicsBlocks.AZURE_CAMPFIRE.get(),
                 MetallicsBlocks.INFERNAL_CAMPFIRE.get(),
