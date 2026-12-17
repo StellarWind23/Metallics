@@ -11,11 +11,11 @@
             "to": [ 16, 8, 16 ],
             "faces": {
                 "down":  { "texture": "#grate", "cullface": "down" },
-                "up":    { "texture": "#grate", "cullface": "up" },
-                "north": { "texture": "#double_grate"},
-                "south": { "texture": "#double_grate"},
-                "west":  { "texture": "#double_grate"},
-                "east":  { "texture": "#double_grate"}
+                "up":    { "texture": "#grate" },
+                "north": { "texture": "#double_grate", "cullface": "north" },
+                "south": { "texture": "#double_grate", "cullface": "south" },
+                "west":  { "texture": "#double_grate", "cullface": "west" },
+                "east":  { "texture": "#double_grate", "cullface": "east" }
             }
 		}
 	]
