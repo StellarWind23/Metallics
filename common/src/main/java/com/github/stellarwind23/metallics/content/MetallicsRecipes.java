@@ -28,7 +28,15 @@ public class MetallicsRecipes {
         }
 
         //Vitralite
-        MRecipe.normal(RecipeCategory.MISC, modLoc("vitralite_block"), modLoc("vitralite_block"), 1, MRecipe.RCT_RECT_2_2, modLoc("vitralite"));
+        var vit = modLoc("vitralite");
+        var vitB = modLoc("vitralite_block");
+        MRecipe.normal(RecipeCategory.MISC, vitB, vitB, 1, MRecipe.RCT_RECT_2_2, vit);
+
+        //Vanilla Soul
+        var soTor =   vanLoc("soul_torch");
+        var cPmk = vanLoc("carved_pumpkin");
+        var sJLnt = modLoc("soul_jack_o_lantern");
+        MRecipe.normal(RecipeCategory.DECORATIONS, sJLnt, sJLnt, 1, MRecipe.RTC_VERT_COMBINE, cPmk, soTor);
 
         //Copper
         var coNug = vanLoc("copper_nugget");
@@ -43,6 +51,16 @@ public class MetallicsRecipes {
         MRecipe.normal(RecipeCategory.MISC, exNug.withSuffix("_from_ingot"), exNug, 9, MRecipe.RCT_SHAPELESS, exIng);
         MRecipe.normal(RecipeCategory.MISC, weNug.withSuffix("_from_ingot"), weNug, 9, MRecipe.RCT_SHAPELESS, weIng);
         MRecipe.normal(RecipeCategory.MISC, oxNug.withSuffix("_from_ingot"), oxNug, 9, MRecipe.RCT_SHAPELESS, oxIng);
+            //Salt
+        var coSlt = modLoc("copper_salt");
+        MRecipe.normal(RecipeCategory.MISC, coSlt, coSlt, 3, MRecipe.RCT_SHAPELESS, vit, coSlt);
+            //Veridian jack o’lantern
+        var vJLnt = modLoc("viridian_jack_o_lantern");
+        var cTor = vanLoc("copper_torch");
+        MRecipe.normal(RecipeCategory.DECORATIONS, vJLnt, vJLnt, 1, MRecipe.RTC_VERT_COMBINE, cPmk, cTor);
+            //Campfire
+        var vCam = modLoc("viridian_campfire");
+        MRecipe.normal(RecipeCategory.DECORATIONS, vCam, vCam, 1, MRecipe.RCT_CAMPFIRE, coSlt);
             //Ingots
         MRecipe.normal(RecipeCategory.MISC, exIng.withSuffix("_from_nugget"), exIng, 1, MRecipe.RCT_RECT_3_3, exNug);
         MRecipe.normal(RecipeCategory.MISC, weIng.withSuffix("_from_nugget"), weIng, 1, MRecipe.RCT_RECT_3_3, weNug);
@@ -53,20 +71,19 @@ public class MetallicsRecipes {
         var weLan = modLoc("weathered_copper_lantern");
         var oxLan = modLoc("oxidized_copper_lantern");
         var vaTor = vanLoc("torch");
-        MRecipe.normal(RecipeCategory.BUILDING_BLOCKS, coLan, coLan, 1, MRecipe.RCT_SURROUND_ADJ, vaTor, coNug);
-        MRecipe.normal(RecipeCategory.BUILDING_BLOCKS, exLan, exLan, 1, MRecipe.RCT_SURROUND_ADJ, vaTor, exNug);
-        MRecipe.normal(RecipeCategory.BUILDING_BLOCKS, weLan, weLan, 1, MRecipe.RCT_SURROUND_ADJ, vaTor, weNug);
-        MRecipe.normal(RecipeCategory.BUILDING_BLOCKS, oxLan, oxLan, 1, MRecipe.RCT_SURROUND_ADJ, vaTor, oxNug);
+        MRecipe.normal(RecipeCategory.DECORATIONS, coLan, coLan, 1, MRecipe.RCT_SURROUND_ADJ, vaTor, coNug);
+        MRecipe.normal(RecipeCategory.DECORATIONS, exLan, exLan, 1, MRecipe.RCT_SURROUND_ADJ, vaTor, exNug);
+        MRecipe.normal(RecipeCategory.DECORATIONS, weLan, weLan, 1, MRecipe.RCT_SURROUND_ADJ, vaTor, weNug);
+        MRecipe.normal(RecipeCategory.DECORATIONS, oxLan, oxLan, 1, MRecipe.RCT_SURROUND_ADJ, vaTor, oxNug);
             //Soul Lantern
         var coSoLan = modLoc("copper_soul_lantern");
         var exSoLan = modLoc("exposed_copper_soul_lantern");
         var weSoLan = modLoc("weathered_copper_soul_lantern");
         var oxSoLan = modLoc("oxidized_copper_soul_lantern");
-        var soTor =   vanLoc("soul_torch");
-        MRecipe.normal(RecipeCategory.BUILDING_BLOCKS, coSoLan, coSoLan, 1, MRecipe.RCT_SURROUND_ADJ, soTor, coNug);
-        MRecipe.normal(RecipeCategory.BUILDING_BLOCKS, exSoLan, exSoLan, 1, MRecipe.RCT_SURROUND_ADJ, soTor, exNug);
-        MRecipe.normal(RecipeCategory.BUILDING_BLOCKS, weSoLan, weSoLan, 1, MRecipe.RCT_SURROUND_ADJ, soTor, weNug);
-        MRecipe.normal(RecipeCategory.BUILDING_BLOCKS, oxSoLan, oxSoLan, 1, MRecipe.RCT_SURROUND_ADJ, soTor, oxNug);
+        MRecipe.normal(RecipeCategory.DECORATIONS, coSoLan, coSoLan, 1, MRecipe.RCT_SURROUND_ADJ, soTor, coNug);
+        MRecipe.normal(RecipeCategory.DECORATIONS, exSoLan, exSoLan, 1, MRecipe.RCT_SURROUND_ADJ, soTor, exNug);
+        MRecipe.normal(RecipeCategory.DECORATIONS, weSoLan, weSoLan, 1, MRecipe.RCT_SURROUND_ADJ, soTor, weNug);
+        MRecipe.normal(RecipeCategory.DECORATIONS, oxSoLan, oxSoLan, 1, MRecipe.RCT_SURROUND_ADJ, soTor, oxNug);
             //Bars
         var coBar = vanLoc("copper_bars");
         var exBar = vanLoc("exposed_copper_bars");
@@ -194,7 +211,7 @@ public class MetallicsRecipes {
         MRecipe.normal(RecipeCategory.BUILDING_BLOCKS, exMshFG, exMshFG, 4, MRecipe.RCT_MESH_FENCE, exMsh, exBlk);
         MRecipe.normal(RecipeCategory.BUILDING_BLOCKS, weMshFG, weMshFG, 4, MRecipe.RCT_MESH_FENCE, weMsh, weBlk);
         MRecipe.normal(RecipeCategory.BUILDING_BLOCKS, oxMshFG, oxMshFG, 4, MRecipe.RCT_MESH_FENCE, oxMsh, oxBlk);
-            //Waxed
+            //Waxed Mesh Fence Gate
         var wCoMshFG = modLoc("waxed_copper_mesh_fence_gate");
         var wExMshFG = modLoc("waxed_exposed_copper_mesh_fence_gate");
         var wWeMshFG = modLoc("waxed_weathered_copper_mesh_fence_gate");
@@ -203,6 +220,33 @@ public class MetallicsRecipes {
         MRecipe.group(RecipeCategory.BUILDING_BLOCKS, wExMshFG, wExMshFG, 4, wExMshFG.getPath(), MRecipe.RCT_MESH_FENCE, wExMsh, wExBlk);
         MRecipe.group(RecipeCategory.BUILDING_BLOCKS, wWeMshFG, wWeMshFG, 4, wWeMshFG.getPath(), MRecipe.RCT_MESH_FENCE, wWeMsh, wWeBlk);
         MRecipe.group(RecipeCategory.BUILDING_BLOCKS, wOxMshFG, wOxMshFG, 4, wOxMshFG.getPath(), MRecipe.RCT_MESH_FENCE, wOxMsh, wOxBlk);
+            //Door
+        var coDor = vanLoc("copper_door");
+        var exDor = vanLoc("exposed_copper_door");
+        var weDor = vanLoc("weathered_copper_door");
+        var oxDor = vanLoc("oxidized_copper_door");
+        MRecipe.normal(RecipeCategory.BUILDING_BLOCKS, coDor, coDor, 3, MRecipe.RCT_RECT_2_3, coIng);
+        MRecipe.normal(RecipeCategory.BUILDING_BLOCKS, exDor, exDor, 3, MRecipe.RCT_RECT_2_3, exIng);
+        MRecipe.normal(RecipeCategory.BUILDING_BLOCKS, weDor, weDor, 3, MRecipe.RCT_RECT_2_3, weIng);
+        MRecipe.normal(RecipeCategory.BUILDING_BLOCKS, oxDor, oxDor, 3, MRecipe.RCT_RECT_2_3, oxIng);
+            //Mesh Door
+        var coMshD = modLoc("copper_mesh_door");
+        var exMshD = modLoc("exposed_copper_mesh_door");
+        var weMshD = modLoc("weathered_copper_mesh_door");
+        var oxMshD = modLoc("oxidized_copper_mesh_door");
+        MRecipe.normal(RecipeCategory.BUILDING_BLOCKS, coMshD, coMshD, 3, MRecipe.RTC_MESH_DOOR, coIng, coMsh);
+        MRecipe.normal(RecipeCategory.BUILDING_BLOCKS, exMshD, exMshD, 3, MRecipe.RTC_MESH_DOOR, exIng, exMsh);
+        MRecipe.normal(RecipeCategory.BUILDING_BLOCKS, weMshD, weMshD, 3, MRecipe.RTC_MESH_DOOR, weIng, weMsh);
+        MRecipe.normal(RecipeCategory.BUILDING_BLOCKS, oxMshD, oxMshD, 3, MRecipe.RTC_MESH_DOOR, oxIng, oxMsh);
+            //Chain
+        var coChn = vanLoc("copper_chain");
+        var exChn = vanLoc("exposed_copper_chain");
+        var weChn = vanLoc("weathered_copper_chain");
+        var oxChn = vanLoc("oxidized_copper_chain");
+        MRecipe.vanillaOverride(RecipeCategory.BUILDING_BLOCKS, coChn, coChn, 2, MRecipe.RCT_LINE_VERT, coNug);
+        MRecipe.vanillaOverride(RecipeCategory.BUILDING_BLOCKS, exChn, exChn, 2, MRecipe.RCT_LINE_VERT, exNug);
+        MRecipe.vanillaOverride(RecipeCategory.BUILDING_BLOCKS, weChn, weChn, 2, MRecipe.RCT_LINE_VERT, weNug);
+        MRecipe.vanillaOverride(RecipeCategory.BUILDING_BLOCKS, oxChn, oxChn, 2, MRecipe.RCT_LINE_VERT, oxNug);
     }
 
     private static Identifier modLoc(String path) {
