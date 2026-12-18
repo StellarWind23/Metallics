@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "metallics:copper_mesh_gate",
+    "metallics:copper_mesh_gate",
+    "metallics:copper_mesh_gate",
+    "metallics:copper_mesh_gate",
+    "metallics:copper_mesh_gate",
+    "metallics:copper_mesh_gate",
+    "metallics:vitralite_block"
+  ],
+  "result": {
+    "count": 6,
+    "id": "metallics:exposed_copper_mesh_gate"
+  }
+}

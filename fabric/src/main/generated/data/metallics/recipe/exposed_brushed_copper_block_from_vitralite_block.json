@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "metallics:brushed_copper_block",
+    "metallics:brushed_copper_block",
+    "metallics:brushed_copper_block",
+    "metallics:brushed_copper_block",
+    "metallics:brushed_copper_block",
+    "metallics:brushed_copper_block",
+    "metallics:vitralite_block"
+  ],
+  "result": {
+    "count": 6,
+    "id": "metallics:exposed_brushed_copper_block"
+  }
+}

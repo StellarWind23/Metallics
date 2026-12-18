@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "metallics:chiseled_iron_block",
+    "metallics:chiseled_iron_block",
+    "metallics:chiseled_iron_block",
+    "metallics:chiseled_iron_block",
+    "metallics:chiseled_iron_block",
+    "metallics:chiseled_iron_block",
+    "metallics:vitralite_block"
+  ],
+  "result": {
+    "count": 6,
+    "id": "metallics:chiseled_blue_iron_block"
+  }
+}

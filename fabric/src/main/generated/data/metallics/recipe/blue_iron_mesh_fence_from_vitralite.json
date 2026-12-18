@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "metallics:iron_mesh_fence",
+    "metallics:vitralite"
+  ],
+  "result": {
+    "count": 1,
+    "id": "metallics:blue_iron_mesh_fence"
+  }
+}

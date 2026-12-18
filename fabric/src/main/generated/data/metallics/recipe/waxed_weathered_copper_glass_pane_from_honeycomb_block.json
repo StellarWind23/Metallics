@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "waxed_weathered_copper_glass_pane",
+  "ingredients": [
+    "metallics:weathered_copper_glass_pane",
+    "metallics:weathered_copper_glass_pane",
+    "metallics:weathered_copper_glass_pane",
+    "metallics:weathered_copper_glass_pane",
+    "metallics:weathered_copper_glass_pane",
+    "metallics:weathered_copper_glass_pane",
+    "minecraft:honeycomb_block"
+  ],
+  "result": {
+    "count": 6,
+    "id": "metallics:waxed_weathered_copper_glass_pane"
+  }
+}

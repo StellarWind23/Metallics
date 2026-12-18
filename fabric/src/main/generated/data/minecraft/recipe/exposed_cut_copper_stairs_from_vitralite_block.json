@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "minecraft:cut_copper_stairs",
+    "minecraft:cut_copper_stairs",
+    "minecraft:cut_copper_stairs",
+    "minecraft:cut_copper_stairs",
+    "minecraft:cut_copper_stairs",
+    "minecraft:cut_copper_stairs",
+    "metallics:vitralite_block"
+  ],
+  "result": {
+    "count": 6,
+    "id": "minecraft:exposed_cut_copper_stairs"
+  }
+}

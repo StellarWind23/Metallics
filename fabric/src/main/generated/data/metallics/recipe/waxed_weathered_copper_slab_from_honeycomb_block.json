@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "waxed_weathered_copper_slab",
+  "ingredients": [
+    "metallics:weathered_copper_slab",
+    "metallics:weathered_copper_slab",
+    "metallics:weathered_copper_slab",
+    "metallics:weathered_copper_slab",
+    "metallics:weathered_copper_slab",
+    "metallics:weathered_copper_slab",
+    "minecraft:honeycomb_block"
+  ],
+  "result": {
+    "count": 6,
+    "id": "metallics:waxed_weathered_copper_slab"
+  }
+}

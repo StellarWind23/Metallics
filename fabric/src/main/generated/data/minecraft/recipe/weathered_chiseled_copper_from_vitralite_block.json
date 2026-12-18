@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "minecraft:exposed_chiseled_copper",
+    "minecraft:exposed_chiseled_copper",
+    "minecraft:exposed_chiseled_copper",
+    "minecraft:exposed_chiseled_copper",
+    "minecraft:exposed_chiseled_copper",
+    "minecraft:exposed_chiseled_copper",
+    "metallics:vitralite_block"
+  ],
+  "result": {
+    "count": 6,
+    "id": "minecraft:weathered_chiseled_copper"
+  }
+}

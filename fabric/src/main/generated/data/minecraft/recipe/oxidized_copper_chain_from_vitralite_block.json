@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "minecraft:weathered_copper_chain",
+    "minecraft:weathered_copper_chain",
+    "minecraft:weathered_copper_chain",
+    "minecraft:weathered_copper_chain",
+    "minecraft:weathered_copper_chain",
+    "minecraft:weathered_copper_chain",
+    "metallics:vitralite_block"
+  ],
+  "result": {
+    "count": 6,
+    "id": "minecraft:oxidized_copper_chain"
+  }
+}

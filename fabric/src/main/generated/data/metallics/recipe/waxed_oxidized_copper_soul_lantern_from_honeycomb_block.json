@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "waxed_oxidized_copper_soul_lantern",
+  "ingredients": [
+    "metallics:oxidized_copper_soul_lantern",
+    "metallics:oxidized_copper_soul_lantern",
+    "metallics:oxidized_copper_soul_lantern",
+    "metallics:oxidized_copper_soul_lantern",
+    "metallics:oxidized_copper_soul_lantern",
+    "metallics:oxidized_copper_soul_lantern",
+    "minecraft:honeycomb_block"
+  ],
+  "result": {
+    "count": 6,
+    "id": "metallics:waxed_oxidized_copper_soul_lantern"
+  }
+}

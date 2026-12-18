@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "waxed_exposed_cut_copper",
+  "ingredients": [
+    "minecraft:exposed_cut_copper",
+    "minecraft:exposed_cut_copper",
+    "minecraft:exposed_cut_copper",
+    "minecraft:exposed_cut_copper",
+    "minecraft:exposed_cut_copper",
+    "minecraft:exposed_cut_copper",
+    "minecraft:honeycomb_block"
+  ],
+  "result": {
+    "count": 6,
+    "id": "minecraft:waxed_exposed_cut_copper"
+  }
+}

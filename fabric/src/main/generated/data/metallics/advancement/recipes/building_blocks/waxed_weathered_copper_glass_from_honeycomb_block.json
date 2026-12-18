@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "metallics:waxed_weathered_copper_glass_from_honeycomb_block"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "has_weathered_copper_glass": {
+      "conditions": {
+        "items": [
+          {
+            "items": "metallics:weathered_copper_glass"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_weathered_copper_glass"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "metallics:waxed_weathered_copper_glass_from_honeycomb_block"
+    ]
+  }
+}

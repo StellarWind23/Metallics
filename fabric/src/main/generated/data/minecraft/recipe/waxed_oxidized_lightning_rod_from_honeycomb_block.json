@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "waxed_oxidized_lightning_rod",
+  "ingredients": [
+    "minecraft:oxidized_lightning_rod",
+    "minecraft:oxidized_lightning_rod",
+    "minecraft:oxidized_lightning_rod",
+    "minecraft:oxidized_lightning_rod",
+    "minecraft:oxidized_lightning_rod",
+    "minecraft:oxidized_lightning_rod",
+    "minecraft:honeycomb_block"
+  ],
+  "result": {
+    "count": 6,
+    "id": "minecraft:waxed_oxidized_lightning_rod"
+  }
+}

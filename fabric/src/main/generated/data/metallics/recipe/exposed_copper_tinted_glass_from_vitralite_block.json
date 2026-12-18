@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "metallics:copper_tinted_glass",
+    "metallics:copper_tinted_glass",
+    "metallics:copper_tinted_glass",
+    "metallics:copper_tinted_glass",
+    "metallics:copper_tinted_glass",
+    "metallics:copper_tinted_glass",
+    "metallics:vitralite_block"
+  ],
+  "result": {
+    "count": 6,
+    "id": "metallics:exposed_copper_tinted_glass"
+  }
+}

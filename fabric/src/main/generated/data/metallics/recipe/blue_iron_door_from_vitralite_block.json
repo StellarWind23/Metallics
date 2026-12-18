@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "minecraft:iron_door",
+    "minecraft:iron_door",
+    "minecraft:iron_door",
+    "minecraft:iron_door",
+    "minecraft:iron_door",
+    "minecraft:iron_door",
+    "metallics:vitralite_block"
+  ],
+  "result": {
+    "count": 6,
+    "id": "metallics:blue_iron_door"
+  }
+}

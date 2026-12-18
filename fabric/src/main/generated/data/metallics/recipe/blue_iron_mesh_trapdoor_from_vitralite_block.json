@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "metallics:iron_mesh_trapdoor",
+    "metallics:iron_mesh_trapdoor",
+    "metallics:iron_mesh_trapdoor",
+    "metallics:iron_mesh_trapdoor",
+    "metallics:iron_mesh_trapdoor",
+    "metallics:iron_mesh_trapdoor",
+    "metallics:vitralite_block"
+  ],
+  "result": {
+    "count": 6,
+    "id": "metallics:blue_iron_mesh_trapdoor"
+  }
+}

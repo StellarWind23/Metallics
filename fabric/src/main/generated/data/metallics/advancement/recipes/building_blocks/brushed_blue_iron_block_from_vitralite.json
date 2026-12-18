@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_brushed_iron_block": {
+      "conditions": {
+        "items": [
+          {
+            "items": "metallics:brushed_iron_block"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "metallics:brushed_blue_iron_block_from_vitralite"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_brushed_iron_block"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "metallics:brushed_blue_iron_block_from_vitralite"
+    ]
+  }
+}

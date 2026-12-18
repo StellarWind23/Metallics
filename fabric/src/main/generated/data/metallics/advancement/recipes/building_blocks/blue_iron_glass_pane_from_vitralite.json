@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_iron_glass_pane": {
+      "conditions": {
+        "items": [
+          {
+            "items": "metallics:iron_glass_pane"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "metallics:blue_iron_glass_pane_from_vitralite"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_iron_glass_pane"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "metallics:blue_iron_glass_pane_from_vitralite"
+    ]
+  }
+}

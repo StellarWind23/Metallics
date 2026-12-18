@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "waxed_weathered_copper_lantern",
+  "ingredients": [
+    "metallics:weathered_copper_lantern",
+    "metallics:weathered_copper_lantern",
+    "metallics:weathered_copper_lantern",
+    "metallics:weathered_copper_lantern",
+    "metallics:weathered_copper_lantern",
+    "metallics:weathered_copper_lantern",
+    "minecraft:honeycomb_block"
+  ],
+  "result": {
+    "count": 6,
+    "id": "metallics:waxed_weathered_copper_lantern"
+  }
+}

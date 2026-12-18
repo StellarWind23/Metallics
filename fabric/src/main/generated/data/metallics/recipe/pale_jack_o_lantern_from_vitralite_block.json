@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "metallics:ferrous_jack_o_lantern",
+    "metallics:ferrous_jack_o_lantern",
+    "metallics:ferrous_jack_o_lantern",
+    "metallics:ferrous_jack_o_lantern",
+    "metallics:ferrous_jack_o_lantern",
+    "metallics:ferrous_jack_o_lantern",
+    "metallics:vitralite_block"
+  ],
+  "result": {
+    "count": 6,
+    "id": "metallics:pale_jack_o_lantern"
+  }
+}

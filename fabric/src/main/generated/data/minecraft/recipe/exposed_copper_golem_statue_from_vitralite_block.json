@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "minecraft:copper_golem_statue",
+    "minecraft:copper_golem_statue",
+    "minecraft:copper_golem_statue",
+    "minecraft:copper_golem_statue",
+    "minecraft:copper_golem_statue",
+    "minecraft:copper_golem_statue",
+    "metallics:vitralite_block"
+  ],
+  "result": {
+    "count": 6,
+    "id": "minecraft:exposed_copper_golem_statue"
+  }
+}

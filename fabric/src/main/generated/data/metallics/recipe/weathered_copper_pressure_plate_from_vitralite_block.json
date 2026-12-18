@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "metallics:exposed_copper_pressure_plate",
+    "metallics:exposed_copper_pressure_plate",
+    "metallics:exposed_copper_pressure_plate",
+    "metallics:exposed_copper_pressure_plate",
+    "metallics:exposed_copper_pressure_plate",
+    "metallics:exposed_copper_pressure_plate",
+    "metallics:vitralite_block"
+  ],
+  "result": {
+    "count": 6,
+    "id": "metallics:weathered_copper_pressure_plate"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "metallics:weathered_brushed_copper_block",
+    "metallics:weathered_brushed_copper_block",
+    "metallics:weathered_brushed_copper_block",
+    "metallics:weathered_brushed_copper_block",
+    "metallics:weathered_brushed_copper_block",
+    "metallics:weathered_brushed_copper_block",
+    "metallics:vitralite_block"
+  ],
+  "result": {
+    "count": 6,
+    "id": "metallics:oxidized_brushed_copper_block"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "minecraft:exposed_copper_chest",
+    "minecraft:exposed_copper_chest",
+    "minecraft:exposed_copper_chest",
+    "minecraft:exposed_copper_chest",
+    "minecraft:exposed_copper_chest",
+    "minecraft:exposed_copper_chest",
+    "metallics:vitralite_block"
+  ],
+  "result": {
+    "count": 6,
+    "id": "minecraft:weathered_copper_chest"
+  }
+}

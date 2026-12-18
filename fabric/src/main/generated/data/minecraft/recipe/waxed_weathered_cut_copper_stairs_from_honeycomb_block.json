@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "waxed_weathered_cut_copper_stairs",
+  "ingredients": [
+    "minecraft:weathered_cut_copper_stairs",
+    "minecraft:weathered_cut_copper_stairs",
+    "minecraft:weathered_cut_copper_stairs",
+    "minecraft:weathered_cut_copper_stairs",
+    "minecraft:weathered_cut_copper_stairs",
+    "minecraft:weathered_cut_copper_stairs",
+    "minecraft:honeycomb_block"
+  ],
+  "result": {
+    "count": 6,
+    "id": "minecraft:waxed_weathered_cut_copper_stairs"
+  }
+}

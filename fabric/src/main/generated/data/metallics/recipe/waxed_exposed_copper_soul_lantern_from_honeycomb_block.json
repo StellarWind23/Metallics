@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "waxed_exposed_copper_soul_lantern",
+  "ingredients": [
+    "metallics:exposed_copper_soul_lantern",
+    "metallics:exposed_copper_soul_lantern",
+    "metallics:exposed_copper_soul_lantern",
+    "metallics:exposed_copper_soul_lantern",
+    "metallics:exposed_copper_soul_lantern",
+    "metallics:exposed_copper_soul_lantern",
+    "minecraft:honeycomb_block"
+  ],
+  "result": {
+    "count": 6,
+    "id": "metallics:waxed_exposed_copper_soul_lantern"
+  }
+}

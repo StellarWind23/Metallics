@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "waxed_exposed_copper_mesh_fence",
+  "ingredients": [
+    "metallics:exposed_copper_mesh_fence",
+    "metallics:exposed_copper_mesh_fence",
+    "metallics:exposed_copper_mesh_fence",
+    "metallics:exposed_copper_mesh_fence",
+    "metallics:exposed_copper_mesh_fence",
+    "metallics:exposed_copper_mesh_fence",
+    "minecraft:honeycomb_block"
+  ],
+  "result": {
+    "count": 6,
+    "id": "metallics:waxed_exposed_copper_mesh_fence"
+  }
+}
