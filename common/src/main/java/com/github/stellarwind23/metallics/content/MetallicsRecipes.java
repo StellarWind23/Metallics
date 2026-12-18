@@ -46,7 +46,7 @@ public class MetallicsRecipes {
 
         //Copper: the base copper & the 3 weathering stages. Waxed versions are made by craft()
         String copperSalt = modLoc("copper_salt");
-        craft(MSC, copperSalt, 3, MRecipe.RCT_SHAPELESS, false, modLoc("#metallics:copper_nuggets"));
+        craft(MSC, copperSalt, 3, MRecipe.RCT_SHAPELESS, false, modLoc("#copper_nuggets"));
         craft(DEC, modLoc("viridian_campfire"), 1, MRecipe.RCT_CAMPFIRE, false, copperSalt);
         craft(DEC, modLoc("viridian_jack_o_lantern"), 1, MRecipe.RTC_VERT_COMBINE, false, pumpkin, vanLoc("copper_torch"));
 
