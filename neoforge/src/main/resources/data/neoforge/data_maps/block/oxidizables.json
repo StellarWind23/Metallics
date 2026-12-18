@@ -153,6 +153,15 @@
     },
     "metallics:weathered_copper_tinted_glass": {
       "next_oxidation_stage": "metallics:oxidized_copper_tinted_glass"
+    },
+    "metallics:copper_grate_slab": {
+      "next_oxidation_stage": "metallics:exposed_copper_grate_slab"
+    },
+    "metallics:exposed_copper_grate_slab": {
+      "next_oxidation_stage": "metallics:weathered_copper_grate_slab"
+    },
+    "metallics:weathered_copper_grate_slab": {
+      "next_oxidation_stage": "metallics:oxidized_copper_grate_slab"
     }
   }
 }

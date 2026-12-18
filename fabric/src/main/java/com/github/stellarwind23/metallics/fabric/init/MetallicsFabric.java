@@ -91,6 +91,7 @@ public final class MetallicsFabric implements ModInitializer {
         OxidizableBlocksRegistry.registerCopperBlockSet(MetallicsBlocks.COPPER_GLASS_PANES);
         OxidizableBlocksRegistry.registerCopperBlockSet(MetallicsBlocks.COPPER_TINTED_GLASS_BLOCKS);
         OxidizableBlocksRegistry.registerCopperBlockSet(MetallicsBlocks.COPPER_LANTERNS);
+        OxidizableBlocksRegistry.registerCopperBlockSet(MetallicsBlocks.COPPER_GRATE_SLABS);
 
         BiomeModifications.addFeature(
                 BiomeSelectors.tag(TagKey.create(

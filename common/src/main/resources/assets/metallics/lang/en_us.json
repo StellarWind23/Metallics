@@ -282,5 +282,17 @@
     "item.metallics.waxed_veridian_lantern": "Waxed Veridian Lantern",
     "item.metallics.waxed_exposed_veridian_lantern": "Waxed Exposed Veridian Lantern",
     "item.metallics.waxed_weathered_veridian_lantern": "Waxed Weathered Veridian Lantern",
-    "item.metallics.waxed_oxidized_veridian_lantern": "Waxed Oxidized Veridian Lantern"
+    "item.metallics.waxed_oxidized_veridian_lantern": "Waxed Oxidized Veridian Lantern",
+    "item.metallics.copper_grate_slab": "Copper Grate Slab",
+    "item.metallics.exposed_copper_grate_slab": "Exposed Copper Grate Slab",
+    "item.metallics.weathered_copper_grate_slab": "Weathered Copper Grate Slab",
+    "item.metallics.oxidized_copper_grate_slab": "Oxidized Copper Grate Slab",
+    "item.metallics.waxed_copper_grate_slab": "Waxed Copper Grate Slab",
+    "item.metallics.waxed_exposed_copper_grate_slab": "Waxed Exposed Copper Grate Slab",
+    "item.metallics.waxed_weathered_copper_grate_slab": "Waxed Weathered Copper Grate Slab",
+    "item.metallics.waxed_oxidized_copper_grate_slab": "Waxed Oxidized Copper Grate Slab",
+    "item.metallics.iron_grate_slab": "Iron Grate Slab",
+    "item.metallics.blue_iron_grate_slab": "Blue Iron Grate Slab",
+    "item.metallics.gold_grate_slab": "Gold Grate Slab",
+    "item.metallics.netherite_grate_slab": "Netherite Grate Slab"
 }
