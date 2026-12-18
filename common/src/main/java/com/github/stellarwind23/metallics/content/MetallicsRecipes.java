@@ -8,7 +8,6 @@ import net.minecraft.resources.Identifier;
 
 import java.awt.*;
 import java.util.Arrays;
-import java.util.Set;
 
 public class MetallicsRecipes {
 
@@ -38,6 +37,9 @@ public class MetallicsRecipes {
         var bii = "blue_iron_ingot";
         var biId = i(modLoc(bii));
         MRecipe.group(MSC, biId, biId, 1, MRecipe.RCT_SHAPELESS, bii, modLoc("vitralite"), vanLoc("iron_ingot"));
+
+        var hc = "honeycomb";
+        MRecipe.normal(MSC, i(modLoc(hc +"_from_block")), i(vanLoc(hc)), 4, MRecipe.RCT_SHAPELESS, vanLoc("honeycomb_block"));
 
         //Soul jack o'lantern (the vanilla soul torch makes the vanilla soul lantern too)
         craft(DEC, modLoc("soul_jack_o_lantern"), 1, MRecipe.RTC_VERT_COMBINE, false, pumpkin, soulTorch);
