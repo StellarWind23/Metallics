@@ -3,7 +3,7 @@
   "category": "building",
   "group": "waxed_weathered_copper_lantern",
   "ingredients": [
-    "metallics:waxed_weathered_copper_lantern",
+    "metallics:weathered_copper_lantern",
     "minecraft:honeycomb"
   ],
   "result": {

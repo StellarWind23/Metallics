@@ -3,7 +3,7 @@
   "category": "building",
   "group": "waxed_weathered_copper_mesh_door",
   "ingredients": [
-    "metallics:waxed_weathered_copper_mesh_door",
+    "metallics:weathered_copper_mesh_door",
     "minecraft:honeycomb"
   ],
   "result": {

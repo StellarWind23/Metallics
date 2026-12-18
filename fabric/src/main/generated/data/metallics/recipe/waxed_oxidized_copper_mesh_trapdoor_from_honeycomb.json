@@ -3,7 +3,7 @@
   "category": "building",
   "group": "waxed_oxidized_copper_mesh_trapdoor",
   "ingredients": [
-    "metallics:waxed_oxidized_copper_mesh_trapdoor",
+    "metallics:oxidized_copper_mesh_trapdoor",
     "minecraft:honeycomb"
   ],
   "result": {

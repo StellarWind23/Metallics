@@ -7,11 +7,11 @@
       },
       "trigger": "minecraft:recipe_unlocked"
     },
-    "has_waxed_weathered_copper_glass_pane": {
+    "has_weathered_copper_glass_pane": {
       "conditions": {
         "items": [
           {
-            "items": "metallics:waxed_weathered_copper_glass_pane"
+            "items": "metallics:weathered_copper_glass_pane"
           }
         ]
       },
@@ -21,7 +21,7 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_waxed_weathered_copper_glass_pane"
+      "has_weathered_copper_glass_pane"
     ]
   ],
   "rewards": {

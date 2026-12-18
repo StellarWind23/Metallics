@@ -7,11 +7,11 @@
       },
       "trigger": "minecraft:recipe_unlocked"
     },
-    "has_waxed_weathered_copper_slab": {
+    "has_weathered_copper_slab": {
       "conditions": {
         "items": [
           {
-            "items": "metallics:waxed_weathered_copper_slab"
+            "items": "metallics:weathered_copper_slab"
           }
         ]
       },
@@ -21,7 +21,7 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_waxed_weathered_copper_slab"
+      "has_weathered_copper_slab"
     ]
   ],
   "rewards": {

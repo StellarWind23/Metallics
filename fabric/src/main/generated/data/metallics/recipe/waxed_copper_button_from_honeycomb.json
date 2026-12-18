@@ -3,7 +3,7 @@
   "category": "building",
   "group": "waxed_copper_button",
   "ingredients": [
-    "metallics:waxed_copper_button",
+    "metallics:copper_button",
     "minecraft:honeycomb"
   ],
   "result": {

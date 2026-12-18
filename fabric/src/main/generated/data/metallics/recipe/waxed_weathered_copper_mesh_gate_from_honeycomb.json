@@ -3,7 +3,7 @@
   "category": "building",
   "group": "waxed_weathered_copper_mesh_gate",
   "ingredients": [
-    "metallics:waxed_weathered_copper_mesh_gate",
+    "metallics:weathered_copper_mesh_gate",
     "minecraft:honeycomb"
   ],
   "result": {

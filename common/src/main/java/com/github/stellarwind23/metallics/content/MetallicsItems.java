@@ -518,13 +518,14 @@ public class MetallicsItems {
         WAXED_WEATHERED_COPPER_MESH = registerItem("waxed_weathered_copper_mesh", MItem.normal(MDL_FLAT_BLOCK,props -> new BlockItem(MetallicsBlocks.WAXED_WEATHERED_COPPER_MESH.get(), props)).reusing(modLoc("weathered_copper_mesh")));
         WAXED_OXIDIZED_COPPER_MESH = registerItem("waxed_oxidized_copper_mesh", MItem.normal(MDL_FLAT_BLOCK,props -> new BlockItem(MetallicsBlocks.WAXED_OXIDIZED_COPPER_MESH.get(), props)).reusing(modLoc("oxidized_copper_mesh")));
 
-
-
-
         COPPER_GRATE_SLAB = registerItem("copper_grate_slab", MItem.normal(MDL_BLOCK_ITEM, props -> new BlockItem(MetallicsBlocks.COPPER_GRATE_SLAB.get(), props)));
         EXPOSED_COPPER_GRATE_SLAB = registerItem("exposed_copper_grate_slab", MItem.normal(MDL_BLOCK_ITEM, props -> new BlockItem(MetallicsBlocks.EXPOSED_COPPER_GRATE_SLAB.get(), props)));
         WEATHERED_COPPER_GRATE_SLAB = registerItem("weathered_copper_grate_slab", MItem.normal(MDL_BLOCK_ITEM, props -> new BlockItem(MetallicsBlocks.WEATHERED_COPPER_GRATE_SLAB.get(), props)));
         OXIDIZED_COPPER_GRATE_SLAB = registerItem("oxidized_copper_grate_slab", MItem.normal(MDL_BLOCK_ITEM, props -> new BlockItem(MetallicsBlocks.OXIDIZED_COPPER_GRATE_SLAB.get(), props)));
+        WAXED_COPPER_GRATE_SLAB = registerItem("waxed_copper_grate_slab", MItem.normal(MDL_BLOCK_ITEM, props -> new BlockItem(MetallicsBlocks.WAXED_COPPER_GRATE_SLAB.get(), props)).reusing(modLoc("copper_grate_slab")));
+        WAXED_EXPOSED_COPPER_GRATE_SLAB = registerItem("waxed_exposed_copper_grate_slab", MItem.normal(MDL_BLOCK_ITEM, props -> new BlockItem(MetallicsBlocks.WAXED_EXPOSED_COPPER_GRATE_SLAB.get(), props)).reusing(modLoc("exposed_copper_grate_slab")));
+        WAXED_WEATHERED_COPPER_GRATE_SLAB = registerItem("waxed_weathered_copper_grate_slab", MItem.normal(MDL_BLOCK_ITEM, props -> new BlockItem(MetallicsBlocks.WAXED_WEATHERED_COPPER_GRATE_SLAB.get(), props)).reusing(modLoc("weathered_copper_grate_slab")));
+        WAXED_OXIDIZED_COPPER_GRATE_SLAB = registerItem("waxed_oxidized_copper_grate_slab", MItem.normal(MDL_BLOCK_ITEM, props -> new BlockItem(MetallicsBlocks.WAXED_OXIDIZED_COPPER_GRATE_SLAB.get(), props)).reusing(modLoc("oxidized_copper_grate_slab")));
 
 
 

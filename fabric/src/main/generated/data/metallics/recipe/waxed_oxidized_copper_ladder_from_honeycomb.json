@@ -3,7 +3,7 @@
   "category": "building",
   "group": "waxed_oxidized_copper_ladder",
   "ingredients": [
-    "metallics:waxed_oxidized_copper_ladder",
+    "metallics:oxidized_copper_ladder",
     "minecraft:honeycomb"
   ],
   "result": {

@@ -3,7 +3,7 @@
   "category": "building",
   "group": "waxed_oxidized_copper_tinted_glass",
   "ingredients": [
-    "metallics:waxed_oxidized_copper_tinted_glass",
+    "metallics:oxidized_copper_tinted_glass",
     "minecraft:honeycomb"
   ],
   "result": {

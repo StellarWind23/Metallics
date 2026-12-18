@@ -142,7 +142,7 @@ public class MetallicsRecipes {
         craft(BLD, modLoc(p + "_ladder"), 3, MRecipe.RCT_LADDER,     w, "~" + bars);
         craft(BLD, mesh,                  4, MRecipe.RCT_HOLLOW_ADJ, w, "~" + bars);
         craft(BLD, grate,                 2, MRecipe.RCT_HOLLOW_ADJ, w, "~" + mesh);
-        craft(BLD, grate + "_slab", 6, MRecipe.RCT_LINE_HOR, w, "~" + grate);
+        craft(BLD, p + "_grate_slab", 6, MRecipe.RCT_LINE_HOR, w, "~" + grate);
         craft(BLD, modLoc(p + "_mesh_fence"),     4, MRecipe.RCT_MESH_FENCE,   w, "~" + blk, "~" + mesh);   // outer, inner
         craft(BLD, modLoc(p + "_mesh_gate"),      4, MRecipe.RCT_MESH_FENCE,   w, "~" + mesh, "~" + blk);
         craft(BLD, modLoc(p + "_mesh_door"),      3, MRecipe.RTC_MESH_DOOR,    w, "~" + blk, "~" + mesh);

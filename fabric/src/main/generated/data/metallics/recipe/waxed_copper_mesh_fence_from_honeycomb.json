@@ -3,7 +3,7 @@
   "category": "building",
   "group": "waxed_copper_mesh_fence",
   "ingredients": [
-    "metallics:waxed_copper_mesh_fence",
+    "metallics:copper_mesh_fence",
     "minecraft:honeycomb"
   ],
   "result": {

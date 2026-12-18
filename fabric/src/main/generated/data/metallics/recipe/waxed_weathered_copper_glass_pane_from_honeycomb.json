@@ -3,7 +3,7 @@
   "category": "building",
   "group": "waxed_weathered_copper_glass_pane",
   "ingredients": [
-    "metallics:waxed_weathered_copper_glass_pane",
+    "metallics:weathered_copper_glass_pane",
     "minecraft:honeycomb"
   ],
   "result": {

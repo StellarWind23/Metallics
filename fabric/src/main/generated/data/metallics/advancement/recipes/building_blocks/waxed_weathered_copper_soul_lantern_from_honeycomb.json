@@ -7,11 +7,11 @@
       },
       "trigger": "minecraft:recipe_unlocked"
     },
-    "has_waxed_weathered_copper_soul_lantern": {
+    "has_weathered_copper_soul_lantern": {
       "conditions": {
         "items": [
           {
-            "items": "metallics:waxed_weathered_copper_soul_lantern"
+            "items": "metallics:weathered_copper_soul_lantern"
           }
         ]
       },
@@ -21,7 +21,7 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_waxed_weathered_copper_soul_lantern"
+      "has_weathered_copper_soul_lantern"
     ]
   ],
   "rewards": {
