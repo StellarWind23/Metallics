@@ -3,13 +3,13 @@
   "category": "building",
   "group": "waxed_cut_copper_stairs",
   "ingredients": [
+    "minecraft:honeycomb_block",
     "minecraft:cut_copper_stairs",
     "minecraft:cut_copper_stairs",
     "minecraft:cut_copper_stairs",
     "minecraft:cut_copper_stairs",
     "minecraft:cut_copper_stairs",
-    "minecraft:cut_copper_stairs",
-    "minecraft:honeycomb_block"
+    "minecraft:cut_copper_stairs"
   ],
   "result": {
     "count": 6,

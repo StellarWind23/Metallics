@@ -1,14 +1,15 @@
 {
   "type": "minecraft:crafting_shapeless",
   "category": "building",
+  "group": "oxidized_copper_bulb",
   "ingredients": [
+    "metallics:vitralite_block",
     "minecraft:weathered_copper_bulb",
     "minecraft:weathered_copper_bulb",
     "minecraft:weathered_copper_bulb",
     "minecraft:weathered_copper_bulb",
     "minecraft:weathered_copper_bulb",
-    "minecraft:weathered_copper_bulb",
-    "metallics:vitralite_block"
+    "minecraft:weathered_copper_bulb"
   ],
   "result": {
     "count": 6,

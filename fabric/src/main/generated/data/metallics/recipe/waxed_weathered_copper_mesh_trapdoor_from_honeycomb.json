@@ -3,8 +3,8 @@
   "category": "building",
   "group": "waxed_weathered_copper_mesh_trapdoor",
   "ingredients": [
-    "metallics:weathered_copper_mesh_trapdoor",
-    "minecraft:honeycomb"
+    "minecraft:honeycomb",
+    "metallics:weathered_copper_mesh_trapdoor"
   ],
   "result": {
     "count": 1,

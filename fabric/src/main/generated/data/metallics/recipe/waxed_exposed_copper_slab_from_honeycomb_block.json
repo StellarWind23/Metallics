@@ -3,13 +3,13 @@
   "category": "building",
   "group": "waxed_exposed_copper_slab",
   "ingredients": [
+    "minecraft:honeycomb_block",
     "metallics:exposed_copper_slab",
     "metallics:exposed_copper_slab",
     "metallics:exposed_copper_slab",
     "metallics:exposed_copper_slab",
     "metallics:exposed_copper_slab",
-    "metallics:exposed_copper_slab",
-    "minecraft:honeycomb_block"
+    "metallics:exposed_copper_slab"
   ],
   "result": {
     "count": 6,

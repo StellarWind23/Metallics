@@ -3,13 +3,13 @@
   "category": "building",
   "group": "waxed_copper_grate",
   "ingredients": [
+    "minecraft:honeycomb_block",
     "minecraft:copper_grate",
     "minecraft:copper_grate",
     "minecraft:copper_grate",
     "minecraft:copper_grate",
     "minecraft:copper_grate",
-    "minecraft:copper_grate",
-    "minecraft:honeycomb_block"
+    "minecraft:copper_grate"
   ],
   "result": {
     "count": 6,

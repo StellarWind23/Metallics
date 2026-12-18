@@ -3,13 +3,13 @@
   "category": "building",
   "group": "waxed_oxidized_copper_glass",
   "ingredients": [
+    "minecraft:honeycomb_block",
     "metallics:oxidized_copper_glass",
     "metallics:oxidized_copper_glass",
     "metallics:oxidized_copper_glass",
     "metallics:oxidized_copper_glass",
     "metallics:oxidized_copper_glass",
-    "metallics:oxidized_copper_glass",
-    "minecraft:honeycomb_block"
+    "metallics:oxidized_copper_glass"
   ],
   "result": {
     "count": 6,

@@ -3,8 +3,8 @@
   "category": "building",
   "group": "waxed_exposed_copper_lamp",
   "ingredients": [
-    "metallics:exposed_copper_lamp",
-    "minecraft:honeycomb"
+    "minecraft:honeycomb",
+    "metallics:exposed_copper_lamp"
   ],
   "result": {
     "count": 1,

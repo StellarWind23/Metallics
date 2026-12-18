@@ -3,13 +3,13 @@
   "category": "building",
   "group": "waxed_weathered_copper_chest",
   "ingredients": [
+    "minecraft:honeycomb_block",
     "minecraft:weathered_copper_chest",
     "minecraft:weathered_copper_chest",
     "minecraft:weathered_copper_chest",
     "minecraft:weathered_copper_chest",
     "minecraft:weathered_copper_chest",
-    "minecraft:weathered_copper_chest",
-    "minecraft:honeycomb_block"
+    "minecraft:weathered_copper_chest"
   ],
   "result": {
     "count": 6,

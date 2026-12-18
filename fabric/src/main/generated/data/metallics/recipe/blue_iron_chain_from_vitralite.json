@@ -1,9 +1,10 @@
 {
   "type": "minecraft:crafting_shapeless",
   "category": "building",
+  "group": "blue_iron_chain",
   "ingredients": [
-    "minecraft:iron_chain",
-    "metallics:vitralite"
+    "metallics:vitralite",
+    "minecraft:iron_chain"
   ],
   "result": {
     "count": 1,

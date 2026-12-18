@@ -1,9 +1,10 @@
 {
   "type": "minecraft:crafting_shapeless",
   "category": "building",
+  "group": "cut_blue_iron_stairs",
   "ingredients": [
-    "metallics:cut_iron_stairs",
-    "metallics:vitralite"
+    "metallics:vitralite",
+    "metallics:cut_iron_stairs"
   ],
   "result": {
     "count": 1,

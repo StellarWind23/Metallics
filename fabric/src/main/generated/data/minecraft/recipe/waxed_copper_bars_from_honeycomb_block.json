@@ -3,13 +3,13 @@
   "category": "building",
   "group": "waxed_copper_bars",
   "ingredients": [
+    "minecraft:honeycomb_block",
     "minecraft:copper_bars",
     "minecraft:copper_bars",
     "minecraft:copper_bars",
     "minecraft:copper_bars",
     "minecraft:copper_bars",
-    "minecraft:copper_bars",
-    "minecraft:honeycomb_block"
+    "minecraft:copper_bars"
   ],
   "result": {
     "count": 6,

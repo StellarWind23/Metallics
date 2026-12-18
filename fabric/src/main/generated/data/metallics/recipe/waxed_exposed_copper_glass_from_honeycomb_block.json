@@ -3,13 +3,13 @@
   "category": "building",
   "group": "waxed_exposed_copper_glass",
   "ingredients": [
+    "minecraft:honeycomb_block",
     "metallics:exposed_copper_glass",
     "metallics:exposed_copper_glass",
     "metallics:exposed_copper_glass",
     "metallics:exposed_copper_glass",
     "metallics:exposed_copper_glass",
-    "metallics:exposed_copper_glass",
-    "minecraft:honeycomb_block"
+    "metallics:exposed_copper_glass"
   ],
   "result": {
     "count": 6,

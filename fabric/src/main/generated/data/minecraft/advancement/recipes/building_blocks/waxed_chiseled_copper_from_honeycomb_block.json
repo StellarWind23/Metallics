@@ -1,11 +1,11 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_chiseled_copper": {
+    "has_honeycomb_block": {
       "conditions": {
         "items": [
           {
-            "items": "minecraft:chiseled_copper"
+            "items": "minecraft:honeycomb_block"
           }
         ]
       },
@@ -21,7 +21,7 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_chiseled_copper"
+      "has_honeycomb_block"
     ]
   ],
   "rewards": {

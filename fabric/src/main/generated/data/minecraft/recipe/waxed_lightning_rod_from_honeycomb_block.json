@@ -3,13 +3,13 @@
   "category": "building",
   "group": "waxed_lightning_rod",
   "ingredients": [
+    "minecraft:honeycomb_block",
     "minecraft:lightning_rod",
     "minecraft:lightning_rod",
     "minecraft:lightning_rod",
     "minecraft:lightning_rod",
     "minecraft:lightning_rod",
-    "minecraft:lightning_rod",
-    "minecraft:honeycomb_block"
+    "minecraft:lightning_rod"
   ],
   "result": {
     "count": 6,

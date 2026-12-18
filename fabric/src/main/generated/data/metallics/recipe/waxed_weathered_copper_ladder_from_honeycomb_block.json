@@ -3,13 +3,13 @@
   "category": "building",
   "group": "waxed_weathered_copper_ladder",
   "ingredients": [
+    "minecraft:honeycomb_block",
     "metallics:weathered_copper_ladder",
     "metallics:weathered_copper_ladder",
     "metallics:weathered_copper_ladder",
     "metallics:weathered_copper_ladder",
     "metallics:weathered_copper_ladder",
-    "metallics:weathered_copper_ladder",
-    "minecraft:honeycomb_block"
+    "metallics:weathered_copper_ladder"
   ],
   "result": {
     "count": 6,

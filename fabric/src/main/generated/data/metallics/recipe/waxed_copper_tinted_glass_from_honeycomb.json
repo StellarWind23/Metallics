@@ -3,8 +3,8 @@
   "category": "building",
   "group": "waxed_copper_tinted_glass",
   "ingredients": [
-    "metallics:copper_tinted_glass",
-    "minecraft:honeycomb"
+    "minecraft:honeycomb",
+    "metallics:copper_tinted_glass"
   ],
   "result": {
     "count": 1,

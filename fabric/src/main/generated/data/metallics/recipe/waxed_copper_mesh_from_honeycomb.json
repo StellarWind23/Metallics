@@ -3,8 +3,8 @@
   "category": "building",
   "group": "waxed_copper_mesh",
   "ingredients": [
-    "metallics:copper_mesh",
-    "minecraft:honeycomb"
+    "minecraft:honeycomb",
+    "metallics:copper_mesh"
   ],
   "result": {
     "count": 1,

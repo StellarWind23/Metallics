@@ -1,11 +1,11 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_oxidized_copper_pressure_plate": {
+    "has_honeycomb_block": {
       "conditions": {
         "items": [
           {
-            "items": "metallics:oxidized_copper_pressure_plate"
+            "items": "minecraft:honeycomb_block"
           }
         ]
       },
@@ -21,7 +21,7 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_oxidized_copper_pressure_plate"
+      "has_honeycomb_block"
     ]
   ],
   "rewards": {

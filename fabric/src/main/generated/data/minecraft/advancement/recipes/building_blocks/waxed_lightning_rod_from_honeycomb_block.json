@@ -1,11 +1,11 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_lightning_rod": {
+    "has_honeycomb_block": {
       "conditions": {
         "items": [
           {
-            "items": "minecraft:lightning_rod"
+            "items": "minecraft:honeycomb_block"
           }
         ]
       },
@@ -21,7 +21,7 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_lightning_rod"
+      "has_honeycomb_block"
     ]
   ],
   "rewards": {

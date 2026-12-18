@@ -1,14 +1,15 @@
 {
   "type": "minecraft:crafting_shapeless",
   "category": "building",
+  "group": "exposed_copper_mesh_fence",
   "ingredients": [
+    "metallics:vitralite_block",
     "metallics:copper_mesh_fence",
     "metallics:copper_mesh_fence",
     "metallics:copper_mesh_fence",
     "metallics:copper_mesh_fence",
     "metallics:copper_mesh_fence",
-    "metallics:copper_mesh_fence",
-    "metallics:vitralite_block"
+    "metallics:copper_mesh_fence"
   ],
   "result": {
     "count": 6,

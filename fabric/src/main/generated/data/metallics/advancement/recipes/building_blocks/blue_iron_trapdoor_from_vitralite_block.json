@@ -1,27 +1,27 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_iron_trapdoor": {
-      "conditions": {
-        "items": [
-          {
-            "items": "minecraft:iron_trapdoor"
-          }
-        ]
-      },
-      "trigger": "minecraft:inventory_changed"
-    },
     "has_the_recipe": {
       "conditions": {
         "recipe": "metallics:blue_iron_trapdoor_from_vitralite_block"
       },
       "trigger": "minecraft:recipe_unlocked"
+    },
+    "has_vitralite_block": {
+      "conditions": {
+        "items": [
+          {
+            "items": "metallics:vitralite_block"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
     }
   },
   "requirements": [
     [
       "has_the_recipe",
-      "has_iron_trapdoor"
+      "has_vitralite_block"
     ]
   ],
   "rewards": {

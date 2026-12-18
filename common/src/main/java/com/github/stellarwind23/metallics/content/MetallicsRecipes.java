@@ -246,26 +246,21 @@ public class MetallicsRecipes {
         for(String[] w : waxing) {
             Identifier result = i(w[1]);
             if(w[2].equals("single")) {
-                MRecipe.group(BLD, result.withSuffix("_from_honeycomb"), result, 1, MRecipe.RCT_SHAPELESS, result.getPath(), w[0], honeycomb);
+                MRecipe.group(BLD, result.withSuffix("_from_honeycomb"), result, 1, MRecipe.RCT_SHAPELESS, result.getPath(), honeycomb, w[0]);
             }
-            MRecipe.group(BLD, result.withSuffix("_from_honeycomb_block"), result, 6, MRecipe.RCT_SHAPELESS, result.getPath(), bulk(w[0], honeycombBlock));
+            MRecipe.group(BLD, result.withSuffix("_from_honeycomb_block"), result, 6, MRecipe.RCT_SHAPELESS, result.getPath(), honeycombBlock, w[0], w[0], w[0], w[0], w[0], w[0]);
         }
 
         for(String[] t : transmuting) {
             Identifier result = i(t[1]);
-            MRecipe.normal(BLD, result.withSuffix("_from_vitralite"), result, 1, MRecipe.RCT_SHAPELESS, t[0], vitralite);
-            MRecipe.normal(BLD, result.withSuffix("_from_vitralite_block"), result, 6, MRecipe.RCT_SHAPELESS, bulk(t[0], vitraliteBlock));
+            MRecipe.group(BLD, result.withSuffix("_from_vitralite"), result, 1, MRecipe.RCT_SHAPELESS, result.getPath(), vitralite, t[0]);
+            MRecipe.group(BLD, result.withSuffix("_from_vitralite_block"), result, 6, MRecipe.RCT_SHAPELESS, result.getPath(), vitraliteBlock, t[0], t[0], t[0], t[0], t[0], t[0]);
         }
     }
 
     /** Vanilla's copper block ids are lopsided: copper_block, exposed_copper, weathered_copper, oxidized_copper. Everything else is stage + name. */
     private static String vanillaCopper(String stage, String base) {
         return base.equals("copper_block") && !stage.isEmpty() ? stage + "copper" : stage + base;
-    }
-
-    /** 6 of the item and then the block: the shapeless "do 6 at once" recipes */
-    private static String[] bulk(String item, String block) {
-        return new String[]{item, item, item, item, item, item, block};
     }
 
     /**

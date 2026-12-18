@@ -3,13 +3,13 @@
   "category": "building",
   "group": "waxed_oxidized_copper_lantern",
   "ingredients": [
+    "minecraft:honeycomb_block",
     "metallics:oxidized_copper_lantern",
     "metallics:oxidized_copper_lantern",
     "metallics:oxidized_copper_lantern",
     "metallics:oxidized_copper_lantern",
     "metallics:oxidized_copper_lantern",
-    "metallics:oxidized_copper_lantern",
-    "minecraft:honeycomb_block"
+    "metallics:oxidized_copper_lantern"
   ],
   "result": {
     "count": 6,

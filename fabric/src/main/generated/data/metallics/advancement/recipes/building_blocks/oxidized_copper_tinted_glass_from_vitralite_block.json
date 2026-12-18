@@ -7,11 +7,11 @@
       },
       "trigger": "minecraft:recipe_unlocked"
     },
-    "has_weathered_copper_tinted_glass": {
+    "has_vitralite_block": {
       "conditions": {
         "items": [
           {
-            "items": "metallics:weathered_copper_tinted_glass"
+            "items": "metallics:vitralite_block"
           }
         ]
       },
@@ -21,7 +21,7 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_weathered_copper_tinted_glass"
+      "has_vitralite_block"
     ]
   ],
   "rewards": {

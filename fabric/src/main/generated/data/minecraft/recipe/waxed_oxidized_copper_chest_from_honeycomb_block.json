@@ -3,13 +3,13 @@
   "category": "building",
   "group": "waxed_oxidized_copper_chest",
   "ingredients": [
+    "minecraft:honeycomb_block",
     "minecraft:oxidized_copper_chest",
     "minecraft:oxidized_copper_chest",
     "minecraft:oxidized_copper_chest",
     "minecraft:oxidized_copper_chest",
     "minecraft:oxidized_copper_chest",
-    "minecraft:oxidized_copper_chest",
-    "minecraft:honeycomb_block"
+    "minecraft:oxidized_copper_chest"
   ],
   "result": {
     "count": 6,

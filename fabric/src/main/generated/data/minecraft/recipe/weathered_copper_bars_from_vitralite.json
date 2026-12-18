@@ -1,9 +1,10 @@
 {
   "type": "minecraft:crafting_shapeless",
   "category": "building",
+  "group": "weathered_copper_bars",
   "ingredients": [
-    "minecraft:exposed_copper_bars",
-    "metallics:vitralite"
+    "metallics:vitralite",
+    "minecraft:exposed_copper_bars"
   ],
   "result": {
     "count": 1,

@@ -3,13 +3,13 @@
   "category": "building",
   "group": "waxed_cut_copper",
   "ingredients": [
+    "minecraft:honeycomb_block",
     "minecraft:cut_copper",
     "minecraft:cut_copper",
     "minecraft:cut_copper",
     "minecraft:cut_copper",
     "minecraft:cut_copper",
-    "minecraft:cut_copper",
-    "minecraft:honeycomb_block"
+    "minecraft:cut_copper"
   ],
   "result": {
     "count": 6,

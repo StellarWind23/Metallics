@@ -3,8 +3,8 @@
   "category": "building",
   "group": "waxed_copper_soul_lantern",
   "ingredients": [
-    "metallics:copper_soul_lantern",
-    "minecraft:honeycomb"
+    "minecraft:honeycomb",
+    "metallics:copper_soul_lantern"
   ],
   "result": {
     "count": 1,

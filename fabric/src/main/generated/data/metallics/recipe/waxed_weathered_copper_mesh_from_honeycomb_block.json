@@ -3,13 +3,13 @@
   "category": "building",
   "group": "waxed_weathered_copper_mesh",
   "ingredients": [
+    "minecraft:honeycomb_block",
     "metallics:weathered_copper_mesh",
     "metallics:weathered_copper_mesh",
     "metallics:weathered_copper_mesh",
     "metallics:weathered_copper_mesh",
     "metallics:weathered_copper_mesh",
-    "metallics:weathered_copper_mesh",
-    "minecraft:honeycomb_block"
+    "metallics:weathered_copper_mesh"
   ],
   "result": {
     "count": 6,

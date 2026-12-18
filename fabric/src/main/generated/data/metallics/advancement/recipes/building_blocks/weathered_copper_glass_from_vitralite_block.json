@@ -1,27 +1,27 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_exposed_copper_glass": {
-      "conditions": {
-        "items": [
-          {
-            "items": "metallics:exposed_copper_glass"
-          }
-        ]
-      },
-      "trigger": "minecraft:inventory_changed"
-    },
     "has_the_recipe": {
       "conditions": {
         "recipe": "metallics:weathered_copper_glass_from_vitralite_block"
       },
       "trigger": "minecraft:recipe_unlocked"
+    },
+    "has_vitralite_block": {
+      "conditions": {
+        "items": [
+          {
+            "items": "metallics:vitralite_block"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
     }
   },
   "requirements": [
     [
       "has_the_recipe",
-      "has_exposed_copper_glass"
+      "has_vitralite_block"
     ]
   ],
   "rewards": {

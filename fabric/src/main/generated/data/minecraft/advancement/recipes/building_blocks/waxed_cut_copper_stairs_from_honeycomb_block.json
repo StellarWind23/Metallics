@@ -1,11 +1,11 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_cut_copper_stairs": {
+    "has_honeycomb_block": {
       "conditions": {
         "items": [
           {
-            "items": "minecraft:cut_copper_stairs"
+            "items": "minecraft:honeycomb_block"
           }
         ]
       },
@@ -21,7 +21,7 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_cut_copper_stairs"
+      "has_honeycomb_block"
     ]
   ],
   "rewards": {

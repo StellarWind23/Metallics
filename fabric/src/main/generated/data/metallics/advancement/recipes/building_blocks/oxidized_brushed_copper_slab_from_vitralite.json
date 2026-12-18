@@ -7,11 +7,11 @@
       },
       "trigger": "minecraft:recipe_unlocked"
     },
-    "has_weathered_brushed_copper_slab": {
+    "has_vitralite": {
       "conditions": {
         "items": [
           {
-            "items": "metallics:weathered_brushed_copper_slab"
+            "items": "metallics:vitralite"
           }
         ]
       },
@@ -21,7 +21,7 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_weathered_brushed_copper_slab"
+      "has_vitralite"
     ]
   ],
   "rewards": {

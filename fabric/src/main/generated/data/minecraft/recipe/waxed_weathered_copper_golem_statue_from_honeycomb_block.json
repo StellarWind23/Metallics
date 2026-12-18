@@ -3,13 +3,13 @@
   "category": "building",
   "group": "waxed_weathered_copper_golem_statue",
   "ingredients": [
+    "minecraft:honeycomb_block",
     "minecraft:weathered_copper_golem_statue",
     "minecraft:weathered_copper_golem_statue",
     "minecraft:weathered_copper_golem_statue",
     "minecraft:weathered_copper_golem_statue",
     "minecraft:weathered_copper_golem_statue",
-    "minecraft:weathered_copper_golem_statue",
-    "minecraft:honeycomb_block"
+    "minecraft:weathered_copper_golem_statue"
   ],
   "result": {
     "count": 6,

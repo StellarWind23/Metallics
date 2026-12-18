@@ -3,13 +3,13 @@
   "category": "building",
   "group": "waxed_oxidized_copper_chain",
   "ingredients": [
+    "minecraft:honeycomb_block",
     "minecraft:oxidized_copper_chain",
     "minecraft:oxidized_copper_chain",
     "minecraft:oxidized_copper_chain",
     "minecraft:oxidized_copper_chain",
     "minecraft:oxidized_copper_chain",
-    "minecraft:oxidized_copper_chain",
-    "minecraft:honeycomb_block"
+    "minecraft:oxidized_copper_chain"
   ],
   "result": {
     "count": 6,

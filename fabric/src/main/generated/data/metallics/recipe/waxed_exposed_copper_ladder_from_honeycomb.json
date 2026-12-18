@@ -3,8 +3,8 @@
   "category": "building",
   "group": "waxed_exposed_copper_ladder",
   "ingredients": [
-    "metallics:exposed_copper_ladder",
-    "minecraft:honeycomb"
+    "minecraft:honeycomb",
+    "metallics:exposed_copper_ladder"
   ],
   "result": {
     "count": 1,

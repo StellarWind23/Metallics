@@ -1,9 +1,10 @@
 {
   "type": "minecraft:crafting_shapeless",
   "category": "building",
+  "group": "blue_iron_grate",
   "ingredients": [
-    "metallics:iron_grate",
-    "metallics:vitralite"
+    "metallics:vitralite",
+    "metallics:iron_grate"
   ],
   "result": {
     "count": 1,

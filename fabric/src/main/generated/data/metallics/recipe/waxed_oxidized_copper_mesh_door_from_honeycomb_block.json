@@ -3,13 +3,13 @@
   "category": "building",
   "group": "waxed_oxidized_copper_mesh_door",
   "ingredients": [
+    "minecraft:honeycomb_block",
     "metallics:oxidized_copper_mesh_door",
     "metallics:oxidized_copper_mesh_door",
     "metallics:oxidized_copper_mesh_door",
     "metallics:oxidized_copper_mesh_door",
     "metallics:oxidized_copper_mesh_door",
-    "metallics:oxidized_copper_mesh_door",
-    "minecraft:honeycomb_block"
+    "metallics:oxidized_copper_mesh_door"
   ],
   "result": {
     "count": 6,

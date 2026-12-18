@@ -3,13 +3,13 @@
   "category": "building",
   "group": "waxed_exposed_copper_door",
   "ingredients": [
+    "minecraft:honeycomb_block",
     "minecraft:exposed_copper_door",
     "minecraft:exposed_copper_door",
     "minecraft:exposed_copper_door",
     "minecraft:exposed_copper_door",
     "minecraft:exposed_copper_door",
-    "minecraft:exposed_copper_door",
-    "minecraft:honeycomb_block"
+    "minecraft:exposed_copper_door"
   ],
   "result": {
     "count": 6,

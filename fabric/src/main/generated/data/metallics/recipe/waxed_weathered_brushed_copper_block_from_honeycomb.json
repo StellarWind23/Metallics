@@ -3,8 +3,8 @@
   "category": "building",
   "group": "waxed_weathered_brushed_copper_block",
   "ingredients": [
-    "metallics:weathered_brushed_copper_block",
-    "minecraft:honeycomb"
+    "minecraft:honeycomb",
+    "metallics:weathered_brushed_copper_block"
   ],
   "result": {
     "count": 1,

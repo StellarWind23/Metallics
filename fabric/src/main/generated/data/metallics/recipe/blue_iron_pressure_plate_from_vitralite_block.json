@@ -1,14 +1,15 @@
 {
   "type": "minecraft:crafting_shapeless",
   "category": "building",
+  "group": "blue_iron_pressure_plate",
   "ingredients": [
+    "metallics:vitralite_block",
     "metallics:iron_pressure_plate",
     "metallics:iron_pressure_plate",
     "metallics:iron_pressure_plate",
     "metallics:iron_pressure_plate",
     "metallics:iron_pressure_plate",
-    "metallics:iron_pressure_plate",
-    "metallics:vitralite_block"
+    "metallics:iron_pressure_plate"
   ],
   "result": {
     "count": 6,

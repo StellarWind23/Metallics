@@ -1,14 +1,15 @@
 {
   "type": "minecraft:crafting_shapeless",
   "category": "building",
+  "group": "exposed_copper_button",
   "ingredients": [
+    "metallics:vitralite_block",
     "metallics:copper_button",
     "metallics:copper_button",
     "metallics:copper_button",
     "metallics:copper_button",
     "metallics:copper_button",
-    "metallics:copper_button",
-    "metallics:vitralite_block"
+    "metallics:copper_button"
   ],
   "result": {
     "count": 6,

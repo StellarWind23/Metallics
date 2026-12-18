@@ -7,11 +7,11 @@
       },
       "trigger": "minecraft:recipe_unlocked"
     },
-    "has_weathered_chiseled_copper": {
+    "has_vitralite": {
       "conditions": {
         "items": [
           {
-            "items": "minecraft:weathered_chiseled_copper"
+            "items": "metallics:vitralite"
           }
         ]
       },
@@ -21,7 +21,7 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_weathered_chiseled_copper"
+      "has_vitralite"
     ]
   ],
   "rewards": {

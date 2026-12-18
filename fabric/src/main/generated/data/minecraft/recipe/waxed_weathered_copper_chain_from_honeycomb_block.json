@@ -3,13 +3,13 @@
   "category": "building",
   "group": "waxed_weathered_copper_chain",
   "ingredients": [
+    "minecraft:honeycomb_block",
     "minecraft:weathered_copper_chain",
     "minecraft:weathered_copper_chain",
     "minecraft:weathered_copper_chain",
     "minecraft:weathered_copper_chain",
     "minecraft:weathered_copper_chain",
-    "minecraft:weathered_copper_chain",
-    "minecraft:honeycomb_block"
+    "minecraft:weathered_copper_chain"
   ],
   "result": {
     "count": 6,

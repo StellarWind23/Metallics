@@ -3,13 +3,13 @@
   "category": "building",
   "group": "waxed_oxidized_copper_pressure_plate",
   "ingredients": [
+    "minecraft:honeycomb_block",
     "metallics:oxidized_copper_pressure_plate",
     "metallics:oxidized_copper_pressure_plate",
     "metallics:oxidized_copper_pressure_plate",
     "metallics:oxidized_copper_pressure_plate",
     "metallics:oxidized_copper_pressure_plate",
-    "metallics:oxidized_copper_pressure_plate",
-    "minecraft:honeycomb_block"
+    "metallics:oxidized_copper_pressure_plate"
   ],
   "result": {
     "count": 6,

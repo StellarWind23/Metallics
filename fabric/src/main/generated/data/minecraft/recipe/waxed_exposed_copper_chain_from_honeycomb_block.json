@@ -3,13 +3,13 @@
   "category": "building",
   "group": "waxed_exposed_copper_chain",
   "ingredients": [
+    "minecraft:honeycomb_block",
     "minecraft:exposed_copper_chain",
     "minecraft:exposed_copper_chain",
     "minecraft:exposed_copper_chain",
     "minecraft:exposed_copper_chain",
     "minecraft:exposed_copper_chain",
-    "minecraft:exposed_copper_chain",
-    "minecraft:honeycomb_block"
+    "minecraft:exposed_copper_chain"
   ],
   "result": {
     "count": 6,

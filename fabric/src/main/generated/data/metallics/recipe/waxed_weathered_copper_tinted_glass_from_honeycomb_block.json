@@ -3,13 +3,13 @@
   "category": "building",
   "group": "waxed_weathered_copper_tinted_glass",
   "ingredients": [
+    "minecraft:honeycomb_block",
     "metallics:weathered_copper_tinted_glass",
     "metallics:weathered_copper_tinted_glass",
     "metallics:weathered_copper_tinted_glass",
     "metallics:weathered_copper_tinted_glass",
     "metallics:weathered_copper_tinted_glass",
-    "metallics:weathered_copper_tinted_glass",
-    "minecraft:honeycomb_block"
+    "metallics:weathered_copper_tinted_glass"
   ],
   "result": {
     "count": 6,

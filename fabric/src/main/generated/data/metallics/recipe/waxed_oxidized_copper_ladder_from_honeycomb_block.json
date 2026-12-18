@@ -3,13 +3,13 @@
   "category": "building",
   "group": "waxed_oxidized_copper_ladder",
   "ingredients": [
+    "minecraft:honeycomb_block",
     "metallics:oxidized_copper_ladder",
     "metallics:oxidized_copper_ladder",
     "metallics:oxidized_copper_ladder",
     "metallics:oxidized_copper_ladder",
     "metallics:oxidized_copper_ladder",
-    "metallics:oxidized_copper_ladder",
-    "minecraft:honeycomb_block"
+    "metallics:oxidized_copper_ladder"
   ],
   "result": {
     "count": 6,

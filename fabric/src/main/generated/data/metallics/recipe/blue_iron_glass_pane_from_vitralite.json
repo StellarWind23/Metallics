@@ -1,9 +1,10 @@
 {
   "type": "minecraft:crafting_shapeless",
   "category": "building",
+  "group": "blue_iron_glass_pane",
   "ingredients": [
-    "metallics:iron_glass_pane",
-    "metallics:vitralite"
+    "metallics:vitralite",
+    "metallics:iron_glass_pane"
   ],
   "result": {
     "count": 1,

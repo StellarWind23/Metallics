@@ -3,8 +3,8 @@
   "category": "building",
   "group": "waxed_copper_pressure_plate",
   "ingredients": [
-    "metallics:copper_pressure_plate",
-    "minecraft:honeycomb"
+    "minecraft:honeycomb",
+    "metallics:copper_pressure_plate"
   ],
   "result": {
     "count": 1,

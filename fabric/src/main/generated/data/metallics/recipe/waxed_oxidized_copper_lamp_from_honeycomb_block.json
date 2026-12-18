@@ -3,13 +3,13 @@
   "category": "building",
   "group": "waxed_oxidized_copper_lamp",
   "ingredients": [
+    "minecraft:honeycomb_block",
     "metallics:oxidized_copper_lamp",
     "metallics:oxidized_copper_lamp",
     "metallics:oxidized_copper_lamp",
     "metallics:oxidized_copper_lamp",
     "metallics:oxidized_copper_lamp",
-    "metallics:oxidized_copper_lamp",
-    "minecraft:honeycomb_block"
+    "metallics:oxidized_copper_lamp"
   ],
   "result": {
     "count": 6,

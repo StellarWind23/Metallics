@@ -1,11 +1,11 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_exposed_copper_grate_slab": {
+    "has_honeycomb_block": {
       "conditions": {
         "items": [
           {
-            "items": "metallics:exposed_copper_grate_slab"
+            "items": "minecraft:honeycomb_block"
           }
         ]
       },
@@ -21,7 +21,7 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_exposed_copper_grate_slab"
+      "has_honeycomb_block"
     ]
   ],
   "rewards": {

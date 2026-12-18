@@ -3,13 +3,13 @@
   "category": "building",
   "group": "waxed_weathered_chiseled_copper",
   "ingredients": [
+    "minecraft:honeycomb_block",
     "minecraft:weathered_chiseled_copper",
     "minecraft:weathered_chiseled_copper",
     "minecraft:weathered_chiseled_copper",
     "minecraft:weathered_chiseled_copper",
     "minecraft:weathered_chiseled_copper",
-    "minecraft:weathered_chiseled_copper",
-    "minecraft:honeycomb_block"
+    "minecraft:weathered_chiseled_copper"
   ],
   "result": {
     "count": 6,

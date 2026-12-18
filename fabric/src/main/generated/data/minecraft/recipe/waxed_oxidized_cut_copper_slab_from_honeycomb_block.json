@@ -3,13 +3,13 @@
   "category": "building",
   "group": "waxed_oxidized_cut_copper_slab",
   "ingredients": [
+    "minecraft:honeycomb_block",
     "minecraft:oxidized_cut_copper_slab",
     "minecraft:oxidized_cut_copper_slab",
     "minecraft:oxidized_cut_copper_slab",
     "minecraft:oxidized_cut_copper_slab",
     "minecraft:oxidized_cut_copper_slab",
-    "minecraft:oxidized_cut_copper_slab",
-    "minecraft:honeycomb_block"
+    "minecraft:oxidized_cut_copper_slab"
   ],
   "result": {
     "count": 6,

@@ -1,9 +1,10 @@
 {
   "type": "minecraft:crafting_shapeless",
   "category": "building",
+  "group": "weathered_copper_lamp",
   "ingredients": [
-    "metallics:exposed_copper_lamp",
-    "metallics:vitralite"
+    "metallics:vitralite",
+    "metallics:exposed_copper_lamp"
   ],
   "result": {
     "count": 1,

@@ -3,13 +3,13 @@
   "category": "building",
   "group": "waxed_oxidized_copper_grate_slab",
   "ingredients": [
+    "minecraft:honeycomb_block",
     "metallics:oxidized_copper_grate_slab",
     "metallics:oxidized_copper_grate_slab",
     "metallics:oxidized_copper_grate_slab",
     "metallics:oxidized_copper_grate_slab",
     "metallics:oxidized_copper_grate_slab",
-    "metallics:oxidized_copper_grate_slab",
-    "minecraft:honeycomb_block"
+    "metallics:oxidized_copper_grate_slab"
   ],
   "result": {
     "count": 6,

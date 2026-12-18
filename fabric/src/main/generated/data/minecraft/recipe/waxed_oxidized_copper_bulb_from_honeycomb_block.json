@@ -3,13 +3,13 @@
   "category": "building",
   "group": "waxed_oxidized_copper_bulb",
   "ingredients": [
+    "minecraft:honeycomb_block",
     "minecraft:oxidized_copper_bulb",
     "minecraft:oxidized_copper_bulb",
     "minecraft:oxidized_copper_bulb",
     "minecraft:oxidized_copper_bulb",
     "minecraft:oxidized_copper_bulb",
-    "minecraft:oxidized_copper_bulb",
-    "minecraft:honeycomb_block"
+    "minecraft:oxidized_copper_bulb"
   ],
   "result": {
     "count": 6,
