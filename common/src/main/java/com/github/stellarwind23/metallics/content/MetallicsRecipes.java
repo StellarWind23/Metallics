@@ -37,8 +37,11 @@ public class MetallicsRecipes {
         //Blue iron start
         var bii = "blue_iron_ingot";
         var biId = i(modLoc(bii));
+        var bib = "blue_iron_block";
+        var bibId = i(modLoc(bib));
         MRecipe.group(MSC, biId, biId, 1, MRecipe.RCT_SHAPELESS, bii, modLoc("vitralite"), vanLoc("iron_ingot"));
-        MRecipe.group(MSC, biId.withSuffix("_from_block"), biId, 9, MRecipe.RCT_SHAPELESS, bii, modLoc("blue_iron_block"));
+        MRecipe.group(MSC, biId.withSuffix("_from_block"), biId, 9, MRecipe.RCT_SHAPELESS, bii, modLoc(bib));
+        MRecipe.group(BLD, bibId, bibId, 1, MRecipe.RCT_RECT_3_3, bib, modLoc(bii));
 
         //Soul jack o'lantern (the vanilla soul torch makes the vanilla soul lantern too)
         craft(DEC, modLoc("soul_jack_o_lantern"), 1, MRecipe.RTC_VERT_COMBINE, false, pumpkin, soulTorch);
