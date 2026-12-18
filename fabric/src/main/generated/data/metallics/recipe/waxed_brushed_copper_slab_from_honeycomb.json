@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "waxed_brushed_copper_slab",
+  "ingredients": [
+    "metallics:waxed_brushed_copper_slab",
+    "minecraft:honeycomb"
+  ],
+  "result": {
+    "count": 1,
+    "id": "metallics:waxed_brushed_copper_slab"
+  }
+}

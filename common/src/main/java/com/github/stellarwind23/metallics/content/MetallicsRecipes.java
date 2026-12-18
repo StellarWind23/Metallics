@@ -36,7 +36,7 @@ public class MetallicsRecipes {
         String soTor =   vanLoc("soul_torch");
         String cPmk = vanLoc("carved_pumpkin");
         String sJLnt = modLoc("soul_jack_o_lantern");
-        MRecipe.normal(RecipeCategory.DECORATIONS, i(sJLnt), i(sJLnt), 1, MRecipe.RTC_VERT_COMBINE, soTor);
+        MRecipe.normal(RecipeCategory.DECORATIONS, i(sJLnt), i(sJLnt), 1, MRecipe.RTC_VERT_COMBINE, cPmk, soTor);
 
         //Copper
         String coNug = vanLoc("copper_nugget");
@@ -57,7 +57,7 @@ public class MetallicsRecipes {
             //Veridian jack o’lantern
         String vJLnt = modLoc("viridian_jack_o_lantern");
         String cTor = vanLoc("copper_torch");
-        MRecipe.normal(RecipeCategory.DECORATIONS, i(vJLnt), i(vJLnt), 1, MRecipe.RTC_VERT_COMBINE, cTor);
+        MRecipe.normal(RecipeCategory.DECORATIONS, i(vJLnt), i(vJLnt), 1, MRecipe.RTC_VERT_COMBINE, cPmk, cTor);
             //Campfire
         String vCam = modLoc("viridian_campfire");
         MRecipe.normal(RecipeCategory.DECORATIONS, i(vCam), i(vCam), 1, MRecipe.RCT_CAMPFIRE, coSlt);
@@ -382,7 +382,7 @@ public class MetallicsRecipes {
         String feCam = modLoc("ferrous_campfire");
         MRecipe.normal(RecipeCategory.DECORATIONS, i(feCam), i(feCam), 1, MRecipe.RCT_CAMPFIRE, irSlt);
         String feJLnt = modLoc("ferrous_jack_o_lantern");
-        MRecipe.normal(RecipeCategory.DECORATIONS, i(feJLnt), i(feJLnt), 1, MRecipe.RTC_VERT_COMBINE, feTor);
+        MRecipe.normal(RecipeCategory.DECORATIONS, i(feJLnt), i(feJLnt), 1, MRecipe.RTC_VERT_COMBINE, cPmk,feTor);
         String feLnt = modLoc("ferrous_lantern");
         MRecipe.normal(RecipeCategory.DECORATIONS, i(feLnt), i(feLnt), 1, MRecipe.RCT_SURROUND_ADJ, irNug);
             
@@ -395,7 +395,48 @@ public class MetallicsRecipes {
         MRecipe.normal(RecipeCategory.BUILDING_BLOCKS, i(irGrt), i(irGrt), 2, MRecipe.RCT_HOLLOW_ADJ, irMsh);
         String irIng = vanLoc("iron_ingot");
         String irBlk = modLoc("iron_plated_block");
-        MRecipe.normal(RecipeCategory.BUILDING_BLOCKS, i(irBlk), i(irBar), 6, MRecipe.RCT_SHAPELESS, modLoc("#filler_materials"));
+        MRecipe.normal(RecipeCategory.BUILDING_BLOCKS, i(irBlk), i(irBar), 4, MRecipe.RCT_SHAPELESS, irIng, vanLoc("#stone_crafting_materials"), vanLoc("#stone_crafting_materials"), vanLoc("#stone_crafting_materials"), vanLoc("#stone_crafting_materials"));
+        String irSlb = modLoc("iron_plated_slab");
+        MRecipe.normal(RecipeCategory.BUILDING_BLOCKS, i(irSlb), i(irSlb), 6, MRecipe.RCT_LINE_HOR, irBlk);
+        String cIrBlk = modLoc("cut_iron_block");
+        MRecipe.normal(RecipeCategory.BUILDING_BLOCKS, i(cIrBlk), i(cIrBlk), 4, MRecipe.RCT_RECT_2_2, irBlk);
+        String cIrSlb = modLoc("cut_iron_slab");
+        MRecipe.normal(RecipeCategory.BUILDING_BLOCKS, i(cIrSlb), i(cIrSlb), 6, MRecipe.RCT_LINE_HOR, cIrBlk);
+        String cIrStr = modLoc("cut_iron_stairs");
+        MRecipe.normal(RecipeCategory.BUILDING_BLOCKS, i(cIrStr), i(cIrStr), 4, MRecipe.RCT_STAIRS, cIrBlk);
+        String chIrBlk = modLoc("chiseled_iron_block");
+        MRecipe.normal(RecipeCategory.BUILDING_BLOCKS, i(chIrBlk), i(chIrBlk),2, MRecipe.RCT_RECT_1_2, cIrSlb);
+
+        String irMshF = modLoc("iron_mesh_fence");
+        String irMshFG = modLoc("iron_mesh_fence_gate");
+        String irMshD = modLoc("iron_mesh_door");
+        String irMshT = modLoc("iron_mesh_trapdoor");
+        MRecipe.normal(RecipeCategory.REDSTONE, i(irMshF), i(irMshF), 4, MRecipe.RCT_MESH_FENCE, irBlk, irMsh);
+        MRecipe.normal(RecipeCategory.REDSTONE, i(irMshFG), i(irMshFG), 4, MRecipe.RCT_MESH_FENCE, irMsh, irBlk);
+        MRecipe.normal(RecipeCategory.REDSTONE, i(irMshD), i(irMshD), 3, MRecipe.RTC_MESH_DOOR, irBlk, irMsh);
+        MRecipe.normal(RecipeCategory.REDSTONE, i(irMshT), i(irMshT), 2, MRecipe.RTC_MESH_TRAPDOOR, irBlk, irMsh);
+
+        String irLmp = modLoc("iron_lamp");
+        MRecipe.normal(RecipeCategory.BUILDING_BLOCKS, i(irLmp), i(irLmp), 2, MRecipe.RCT_SURROUND_ADJ, reLmp, irMsh);
+        String bIrBlk = modLoc("brushed_iron_block");
+        String irBut = modLoc("iron_button");
+        MRecipe.normal(RecipeCategory.REDSTONE, i(irBut), i(irBut), 1, MRecipe.RCT_SHAPELESS, bIrBlk);
+        String bIrSlb = modLoc("brushed_iron_slab");
+        MRecipe.normal(RecipeCategory.BUILDING_BLOCKS, i(bIrSlb), i(bIrSlb), 6, MRecipe.RCT_LINE_HOR, bIrSlb);
+        String irPre = modLoc("iron_pressure_plate");
+        MRecipe.normal(RecipeCategory.REDSTONE, i(irPre), i(irPre), 1, MRecipe.RCT_RECT_2_1, irBlk);
+        String irGls = modLoc("iron_glass");
+        MRecipe.normal(RecipeCategory.BUILDING_BLOCKS, i(irGls), i(irGls), 2, MRecipe.RCT_SURROUND_ADJ, gla, irNug);
+        String tIrGls = modLoc("iron_tinted_glass");
+        MRecipe.normal(RecipeCategory.BUILDING_BLOCKS, i(tIrGls), i(tIrGls), 2, MRecipe.RCT_SURROUND_ADJ, tiGla, irNug);
+
+        StringBuilder s = new StringBuilder();
+        s.append("GENERATED RECIPES:\n");
+        for(MRecipe r : MRecipe.RECIPES) {
+            s.append(r.id().getNamespace()).append("/data/recipe/").append(r.id().getPath()).append("\n");
+        }
+        s.append("GENERATED RECIPES:\n");
+        Metallics.LOGGER.warn(s.toString());
     }
     
     private static Identifier i(String raw) {

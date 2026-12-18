@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "waxed_copper_mesh_trapdoor",
+  "ingredients": [
+    "metallics:waxed_copper_mesh_trapdoor",
+    "minecraft:honeycomb"
+  ],
+  "result": {
+    "count": 1,
+    "id": "metallics:waxed_copper_mesh_trapdoor"
+  }
+}

@@ -20,9 +20,19 @@ public record MRecipe(RecipeCategory category, Identifier id, Identifier result,
     public static final String RCT_HOLLOW_FULL =    "hollow_full";
     public static final String RCT_HOLLOW_ADJ =     "hollow_adjacent";
     public static final String RCT_RECT_2_2 =       "rectangle_2_2";
+    /**
+     * Used for pressure plates
+     */
     public static final String RCT_RECT_2_1 =       "rectangle_2_1";
+    /**
+     * Used for chiseled slabs
+     */
+    public static final String RCT_RECT_1_2 =       "rectangle_1_2";
     public static final String RCT_RECT_3_3 =       "rectangle_3_3";
     public static final String RCT_RECT_3_2 =       "rectangle_3_2";
+    /**
+     * Used for door
+     */
     public static final String RCT_RECT_2_3 =       "rectangle_2_3";
     public static final String RTC_VERT_COMBINE =   "vertical_combine";
     public static final String RCT_MESH_FENCE =     "mesh_fence";

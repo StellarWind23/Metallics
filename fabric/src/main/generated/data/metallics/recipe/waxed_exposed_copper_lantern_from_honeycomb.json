@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "waxed_exposed_copper_lantern",
+  "ingredients": [
+    "metallics:waxed_exposed_copper_lantern",
+    "minecraft:honeycomb"
+  ],
+  "result": {
+    "count": 1,
+    "id": "metallics:waxed_exposed_copper_lantern"
+  }
+}

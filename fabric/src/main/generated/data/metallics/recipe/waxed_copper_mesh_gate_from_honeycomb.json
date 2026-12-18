@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "waxed_copper_mesh_gate",
+  "ingredients": [
+    "metallics:waxed_copper_mesh_gate",
+    "minecraft:honeycomb"
+  ],
+  "result": {
+    "count": 1,
+    "id": "metallics:waxed_copper_mesh_gate"
+  }
+}

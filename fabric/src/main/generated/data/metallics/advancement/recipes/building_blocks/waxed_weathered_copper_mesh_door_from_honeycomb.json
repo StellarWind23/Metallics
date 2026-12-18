@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "metallics:waxed_weathered_copper_mesh_door_from_honeycomb"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "has_waxed_weathered_copper_mesh_door": {
+      "conditions": {
+        "items": [
+          {
+            "items": "metallics:waxed_weathered_copper_mesh_door"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_waxed_weathered_copper_mesh_door"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "metallics:waxed_weathered_copper_mesh_door_from_honeycomb"
+    ]
+  }
+}
