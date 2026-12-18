@@ -1,36 +1,30 @@
 package com.github.stellarwind23.metallics.content;
 
 import com.github.stellarwind23.metallics.init.Metallics;
-import com.github.stellarwind23.metallics.object.recipe.UnwaxingRecipe;
 import com.github.stellarwind23.metallics.util.MItem;
 import com.github.stellarwind23.metallics.util.MRecipe;
-import dev.architectury.registry.registries.DeferredRegister;
-import dev.architectury.registry.registries.RegistrySupplier;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.resources.Identifier;
-import net.minecraft.world.item.crafting.CustomRecipe;
-import net.minecraft.world.item.crafting.RecipeSerializer;
 
 import java.util.Arrays;
 
 public class MetallicsRecipes {
 
-    private static DeferredRegister<RecipeSerializer<?>> SERIALIZERS;
-    public static RegistrySupplier<RecipeSerializer<UnwaxingRecipe>> UNWAXING_RECIPE;
-
-    public static void init() {
-        SERIALIZERS = DeferredRegister.create(Metallics.MOD_ID, Registries.RECIPE_SERIALIZER);
-
-        UNWAXING_RECIPE = registerCustomRecipe("unwaxing_with_axe", UnwaxingRecipe::new);
-
-        SERIALIZERS.register();
-    }
-
-    private static <T extends CustomRecipe> RegistrySupplier<RecipeSerializer<T>> registerCustomRecipe(String name, CustomRecipe.Serializer.Factory<T> customRecipe) {
-        Identifier id = Identifier.fromNamespaceAndPath(Metallics.MOD_ID, name);
-        return SERIALIZERS.register(id, () -> new CustomRecipe.Serializer<T>(customRecipe));
-    }
+//    private static DeferredRegister<RecipeSerializer<?>> SERIALIZERS;
+//    public static RegistrySupplier<RecipeSerializer<UnwaxingRecipe>> UNWAXING_RECIPE;
+//
+//    public static void init() {
+//        SERIALIZERS = DeferredRegister.create(Metallics.MOD_ID, Registries.RECIPE_SERIALIZER);
+//
+//        UNWAXING_RECIPE = registerCustomRecipe("unwaxing_with_axe", UnwaxingRecipe::new);
+//
+//        SERIALIZERS.register();
+//    }
+//
+//    private static <T extends CustomRecipe> RegistrySupplier<RecipeSerializer<T>> registerCustomRecipe(String name, CustomRecipe.Serializer.Factory<T> customRecipe) {
+//        Identifier id = Identifier.fromNamespaceAndPath(Metallics.MOD_ID, name);
+//        return SERIALIZERS.register(id, () -> new CustomRecipe.Serializer<T>(customRecipe));
+//    }
 
     private static final RecipeCategory BLD = RecipeCategory.BUILDING_BLOCKS;
     private static final RecipeCategory DEC = RecipeCategory.DECORATIONS;
