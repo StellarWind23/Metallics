@@ -1,7 +1,7 @@
 {
-  "parent": "minecraft:block/template_bars_post_ends",
+  "parent": "metallics:block/template_alt_bars_post_ends",
   "textures": {
-    "bars": "metallics:block/blue_iron_bars",
-    "edge": "metallics:block/blue_iron_bars"
+    "bars": "metallics:block/blue_iron",
+    "edge": "metallics:block/blue_iron_bars_edge"
   }
 }

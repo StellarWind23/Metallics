@@ -1,7 +1,7 @@
 {
-  "parent": "minecraft:block/template_bars_post",
+  "parent": "metallics:block/template_alt_bars_post",
   "textures": {
-    "bars": "metallics:block/copper_bars",
-    "edge": "metallics:block/copper_bars"
+    "bars": "minecraft:block/copper",
+    "edge": "metallics:block/copper_bars_edge"
   }
 }

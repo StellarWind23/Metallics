@@ -537,7 +537,7 @@ public class MetallicsBlocks {
     public static final String MDL_DOOR =                       "door";
     public static final String MDL_BUTTON =                     "button";
     public static final String MDL_CAMPFIRE =                   "campfire";
-    public static final String MDL_VANILLA_BARS =               "bars";
+    public static final String MDL_BARS =                       "bars";
     public static final String MDL_VANILLA_CHAIN =              "vanilla_chain";
     public static final String MDL_THICK_CHAIN =                "thick_chain";
     public static final String MDL_PANE =                       "pane";
@@ -881,7 +881,7 @@ public class MetallicsBlocks {
         BLUE_IRON_CHAIN = registerBlock("blue_iron_chain", MBlock.normal(MDL_VANILLA_CHAIN, ironChainTags, ChainBlock::new, chainProps.strength(IRN_MSH).getCopy()).texture(vanLoc("iron_chain")));
         BLUE_IRON_LANTERN = registerBlock("blue_iron_lantern", MBlock.normal(MDL_VANILLA_LANTERN, lanternTags, LanternBlock::new, lanternProps.strength(IRN_LNT).getCopy()).texture(vanLoc("lantern")));
         BLUE_IRON_SOUL_LANTERN = registerBlock("blue_iron_soul_lantern", MBlock.normal(MDL_VANILLA_LANTERN, soulLanternTags, LanternBlock::new, lanternProps.strength(IRN_LNT).getCopy()).texture(vanLoc("soul_lantern")));
-        BLUE_IRON_BARS = registerBlock("blue_iron_bars", MBlock.normal(MDL_VANILLA_BARS, ironBarsTags, IronBarsBlock::new, barsProps.strength(GLD_STR).getCopy()));
+        BLUE_IRON_BARS = registerBlock("blue_iron_bars", MBlock.normal(MDL_BARS, ironBarsTags, IronBarsBlock::new, barsProps.strength(GLD_STR).getCopy()));
         BLUE_IRON_BLOCK = registerBlock("blue_iron_block",  MBlock.normal(MDL_CUBE, basicIronTags, Block::new, blockProps.strength(IRN_GRT).getCopy()));
         BLUE_IRON_PLATED_BLOCK = registerBlock("blue_iron_plated_block", MBlock.normal(MDL_CUBE, basicIronTags, Block::new, blockProps.strength(IRN_GRT).getCopy()));
         BLUE_IRON_SLAB = registerBlock("blue_iron_slab", MBlock.normal(MDL_SLAB, basicIronTags, SlabBlock::new, stairSlabProps.strength(IRN_GRT).getCopy()));
@@ -918,7 +918,7 @@ public class MetallicsBlocks {
 
         //Gold
         GOLD_CHAIN = registerBlock("gold_chain", MBlock.normal(MDL_VANILLA_CHAIN, goldChainTags,  ChainBlock::new, chainProps.strength(GLD_MSH).getCopy()));
-        GOLD_BARS = registerBlock("gold_bars", MBlock.normal(MDL_VANILLA_BARS, goldBarsTags, IronBarsBlock::new, barsProps.strength(GLD_STR).getCopy()));
+        GOLD_BARS = registerBlock("gold_bars", MBlock.normal(MDL_BARS, goldBarsTags, IronBarsBlock::new, barsProps.strength(GLD_STR).getCopy()));
         GOLD_LANTERN = registerBlock("gold_lantern", MBlock.normal(MDL_ALT_LANTERN, goldLanternTags, LanternBlock::new, lanternProps.strength(GLD_LNT).getCopy()));
         GOLD_SOUL_LANTERN = registerBlock("gold_soul_lantern", MBlock.normal(MDL_ALT_LANTERN, goldSoulLanternTags, props -> new LanternBlock(props.lightLevel(s -> soulLL)), lanternProps.strength(GLD_LNT).getCopy()));
         GOLD_PLATED_BLOCK = registerBlock("gold_plated_block", MBlock.normal(MDL_CUBE, basicGoldTags, Block::new, blockProps.strength(GLD_GRT).getCopy()));
@@ -958,7 +958,7 @@ public class MetallicsBlocks {
         NETHERITE_CHAIN = registerBlock("netherite_chain", MBlock.normal(MDL_VANILLA_CHAIN, netheriteChainTags, ChainBlock::new, chainProps.strength(NTR_MSH).getCopy()));
         NETHERITE_LANTERN = registerBlock("netherite_lantern", MBlock.normal(MDL_ALT_LANTERN, lanternTags, LanternBlock::new, lanternProps.strength(NTR_LNT).getCopy()));
         NETHERITE_SOUL_LANTERN = registerBlock("netherite_soul_lantern", MBlock.normal(MDL_ALT_LANTERN, soulLanternTags, props -> new LanternBlock(props.lightLevel(s -> soulLL)), lanternProps.strength(NTR_LNT).getCopy()));
-        NETHERITE_BARS = registerBlock("netherite_bars", MBlock.normal(MDL_VANILLA_BARS, netheriteBarsTags, IronBarsBlock::new, barsProps.strength(NTR_STR).getCopy()));
+        NETHERITE_BARS = registerBlock("netherite_bars", MBlock.normal(MDL_BARS, netheriteBarsTags, IronBarsBlock::new, barsProps.strength(NTR_STR).getCopy()));
         NETHERITE_PLATED_BLOCK = registerBlock("netherite_plated_block", MBlock.normal(MDL_CUBE, basicNetheriteTags, Block::new, blockProps.strength(NTR_GRT).getCopy()));
         NETHERITE_SLAB = registerBlock("netherite_slab", MBlock.normal(MDL_SLAB, basicNetheriteTags, SlabBlock::new, stairSlabProps.strength(NTR_GRT).getCopy()));
         BRUSHING_NETHERITE_BLOCK = registerBlock("brushing_netherite_block", MBlock.normal(MDL_CUBE, basicNetheriteTags, props -> new MBrushingBlock(4, 3, Identifier.fromNamespaceAndPath(Metallics.MOD_ID, "brushed_netherite_block"), SoundEvents.BRUSH_GENERIC, SoundEvents.COPPER_PLACE, props), blockProps.strength(NTR_GRT).getCopy()).texture(modLoc("netherite_plated_block")));
@@ -1003,7 +1003,7 @@ public class MetallicsBlocks {
         overrideBlock("iron_block",     MBlock.vanillaOverride(MDL_CUBE,            Blocks.IRON_BLOCK).texture(modLoc("iron_block")));
         overrideBlock("iron_door",      MBlock.vanillaOverride(MDL_DOOR,            Blocks.IRON_DOOR).texture(modLoc("iron_door")));
         overrideBlock("iron_trapdoor",  MBlock.vanillaOverride(MDL_TRAPDOOR,        Blocks.IRON_TRAPDOOR).texture(modLoc("iron_trapdoor")));
-        overrideBlock("iron_bars",      MBlock.vanillaOverride(MDL_VANILLA_BARS,            Blocks.IRON_BARS).texture(modLoc("iron_bars")));
+        overrideBlock("iron_bars",      MBlock.vanillaOverride(MDL_BARS,            Blocks.IRON_BARS).texture(modLoc("iron_bars")));
 
         overrideBlock("lantern",        MBlock.vanillaOverride(MDL_VANILLA_LANTERN, Blocks.LANTERN).texture(modLoc("iron_lantern")));
         overrideBlock("soul_lantern",   MBlock.vanillaOverride(MDL_VANILLA_LANTERN, Blocks.SOUL_LANTERN).texture(modLoc("iron_soul_lantern")));
@@ -1023,8 +1023,8 @@ public class MetallicsBlocks {
 
             //Bars
             String bars = stage + "copper_bars";
-            overrideBlock(bars,            MBlock.vanillaOverride(MDL_VANILLA_BARS, vanillaBlock(bars)).texture(modLoc(bars)));
-            overrideBlock("waxed_" + bars, MBlock.vanillaOverride(MDL_VANILLA_BARS, vanillaBlock("waxed_" + bars)).reusing(vanLoc(bars)));
+            overrideBlock(bars,            MBlock.vanillaOverride(MDL_BARS, vanillaBlock(bars)).texture(modLoc(bars)));
+            overrideBlock("waxed_" + bars, MBlock.vanillaOverride(MDL_BARS, vanillaBlock("waxed_" + bars)).reusing(vanLoc(bars)));
         }
 
         Metallics.LOGGER.info("Declared {} blocks...", MBlock.BLOCKS.size());

@@ -152,7 +152,7 @@ public class MModelProvider extends FabricModelProvider {
                 case MDL_DOOR -> door(gen, c);
                 case MDL_BUTTON -> button(gen, c);
                 case MDL_PRESSURE_PLATE -> pressurePlate(gen, c);
-                case MDL_VANILLA_BARS -> bars(gen, c);
+                case MDL_BARS -> bars(gen, c);
                 case MDL_CAMPFIRE -> gen.createCampfires(block);
                 case MDL_VANILLA_CHAIN -> chain(gen, c, false);
                 case MDL_THICK_CHAIN -> chain(gen, c, true);
@@ -437,9 +437,10 @@ public class MModelProvider extends FabricModelProvider {
     }
 
     private static void bars(BlockModelGenerators gen, Ctx c) {
+        MTextures.Bars s = MTextures.bars(c.texId().getPath());
         TextureMapping textures = new TextureMapping()
-                .put(MTemplates.BARS_SLOT, c.blockTexture())
-                .put(MTemplates.EDGE_SLOT, c.blockTexture());
+                .put(MTemplates.BARS_SLOT, s.bars())
+                .put(MTemplates.EDGE_SLOT, s.edge());
 
         gen.createBars(c.block(),
                 make(gen, c, MTemplates.BARS_POST_ENDS, "_post_ends", textures),

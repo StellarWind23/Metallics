@@ -19,6 +19,7 @@ public final class MTextures {
 
     /** Face texture used on the top/bottom of a slab, and the texture used on its sides. */
     public record Slab(Identifier topBottom, Identifier side) {}
+    public record Bars(Identifier bars, Identifier edge) {}
 
     private static final String[] COPPER_STAGES = {"exposed_", "weathered_", "oxidized_"};
 
@@ -83,6 +84,21 @@ public final class MTextures {
         Identifier doubleGrate = mod("block/" + path + "_double"); // gold_grate_slab -> block/gold_grate_slab_double
 
         return new Slab(grate, doubleGrate);
+    }
+
+    public static Bars bars(String path) {
+        String stem = stem(path, "_bars"); // exposed_copper_bars -> exposed_copper || gold_bars -> gold
+
+        Identifier bars;
+        if(isCopper(stem)) { //Is copper
+            bars = vanilla("block/" + stem); // exposed_copper_grate -> minecraft:block/exposed_copper_grate
+        } else {
+            bars = mod("block/" + stem); // gold_grate -> metallics:block/gold_grate
+        }
+
+        Identifier edge = mod("block/" + path + "_edge"); // gold_grate_slab -> block/gold_grate_slab_double
+
+        return new Bars(bars, edge);
     }
 
     public static Slab slab(String path) {
