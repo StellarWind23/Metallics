@@ -449,7 +449,6 @@ public class MModelProvider extends FabricModelProvider {
                 make(gen, c, MTemplates.BARS_CAP_ALT, "_cap_alt", textures),
                 make(gen, c, MTemplates.BARS_SIDE, "_side", textures),
                 make(gen, c, MTemplates.BARS_SIDE_ALT, "_side_alt", textures));
-
     }
 
     // ---- chains / lanterns / torches ----
@@ -500,7 +499,7 @@ public class MModelProvider extends FabricModelProvider {
     }
 
     @Override
-    public void generateItemModels(ItemModelGenerators gen) {
+    public void generateItemModels(@NonNull ItemModelGenerators gen) {
         Map<Block, MBlock<?>> blocks = new HashMap<>();
         MBlock.REGISTERED_BLOCKS.forEach((mBlock, block) -> blocks.put(block, mBlock));
 
@@ -510,7 +509,7 @@ public class MModelProvider extends FabricModelProvider {
             Item item = MItem.REGISTERED_MOD_ITEMS.get(m);
             if (item == null) continue;
 
-            switch (m.modelType()) {
+            switch (Objects.requireNonNull(m).modelType()) {
                 case MetallicsItems.MDL_FLAT -> flatItem(gen, id, item, m, ModelTemplates.FLAT_ITEM);
                 case MetallicsItems.MDL_FLAT_HANDHELD -> flatItem(gen, id, item, m, ModelTemplates.FLAT_HANDHELD_ITEM);
                 case MetallicsItems.MDL_BLOCK_ITEM -> blockItem(gen, id, item, m, blocks);

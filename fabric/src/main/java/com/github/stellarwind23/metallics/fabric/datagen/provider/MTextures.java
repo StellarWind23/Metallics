@@ -87,17 +87,8 @@ public final class MTextures {
     }
 
     public static Bars bars(String path) {
-        String stem = stem(path, "_bars"); // exposed_copper_bars -> exposed_copper || gold_bars -> gold
-
-        Identifier bars;
-        if(isCopper(stem)) { //Is copper
-            bars = vanilla("block/" + stem); // exposed_copper_grate -> minecraft:block/exposed_copper_grate
-        } else {
-            bars = mod("block/" + stem); // gold_grate -> metallics:block/gold_grate
-        }
-
+        Identifier bars = mod("block/" + path); // gold_grate -> metallics:block/gold_grate
         Identifier edge = mod("block/" + path + "_edge"); // gold_grate_slab -> block/gold_grate_slab_double
-
         return new Bars(bars, edge);
     }
 

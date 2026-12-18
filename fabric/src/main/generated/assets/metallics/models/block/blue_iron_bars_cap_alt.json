@@ -1,7 +1,7 @@
 {
   "parent": "metallics:block/template_alt_bars_cap_alt",
   "textures": {
-    "bars": "metallics:block/blue_iron",
+    "bars": "metallics:block/blue_iron_bars",
     "edge": "metallics:block/blue_iron_bars_edge"
   }
 }

@@ -1,7 +1,7 @@
 {
   "parent": "metallics:block/template_alt_bars_cap",
   "textures": {
-    "bars": "metallics:block/gold",
+    "bars": "metallics:block/gold_bars",
     "edge": "metallics:block/gold_bars_edge"
   }
 }
