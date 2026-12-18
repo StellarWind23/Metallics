@@ -6,8 +6,9 @@ import com.github.stellarwind23.metallics.util.MRecipe;
 import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.resources.Identifier;
 
+import java.awt.*;
 import java.util.Arrays;
-import java.util.Map;
+import java.util.Set;
 
 public class MetallicsRecipes {
 
@@ -26,13 +27,82 @@ public class MetallicsRecipes {
     public static void init() {
 
         //Every waxed item of the mod can be made with honeycomb
-        for(Map.Entry<Identifier, MItem<?>> e : MItem.MOD_ITEMS.entrySet()) {
-            Identifier id = e.getKey();
-            if(!id.getNamespace().equals(Metallics.MOD_ID) || !id.getPath().startsWith("waxed_")) continue;
+        String[] types = {"block", "slab", "cut_block", "cut_slab", "cut_stairs", "chiseled_block", "grate", "grate_slab", "door",
+                "trapdoor", "lantern", "soul_lantern", "colored_lantern", "chain", "glass", "glass_pane", "tinted_glass",
+                "mesh", "lamp", "mesh_fence", "mesh_gate", "mesh_door", "mesh_trapdoor", "brushed_block", "brushed_slab", "button", "pressure_plate", "ladder"};
+        Set<Identifier> l = MItem.MOD_ITEMS.keySet();
+        String hnyC = "honeycomb";
+        String vitR = "vitralite";
+        for(int s = 0; s < STAGES.length - 1; s++) {
 
-            Identifier plain = id.withPath(id.getPath().substring("waxed_".length()));
-            if(!MItem.MOD_ITEMS.containsKey(plain)) continue;
-            MRecipe.group(BLD, id.withSuffix("_from_honeycomb"), id, 1, MRecipe.RCT_SHAPELESS, id.getPath(), plain.toString(), vanLoc("honeycomb"));
+            Metallics.LOGGER.info("MADE IT TO STAGE: {}", s);
+
+            var stage = STAGES[s];
+            var hasNext = s + 1 < (STAGES.length - 1);
+
+            // Copper
+            for(String type : types) {
+                String c;
+
+                if(type.equals("block")) {
+                    c = stage + "copper" + (s == 0 ? "_block" : "");
+                } else if(type.contains("brushed")) {
+                    c = "brushed_" + stage + "copper_" + type.replace("brushed_", "");
+                } else if(type.contains("cut")) {
+                    c = "cut_" + stage + "copper_" + type.replace("cut_", "");
+                } else if(type.contains("colored")) {
+                    c = stage + "copper_" + type.replace("colored", "veridian");
+                } else {
+                    c = stage + "copper_" + type;
+                }
+
+                var modId = Identifier.parse(modLoc(c));
+                var id = l.contains(modId) ? modLoc(c) : vanLoc(c);
+
+                // Waxed
+                MRecipe.group(MSC, i("waxed_" + c + "_from_" + hnyC),
+                        i(id).withPrefix("waxed_"), 1, MRecipe.RCT_SHAPELESS,
+                        "waxed_" + c, vanLoc(hnyC), id);
+
+                MRecipe.group(MSC, i("waxed_" + c + "_from_" + hnyC + "_block"),
+                        i(id).withPrefix("waxed_"), 6, MRecipe.RCT_SHAPELESS,
+                        "waxed_" + c, vanLoc(hnyC + "_block"),
+                        id, id, id, id, id, id);
+
+                // Oxidized
+                if(hasNext) {
+                    var o = STAGES[s + 1] + c.substring(stage.length());
+                    var oId = modLoc(o);
+
+                    MRecipe.group(MSC, i(o + "_from_" + vitR),
+                            i(oId), 1, MRecipe.RCT_SHAPELESS,
+                            o, modLoc(vitR), id);
+
+                    MRecipe.group(MSC, i(o + "_from_" + vitR + "_block"),
+                            i(oId), 6, MRecipe.RCT_SHAPELESS,
+                            o, modLoc(vitR + "_block"),
+                            oId, id, id, id, id, id, id);
+                }
+            }
+
+            //Blue Iron
+            if(s < 1) {
+                for(String type : types) {
+                    var b = "blue_iron_";
+
+                    if(type.contains("brushed")) {
+                        b = "brushed_" + b + type.replace("brushed_", "");
+                    } else if(type.contains("cut")) {
+                        b = "cut_" + b + type.replace("cut_", "");
+                    } else if(type.equals("colored_lantern")) {
+                        b = b + type.replace("colored", "pale");
+                    } else {
+                        b = b + type;
+                    }
+
+                    //TODO: FINISH THIS.
+                }
+            }
         }
 
         String soulTorch = vanLoc("soul_torch");
