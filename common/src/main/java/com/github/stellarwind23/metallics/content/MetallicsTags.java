@@ -41,6 +41,7 @@ public class MetallicsTags {
     public static MTag<Block> nitre_ore_replaceables;
 
     public static void init() {
+
         //Vanilla
         piglin_loved = MTag.vanilla(Registries.ITEM, "piglin_loved");
         trim_materials = MTag.vanilla(Registries.ITEM, "trim_materials");

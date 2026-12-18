@@ -35,4 +35,10 @@ public record MTag<T>(TagKey<T> tagKey, String[] values) {
         var a = l.toArray(new String[0]);
         return new MTag<>(TagKey.create(resourceKey, Identifier.withDefaultNamespace(name)), a);
     }
+
+    public static <O> MTag<O> common(ResourceKey<Registry<O>> resourceKey, String name, String...values) {
+        ArrayList<String> l = new ArrayList<>(List.of(values));
+        var a = l.toArray(new String[0]);
+        return new MTag<>(TagKey.create(resourceKey, Identifier.fromNamespaceAndPath("c", name)), a);
+    }
 }
