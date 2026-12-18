@@ -57,12 +57,12 @@ public final class MTemplates {
     public static final ModelTemplate TRAPDOOR_BOTTOM = vanilla("block/template_trapdoor_bottom", TextureSlot.TEXTURE);
     public static final ModelTemplate TRAPDOOR_OPEN = vanilla("block/template_trapdoor_open", TextureSlot.TEXTURE);
 
-    public static final ModelTemplate BARS_POST_ENDS = mod("block/template_alt_bars_post_ends", BARS_SLOT, EDGE_SLOT);
-    public static final ModelTemplate BARS_POST = mod("block/template_alt_bars_post", BARS_SLOT, EDGE_SLOT);
-    public static final ModelTemplate BARS_CAP = mod("block/template_alt_bars_cap", BARS_SLOT, EDGE_SLOT);
-    public static final ModelTemplate BARS_CAP_ALT = mod("block/template_alt_bars_cap_alt", BARS_SLOT, EDGE_SLOT);
-    public static final ModelTemplate BARS_SIDE = mod("block/template_alt_bars_side", BARS_SLOT, EDGE_SLOT);
-    public static final ModelTemplate BARS_SIDE_ALT = mod("block/template_alt_bars_side_alt", BARS_SLOT, EDGE_SLOT);
+    public static final ModelTemplate BARS_POST_ENDS = vanilla("block/template_bars_post_ends", BARS_SLOT, EDGE_SLOT);
+    public static final ModelTemplate BARS_POST = vanilla("block/template_bars_post", BARS_SLOT, EDGE_SLOT);
+    public static final ModelTemplate BARS_CAP = vanilla("block/template_bars_cap", BARS_SLOT, EDGE_SLOT);
+    public static final ModelTemplate BARS_CAP_ALT = vanilla("block/template_bars_cap_alt", BARS_SLOT, EDGE_SLOT);
+    public static final ModelTemplate BARS_SIDE = vanilla("block/template_bars_side", BARS_SLOT, EDGE_SLOT);
+    public static final ModelTemplate BARS_SIDE_ALT = vanilla("block/template_bars_side_alt", BARS_SLOT, EDGE_SLOT);
 
     // glass panes (vanilla's pane templates, slots pane + edge)
     public static final ModelTemplate PANE_POST = vanilla("block/template_glass_pane_post", TextureSlot.PANE, TextureSlot.EDGE);

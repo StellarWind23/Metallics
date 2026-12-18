@@ -1,5 +1,5 @@
 {
-  "parent": "metallics:block/template_alt_bars_side_alt",
+  "parent": "minecraft:block/template_bars_side_alt",
   "textures": {
     "bars": "metallics:block/netherite_bars",
     "edge": "metallics:block/netherite_bars_edge"

@@ -1,5 +1,5 @@
 {
-  "parent": "metallics:block/template_alt_bars_cap_alt",
+  "parent": "minecraft:block/template_bars_cap_alt",
   "textures": {
     "bars": "metallics:block/weathered_copper_bars",
     "edge": "metallics:block/weathered_copper_bars_edge"
