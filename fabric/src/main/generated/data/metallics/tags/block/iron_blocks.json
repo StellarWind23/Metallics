@@ -52,8 +52,6 @@
     "metallics:blue_iron_glass_pane",
     "metallics:blue_iron_tinted_glass",
     "metallics:blue_iron_button",
-    "metallics:blue_iron_pressure_plate",
-    "metallics:gold_grate_slab",
-    "metallics:netherite_grate_slab"
+    "metallics:blue_iron_pressure_plate"
   ]
 }

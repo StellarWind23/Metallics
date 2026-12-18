@@ -945,7 +945,7 @@ public class MetallicsBlocks {
         GOLD_MESH_TRAPDOOR = registerBlock("gold_mesh_trapdoor", MBlock.normal(MDL_TRAPDOOR, basicGoldTags, props -> new TrapDoorBlock(GOLD_SET.get(), props), trapdoorProps.strength(GLD_GRT).getCopy()));
         GOLD_MESH_DOOR = registerBlock("gold_mesh_door", MBlock.normal(MDL_DOOR, basicGoldTags, props -> new DoorBlock(GOLD_SET.get(), props), doorProps.strength(GLD_GRT).getCopy()));
         GOLD_GRATE = registerBlock("gold_grate", MBlock.normal(MDL_CUBE, basicGoldTags, MGrateBlock::new, grateProps.strength(GLD_GRT).getCopy()));
-        GOLD_GRATE_SLAB = registerBlock("gold_grate_slab", MBlock.normal(MDL_GRATE_SLAB, basicIronTags, MGrateSlabBlock::new, grateProps.strength(IRN_GRT).getCopy()));
+        GOLD_GRATE_SLAB = registerBlock("gold_grate_slab", MBlock.normal(MDL_GRATE_SLAB, basicGoldTags, MGrateSlabBlock::new, grateProps.strength(IRN_GRT).getCopy()));
         GOLD_LAMP = registerBlock("gold_lamp", MBlock.normal(MDL_LAMP, basicGoldTags, RedstoneLampBlock::new, lampProps.strength(GLD_LNT).getCopy()));
         GOLD_BUTTON = registerBlock("gold_button", MBlock.normal(MDL_BUTTON, basicGoldTags, props -> new ButtonBlock(GOLD_SET.get(), 20, props), buttonProps.strength(GLD_GRT).getCopy()));
         GOLD_PRESSURE_PLATE = registerBlock("gold_pressure_plate", MBlock.normal(MDL_PRESSURE_PLATE, basicGoldTags, props -> new PressurePlateBlock(GOLD_SET.get(), props), buttonProps.strength(GLD_GRT).getCopy()));
@@ -984,7 +984,7 @@ public class MetallicsBlocks {
         NETHERITE_MESH_TRAPDOOR = registerBlock("netherite_mesh_trapdoor", MBlock.normal(MDL_TRAPDOOR, basicNetheriteTags, props -> new TrapDoorBlock(NETHERITE_SET.get(), props), trapdoorProps.strength(NTR_GRT).getCopy()));
         NETHERITE_MESH_DOOR = registerBlock("netherite_mesh_door", MBlock.normal(MDL_DOOR, basicNetheriteTags, props -> new DoorBlock(NETHERITE_SET.get(), props), doorProps.strength(NTR_GRT).getCopy()));
         NETHERITE_GRATE = registerBlock("netherite_grate", MBlock.normal(MDL_CUBE, basicNetheriteTags, MGrateBlock::new, grateProps.strength(NTR_GRT).getCopy()));
-        NETHERITE_GRATE_SLAB = registerBlock("netherite_grate_slab", MBlock.normal(MDL_GRATE_SLAB, basicIronTags, MGrateSlabBlock::new, grateProps.strength(IRN_GRT).getCopy()));
+        NETHERITE_GRATE_SLAB = registerBlock("netherite_grate_slab", MBlock.normal(MDL_GRATE_SLAB, basicNetheriteTags, MGrateSlabBlock::new, grateProps.strength(IRN_GRT).getCopy()));
         NETHERITE_LAMP = registerBlock("netherite_lamp", MBlock.normal(MDL_LAMP, basicNetheriteTags, RedstoneLampBlock::new, lampProps.strength(NTR_LNT).getCopy()));
         NETHERITE_BUTTON = registerBlock("netherite_button", MBlock.normal(MDL_BUTTON, basicNetheriteTags, props -> new ButtonBlock(NETHERITE_SET.get(), 20, props), buttonProps.strength(NTR_GRT).getCopy()));
         NETHERITE_PRESSURE_PLATE = registerBlock("netherite_pressure_plate", MBlock.normal(MDL_PRESSURE_PLATE, basicNetheriteTags, props -> new PressurePlateBlock(NETHERITE_SET.get(), props), buttonProps.strength(NTR_GRT).getCopy()));

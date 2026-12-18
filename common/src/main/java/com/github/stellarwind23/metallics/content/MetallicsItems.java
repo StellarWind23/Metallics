@@ -663,7 +663,7 @@ public class MetallicsItems {
         GOLD_MESH_DOOR = registerItem("gold_mesh_door", MItem.withTags(MDL_FLAT, goldItemTags, props -> new DoubleHighBlockItem(MetallicsBlocks.GOLD_MESH_DOOR.get(), props)));
         GOLD_MESH_TRAPDOOR = registerItem("gold_mesh_trapdoor", MItem.withTags(MDL_BLOCK_ITEM, goldItemTags, props -> new BlockItem(MetallicsBlocks.GOLD_MESH_TRAPDOOR.get(), props)));
         GOLD_GRATE = registerItem("gold_grate", MItem.withTags(MDL_BLOCK_ITEM, goldItemTags, props -> new BlockItem(MetallicsBlocks.GOLD_GRATE.get(), props)));
-        GOLD_GRATE_SLAB = registerItem("gold_grate_slab", MItem.normal(MDL_BLOCK_ITEM, props -> new BlockItem(MetallicsBlocks.GOLD_GRATE_SLAB.get(), props)));
+        GOLD_GRATE_SLAB = registerItem("gold_grate_slab", MItem.withTags(MDL_BLOCK_ITEM, goldItemTags, props -> new BlockItem(MetallicsBlocks.GOLD_GRATE_SLAB.get(), props)));
         GOLD_PLATED_BLOCK = registerItem("gold_plated_block", MItem.withTags(MDL_BLOCK_ITEM, goldItemTags, props -> new BlockItem(MetallicsBlocks.GOLD_PLATED_BLOCK.get(), props)));
         GOLD_SLAB = registerItem("gold_slab", MItem.withTags(MDL_BLOCK_ITEM, goldItemTags, props -> new BlockItem(MetallicsBlocks.GOLD_SLAB.get(), props)));
         BRUSHED_GOLD_BLOCK= registerItem("brushed_gold_block", MItem.withTags(MDL_BLOCK_ITEM, goldItemTags, props -> new BlockItem(MetallicsBlocks.BRUSHED_GOLD_BLOCK.get(), props)));

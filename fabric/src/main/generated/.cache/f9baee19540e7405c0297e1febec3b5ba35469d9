@@ -1,10 +1,10 @@
 // 1.21.11	-999999999-01-01T00:00:00	Metallics/Tags for minecraft:block
 c467d222d2d1486c0b23c7c47f8f50ad2c6af8e7 data/c/tags/block/chains.json
 f47a71a409f28b37977847f55d5f57caa66c021e data/metallics/tags/block/copper_blocks.json
-7df14c5ce1c58004af8b8676a5ba5351e503c780 data/metallics/tags/block/gold_blocks.json
-d0e1fdc051bd3ca3e5fc35f4c8e9d9505f88b492 data/metallics/tags/block/iron_blocks.json
+e2c169dcd0abd20c00a39b60161526a66012109f data/metallics/tags/block/gold_blocks.json
+e4410a59703007c7111eac991ef7a42ff26da0a6 data/metallics/tags/block/iron_blocks.json
 09eed8a406991f0156398fbb4bf86b4eb1effb75 data/metallics/tags/block/jack_o_lanterns.json
-9ad20da8f44a1973d6a841067c41a67d1006d096 data/metallics/tags/block/netherite_blocks.json
+f8a3c7ef9bc268fb595722bc2e2bd6c521dac421 data/metallics/tags/block/netherite_blocks.json
 2d5cce38b13f0ef2c27e372a7348b87516122df7 data/metallics/tags/block/nitre_ore_replaceables.json
 637500fc8959995499a5afbbac72f2fb6aefab8a data/minecraft/tags/block/bars.json
 3a86794123173f78b7639e77835edb20cdd23b58 data/minecraft/tags/block/campfires.json
