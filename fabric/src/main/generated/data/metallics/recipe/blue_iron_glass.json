@@ -1,6 +1,7 @@
 {
   "type": "minecraft:crafting_shaped",
   "category": "building",
+  "group": "metallics:blue_iron_glass",
   "key": {
     "#": "minecraft:glass",
     ".": "metallics:blue_iron_nugget"

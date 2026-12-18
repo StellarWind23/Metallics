@@ -1,6 +1,7 @@
 {
   "type": "minecraft:crafting_shaped",
   "category": "building",
+  "group": "metallics:blue_iron_door",
   "key": {
     "#": "metallics:blue_iron_ingot"
   },

@@ -1,6 +1,7 @@
 {
   "type": "minecraft:crafting_shaped",
   "category": "building",
+  "group": "metallics:chiseled_blue_iron_block",
   "key": {
     "#": "metallics:cut_blue_iron_slab"
   },

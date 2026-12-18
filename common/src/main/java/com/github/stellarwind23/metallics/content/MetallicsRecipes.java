@@ -34,6 +34,12 @@ public class MetallicsRecipes {
         //Vitralite
         craft(MSC, modLoc("vitralite_block"), 1, MRecipe.RCT_RECT_2_2, false, modLoc("vitralite"));
 
+        //Blue iron start
+        var bii = "blue_iron_ingot";
+        var biId = i(modLoc(bii));
+        MRecipe.group(MSC, biId, biId, 1, MRecipe.RCT_SHAPELESS, bii, modLoc("vitralite"), vanLoc("iron_ingot"));
+        MRecipe.group(MSC, biId.withSuffix("_from_block"), biId, 9, MRecipe.RCT_SHAPELESS, bii, modLoc("blue_iron_block"));
+
         //Soul jack o'lantern (the vanilla soul torch makes the vanilla soul lantern too)
         craft(DEC, modLoc("soul_jack_o_lantern"), 1, MRecipe.RTC_VERT_COMBINE, false, pumpkin, soulTorch);
 
@@ -269,7 +275,12 @@ public class MetallicsRecipes {
      */
     private static void craft(RecipeCategory category, String result, int count, String type, boolean waxable, String... items) {
         String[] plain = Arrays.stream(items).map(s -> s.startsWith("~") ? s.substring(1) : s).toArray(String[]::new);
-        MRecipe.normal(category, i(result), i(result), count, type, plain);
+
+        if(result.contains("blue_iron")) {
+            MRecipe.group(category, i(result), i(result), count, type, result, plain);
+        } else {
+            MRecipe.normal(category, i(result), i(result), count, type, plain);
+        }
 
         if(waxable) {
             String waxed = waxed(result);
