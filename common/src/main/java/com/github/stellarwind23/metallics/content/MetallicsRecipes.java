@@ -26,84 +26,7 @@ public class MetallicsRecipes {
      */
     public static void init() {
 
-        //Every waxed item of the mod can be made with honeycomb
-        String[] types = {"block", "slab", "cut_block", "cut_slab", "cut_stairs", "chiseled_block", "grate", "grate_slab", "door",
-                "trapdoor", "lantern", "soul_lantern", "colored_lantern", "chain", "glass", "glass_pane", "tinted_glass",
-                "mesh", "lamp", "mesh_fence", "mesh_gate", "mesh_door", "mesh_trapdoor", "brushed_block", "brushed_slab", "button", "pressure_plate", "ladder"};
-        Set<Identifier> l = MItem.MOD_ITEMS.keySet();
-        String hnyC = "honeycomb";
-        String vitR = "vitralite";
-        for(int s = 0; s < STAGES.length - 1; s++) {
-
-            Metallics.LOGGER.info("MADE IT TO STAGE: {}", s);
-
-            var stage = STAGES[s];
-            var hasNext = s + 1 < (STAGES.length - 1);
-
-            // Copper
-            for(String type : types) {
-                String c;
-
-                if(type.equals("block")) {
-                    c = stage + "copper" + (s == 0 ? "_block" : "");
-                } else if(type.contains("brushed")) {
-                    c = "brushed_" + stage + "copper_" + type.replace("brushed_", "");
-                } else if(type.contains("cut")) {
-                    c = "cut_" + stage + "copper_" + type.replace("cut_", "");
-                } else if(type.contains("colored")) {
-                    c = stage + "copper_" + type.replace("colored", "veridian");
-                } else {
-                    c = stage + "copper_" + type;
-                }
-
-                var modId = Identifier.parse(modLoc(c));
-                var id = l.contains(modId) ? modLoc(c) : vanLoc(c);
-
-                // Waxed
-                MRecipe.group(MSC, i("waxed_" + c + "_from_" + hnyC),
-                        i(id).withPrefix("waxed_"), 1, MRecipe.RCT_SHAPELESS,
-                        "waxed_" + c, vanLoc(hnyC), id);
-
-                MRecipe.group(MSC, i("waxed_" + c + "_from_" + hnyC + "_block"),
-                        i(id).withPrefix("waxed_"), 6, MRecipe.RCT_SHAPELESS,
-                        "waxed_" + c, vanLoc(hnyC + "_block"),
-                        id, id, id, id, id, id);
-
-                // Oxidized
-                if(hasNext) {
-                    var o = STAGES[s + 1] + c.substring(stage.length());
-                    var oId = modLoc(o);
-
-                    MRecipe.group(MSC, i(o + "_from_" + vitR),
-                            i(oId), 1, MRecipe.RCT_SHAPELESS,
-                            o, modLoc(vitR), id);
-
-                    MRecipe.group(MSC, i(o + "_from_" + vitR + "_block"),
-                            i(oId), 6, MRecipe.RCT_SHAPELESS,
-                            o, modLoc(vitR + "_block"),
-                            oId, id, id, id, id, id, id);
-                }
-            }
-
-            //Blue Iron
-            if(s < 1) {
-                for(String type : types) {
-                    var b = "blue_iron_";
-
-                    if(type.contains("brushed")) {
-                        b = "brushed_" + b + type.replace("brushed_", "");
-                    } else if(type.contains("cut")) {
-                        b = "cut_" + b + type.replace("cut_", "");
-                    } else if(type.equals("colored_lantern")) {
-                        b = b + type.replace("colored", "pale");
-                    } else {
-                        b = b + type;
-                    }
-
-                    //TODO: FINISH THIS.
-                }
-            }
-        }
+        waxingAndTransmuting();
 
         String soulTorch = vanLoc("soul_torch");
         String pumpkin = vanLoc("carved_pumpkin");
@@ -242,6 +165,102 @@ public class MetallicsRecipes {
             craft(BLD, modLoc("cut_" + metal + "_stairs"),    4, MRecipe.RCT_STAIRS,   false, cutBlk);
             craft(BLD, modLoc("chiseled_" + metal + "_block"), 2, MRecipe.RCT_RECT_1_2, false, cutSlb);
         }
+    }
+
+
+    /** Vanilla copper things that weather & can be waxed. Every one of them exists with the 4 stages. */
+    private static final String[] VANILLA_COPPER = {
+            "copper_block", "cut_copper", "chiseled_copper", "cut_copper_stairs", "cut_copper_slab", "copper_door", "copper_trapdoor",
+            "copper_grate", "copper_bulb", "copper_chest", "copper_golem_statue", "lightning_rod", "copper_bars", "copper_chain", "copper_lantern"
+    };
+
+    /** Vanilla iron things that have a blue iron version: vanilla id -> this mod's id */
+    private static final String[][] VANILLA_IRON = {
+            {"iron_block", "blue_iron_block"}, {"iron_bars", "blue_iron_bars"}, {"iron_chain", "blue_iron_chain"},
+            {"iron_door", "blue_iron_door"}, {"iron_trapdoor", "blue_iron_trapdoor"},
+            {"lantern", "blue_iron_lantern"}, {"soul_lantern", "blue_iron_soul_lantern"}
+    };
+
+    /**
+     * <ul>
+     *   <li>{@code <waxed>_from_honeycomb}: 1 item + honeycomb. {@code _from_honeycomb_block}: 6 of the item + a honeycomb block, gives 6.</li>
+     *   <li>{@code <next stage>_from_vitralite}: an unwaxed copper item + vitralite gives the next weathering stage. Iron items give the
+     *       blue iron version instead. {@code _from_vitralite_block}: 6 of the item + a vitralite block, gives 6.</li>
+     * </ul>
+     * The mod's own items are found by name, vanilla's are listed above (vanilla already has its own _from_honeycomb recipes).
+     */
+    private static void waxingAndTransmuting() {
+        String vitralite = modLoc("vitralite");
+        String vitraliteBlock = modLoc("vitralite_block");
+        String honeycomb = vanLoc("honeycomb");
+        String honeycombBlock = vanLoc("honeycomb_block");
+
+        // ---- Waxing: {unwaxed, waxed, makeSingleRecipe}
+        java.util.List<String[]> waxing = new java.util.ArrayList<>();
+        // ---- Transmuting: {from, to}
+        java.util.List<String[]> transmuting = new java.util.ArrayList<>();
+
+        for(Identifier id : MItem.MOD_ITEMS.keySet()) {
+            if(!id.getNamespace().equals(Metallics.MOD_ID)) continue;
+            String path = id.getPath();
+
+            if(path.startsWith("waxed_")) {
+                String plain = modLoc(path.substring("waxed_".length()));
+                if(MItem.MOD_ITEMS.containsKey(i(plain))) waxing.add(new String[]{plain, id.toString(), "single"});
+                continue;
+            }
+
+            if(path.endsWith("nugget") || path.endsWith("ingot") || path.endsWith("salt") || path.startsWith("vitralite")) continue;
+
+            // Copper: the next weathering stage
+            String next = path.startsWith("oxidized_") ? null
+                    : path.startsWith("weathered_") ? "oxidized_" + path.substring("weathered_".length())
+                    : path.startsWith("exposed_")   ? "weathered_" + path.substring("exposed_".length())
+                    : "exposed_" + path;
+            if(next != null && MItem.MOD_ITEMS.containsKey(i(modLoc(next))) && path.contains("copper")) {
+                transmuting.add(new String[]{id.toString(), modLoc(next)});
+            }
+
+            // Iron: the blue iron version (ferrous things become pale)
+            if(!path.contains("blue_iron")) {
+                String blue = path.replaceFirst("(^|_)iron(_|$)", "$1blue_iron$2").replaceFirst("^ferrous_", "pale_");
+                if(!blue.equals(path) && MItem.MOD_ITEMS.containsKey(i(modLoc(blue)))) {
+                    transmuting.add(new String[]{id.toString(), modLoc(blue)});
+                }
+            }
+        }
+
+        // Vanilla copper. (waxing: only the bulk recipe is new, vanilla has the single one)
+        String[] stages = STAGES;
+        for(int s = 0; s < stages.length; s++) {
+            for(String base : VANILLA_COPPER) {
+                String plain = vanLoc(stages[s] + base);
+                waxing.add(new String[]{plain, waxed(plain), "bulk_only"});
+                if(s + 1 < stages.length) transmuting.add(new String[]{plain, vanLoc(stages[s + 1] + base)});
+            }
+        }
+        for(String[] pair : VANILLA_IRON) {
+            transmuting.add(new String[]{vanLoc(pair[0]), modLoc(pair[1])});
+        }
+
+        for(String[] w : waxing) {
+            Identifier result = i(w[1]);
+            if(w[2].equals("single")) {
+                MRecipe.group(BLD, result.withSuffix("_from_honeycomb"), result, 1, MRecipe.RCT_SHAPELESS, result.getPath(), w[0], honeycomb);
+            }
+            MRecipe.group(BLD, result.withSuffix("_from_honeycomb_block"), result, 6, MRecipe.RCT_SHAPELESS, result.getPath(), bulk(w[0], honeycombBlock));
+        }
+
+        for(String[] t : transmuting) {
+            Identifier result = i(t[1]);
+            MRecipe.normal(BLD, result.withSuffix("_from_vitralite"), result, 1, MRecipe.RCT_SHAPELESS, t[0], vitralite);
+            MRecipe.normal(BLD, result.withSuffix("_from_vitralite_block"), result, 6, MRecipe.RCT_SHAPELESS, bulk(t[0], vitraliteBlock));
+        }
+    }
+
+    /** 6 of the item and then the block: the shapeless "do 6 at once" recipes */
+    private static String[] bulk(String item, String block) {
+        return new String[]{item, item, item, item, item, item, block};
     }
 
     /**
