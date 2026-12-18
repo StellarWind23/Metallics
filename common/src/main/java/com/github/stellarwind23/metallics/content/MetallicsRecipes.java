@@ -234,9 +234,9 @@ public class MetallicsRecipes {
         String[] stages = STAGES;
         for(int s = 0; s < stages.length; s++) {
             for(String base : VANILLA_COPPER) {
-                String plain = vanLoc(stages[s] + base);
+                String plain = vanLoc(vanillaCopper(stages[s], base));
                 waxing.add(new String[]{plain, waxed(plain), "bulk_only"});
-                if(s + 1 < stages.length) transmuting.add(new String[]{plain, vanLoc(stages[s + 1] + base)});
+                if(s + 1 < stages.length) transmuting.add(new String[]{plain, vanLoc(vanillaCopper(stages[s + 1], base))});
             }
         }
         for(String[] pair : VANILLA_IRON) {
@@ -256,6 +256,11 @@ public class MetallicsRecipes {
             MRecipe.normal(BLD, result.withSuffix("_from_vitralite"), result, 1, MRecipe.RCT_SHAPELESS, t[0], vitralite);
             MRecipe.normal(BLD, result.withSuffix("_from_vitralite_block"), result, 6, MRecipe.RCT_SHAPELESS, bulk(t[0], vitraliteBlock));
         }
+    }
+
+    /** Vanilla's copper block ids are lopsided: copper_block, exposed_copper, weathered_copper, oxidized_copper. Everything else is stage + name. */
+    private static String vanillaCopper(String stage, String base) {
+        return base.equals("copper_block") && !stage.isEmpty() ? stage + "copper" : stage + base;
     }
 
     /** 6 of the item and then the block: the shapeless "do 6 at once" recipes */
