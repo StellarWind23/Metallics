@@ -3,6 +3,7 @@
   "category": "misc",
   "group": "blue_iron_salt",
   "ingredients": [
+    "metallics:vitralite",
     "metallics:blue_iron_nugget"
   ],
   "result": {

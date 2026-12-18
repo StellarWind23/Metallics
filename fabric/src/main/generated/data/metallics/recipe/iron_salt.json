@@ -2,6 +2,7 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
+    "metallics:vitralite",
     "minecraft:iron_nugget"
   ],
   "result": {
