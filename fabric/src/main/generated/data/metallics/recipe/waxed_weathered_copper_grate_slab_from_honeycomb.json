@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "waxed_weathered_copper_grate_slab",
+  "ingredients": [
+    "metallics:weathered_copper_grate_slab",
+    "minecraft:honeycomb"
+  ],
+  "result": {
+    "count": 1,
+    "id": "metallics:waxed_weathered_copper_grate_slab"
+  }
+}
