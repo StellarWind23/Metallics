@@ -8,11 +8,10 @@
     "metallics:copper_mesh",
     "metallics:copper_mesh",
     "metallics:copper_mesh",
-    "metallics:copper_mesh",
     "metallics:copper_mesh"
   ],
   "result": {
-    "count": 6,
+    "count": 5,
     "id": "metallics:exposed_copper_mesh"
   }
 }

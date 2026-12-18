@@ -8,11 +8,10 @@
     "metallics:weathered_brushed_copper_slab",
     "metallics:weathered_brushed_copper_slab",
     "metallics:weathered_brushed_copper_slab",
-    "metallics:weathered_brushed_copper_slab",
     "metallics:weathered_brushed_copper_slab"
   ],
   "result": {
-    "count": 6,
+    "count": 5,
     "id": "metallics:oxidized_brushed_copper_slab"
   }
 }

@@ -8,11 +8,10 @@
     "metallics:copper_lamp",
     "metallics:copper_lamp",
     "metallics:copper_lamp",
-    "metallics:copper_lamp",
     "metallics:copper_lamp"
   ],
   "result": {
-    "count": 6,
+    "count": 5,
     "id": "metallics:exposed_copper_lamp"
   }
 }

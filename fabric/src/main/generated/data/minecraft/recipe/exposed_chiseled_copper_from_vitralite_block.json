@@ -8,11 +8,10 @@
     "minecraft:chiseled_copper",
     "minecraft:chiseled_copper",
     "minecraft:chiseled_copper",
-    "minecraft:chiseled_copper",
     "minecraft:chiseled_copper"
   ],
   "result": {
-    "count": 6,
+    "count": 5,
     "id": "minecraft:exposed_chiseled_copper"
   }
 }

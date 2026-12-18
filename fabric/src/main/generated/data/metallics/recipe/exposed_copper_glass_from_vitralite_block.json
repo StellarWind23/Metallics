@@ -8,11 +8,10 @@
     "metallics:copper_glass",
     "metallics:copper_glass",
     "metallics:copper_glass",
-    "metallics:copper_glass",
     "metallics:copper_glass"
   ],
   "result": {
-    "count": 6,
+    "count": 5,
     "id": "metallics:exposed_copper_glass"
   }
 }

@@ -8,11 +8,10 @@
     "minecraft:exposed_copper_bars",
     "minecraft:exposed_copper_bars",
     "minecraft:exposed_copper_bars",
-    "minecraft:exposed_copper_bars",
     "minecraft:exposed_copper_bars"
   ],
   "result": {
-    "count": 6,
+    "count": 5,
     "id": "minecraft:waxed_exposed_copper_bars"
   }
 }

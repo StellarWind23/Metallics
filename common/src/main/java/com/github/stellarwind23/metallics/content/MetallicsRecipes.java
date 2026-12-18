@@ -264,13 +264,13 @@ public class MetallicsRecipes {
             if(w[2].equals("single")) {
                 MRecipe.group(BLD, result.withSuffix("_from_honeycomb"), result, 1, MRecipe.RCT_SHAPELESS, result.getPath(), honeycomb, w[0]);
             }
-            MRecipe.group(BLD, result.withSuffix("_from_honeycomb_block"), result, 6, MRecipe.RCT_SHAPELESS, result.getPath(), honeycombBlock, w[0], w[0], w[0], w[0], w[0], w[0]);
+            MRecipe.group(BLD, result.withSuffix("_from_honeycomb_block"), result, 5, MRecipe.RCT_SHAPELESS, result.getPath(), honeycombBlock, w[0], w[0], w[0], w[0], w[0]);
         }
 
         for(String[] t : transmuting) {
             Identifier result = i(t[1]);
             MRecipe.group(BLD, result.withSuffix("_from_vitralite"), result, 1, MRecipe.RCT_SHAPELESS, result.getPath(), vitralite, t[0]);
-            MRecipe.group(BLD, result.withSuffix("_from_vitralite_block"), result, 6, MRecipe.RCT_SHAPELESS, result.getPath(), vitraliteBlock, t[0], t[0], t[0], t[0], t[0], t[0]);
+            MRecipe.group(BLD, result.withSuffix("_from_vitralite_block"), result, 5, MRecipe.RCT_SHAPELESS, result.getPath(), vitraliteBlock, t[0], t[0], t[0], t[0], t[0]);
         }
     }
 

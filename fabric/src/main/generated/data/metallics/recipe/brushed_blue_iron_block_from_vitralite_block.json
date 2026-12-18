@@ -8,11 +8,10 @@
     "metallics:brushed_iron_block",
     "metallics:brushed_iron_block",
     "metallics:brushed_iron_block",
-    "metallics:brushed_iron_block",
     "metallics:brushed_iron_block"
   ],
   "result": {
-    "count": 6,
+    "count": 5,
     "id": "metallics:brushed_blue_iron_block"
   }
 }

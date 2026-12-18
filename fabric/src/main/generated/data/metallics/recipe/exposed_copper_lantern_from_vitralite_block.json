@@ -8,11 +8,10 @@
     "metallics:copper_lantern",
     "metallics:copper_lantern",
     "metallics:copper_lantern",
-    "metallics:copper_lantern",
     "metallics:copper_lantern"
   ],
   "result": {
-    "count": 6,
+    "count": 5,
     "id": "metallics:exposed_copper_lantern"
   }
 }

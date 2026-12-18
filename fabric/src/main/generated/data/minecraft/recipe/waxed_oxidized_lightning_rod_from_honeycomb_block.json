@@ -8,11 +8,10 @@
     "minecraft:oxidized_lightning_rod",
     "minecraft:oxidized_lightning_rod",
     "minecraft:oxidized_lightning_rod",
-    "minecraft:oxidized_lightning_rod",
     "minecraft:oxidized_lightning_rod"
   ],
   "result": {
-    "count": 6,
+    "count": 5,
     "id": "minecraft:waxed_oxidized_lightning_rod"
   }
 }

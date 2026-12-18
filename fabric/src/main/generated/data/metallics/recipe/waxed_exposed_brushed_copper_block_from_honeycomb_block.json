@@ -8,11 +8,10 @@
     "metallics:exposed_brushed_copper_block",
     "metallics:exposed_brushed_copper_block",
     "metallics:exposed_brushed_copper_block",
-    "metallics:exposed_brushed_copper_block",
     "metallics:exposed_brushed_copper_block"
   ],
   "result": {
-    "count": 6,
+    "count": 5,
     "id": "metallics:waxed_exposed_brushed_copper_block"
   }
 }

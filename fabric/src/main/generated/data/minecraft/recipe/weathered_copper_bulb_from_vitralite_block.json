@@ -8,11 +8,10 @@
     "minecraft:exposed_copper_bulb",
     "minecraft:exposed_copper_bulb",
     "minecraft:exposed_copper_bulb",
-    "minecraft:exposed_copper_bulb",
     "minecraft:exposed_copper_bulb"
   ],
   "result": {
-    "count": 6,
+    "count": 5,
     "id": "minecraft:weathered_copper_bulb"
   }
 }

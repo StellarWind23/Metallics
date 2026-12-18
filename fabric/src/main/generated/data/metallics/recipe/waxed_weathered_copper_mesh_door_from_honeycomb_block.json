@@ -8,11 +8,10 @@
     "metallics:weathered_copper_mesh_door",
     "metallics:weathered_copper_mesh_door",
     "metallics:weathered_copper_mesh_door",
-    "metallics:weathered_copper_mesh_door",
     "metallics:weathered_copper_mesh_door"
   ],
   "result": {
-    "count": 6,
+    "count": 5,
     "id": "metallics:waxed_weathered_copper_mesh_door"
   }
 }

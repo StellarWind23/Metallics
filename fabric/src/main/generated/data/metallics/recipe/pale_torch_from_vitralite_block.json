@@ -8,11 +8,10 @@
     "metallics:ferrous_torch",
     "metallics:ferrous_torch",
     "metallics:ferrous_torch",
-    "metallics:ferrous_torch",
     "metallics:ferrous_torch"
   ],
   "result": {
-    "count": 6,
+    "count": 5,
     "id": "metallics:pale_torch"
   }
 }

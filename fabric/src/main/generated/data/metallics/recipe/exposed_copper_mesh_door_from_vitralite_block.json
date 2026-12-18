@@ -8,11 +8,10 @@
     "metallics:copper_mesh_door",
     "metallics:copper_mesh_door",
     "metallics:copper_mesh_door",
-    "metallics:copper_mesh_door",
     "metallics:copper_mesh_door"
   ],
   "result": {
-    "count": 6,
+    "count": 5,
     "id": "metallics:exposed_copper_mesh_door"
   }
 }

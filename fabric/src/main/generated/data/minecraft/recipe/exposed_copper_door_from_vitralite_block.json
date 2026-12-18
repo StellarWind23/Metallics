@@ -8,11 +8,10 @@
     "minecraft:copper_door",
     "minecraft:copper_door",
     "minecraft:copper_door",
-    "minecraft:copper_door",
     "minecraft:copper_door"
   ],
   "result": {
-    "count": 6,
+    "count": 5,
     "id": "minecraft:exposed_copper_door"
   }
 }

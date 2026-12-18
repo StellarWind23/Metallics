@@ -8,11 +8,10 @@
     "metallics:ferrous_campfire",
     "metallics:ferrous_campfire",
     "metallics:ferrous_campfire",
-    "metallics:ferrous_campfire",
     "metallics:ferrous_campfire"
   ],
   "result": {
-    "count": 6,
+    "count": 5,
     "id": "metallics:pale_campfire"
   }
 }

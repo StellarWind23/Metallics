@@ -8,11 +8,10 @@
     "minecraft:exposed_copper_grate",
     "minecraft:exposed_copper_grate",
     "minecraft:exposed_copper_grate",
-    "minecraft:exposed_copper_grate",
     "minecraft:exposed_copper_grate"
   ],
   "result": {
-    "count": 6,
+    "count": 5,
     "id": "minecraft:weathered_copper_grate"
   }
 }

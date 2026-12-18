@@ -8,11 +8,10 @@
     "metallics:weathered_copper_mesh",
     "metallics:weathered_copper_mesh",
     "metallics:weathered_copper_mesh",
-    "metallics:weathered_copper_mesh",
     "metallics:weathered_copper_mesh"
   ],
   "result": {
-    "count": 6,
+    "count": 5,
     "id": "metallics:oxidized_copper_mesh"
   }
 }

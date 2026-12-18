@@ -8,11 +8,10 @@
     "minecraft:oxidized_cut_copper",
     "minecraft:oxidized_cut_copper",
     "minecraft:oxidized_cut_copper",
-    "minecraft:oxidized_cut_copper",
     "minecraft:oxidized_cut_copper"
   ],
   "result": {
-    "count": 6,
+    "count": 5,
     "id": "minecraft:waxed_oxidized_cut_copper"
   }
 }

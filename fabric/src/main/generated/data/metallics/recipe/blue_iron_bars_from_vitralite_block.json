@@ -8,11 +8,10 @@
     "minecraft:iron_bars",
     "minecraft:iron_bars",
     "minecraft:iron_bars",
-    "minecraft:iron_bars",
     "minecraft:iron_bars"
   ],
   "result": {
-    "count": 6,
+    "count": 5,
     "id": "metallics:blue_iron_bars"
   }
 }

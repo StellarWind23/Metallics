@@ -8,11 +8,10 @@
     "metallics:copper_button",
     "metallics:copper_button",
     "metallics:copper_button",
-    "metallics:copper_button",
     "metallics:copper_button"
   ],
   "result": {
-    "count": 6,
+    "count": 5,
     "id": "metallics:exposed_copper_button"
   }
 }

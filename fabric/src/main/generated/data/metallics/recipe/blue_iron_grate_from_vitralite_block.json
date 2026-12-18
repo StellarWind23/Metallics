@@ -8,11 +8,10 @@
     "metallics:iron_grate",
     "metallics:iron_grate",
     "metallics:iron_grate",
-    "metallics:iron_grate",
     "metallics:iron_grate"
   ],
   "result": {
-    "count": 6,
+    "count": 5,
     "id": "metallics:blue_iron_grate"
   }
 }

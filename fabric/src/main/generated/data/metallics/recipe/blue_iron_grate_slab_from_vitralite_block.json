@@ -8,11 +8,10 @@
     "metallics:iron_grate_slab",
     "metallics:iron_grate_slab",
     "metallics:iron_grate_slab",
-    "metallics:iron_grate_slab",
     "metallics:iron_grate_slab"
   ],
   "result": {
-    "count": 6,
+    "count": 5,
     "id": "metallics:blue_iron_grate_slab"
   }
 }

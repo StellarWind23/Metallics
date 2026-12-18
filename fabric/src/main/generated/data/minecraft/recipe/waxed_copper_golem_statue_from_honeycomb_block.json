@@ -8,11 +8,10 @@
     "minecraft:copper_golem_statue",
     "minecraft:copper_golem_statue",
     "minecraft:copper_golem_statue",
-    "minecraft:copper_golem_statue",
     "minecraft:copper_golem_statue"
   ],
   "result": {
-    "count": 6,
+    "count": 5,
     "id": "minecraft:waxed_copper_golem_statue"
   }
 }

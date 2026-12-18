@@ -8,11 +8,10 @@
     "minecraft:copper_block",
     "minecraft:copper_block",
     "minecraft:copper_block",
-    "minecraft:copper_block",
     "minecraft:copper_block"
   ],
   "result": {
-    "count": 6,
+    "count": 5,
     "id": "minecraft:exposed_copper"
   }
 }

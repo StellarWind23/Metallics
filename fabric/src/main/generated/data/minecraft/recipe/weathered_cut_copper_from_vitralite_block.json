@@ -8,11 +8,10 @@
     "minecraft:exposed_cut_copper",
     "minecraft:exposed_cut_copper",
     "minecraft:exposed_cut_copper",
-    "minecraft:exposed_cut_copper",
     "minecraft:exposed_cut_copper"
   ],
   "result": {
-    "count": 6,
+    "count": 5,
     "id": "minecraft:weathered_cut_copper"
   }
 }

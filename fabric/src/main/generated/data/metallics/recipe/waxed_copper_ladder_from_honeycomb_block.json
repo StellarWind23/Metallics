@@ -8,11 +8,10 @@
     "metallics:copper_ladder",
     "metallics:copper_ladder",
     "metallics:copper_ladder",
-    "metallics:copper_ladder",
     "metallics:copper_ladder"
   ],
   "result": {
-    "count": 6,
+    "count": 5,
     "id": "metallics:waxed_copper_ladder"
   }
 }

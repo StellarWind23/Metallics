@@ -8,11 +8,10 @@
     "metallics:copper_pressure_plate",
     "metallics:copper_pressure_plate",
     "metallics:copper_pressure_plate",
-    "metallics:copper_pressure_plate",
     "metallics:copper_pressure_plate"
   ],
   "result": {
-    "count": 6,
+    "count": 5,
     "id": "metallics:waxed_copper_pressure_plate"
   }
 }

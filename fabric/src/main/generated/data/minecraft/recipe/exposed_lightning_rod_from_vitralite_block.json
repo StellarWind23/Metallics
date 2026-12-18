@@ -8,11 +8,10 @@
     "minecraft:lightning_rod",
     "minecraft:lightning_rod",
     "minecraft:lightning_rod",
-    "minecraft:lightning_rod",
     "minecraft:lightning_rod"
   ],
   "result": {
-    "count": 6,
+    "count": 5,
     "id": "minecraft:exposed_lightning_rod"
   }
 }

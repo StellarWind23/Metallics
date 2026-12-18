@@ -8,11 +8,10 @@
     "metallics:weathered_copper_glass",
     "metallics:weathered_copper_glass",
     "metallics:weathered_copper_glass",
-    "metallics:weathered_copper_glass",
     "metallics:weathered_copper_glass"
   ],
   "result": {
-    "count": 6,
+    "count": 5,
     "id": "metallics:oxidized_copper_glass"
   }
 }

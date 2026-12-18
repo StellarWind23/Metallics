@@ -8,11 +8,10 @@
     "metallics:iron_glass_pane",
     "metallics:iron_glass_pane",
     "metallics:iron_glass_pane",
-    "metallics:iron_glass_pane",
     "metallics:iron_glass_pane"
   ],
   "result": {
-    "count": 6,
+    "count": 5,
     "id": "metallics:blue_iron_glass_pane"
   }
 }

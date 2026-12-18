@@ -8,11 +8,10 @@
     "minecraft:copper_chest",
     "minecraft:copper_chest",
     "minecraft:copper_chest",
-    "minecraft:copper_chest",
     "minecraft:copper_chest"
   ],
   "result": {
-    "count": 6,
+    "count": 5,
     "id": "minecraft:waxed_copper_chest"
   }
 }

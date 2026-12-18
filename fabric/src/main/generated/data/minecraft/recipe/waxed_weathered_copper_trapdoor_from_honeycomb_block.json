@@ -8,11 +8,10 @@
     "minecraft:weathered_copper_trapdoor",
     "minecraft:weathered_copper_trapdoor",
     "minecraft:weathered_copper_trapdoor",
-    "minecraft:weathered_copper_trapdoor",
     "minecraft:weathered_copper_trapdoor"
   ],
   "result": {
-    "count": 6,
+    "count": 5,
     "id": "minecraft:waxed_weathered_copper_trapdoor"
   }
 }

@@ -8,11 +8,10 @@
     "minecraft:weathered_copper_chain",
     "minecraft:weathered_copper_chain",
     "minecraft:weathered_copper_chain",
-    "minecraft:weathered_copper_chain",
     "minecraft:weathered_copper_chain"
   ],
   "result": {
-    "count": 6,
+    "count": 5,
     "id": "minecraft:oxidized_copper_chain"
   }
 }

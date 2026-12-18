@@ -8,11 +8,10 @@
     "metallics:iron_mesh",
     "metallics:iron_mesh",
     "metallics:iron_mesh",
-    "metallics:iron_mesh",
     "metallics:iron_mesh"
   ],
   "result": {
-    "count": 6,
+    "count": 5,
     "id": "metallics:blue_iron_mesh"
   }
 }

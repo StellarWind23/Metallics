@@ -8,11 +8,10 @@
     "metallics:exposed_copper_tinted_glass",
     "metallics:exposed_copper_tinted_glass",
     "metallics:exposed_copper_tinted_glass",
-    "metallics:exposed_copper_tinted_glass",
     "metallics:exposed_copper_tinted_glass"
   ],
   "result": {
-    "count": 6,
+    "count": 5,
     "id": "metallics:waxed_exposed_copper_tinted_glass"
   }
 }

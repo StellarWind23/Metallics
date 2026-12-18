@@ -8,11 +8,10 @@
     "metallics:cut_iron_slab",
     "metallics:cut_iron_slab",
     "metallics:cut_iron_slab",
-    "metallics:cut_iron_slab",
     "metallics:cut_iron_slab"
   ],
   "result": {
-    "count": 6,
+    "count": 5,
     "id": "metallics:cut_blue_iron_slab"
   }
 }

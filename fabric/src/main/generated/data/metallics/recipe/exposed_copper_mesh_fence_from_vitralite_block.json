@@ -8,11 +8,10 @@
     "metallics:copper_mesh_fence",
     "metallics:copper_mesh_fence",
     "metallics:copper_mesh_fence",
-    "metallics:copper_mesh_fence",
     "metallics:copper_mesh_fence"
   ],
   "result": {
-    "count": 6,
+    "count": 5,
     "id": "metallics:exposed_copper_mesh_fence"
   }
 }

@@ -8,11 +8,10 @@
     "metallics:chiseled_iron_block",
     "metallics:chiseled_iron_block",
     "metallics:chiseled_iron_block",
-    "metallics:chiseled_iron_block",
     "metallics:chiseled_iron_block"
   ],
   "result": {
-    "count": 6,
+    "count": 5,
     "id": "metallics:chiseled_blue_iron_block"
   }
 }

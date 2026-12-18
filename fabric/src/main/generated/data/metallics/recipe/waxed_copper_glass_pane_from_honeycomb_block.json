@@ -8,11 +8,10 @@
     "metallics:copper_glass_pane",
     "metallics:copper_glass_pane",
     "metallics:copper_glass_pane",
-    "metallics:copper_glass_pane",
     "metallics:copper_glass_pane"
   ],
   "result": {
-    "count": 6,
+    "count": 5,
     "id": "metallics:waxed_copper_glass_pane"
   }
 }
