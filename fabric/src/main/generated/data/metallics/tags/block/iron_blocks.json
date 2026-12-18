@@ -17,6 +17,7 @@
     "metallics:iron_mesh_door",
     "metallics:iron_mesh_trapdoor",
     "metallics:iron_grate",
+    "metallics:iron_grate_slab",
     "metallics:iron_lamp",
     "metallics:iron_glass",
     "metallics:iron_glass_pane",
@@ -45,11 +46,14 @@
     "metallics:blue_iron_mesh_door",
     "metallics:blue_iron_mesh_trapdoor",
     "metallics:blue_iron_grate",
+    "metallics:blue_iron_grate_slab",
     "metallics:blue_iron_lamp",
     "metallics:blue_iron_glass",
     "metallics:blue_iron_glass_pane",
     "metallics:blue_iron_tinted_glass",
     "metallics:blue_iron_button",
-    "metallics:blue_iron_pressure_plate"
+    "metallics:blue_iron_pressure_plate",
+    "metallics:gold_grate_slab",
+    "metallics:netherite_grate_slab"
   ]
 }

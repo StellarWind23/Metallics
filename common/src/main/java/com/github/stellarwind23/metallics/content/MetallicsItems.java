@@ -226,6 +226,7 @@ public class MetallicsItems {
     public static RegistrySupplier<BlockItem> IRON_MESH_DOOR;
     public static RegistrySupplier<BlockItem> IRON_MESH_TRAPDOOR;
     public static RegistrySupplier<BlockItem> IRON_GRATE;
+    public static RegistrySupplier<BlockItem> IRON_GRATE_SLAB;
     public static RegistrySupplier<BlockItem> IRON_LAMP;
     public static RegistrySupplier<BlockItem> IRON_BUTTON;
     public static RegistrySupplier<BlockItem> IRON_PRESSURE_PLATE;
@@ -265,6 +266,7 @@ public class MetallicsItems {
     public static RegistrySupplier<DoubleHighBlockItem> BLUE_IRON_MESH_DOOR;
     public static RegistrySupplier<BlockItem> BLUE_IRON_MESH_TRAPDOOR;
     public static RegistrySupplier<BlockItem> BLUE_IRON_GRATE;
+    public static RegistrySupplier<BlockItem> BLUE_IRON_GRATE_SLAB;
     public static RegistrySupplier<BlockItem> BLUE_IRON_LAMP;
     public static RegistrySupplier<BlockItem> BLUE_IRON_BUTTON;
     public static RegistrySupplier<BlockItem> BLUE_IRON_PRESSURE_PLATE;
@@ -305,6 +307,7 @@ public class MetallicsItems {
     public static RegistrySupplier<BlockItem> GOLD_MESH_TRAPDOOR;
     public static RegistrySupplier<DoubleHighBlockItem> GOLD_MESH_DOOR;
     public static RegistrySupplier<BlockItem> GOLD_GRATE;
+    public static RegistrySupplier<BlockItem> GOLD_GRATE_SLAB;
     public static RegistrySupplier<BlockItem> GOLD_LAMP;
     public static RegistrySupplier<BlockItem> GOLD_BUTTON;
     public static RegistrySupplier<BlockItem> GOLD_PRESSURE_PLATE;
@@ -340,6 +343,7 @@ public class MetallicsItems {
     public static RegistrySupplier<DoubleHighBlockItem> NETHERITE_MESH_DOOR;
     public static RegistrySupplier<BlockItem> NETHERITE_MESH_TRAPDOOR;
     public static RegistrySupplier<BlockItem> NETHERITE_GRATE;
+    public static RegistrySupplier<BlockItem> NETHERITE_GRATE_SLAB;
     public static RegistrySupplier<BlockItem> NETHERITE_LAMP;
     public static RegistrySupplier<BlockItem> NETHERITE_BUTTON;
     public static RegistrySupplier<BlockItem> NETHERITE_PRESSURE_PLATE;
@@ -579,6 +583,7 @@ public class MetallicsItems {
         IRON_LADDER = registerItem("iron_ladder", MItem.normal(MDL_FLAT_BLOCK,props -> new BlockItem(MetallicsBlocks.IRON_LADDER.get(), props)));
         IRON_MESH = registerItem("iron_mesh", MItem.normal(MDL_FLAT_BLOCK,props -> new BlockItem(MetallicsBlocks.IRON_MESH.get(), props)).texture(modLoc("iron_grate")));
         IRON_GRATE = registerItem("iron_grate", MItem.normal(MDL_BLOCK_ITEM,props -> new BlockItem(MetallicsBlocks.IRON_GRATE.get(), props)));
+        IRON_GRATE_SLAB = registerItem("iron_grate_slab", MItem.normal(MDL_BLOCK_ITEM, props -> new BlockItem(MetallicsBlocks.IRON_GRATE_SLAB.get(), props)));
         IRON_MESH_FENCE = registerItem("iron_mesh_fence", MItem.normal(MDL_BLOCK_ITEM,props -> new BlockItem(MetallicsBlocks.IRON_MESH_FENCE.get(), props)));
         IRON_MESH_GATE = registerItem("iron_mesh_gate", MItem.normal(MDL_BLOCK_ITEM,props -> new BlockItem(MetallicsBlocks.IRON_MESH_GATE.get(), props)));
         IRON_MESH_DOOR = registerItem("iron_mesh_door", MItem.normal(MDL_FLAT,props -> new BlockItem(MetallicsBlocks.IRON_MESH_DOOR.get(), props)));
@@ -621,6 +626,7 @@ public class MetallicsItems {
         BLUE_IRON_MESH_DOOR = registerItem("blue_iron_mesh_door", MItem.normal(MDL_FLAT, props -> new DoubleHighBlockItem(MetallicsBlocks.BLUE_IRON_MESH_DOOR.get(), props)));
         BLUE_IRON_MESH_TRAPDOOR = registerItem("blue_iron_mesh_trapdoor", MItem.normal(MDL_BLOCK_ITEM,props -> new BlockItem(MetallicsBlocks.BLUE_IRON_MESH_TRAPDOOR.get(), props)));
         BLUE_IRON_GRATE = registerItem("blue_iron_grate", MItem.normal(MDL_BLOCK_ITEM,props -> new BlockItem(MetallicsBlocks.BLUE_IRON_GRATE.get(), props)));
+        BLUE_IRON_GRATE_SLAB = registerItem("blue_iron_grate_slab", MItem.normal(MDL_BLOCK_ITEM, props -> new BlockItem(MetallicsBlocks.BLUE_IRON_GRATE_SLAB.get(), props)));
         BLUE_IRON_PLATED_BLOCK = registerItem("blue_iron_plated_block", MItem.normal(MDL_BLOCK_ITEM,props -> new BlockItem(MetallicsBlocks.BLUE_IRON_PLATED_BLOCK.get(), props)));
         BLUE_IRON_SLAB = registerItem("blue_iron_slab", MItem.normal(MDL_BLOCK_ITEM,props -> new BlockItem(MetallicsBlocks.BLUE_IRON_SLAB.get(), props)));
         BRUSHED_BLUE_IRON_BLOCK= registerItem("brushed_blue_iron_block", MItem.normal(MDL_BLOCK_ITEM,props -> new BlockItem(MetallicsBlocks.BRUSHED_BLUE_IRON_BLOCK.get(), props)));
@@ -656,6 +662,7 @@ public class MetallicsItems {
         GOLD_MESH_DOOR = registerItem("gold_mesh_door", MItem.withTags(MDL_FLAT, goldItemTags, props -> new DoubleHighBlockItem(MetallicsBlocks.GOLD_MESH_DOOR.get(), props)));
         GOLD_MESH_TRAPDOOR = registerItem("gold_mesh_trapdoor", MItem.withTags(MDL_BLOCK_ITEM, goldItemTags, props -> new BlockItem(MetallicsBlocks.GOLD_MESH_TRAPDOOR.get(), props)));
         GOLD_GRATE = registerItem("gold_grate", MItem.withTags(MDL_BLOCK_ITEM, goldItemTags, props -> new BlockItem(MetallicsBlocks.GOLD_GRATE.get(), props)));
+        GOLD_GRATE_SLAB = registerItem("gold_grate_slab", MItem.normal(MDL_BLOCK_ITEM, props -> new BlockItem(MetallicsBlocks.GOLD_GRATE_SLAB.get(), props)));
         GOLD_PLATED_BLOCK = registerItem("gold_plated_block", MItem.withTags(MDL_BLOCK_ITEM, goldItemTags, props -> new BlockItem(MetallicsBlocks.GOLD_PLATED_BLOCK.get(), props)));
         GOLD_SLAB = registerItem("gold_slab", MItem.withTags(MDL_BLOCK_ITEM, goldItemTags, props -> new BlockItem(MetallicsBlocks.GOLD_SLAB.get(), props)));
         BRUSHED_GOLD_BLOCK= registerItem("brushed_gold_block", MItem.withTags(MDL_BLOCK_ITEM, goldItemTags, props -> new BlockItem(MetallicsBlocks.BRUSHED_GOLD_BLOCK.get(), props)));
@@ -691,6 +698,7 @@ public class MetallicsItems {
         NETHERITE_MESH_DOOR = registerItem("netherite_mesh_door", MItem.normal(MDL_FLAT, props -> new DoubleHighBlockItem(MetallicsBlocks.NETHERITE_MESH_DOOR.get(), props.fireResistant())));
         NETHERITE_MESH_TRAPDOOR = registerItem("netherite_mesh_trapdoor", MItem.normal(MDL_BLOCK_ITEM,props -> new BlockItem(MetallicsBlocks.NETHERITE_MESH_TRAPDOOR.get(), props.fireResistant())));
         NETHERITE_GRATE = registerItem("netherite_grate", MItem.normal(MDL_BLOCK_ITEM,props -> new BlockItem(MetallicsBlocks.NETHERITE_GRATE.get(), props.fireResistant())));
+        NETHERITE_GRATE_SLAB = registerItem("netherite_grate_slab", MItem.normal(MDL_BLOCK_ITEM, props -> new BlockItem(MetallicsBlocks.NETHERITE_GRATE_SLAB.get(), props.fireResistant())));
         NETHERITE_PLATED_BLOCK = registerItem("netherite_plated_block", MItem.normal(MDL_BLOCK_ITEM,props -> new BlockItem(MetallicsBlocks.NETHERITE_PLATED_BLOCK.get(), props.fireResistant())));
         NETHERITE_SLAB = registerItem("netherite_slab", MItem.normal(MDL_BLOCK_ITEM,props -> new BlockItem(MetallicsBlocks.NETHERITE_SLAB.get(), props.fireResistant())));
         BRUSHED_NETHERITE_BLOCK= registerItem("brushed_netherite_block", MItem.normal(MDL_BLOCK_ITEM,props -> new BlockItem(MetallicsBlocks.BRUSHED_NETHERITE_BLOCK.get(), props.fireResistant())));

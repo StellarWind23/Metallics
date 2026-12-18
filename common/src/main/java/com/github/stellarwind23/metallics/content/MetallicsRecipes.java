@@ -116,8 +116,7 @@ public class MetallicsRecipes {
      * @param waxable   every recipe gets a waxed version too
      * @param cut       the metal has cut / chiseled blocks
      */
-    private static void family(String stage, String metal, String nug, String ing, String blk, String bars, String chain, String door, String trap,
-                               boolean ownParts, boolean waxable, boolean cut) {
+    private static void family(String stage, String metal, String nug, String ing, String blk, String bars, String chain, String door, String trap, boolean ownParts, boolean waxable, boolean cut) {
         String p = stage + metal;
         boolean w = waxable;
         String gla = vanLoc("glass");
@@ -143,6 +142,7 @@ public class MetallicsRecipes {
         craft(BLD, modLoc(p + "_ladder"), 3, MRecipe.RCT_LADDER,     w, "~" + bars);
         craft(BLD, mesh,                  4, MRecipe.RCT_HOLLOW_ADJ, w, "~" + bars);
         craft(BLD, grate,                 2, MRecipe.RCT_HOLLOW_ADJ, w, "~" + mesh);
+        craft(BLD, grate + "_slab", 6, MRecipe.RCT_LINE_HOR, w, "~" + grate);
         craft(BLD, modLoc(p + "_mesh_fence"),     4, MRecipe.RCT_MESH_FENCE,   w, "~" + blk, "~" + mesh);   // outer, inner
         craft(BLD, modLoc(p + "_mesh_gate"),      4, MRecipe.RCT_MESH_FENCE,   w, "~" + mesh, "~" + blk);
         craft(BLD, modLoc(p + "_mesh_door"),      3, MRecipe.RTC_MESH_DOOR,    w, "~" + blk, "~" + mesh);
