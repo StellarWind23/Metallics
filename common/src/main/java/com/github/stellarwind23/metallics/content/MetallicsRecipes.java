@@ -53,11 +53,15 @@ public class MetallicsRecipes {
         for(String stage : STAGES) {
             String nug = stage.isEmpty() ? vanLoc("copper_nugget") : modLoc(stage + "copper_nugget");
             String ing = stage.isEmpty() ? vanLoc("copper_ingot")  : modLoc(stage + "copper_ingot");
-            String blk = vanLoc(stage + "copper_block");
+
+            String blk;
 
             if(!stage.isEmpty()) {
                 craft(MSC, modLoc(stage + "copper_nugget"), 9, MRecipe.RCT_SHAPELESS, false, ing);
                 craft(MSC, modLoc(stage + "copper_ingot"),  1, MRecipe.RCT_RECT_3_3,  false, nug);
+                blk = vanLoc(stage + "copper");
+            } else {
+                blk = vanLoc(stage + "copper_block");
             }
 
             //Vanilla lantern, with this mod's nuggets

@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "redstone",
+  "group": "waxed_weathered_copper_button",
+  "ingredients": [
+    "metallics:waxed_weathered_brushed_copper_block"
+  ],
+  "result": {
+    "count": 1,
+    "id": "metallics:waxed_weathered_copper_button"
+  }
+}

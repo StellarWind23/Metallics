@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": "metallics:infernal_torch",
+    ".": "metallics:netherite_nugget"
+  },
+  "pattern": [
+    " . ",
+    ".#.",
+    " . "
+  ],
+  "result": {
+    "count": 1,
+    "id": "metallics:infernal_lantern"
+  }
+}

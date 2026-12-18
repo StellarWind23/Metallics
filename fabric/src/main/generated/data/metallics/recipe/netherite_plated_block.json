@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "minecraft:netherite_ingot",
+    "#minecraft:stone_crafting_materials",
+    "#minecraft:stone_crafting_materials",
+    "#minecraft:stone_crafting_materials",
+    "#minecraft:stone_crafting_materials"
+  ],
+  "result": {
+    "count": 4,
+    "id": "metallics:netherite_plated_block"
+  }
+}

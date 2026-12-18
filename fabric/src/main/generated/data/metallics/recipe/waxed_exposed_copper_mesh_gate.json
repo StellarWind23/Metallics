@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "group": "waxed_exposed_copper_mesh_gate",
+  "key": {
+    "#": "metallics:waxed_exposed_copper_mesh",
+    ".": "minecraft:waxed_exposed_copper"
+  },
+  "pattern": [
+    "#.#",
+    "#.#"
+  ],
+  "result": {
+    "count": 4,
+    "id": "metallics:waxed_exposed_copper_mesh_gate"
+  }
+}

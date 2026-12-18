@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "group": "waxed_exposed_copper_lamp",
+  "key": {
+    "#": "minecraft:redstone_lamp",
+    ".": "metallics:waxed_exposed_copper_mesh"
+  },
+  "pattern": [
+    " . ",
+    ".#.",
+    " . "
+  ],
+  "result": {
+    "count": 2,
+    "id": "metallics:waxed_exposed_copper_lamp"
+  }
+}

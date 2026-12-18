@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": "#minecraft:logs",
+    "/": "#c:rods/wooden",
+    "m": "metallics:copper_salt"
+  },
+  "pattern": [
+    " / ",
+    "/m/",
+    "###"
+  ],
+  "result": {
+    "count": 1,
+    "id": "metallics:viridian_campfire"
+  }
+}

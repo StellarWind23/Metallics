@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    ".": "#c:coal",
+    "/": "#c:rods/wooden",
+    "m": "metallics:netherite_salt"
+  },
+  "pattern": [
+    "m",
+    ".",
+    "/"
+  ],
+  "result": {
+    "count": 4,
+    "id": "metallics:infernal_torch"
+  }
+}
