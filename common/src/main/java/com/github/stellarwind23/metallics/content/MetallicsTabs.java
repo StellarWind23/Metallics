@@ -15,6 +15,7 @@ public class MetallicsTabs {
     protected static DeferredRegister<CreativeModeTab> TABS;
 
     public static RegistrySupplier<CreativeModeTab> TAB;
+    public static RegistrySupplier<CreativeModeTab> VARIANTS;
 
     public static void init() {
         TABS = DeferredRegister.create(Metallics.MOD_ID, Registries.CREATIVE_MODE_TAB);

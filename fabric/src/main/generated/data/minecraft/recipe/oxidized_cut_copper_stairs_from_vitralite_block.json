@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "oxidized_cut_copper_stairs",
+  "ingredients": [
+    "metallics:vitralite_block",
+    "minecraft:weathered_cut_copper_stairs",
+    "minecraft:weathered_cut_copper_stairs",
+    "minecraft:weathered_cut_copper_stairs",
+    "minecraft:weathered_cut_copper_stairs",
+    "minecraft:weathered_cut_copper_stairs"
+  ],
+  "result": {
+    "count": 5,
+    "id": "minecraft:oxidized_cut_copper_stairs"
+  }
+}

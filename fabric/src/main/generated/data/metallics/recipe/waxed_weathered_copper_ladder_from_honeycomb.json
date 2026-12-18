@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "waxed_weathered_copper_ladder",
+  "ingredients": [
+    "minecraft:honeycomb",
+    "metallics:weathered_copper_ladder"
+  ],
+  "result": {
+    "count": 1,
+    "id": "metallics:waxed_weathered_copper_ladder"
+  }
+}

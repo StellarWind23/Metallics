@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "oxidized_copper_button",
+  "ingredients": [
+    "metallics:vitralite",
+    "metallics:weathered_copper_button"
+  ],
+  "result": {
+    "count": 1,
+    "id": "metallics:oxidized_copper_button"
+  }
+}

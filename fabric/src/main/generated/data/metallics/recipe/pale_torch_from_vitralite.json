@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "pale_torch",
+  "ingredients": [
+    "metallics:vitralite",
+    "metallics:ferrous_torch"
+  ],
+  "result": {
+    "count": 1,
+    "id": "metallics:pale_torch"
+  }
+}

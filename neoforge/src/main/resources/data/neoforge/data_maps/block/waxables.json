@@ -25,6 +25,24 @@
     "metallics:oxidized_copper_lamp": {
       "waxed": "metallics:waxed_oxidized_copper_lamp"
     },
+    "metallics:exposed_copper_lantern": {
+      "waxed": "metallics:waxed_exposed_copper_lantern"
+    },
+    "metallics:weathered_copper_lantern": {
+      "waxed": "metallics:waxed_weathered_copper_lantern"
+    },
+    "metallics:oxidized_copper_lantern": {
+      "waxed": "metallics:waxed_oxidized_copper_lantern"
+    },
+    "metallics:exposed_copper_soul_lantern": {
+      "waxed": "metallics:waxed_exposed_copper_soul_lantern"
+    },
+    "metallics:weathered_copper_soul_lantern": {
+      "waxed": "metallics:waxed_weathered_copper_soul_lantern"
+    },
+    "metallics:oxidized_copper_soul_lantern": {
+      "waxed": "metallics:waxed_oxidized_copper_soul_lantern"
+    },
     "metallics:copper_ladder": {
       "waxed": "metallics:waxed_copper_ladder"
     },
@@ -156,6 +174,18 @@
     },
     "metallics:oxidized_copper_tinted_glass": {
       "waxed": "metallics:waxed_oxidized_copper_tinted_glass"
+    },
+    "metallics:copper_grate_slab": {
+      "waxed": "metallics:waxed_copper_grate_slab"
+    },
+    "metallics:exposed_copper_grate_slab": {
+      "waxed": "metallics:waxed_exposed_copper_grate_slab"
+    },
+    "metallics:weathered_copper_grate_slab": {
+      "waxed": "metallics:waxed_weathered_copper_grate_slab"
+    },
+    "metallics:oxidized_copper_grate_slab": {
+      "waxed": "metallics:waxed_oxidized_copper_grate_slab"
     }
   }
 }

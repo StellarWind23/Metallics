@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    ".": "#c:coal",
+    "/": "#c:rods/wooden",
+    "m": "metallics:gold_salt"
+  },
+  "pattern": [
+    "m",
+    ".",
+    "/"
+  ],
+  "result": {
+    "count": 4,
+    "id": "metallics:azure_torch"
+  }
+}

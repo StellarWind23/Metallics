@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "weathered_copper_trapdoor",
+  "ingredients": [
+    "metallics:vitralite",
+    "minecraft:exposed_copper_trapdoor"
+  ],
+  "result": {
+    "count": 1,
+    "id": "minecraft:weathered_copper_trapdoor"
+  }
+}

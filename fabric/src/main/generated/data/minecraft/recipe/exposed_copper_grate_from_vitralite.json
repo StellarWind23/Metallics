@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "exposed_copper_grate",
+  "ingredients": [
+    "metallics:vitralite",
+    "minecraft:copper_grate"
+  ],
+  "result": {
+    "count": 1,
+    "id": "minecraft:exposed_copper_grate"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "blue_iron_bars",
+  "ingredients": [
+    "metallics:vitralite",
+    "minecraft:iron_bars"
+  ],
+  "result": {
+    "count": 1,
+    "id": "metallics:blue_iron_bars"
+  }
+}

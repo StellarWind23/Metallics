@@ -1,7 +1,0 @@
-{
-  "parent": "minecraft:block/cube_column",
-  "textures": {
-    "end": "metallics:block/gold_plated_block",
-    "side": "metallics:block/double_gold_block"
-  }
-}

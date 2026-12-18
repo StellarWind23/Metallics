@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "#": "metallics:gold_plated_block",
+    ".": "metallics:gold_mesh"
+  },
+  "pattern": [
+    "#.#",
+    "#.#"
+  ],
+  "result": {
+    "count": 4,
+    "id": "metallics:gold_mesh_fence"
+  }
+}

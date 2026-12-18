@@ -1,8 +1,0 @@
-{
-  "parent": "metallics:block/template_mesh_fence_side_tall_c",
-  "textures": {
-    "post": "metallics:block/exposed_copper_misc",
-    "mesh": "minecraft:block/exposed_copper_grate",
-    "particle":"minecraft:block/exposed_copper"
-  }
-}

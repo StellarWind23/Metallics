@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "waxed_weathered_copper_lamp",
+  "ingredients": [
+    "minecraft:honeycomb_block",
+    "metallics:weathered_copper_lamp",
+    "metallics:weathered_copper_lamp",
+    "metallics:weathered_copper_lamp",
+    "metallics:weathered_copper_lamp",
+    "metallics:weathered_copper_lamp"
+  ],
+  "result": {
+    "count": 5,
+    "id": "metallics:waxed_weathered_copper_lamp"
+  }
+}

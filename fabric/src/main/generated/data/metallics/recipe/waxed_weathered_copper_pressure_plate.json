@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "group": "waxed_weathered_copper_pressure_plate",
+  "key": {
+    "#": "minecraft:waxed_weathered_copper"
+  },
+  "pattern": [
+    "##"
+  ],
+  "result": {
+    "count": 1,
+    "id": "metallics:waxed_weathered_copper_pressure_plate"
+  }
+}

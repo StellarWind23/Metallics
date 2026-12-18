@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "waxed_copper_chain",
+  "ingredients": [
+    "minecraft:honeycomb_block",
+    "minecraft:copper_chain",
+    "minecraft:copper_chain",
+    "minecraft:copper_chain",
+    "minecraft:copper_chain",
+    "minecraft:copper_chain"
+  ],
+  "result": {
+    "count": 5,
+    "id": "minecraft:waxed_copper_chain"
+  }
+}

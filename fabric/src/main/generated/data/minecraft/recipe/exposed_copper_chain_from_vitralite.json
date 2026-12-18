@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "exposed_copper_chain",
+  "ingredients": [
+    "metallics:vitralite",
+    "minecraft:copper_chain"
+  ],
+  "result": {
+    "count": 1,
+    "id": "minecraft:exposed_copper_chain"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "waxed_weathered_copper_trapdoor",
+  "ingredients": [
+    "minecraft:honeycomb_block",
+    "minecraft:weathered_copper_trapdoor",
+    "minecraft:weathered_copper_trapdoor",
+    "minecraft:weathered_copper_trapdoor",
+    "minecraft:weathered_copper_trapdoor",
+    "minecraft:weathered_copper_trapdoor"
+  ],
+  "result": {
+    "count": 5,
+    "id": "minecraft:waxed_weathered_copper_trapdoor"
+  }
+}

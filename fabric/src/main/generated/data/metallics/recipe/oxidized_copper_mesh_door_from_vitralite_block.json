@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "oxidized_copper_mesh_door",
+  "ingredients": [
+    "metallics:vitralite_block",
+    "metallics:weathered_copper_mesh_door",
+    "metallics:weathered_copper_mesh_door",
+    "metallics:weathered_copper_mesh_door",
+    "metallics:weathered_copper_mesh_door",
+    "metallics:weathered_copper_mesh_door"
+  ],
+  "result": {
+    "count": 5,
+    "id": "metallics:oxidized_copper_mesh_door"
+  }
+}

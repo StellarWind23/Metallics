@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "blue_iron_glass",
+  "ingredients": [
+    "metallics:vitralite_block",
+    "metallics:iron_glass",
+    "metallics:iron_glass",
+    "metallics:iron_glass",
+    "metallics:iron_glass",
+    "metallics:iron_glass"
+  ],
+  "result": {
+    "count": 5,
+    "id": "metallics:blue_iron_glass"
+  }
+}

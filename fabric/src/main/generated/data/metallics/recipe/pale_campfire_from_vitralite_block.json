@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "pale_campfire",
+  "ingredients": [
+    "metallics:vitralite_block",
+    "metallics:ferrous_campfire",
+    "metallics:ferrous_campfire",
+    "metallics:ferrous_campfire",
+    "metallics:ferrous_campfire",
+    "metallics:ferrous_campfire"
+  ],
+  "result": {
+    "count": 5,
+    "id": "metallics:pale_campfire"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "redstone",
+  "group": "blue_iron_button",
+  "ingredients": [
+    "metallics:brushed_blue_iron_block"
+  ],
+  "result": {
+    "count": 1,
+    "id": "metallics:blue_iron_button"
+  }
+}

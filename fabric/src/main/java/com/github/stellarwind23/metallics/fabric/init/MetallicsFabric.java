@@ -16,7 +16,7 @@ import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -50,7 +50,7 @@ public final class MetallicsFabric implements ModInitializer {
         MetallicsBlockEntityTypes.CAMPFIRE = registerBlockEntity(
                 "campfire",
                 MCampfireBlockEntity::new,
-                MetallicsBlocks.COPPER_CAMPFIRE.get(),
+                MetallicsBlocks.VIRIDIAN_CAMPFIRE.get(),
                 MetallicsBlocks.FERROUS_CAMPFIRE.get(),
                 MetallicsBlocks.AZURE_CAMPFIRE.get(),
                 MetallicsBlocks.INFERNAL_CAMPFIRE.get(),
@@ -78,6 +78,7 @@ public final class MetallicsFabric implements ModInitializer {
         OxidizableBlocksRegistry.registerCopperBlockSet(MetallicsBlocks.BRUSHED_COPPER_SLABS);
         OxidizableBlocksRegistry.registerCopperBlockSet(MetallicsBlocks.COPPER_LADDERS);
         OxidizableBlocksRegistry.registerCopperBlockSet(MetallicsBlocks.COPPER_MESHES);
+        OxidizableBlocksRegistry.registerCopperBlockSet(MetallicsBlocks.COPPER_SOUL_LANTERNS);
         OxidizableBlocksRegistry.registerCopperBlockSet(MetallicsBlocks.COPPER_LAMPS);
         OxidizableBlocksRegistry.registerCopperBlockSet(MetallicsBlocks.COPPER_SLABS);
         OxidizableBlocksRegistry.registerCopperBlockSet(MetallicsBlocks.COPPER_MESH_FENCES);
@@ -89,24 +90,26 @@ public final class MetallicsFabric implements ModInitializer {
         OxidizableBlocksRegistry.registerCopperBlockSet(MetallicsBlocks.COPPER_GLASS_BLOCKS);
         OxidizableBlocksRegistry.registerCopperBlockSet(MetallicsBlocks.COPPER_GLASS_PANES);
         OxidizableBlocksRegistry.registerCopperBlockSet(MetallicsBlocks.COPPER_TINTED_GLASS_BLOCKS);
+        OxidizableBlocksRegistry.registerCopperBlockSet(MetallicsBlocks.COPPER_LANTERNS);
+        OxidizableBlocksRegistry.registerCopperBlockSet(MetallicsBlocks.COPPER_GRATE_SLABS);
 
         BiomeModifications.addFeature(
                 BiomeSelectors.tag(TagKey.create(
                         Registries.BIOME,
-                        ResourceLocation.fromNamespaceAndPath(
+                        Identifier.fromNamespaceAndPath(
                                 Metallics.MOD_ID,
                                 "nitre_ore_biomes"
                         )
                 )),
                 GenerationStep.Decoration.UNDERGROUND_ORES,
-                ResourceKey.create(Registries.PLACED_FEATURE, ResourceLocation.fromNamespaceAndPath(Metallics.MOD_ID, "ore_vitralite"))
+                ResourceKey.create(Registries.PLACED_FEATURE, Identifier.fromNamespaceAndPath(Metallics.MOD_ID, "ore_vitralite"))
         );
     }
 
     public static <E extends BlockEntity> Supplier<BlockEntityType<E>> registerBlockEntity(String name, FabricBlockEntityTypeBuilder.Factory<? extends E> factory, Block... blocks) {
         var type = Registry.register(
                 BuiltInRegistries.BLOCK_ENTITY_TYPE,
-                ResourceLocation.fromNamespaceAndPath(Metallics.MOD_ID, name),
+                Identifier.fromNamespaceAndPath(Metallics.MOD_ID, name),
                 FabricBlockEntityTypeBuilder.<E>create(factory, blocks).build()
         );
         return () -> type;

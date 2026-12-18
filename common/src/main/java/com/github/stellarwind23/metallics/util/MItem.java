@@ -1,19 +1,69 @@
 package com.github.stellarwind23.metallics.util;
 
+import com.google.common.collect.BiMap;
+import com.google.common.collect.HashBiMap;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Item;
 
-import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.List;
 import java.util.Optional;
 import java.util.function.Function;
 
-public record MItem<T extends Item>(String modelType, Function<Item.Properties, T> itemConstructor, Optional<Item.Properties> feedInProps) {
+/**
+ * One item of the mod (or a vanilla item the mod re-textures), see {@link MBlock}.
+ * {@code textureOverride} is a plain id: {@code metallics:lantern} means the texture {@code metallics:item/lantern}.
+ * Equality is by identity.
+ */
+public record MItem<T extends Item>(String modelType, Optional<Identifier> textureOverride, Optional<Identifier> reuseModel, Optional<String[]> tags, MItemSource<T> itemSource) {
 
-    public static final List<MItem<?>> MOD_ITEMS = new ArrayList<>();
+    public static final BiMap<Identifier, MItem<?>> MOD_ITEMS = HashBiMap.create();
     public static final HashMap<MItem<?>, Item> REGISTERED_MOD_ITEMS = new HashMap<>();
 
-    public MItem {
-        MOD_ITEMS.add(this);
+    public static <I extends Item> MItem<I> normal(String modelType, Function<Item.Properties, I> itemConstructor) {
+        return new MItem<>(modelType, Optional.empty(), Optional.empty(), Optional.empty(), new MItemSource.C<>(itemConstructor));
+    }
+
+    public static <I extends Item> MItem<I> withTags(String modelType, String[] tags, Function<Item.Properties, I> itemConstructor) {
+        return new MItem<>(modelType, Optional.empty(), Optional.empty(), Optional.of(tags), new MItemSource.C<>(itemConstructor));
+    }
+
+    /** A vanilla item this mod re-textures. */
+    public static <I extends Item> MItem<I> vanillaOverride(String modelType, I instance) {
+        return new MItem<>(modelType, Optional.empty(), Optional.empty(), Optional.empty(), new MItemSource.I<>(instance));
+    }
+
+    public MItem<T> texture(Identifier id) {
+        return new MItem<>(modelType, Optional.of(id), reuseModel, tags, itemSource);
+    }
+
+    /**
+     * Don't generate models for this item, point its item entry at the models of the block {@code id} instead
+     */
+    public MItem<T> reusing(Identifier id) {
+        return new MItem<>(modelType, textureOverride, Optional.of(id), tags, itemSource);
+    }
+
+    /** Known from the moment the item is declared, the instance only exists once the registry event ran ({@link #setInstance}). */
+    public void declare(Identifier identifier) {
+        MOD_ITEMS.put(identifier, this);
+    }
+
+    public void setInstance(T item) {
+        REGISTERED_MOD_ITEMS.put(this, item);
+    }
+
+    public void handOverInstance(Identifier identifier, T item) {
+        declare(identifier);
+        setInstance(item);
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        return this == o;
+    }
+
+    @Override
+    public int hashCode() {
+        return System.identityHashCode(this);
     }
 }

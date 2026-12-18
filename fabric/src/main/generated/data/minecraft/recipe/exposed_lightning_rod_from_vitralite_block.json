@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "exposed_lightning_rod",
+  "ingredients": [
+    "metallics:vitralite_block",
+    "minecraft:lightning_rod",
+    "minecraft:lightning_rod",
+    "minecraft:lightning_rod",
+    "minecraft:lightning_rod",
+    "minecraft:lightning_rod"
+  ],
+  "result": {
+    "count": 5,
+    "id": "minecraft:exposed_lightning_rod"
+  }
+}

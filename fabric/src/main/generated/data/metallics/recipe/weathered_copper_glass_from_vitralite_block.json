@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "weathered_copper_glass",
+  "ingredients": [
+    "metallics:vitralite_block",
+    "metallics:exposed_copper_glass",
+    "metallics:exposed_copper_glass",
+    "metallics:exposed_copper_glass",
+    "metallics:exposed_copper_glass",
+    "metallics:exposed_copper_glass"
+  ],
+  "result": {
+    "count": 5,
+    "id": "metallics:weathered_copper_glass"
+  }
+}

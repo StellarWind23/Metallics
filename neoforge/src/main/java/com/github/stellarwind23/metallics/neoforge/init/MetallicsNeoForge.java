@@ -18,9 +18,10 @@ import net.minecraft.world.level.block.state.properties.BlockSetType;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
+import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent;
 import net.neoforged.neoforge.registries.DeferredRegister;
-import net.neoforged.neoforge.registries.RegisterEvent;
+import net.neoforged.neoforge.registries.datamaps.builtin.Oxidizable;
 
 import java.util.HashSet;
 import java.util.function.Supplier;
@@ -36,6 +37,8 @@ public final class MetallicsNeoForge {
                 Metallics.MOD_ID
         );
 
+        // Everything that registers has to happen here, while the mod is being constructed: DeferredRegisters hook onto the mod bus
+        // now, and the registry events fire long before FMLCommonSetupEvent.
         MetallicsBlocks.InitSetTypes();
         BlockSetType.register(MetallicsBlocks.GOLD_SET.get());
         BlockSetType.register(MetallicsBlocks.NETHERITE_SET.get());
@@ -43,10 +46,9 @@ public final class MetallicsNeoForge {
         MetallicsParticleTypes.init();
         Metallics.init();
 
-
         MetallicsBlockEntityTypes.CAMPFIRE = registerBlockEntity("campfire",
                 MCampfireBlockEntity::new,
-                MetallicsBlocks.COPPER_CAMPFIRE,
+                MetallicsBlocks.VIRIDIAN_CAMPFIRE,
                 MetallicsBlocks.FERROUS_CAMPFIRE,
                 MetallicsBlocks.AZURE_CAMPFIRE,
                 MetallicsBlocks.INFERNAL_CAMPFIRE,
@@ -70,27 +72,25 @@ public final class MetallicsNeoForge {
 
         BLOCK_ENTITY_TYPES.register(modEventBus);
 
+        modEventBus.addListener(this::commonSetup);
         modEventBus.addListener(this::clientSetup);
         modEventBus.addListener(this::registerParticleProviders);
-        modEventBus.addListener(this::onRegisterEvent);
-    }
-
-    public void onRegisterEvent(RegisterEvent event) {
-        if(event.getRegistryKey().equals(Registries.BLOCK)) {
-            MetallicsBlocks.postInit();
-        }
     }
 
     // Accept Suppliers instead of Block instances so .get() is deferred
     @SafeVarargs
-    public static <E extends BlockEntity> Supplier<BlockEntityType<E>> registerBlockEntity(
-            String name, BlockEntityType.BlockEntitySupplier<E> supplier, Supplier<? extends Block>... blocks) {
+    public static <E extends BlockEntity> Supplier<BlockEntityType<E>> registerBlockEntity(String name, BlockEntityType.BlockEntitySupplier<E> supplier, Supplier<? extends Block>... blocks) {
         return BLOCK_ENTITY_TYPES.register(name, () -> {
             // .get() is called here, inside the supplier, which runs after registration
             HashSet<Block> blocksIn = new HashSet<>();
             for (Supplier<? extends Block> b : blocks) blocksIn.add(b.get());
             return new BlockEntityType<>(supplier, blocksIn);
         });
+    }
+
+    private void commonSetup(FMLCommonSetupEvent event) {
+        // All registries are filled by now, so the brushable blocks can be looked up.
+        event.enqueueWork(MetallicsBlocks::postInit);
     }
 
     private void clientSetup(FMLClientSetupEvent event) {

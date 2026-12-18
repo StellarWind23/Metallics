@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "blue_iron_plated_block",
+  "ingredients": [
+    "metallics:vitralite_block",
+    "metallics:iron_plated_block",
+    "metallics:iron_plated_block",
+    "metallics:iron_plated_block",
+    "metallics:iron_plated_block",
+    "metallics:iron_plated_block"
+  ],
+  "result": {
+    "count": 5,
+    "id": "metallics:blue_iron_plated_block"
+  }
+}

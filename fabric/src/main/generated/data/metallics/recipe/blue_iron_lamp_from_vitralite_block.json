@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "blue_iron_lamp",
+  "ingredients": [
+    "metallics:vitralite_block",
+    "metallics:iron_lamp",
+    "metallics:iron_lamp",
+    "metallics:iron_lamp",
+    "metallics:iron_lamp",
+    "metallics:iron_lamp"
+  ],
+  "result": {
+    "count": 5,
+    "id": "metallics:blue_iron_lamp"
+  }
+}

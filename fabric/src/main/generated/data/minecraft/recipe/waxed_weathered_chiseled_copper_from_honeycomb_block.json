@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "waxed_weathered_chiseled_copper",
+  "ingredients": [
+    "minecraft:honeycomb_block",
+    "minecraft:weathered_chiseled_copper",
+    "minecraft:weathered_chiseled_copper",
+    "minecraft:weathered_chiseled_copper",
+    "minecraft:weathered_chiseled_copper",
+    "minecraft:weathered_chiseled_copper"
+  ],
+  "result": {
+    "count": 5,
+    "id": "minecraft:waxed_weathered_chiseled_copper"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "blue_iron_lantern",
+  "ingredients": [
+    "metallics:vitralite",
+    "minecraft:lantern"
+  ],
+  "result": {
+    "count": 1,
+    "id": "metallics:blue_iron_lantern"
+  }
+}

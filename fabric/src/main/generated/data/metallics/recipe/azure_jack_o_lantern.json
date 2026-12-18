@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": "minecraft:carved_pumpkin",
+    ".": "metallics:azure_torch"
+  },
+  "pattern": [
+    "#",
+    "."
+  ],
+  "result": {
+    "count": 1,
+    "id": "metallics:azure_jack_o_lantern"
+  }
+}

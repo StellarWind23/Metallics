@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "oxidized_copper_ladder",
+  "ingredients": [
+    "metallics:vitralite_block",
+    "metallics:weathered_copper_ladder",
+    "metallics:weathered_copper_ladder",
+    "metallics:weathered_copper_ladder",
+    "metallics:weathered_copper_ladder",
+    "metallics:weathered_copper_ladder"
+  ],
+  "result": {
+    "count": 5,
+    "id": "metallics:oxidized_copper_ladder"
+  }
+}

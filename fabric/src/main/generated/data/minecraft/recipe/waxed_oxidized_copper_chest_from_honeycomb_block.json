@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "waxed_oxidized_copper_chest",
+  "ingredients": [
+    "minecraft:honeycomb_block",
+    "minecraft:oxidized_copper_chest",
+    "minecraft:oxidized_copper_chest",
+    "minecraft:oxidized_copper_chest",
+    "minecraft:oxidized_copper_chest",
+    "minecraft:oxidized_copper_chest"
+  ],
+  "result": {
+    "count": 5,
+    "id": "minecraft:waxed_oxidized_copper_chest"
+  }
+}

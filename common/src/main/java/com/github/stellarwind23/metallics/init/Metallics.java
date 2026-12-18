@@ -18,6 +18,7 @@ public final class Metallics {
         MetallicsTabs.init();
         MetallicsBlocks.init();
         MetallicsItems.init();
+        //MetallicsRecipes.init();
 
         LOGGER.info("Metallics tabs/blocks/blockEntities/items registered!");
     }
