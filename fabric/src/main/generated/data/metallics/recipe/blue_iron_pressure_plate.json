@@ -1,7 +1,7 @@
 {
   "type": "minecraft:crafting_shaped",
   "category": "redstone",
-  "group": "metallics:blue_iron_pressure_plate",
+  "group": "blue_iron_pressure_plate",
   "key": {
     "#": "metallics:blue_iron_plated_block"
   },

@@ -1,7 +1,7 @@
 {
   "type": "minecraft:crafting_shapeless",
   "category": "building",
-  "group": "metallics:blue_iron_plated_block",
+  "group": "blue_iron_plated_block",
   "ingredients": [
     "metallics:blue_iron_ingot",
     "#minecraft:stone_crafting_materials",

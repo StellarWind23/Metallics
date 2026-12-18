@@ -1,7 +1,7 @@
 {
   "type": "minecraft:crafting_shaped",
   "category": "building",
-  "group": "metallics:blue_iron_grate",
+  "group": "blue_iron_grate",
   "key": {
     "#": "metallics:blue_iron_mesh"
   },

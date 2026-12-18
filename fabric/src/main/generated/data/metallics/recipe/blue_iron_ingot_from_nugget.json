@@ -1,6 +1,7 @@
 {
   "type": "minecraft:crafting_shaped",
   "category": "misc",
+  "group": "blue_iron_ingot",
   "key": {
     "#": "metallics:blue_iron_nugget"
   },

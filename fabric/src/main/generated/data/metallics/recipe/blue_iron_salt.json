@@ -1,7 +1,7 @@
 {
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
-  "group": "metallics:blue_iron_salt",
+  "group": "blue_iron_salt",
   "ingredients": [
     "metallics:blue_iron_nugget"
   ],

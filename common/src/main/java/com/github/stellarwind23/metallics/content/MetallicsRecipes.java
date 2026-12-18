@@ -37,11 +37,7 @@ public class MetallicsRecipes {
         //Blue iron start
         var bii = "blue_iron_ingot";
         var biId = i(modLoc(bii));
-        var bib = "blue_iron_block";
-        var bibId = i(modLoc(bib));
         MRecipe.group(MSC, biId, biId, 1, MRecipe.RCT_SHAPELESS, bii, modLoc("vitralite"), vanLoc("iron_ingot"));
-        MRecipe.group(MSC, biId.withSuffix("_from_block"), biId, 9, MRecipe.RCT_SHAPELESS, bii, modLoc(bib));
-        MRecipe.group(BLD, bibId, bibId, 1, MRecipe.RCT_RECT_3_3, bib, modLoc(bii));
 
         //Soul jack o'lantern (the vanilla soul torch makes the vanilla soul lantern too)
         craft(DEC, modLoc("soul_jack_o_lantern"), 1, MRecipe.RTC_VERT_COMBINE, false, pumpkin, soulTorch);
@@ -99,12 +95,20 @@ public class MetallicsRecipes {
         String stone = vanLoc("#stone_crafting_materials");
         craft(BLD, plated, 4, MRecipe.RCT_SHAPELESS, false, ing, stone, stone, stone, stone);
 
-        if(metal.equals("blue_iron") || metal.equals("netherite")) {
+        if(metal.equals("blue_iron")) {
             // These nuggets & ingots aren't vanilla's, so they can be converted back and forth
-            MRecipe.normal(MSC, i(nug).withSuffix("_from_ingot"), i(nug), 9, MRecipe.RCT_SHAPELESS, ing);
-            if(metal.equals("blue_iron")) {
-                MRecipe.normal(MSC, i(ing).withSuffix("_from_nugget"), i(ing), 1, MRecipe.RCT_RECT_3_3, nug);
-            }
+            MRecipe.group(MSC, i(nug).withSuffix("_from_ingot"), i(nug), 9, MRecipe.RCT_SHAPELESS, i(nug).getPath(), ing);   // ingot -> nugget
+            MRecipe.group(MSC, i(ing).withSuffix("_from_nugget"), i(ing), 1, MRecipe.RCT_RECT_3_3, i(ing).getPath(), nug);   // nugget -> ingot
+
+            var biB = "blue_iron_block";
+            var biBi = modLoc(biB);
+            MRecipe.group(MSC, i(ing).withSuffix("_from_block"), i(ing), 9, MRecipe.RCT_SHAPELESS, i(ing).getPath(), biBi);   // block -> ingot
+            MRecipe.group(BLD, i(biBi), i(biBi), 1, MRecipe.RCT_RECT_3_3, i(biBi).getPath(), ing);                                  // ingot -> block
+        }
+
+        if(metal.equals("netherite")) {
+            MRecipe.normal(MSC, i(nug).withSuffix("_from_ingot"), i(nug), 9, MRecipe.RCT_SHAPELESS, ing); // ingot -> nugget
+            MRecipe.normal(MSC, i(ing).withSuffix("_from_nugget"), i(ing), 1, MRecipe.RCT_RECT_3_3, nug); // nugget -> ingot
         }
 
         String bars  = iron ? vanLoc("iron_bars") : modLoc(metal + "_bars");
@@ -210,6 +214,7 @@ public class MetallicsRecipes {
         java.util.List<String[]> transmuting = new java.util.ArrayList<>();
 
         for(Identifier id : MItem.MOD_ITEMS.keySet()) {
+            assert id != null;
             if(!id.getNamespace().equals(Metallics.MOD_ID)) continue;
             String path = id.getPath();
 
@@ -280,7 +285,7 @@ public class MetallicsRecipes {
         String[] plain = Arrays.stream(items).map(s -> s.startsWith("~") ? s.substring(1) : s).toArray(String[]::new);
 
         if(result.contains("blue_iron")) {
-            MRecipe.group(category, i(result), i(result), count, type, result, plain);
+            MRecipe.group(category, i(result), i(result), count, type, i(result).getPath(), plain);
         } else {
             MRecipe.normal(category, i(result), i(result), count, type, plain);
         }
@@ -303,6 +308,9 @@ public class MetallicsRecipes {
     }
 
     private static String modLoc(String path) {
+        if(path.contains("minecraft:")) path = path.replace("minecraft:", "");
+        if(path.contains(Metallics.MOD_ID + ":")) path = path.replace(Metallics.MOD_ID + ":", "");
+
         if(path.startsWith("#")) {
             return "#" + Metallics.MOD_ID + ":" + path.replace("#", "");
         } else {
@@ -311,6 +319,9 @@ public class MetallicsRecipes {
     }
 
     private static String vanLoc(String path) {
+        if(path.contains("minecraft:")) path = path.replace("minecraft:", "");
+        if(path.contains(Metallics.MOD_ID + ":")) path = path.replace(Metallics.MOD_ID + ":", "");
+
         if(path.startsWith("#")) {
             return "#minecraft:" + path.replace("#", "");
         } else {

@@ -1,7 +1,7 @@
 {
   "type": "minecraft:crafting_shaped",
   "category": "misc",
-  "group": "metallics:blue_iron_lantern",
+  "group": "blue_iron_lantern",
   "key": {
     "#": "minecraft:torch",
     ".": "metallics:blue_iron_nugget"

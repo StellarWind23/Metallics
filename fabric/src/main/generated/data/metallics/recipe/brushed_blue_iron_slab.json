@@ -1,7 +1,7 @@
 {
   "type": "minecraft:crafting_shaped",
   "category": "building",
-  "group": "metallics:brushed_blue_iron_slab",
+  "group": "brushed_blue_iron_slab",
   "key": {
     "#": "metallics:brushed_blue_iron_block"
   },

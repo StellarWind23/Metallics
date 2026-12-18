@@ -1,7 +1,7 @@
 {
   "type": "minecraft:crafting_shaped",
   "category": "building",
-  "group": "metallics:blue_iron_glass_pane",
+  "group": "blue_iron_glass_pane",
   "key": {
     "#": "metallics:blue_iron_glass"
   },

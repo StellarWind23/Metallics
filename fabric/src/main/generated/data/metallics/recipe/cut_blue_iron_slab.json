@@ -1,7 +1,7 @@
 {
   "type": "minecraft:crafting_shaped",
   "category": "building",
-  "group": "metallics:cut_blue_iron_slab",
+  "group": "cut_blue_iron_slab",
   "key": {
     "#": "metallics:cut_blue_iron_block"
   },
