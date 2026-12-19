@@ -1,11 +1,11 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_copper_torch": {
+    "has_copper_salt": {
       "conditions": {
         "items": [
           {
-            "items": "minecraft:copper_torch"
+            "items": "metallics:copper_salt"
           }
         ]
       },
@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "metallics:viridian_jack_o_lantern"
+        "recipe": "metallics:veridian_campfire"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -21,12 +21,12 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_copper_torch"
+      "has_copper_salt"
     ]
   ],
   "rewards": {
     "recipes": [
-      "metallics:viridian_jack_o_lantern"
+      "metallics:veridian_campfire"
     ]
   }
 }
