@@ -16,3 +16,11 @@ dependencies {
     // DO NOT USE ANY FABRIC SPECIFIC CLASSES!!!
     implementation "net.fabricmc.fabric-api:fabric-api:$rootProject.fabric_api_version+$rootProject.minecraft_version"
 }
+
+sourceSets {
+    main {
+        resources {
+            srcDirs += ['../fabric/src/main/generated']
+        }
+    }
+}
