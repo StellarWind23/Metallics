@@ -48,7 +48,7 @@ public final class MetallicsNeoForge {
 
         MetallicsBlockEntityTypes.CAMPFIRE = registerBlockEntity("campfire",
                 MCampfireBlockEntity::new,
-                MetallicsBlocks.VIRIDIAN_CAMPFIRE,
+                MetallicsBlocks.VERIDIAN_CAMPFIRE,
                 MetallicsBlocks.FERROUS_CAMPFIRE,
                 MetallicsBlocks.AZURE_CAMPFIRE,
                 MetallicsBlocks.INFERNAL_CAMPFIRE,
