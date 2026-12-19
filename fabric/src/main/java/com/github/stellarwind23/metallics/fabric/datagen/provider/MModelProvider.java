@@ -9,7 +9,15 @@ import net.fabricmc.fabric.api.datagen.v1.provider.FabricModelProvider;
 import net.minecraft.core.Direction;
 import net.minecraft.data.models.BlockModelGenerators;
 import net.minecraft.data.models.ItemModelGenerators;
+import net.minecraft.data.models.blockstates.Condition;
+import net.minecraft.data.models.blockstates.MultiPartGenerator;
 import net.minecraft.data.models.blockstates.MultiVariantGenerator;
+import net.minecraft.data.models.blockstates.PropertyDispatch;
+import net.minecraft.data.models.blockstates.Variant;
+import net.minecraft.data.models.blockstates.VariantProperties;
+import net.minecraft.data.models.blockstates.VariantProperties.Rotation;
+import net.minecraft.data.models.model.DelegatedModel;
+import net.minecraft.data.models.model.ModelLocationUtils;
 import net.minecraft.data.models.model.ModelTemplate;
 import net.minecraft.data.models.model.ModelTemplates;
 import net.minecraft.data.models.model.TextureMapping;
@@ -27,40 +35,29 @@ import static com.github.stellarwind23.metallics.content.MetallicsBlocks.*;
 
 /**
  * Generates blockstates, models and item models for every {@link MBlock} / {@link MItem} and for the vanilla
- * . Everything is driven by the entry's model type ({@code MetallicsBlocks.MDL_*}) and its optional texture override.
+ * overrides. Everything is driven by the entry's model type ({@code MetallicsBlocks.MDL_*}) and its optional texture override.
  */
 public class MModelProvider extends FabricModelProvider {
 
-    public static final VariantMutator NOP = variant -> variant;
-    public static final VariantMutator X_ROT_90 = VariantMutator.X_ROT.withValue(Quadrant.R90);
-    public static final VariantMutator X_ROT_180 = VariantMutator.X_ROT.withValue(Quadrant.R180);
-    public static final VariantMutator X_ROT_270 = VariantMutator.X_ROT.withValue(Quadrant.R270);
-    public static final VariantMutator Y_ROT_90 = VariantMutator.Y_ROT.withValue(Quadrant.R90);
-    public static final VariantMutator Y_ROT_180 = VariantMutator.Y_ROT.withValue(Quadrant.R180);
-    public static final VariantMutator Y_ROT_270 = VariantMutator.Y_ROT.withValue(Quadrant.R270);
-
     // facing=north is the model's default orientation
-    private static final PropertyDispatch<VariantMutator> ROTATION_FACING = PropertyDispatch.modify(BlockStateProperties.HORIZONTAL_FACING)
-            .select(Direction.NORTH, NOP)
-            .select(Direction.EAST, Y_ROT_90)
-            .select(Direction.SOUTH, Y_ROT_180)
-            .select(Direction.WEST, Y_ROT_270);
+    private static final PropertyDispatch ROTATION_FACING = BlockModelGenerators.createHorizontalFacingDispatch();
 
-    private static final PropertyDispatch<VariantMutator> ROTATION_TORCH = PropertyDispatch.modify(BlockStateProperties.HORIZONTAL_FACING)
-            .select(Direction.EAST, NOP)
-            .select(Direction.SOUTH, Y_ROT_90)
-            .select(Direction.WEST, Y_ROT_180)
-            .select(Direction.NORTH, Y_ROT_270);
+    // facing=east is the wall torch model's default orientation
+    private static final PropertyDispatch ROTATION_TORCH = BlockModelGenerators.createTorchHorizontalDispatch();
 
     private static ResourceLocation mod(String path) {
         return ResourceLocation.fromNamespaceAndPath(Metallics.MOD_ID, path);
+    }
+
+    private static Variant variant(ResourceLocation model) {
+        return Variant.variant().with(VariantProperties.MODEL, model);
     }
 
     /**
      * One block to generate: the {@link MBlock} describing it, its registry id and the block itself.
      * <p>
      * Models always live in the {@code metallics} namespace under the block's own path ({@code metallics:block/<path>}), which also holds
-     * for vanilla blocks (their blockstate / item definition are written to {@code minecraft}, they just point at these models).
+     * for vanilla blocks (their blockstate / item model are written to {@code minecraft}, they just point at these models).
      * If the block reuses another block's models, nothing is generated and the blockstate points at {@code metallics:block/<other path>}.
      */
     private record Ctx(MBlock<?> m, ResourceLocation id, Block block) {
@@ -169,46 +166,45 @@ public class MModelProvider extends FabricModelProvider {
 
     private static void cube(BlockModelGenerators gen, Ctx c) {
         ResourceLocation model = make(gen, c, ModelTemplates.CUBE_ALL, "", new TextureMapping().put(TextureSlot.ALL, c.blockTexture()));
-        gen.blockStateOutput.accept(MultiVariantGenerator.dispatch(c.block(), plainVariant(model)));
+        gen.blockStateOutput.accept(MultiVariantGenerator.multiVariant(c.block(), variant(model)));
     }
 
     private static void slab(BlockModelGenerators gen, Ctx c) {
         MTextures.Slab s = MTextures.slab(c.texId().getPath());
         TextureMapping textures = new TextureMapping()
-                .put(TextureSlot.BOTTOM,    s.topBottom())
-                .put(TextureSlot.TOP,       s.topBottom())
-                .put(TextureSlot.SIDE,      s.side())
-                .put(TextureSlot.UP,        s.topBottom())
-                .put(TextureSlot.DOWN,      s.topBottom())
-                .put(TextureSlot.PARTICLE,  s.side());
+                .put(TextureSlot.BOTTOM, s.topBottom())
+                .put(TextureSlot.TOP, s.topBottom())
+                .put(TextureSlot.SIDE, s.side())
+                .put(TextureSlot.UP, s.topBottom())
+                .put(TextureSlot.DOWN, s.topBottom())
+                .put(TextureSlot.PARTICLE, s.side());
 
         ResourceLocation bottom = make(gen, c, ModelTemplates.SLAB_BOTTOM, "", textures);
         ResourceLocation top = make(gen, c, ModelTemplates.SLAB_TOP, "_top", textures);
         ResourceLocation dbl = make(gen, c, MTemplates.CUBE_ALL_FACES, "_double", textures);
 
-        gen.blockStateOutput.accept(BlockModelGenerators.createSlab(c.block(), plainVariant(bottom), plainVariant(top), plainVariant(dbl)));
+        gen.blockStateOutput.accept(BlockModelGenerators.createSlab(c.block(), bottom, top, dbl));
     }
 
     private static void stairs(BlockModelGenerators gen, Ctx c) {
         ResourceLocation texture = MTextures.stairs(c.texId().getPath());
         TextureMapping textures = new TextureMapping()
-                .put(TextureSlot.BOTTOM,    texture)
-                .put(TextureSlot.TOP,       texture)
-                .put(TextureSlot.SIDE,      texture);
+                .put(TextureSlot.BOTTOM, texture)
+                .put(TextureSlot.TOP, texture)
+                .put(TextureSlot.SIDE, texture);
 
         ResourceLocation straight = make(gen, c, ModelTemplates.STAIRS_STRAIGHT, "", textures);
         ResourceLocation inner = make(gen, c, ModelTemplates.STAIRS_INNER, "_inner", textures);
         ResourceLocation outer = make(gen, c, ModelTemplates.STAIRS_OUTER, "_outer", textures);
 
-        gen.blockStateOutput.accept(BlockModelGenerators.createStairs(c.block(), plainVariant(inner), plainVariant(straight), plainVariant(outer)));
+        gen.blockStateOutput.accept(BlockModelGenerators.createStairs(c.block(), inner, straight, outer));
     }
 
     private static void ladder(BlockModelGenerators gen, Ctx c) {
         ResourceLocation texture = MTextures.ladder(c.texId().getPath());
-
         ResourceLocation model = make(gen, c, MTemplates.LADDER, "", new TextureMapping().put(TextureSlot.TEXTURE, texture));
-        gen.blockStateOutput.accept(MultiVariantGenerator.dispatch(c.block(), plainVariant(model)).with(ROTATION_FACING));
 
+        gen.blockStateOutput.accept(MultiVariantGenerator.multiVariant(c.block(), variant(model)).with(ROTATION_FACING));
     }
 
     private static void button(BlockModelGenerators gen, Ctx c) {
@@ -216,9 +212,9 @@ public class MModelProvider extends FabricModelProvider {
 
         ResourceLocation button = make(gen, c, ModelTemplates.BUTTON, "", textures);
         ResourceLocation pressed = make(gen, c, ModelTemplates.BUTTON_PRESSED, "_pressed", textures);
-        ResourceLocation inventory = make(gen, c, ModelTemplates.BUTTON_INVENTORY, "_inventory", textures);
+        make(gen, c, ModelTemplates.BUTTON_INVENTORY, "_inventory", textures);
 
-        gen.blockStateOutput.accept(BlockModelGenerators.createButton(c.block(), plainVariant(button), plainVariant(pressed)));
+        gen.blockStateOutput.accept(BlockModelGenerators.createButton(c.block(), button, pressed));
     }
 
     private static void pressurePlate(BlockModelGenerators gen, Ctx c) {
@@ -227,18 +223,18 @@ public class MModelProvider extends FabricModelProvider {
         ResourceLocation up = make(gen, c, ModelTemplates.PRESSURE_PLATE_UP, "", textures);
         ResourceLocation down = make(gen, c, ModelTemplates.PRESSURE_PLATE_DOWN, "_down", textures);
 
-        gen.blockStateOutput.accept(BlockModelGenerators.createPressurePlate(c.block(), plainVariant(up), plainVariant(down)));
+        gen.blockStateOutput.accept(BlockModelGenerators.createPressurePlate(c.block(), up, down));
     }
 
     private static void jackOLantern(BlockModelGenerators gen, Ctx c) {
         TextureMapping textures = new TextureMapping()
                 .put(TextureSlot.FRONT, c.blockTexture())
-                .put(TextureSlot.SIDE,  ResourceLocation.withDefaultNamespace("block/pumpkin_side"))
-                .put(TextureSlot.TOP,   ResourceLocation.withDefaultNamespace("block/pumpkin_top"));
+                .put(TextureSlot.SIDE, ResourceLocation.withDefaultNamespace("block/pumpkin_side"))
+                .put(TextureSlot.TOP, ResourceLocation.withDefaultNamespace("block/pumpkin_top"));
 
         ResourceLocation model = make(gen, c, ModelTemplates.CUBE_ORIENTABLE, "", textures);
 
-        gen.blockStateOutput.accept(MultiVariantGenerator.dispatch(c.block(), plainVariant(model)).with(ROTATION_FACING));
+        gen.blockStateOutput.accept(MultiVariantGenerator.multiVariant(c.block(), variant(model)).with(ROTATION_FACING));
     }
 
     private static void meshFence(BlockModelGenerators gen, Ctx c) {
@@ -285,13 +281,13 @@ public class MModelProvider extends FabricModelProvider {
     private static final BooleanProperty[] SIDE_PROPS = {BlockStateProperties.NORTH, BlockStateProperties.EAST, BlockStateProperties.SOUTH, BlockStateProperties.WEST};
 
     /** Adds the models to the multipart whenever the four sides are connected exactly like {@code connected}. */
-    private static void whenSides(MultiPartGenerator mp, boolean[] connected, MultiVariant... models) {
-        var cond = BlockModelGenerators.condition();
+    private static void whenSides(MultiPartGenerator mp, boolean[] connected, ResourceLocation... models) {
+        Condition.TerminalCondition cond = Condition.condition();
         for (int i = 0; i < 4; i++) {
             cond.term(SIDE_PROPS[i], connected[i]);
         }
-        for (MultiVariant model : models) {
-            mp.with(cond, model);
+        for (ResourceLocation model : models) {
+            mp.with(cond, variant(model));
         }
     }
 
@@ -301,22 +297,22 @@ public class MModelProvider extends FabricModelProvider {
                 .put(TextureSlot.PANE, modTex(glass + "_glass"))
                 .put(TextureSlot.EDGE, modTex(glass + "_misc"));
 
-        MultiVariant post = plainVariant(make(gen, c, MTemplates.PANE_POST, "_post", textures));
-        MultiVariant side = plainVariant(make(gen, c, MTemplates.PANE_SIDE, "_side", textures));
-        MultiVariant sideAlt = plainVariant(make(gen, c, MTemplates.PANE_SIDE_ALT, "_side_alt", textures));
-        MultiVariant noside = plainVariant(make(gen, c, MTemplates.PANE_NOSIDE, "_noside", textures));
-        MultiVariant nosideAlt = plainVariant(make(gen, c, MTemplates.PANE_NOSIDE_ALT, "_noside_alt", textures));
+        ResourceLocation post = make(gen, c, MTemplates.PANE_POST, "_post", textures);
+        ResourceLocation side = make(gen, c, MTemplates.PANE_SIDE, "_side", textures);
+        ResourceLocation sideAlt = make(gen, c, MTemplates.PANE_SIDE_ALT, "_side_alt", textures);
+        ResourceLocation noside = make(gen, c, MTemplates.PANE_NOSIDE, "_noside", textures);
+        ResourceLocation nosideAlt = make(gen, c, MTemplates.PANE_NOSIDE_ALT, "_noside_alt", textures);
 
-        MultiPartGenerator mp = MultiPartGenerator.multiPart(c.block());
-        mp.with(post);
-        mp.with(BlockModelGenerators.condition().term(BlockStateProperties.NORTH, true), side);
-        mp.with(BlockModelGenerators.condition().term(BlockStateProperties.EAST, true), side.with(Y_ROT_90));
-        mp.with(BlockModelGenerators.condition().term(BlockStateProperties.SOUTH, true), sideAlt);
-        mp.with(BlockModelGenerators.condition().term(BlockStateProperties.WEST, true), sideAlt.with(Y_ROT_90));
-        mp.with(BlockModelGenerators.condition().term(BlockStateProperties.NORTH, false), noside);
-        mp.with(BlockModelGenerators.condition().term(BlockStateProperties.EAST, false), nosideAlt);
-        mp.with(BlockModelGenerators.condition().term(BlockStateProperties.SOUTH, false), nosideAlt.with(Y_ROT_90));
-        mp.with(BlockModelGenerators.condition().term(BlockStateProperties.WEST, false), noside.with(Y_ROT_270));
+        MultiPartGenerator mp = MultiPartGenerator.multiPart(c.block())
+                .with(variant(post))
+                .with(Condition.condition().term(BlockStateProperties.NORTH, true), variant(side))
+                .with(Condition.condition().term(BlockStateProperties.EAST, true), variant(side).with(VariantProperties.Y_ROT, Rotation.R90))
+                .with(Condition.condition().term(BlockStateProperties.SOUTH, true), variant(sideAlt))
+                .with(Condition.condition().term(BlockStateProperties.WEST, true), variant(sideAlt).with(VariantProperties.Y_ROT, Rotation.R90))
+                .with(Condition.condition().term(BlockStateProperties.NORTH, false), variant(noside))
+                .with(Condition.condition().term(BlockStateProperties.EAST, false), variant(nosideAlt))
+                .with(Condition.condition().term(BlockStateProperties.SOUTH, false), variant(nosideAlt).with(VariantProperties.Y_ROT, Rotation.R90))
+                .with(Condition.condition().term(BlockStateProperties.WEST, false), variant(noside).with(VariantProperties.Y_ROT, Rotation.R270));
         gen.blockStateOutput.accept(mp);
     }
 
@@ -329,21 +325,21 @@ public class MModelProvider extends FabricModelProvider {
                 .put(MTemplates.MESH_SLOT, grate)
                 .put(MTemplates.EDGE_SLOT, modTex(metal + "_misc"));
 
-        MultiVariant vert = plainVariant(make(gen, c, MTemplates.MESH_VERT, "_vert", textures));
-        MultiVariant side = plainVariant(make(gen, c, MTemplates.MESH_SIDE, "_side", textures));
-        MultiVariant sideAlt = plainVariant(make(gen, c, MTemplates.MESH_SIDE_ALT, "_side_alt", textures));
-        MultiVariant post = plainVariant(make(gen, c, MTemplates.MESH_POST, "_post", textures));
-        MultiVariant nosideN = plainVariant(make(gen, c, MTemplates.MESH_NOSIDE_N, "_noside_n", textures));
-        MultiVariant nosideE = plainVariant(make(gen, c, MTemplates.MESH_NOSIDE_E, "_noside_e", textures));
-        MultiVariant nosideS = plainVariant(make(gen, c, MTemplates.MESH_NOSIDE_S, "_noside_s", textures));
-        MultiVariant nosideW = plainVariant(make(gen, c, MTemplates.MESH_NOSIDE_W, "_noside_w", textures));
+        ResourceLocation vert = make(gen, c, MTemplates.MESH_VERT, "_vert", textures);
+        ResourceLocation side = make(gen, c, MTemplates.MESH_SIDE, "_side", textures);
+        ResourceLocation sideAlt = make(gen, c, MTemplates.MESH_SIDE_ALT, "_side_alt", textures);
+        ResourceLocation post = make(gen, c, MTemplates.MESH_POST, "_post", textures);
+        ResourceLocation nosideN = make(gen, c, MTemplates.MESH_NOSIDE_N, "_noside_n", textures);
+        ResourceLocation nosideE = make(gen, c, MTemplates.MESH_NOSIDE_E, "_noside_e", textures);
+        ResourceLocation nosideS = make(gen, c, MTemplates.MESH_NOSIDE_S, "_noside_s", textures);
+        ResourceLocation nosideW = make(gen, c, MTemplates.MESH_NOSIDE_W, "_noside_w", textures);
 
-        MultiPartGenerator mp = MultiPartGenerator.multiPart(c.block());
-        mp.with(vert);
-        mp.with(BlockModelGenerators.condition().term(BlockStateProperties.NORTH, true), side);
-        mp.with(BlockModelGenerators.condition().term(BlockStateProperties.EAST, true), side.with(Y_ROT_90));
-        mp.with(BlockModelGenerators.condition().term(BlockStateProperties.SOUTH, true), sideAlt);
-        mp.with(BlockModelGenerators.condition().term(BlockStateProperties.WEST, true), sideAlt.with(Y_ROT_90));
+        MultiPartGenerator mp = MultiPartGenerator.multiPart(c.block())
+                .with(variant(vert))
+                .with(Condition.condition().term(BlockStateProperties.NORTH, true), variant(side))
+                .with(Condition.condition().term(BlockStateProperties.EAST, true), variant(side).with(VariantProperties.Y_ROT, Rotation.R90))
+                .with(Condition.condition().term(BlockStateProperties.SOUTH, true), variant(sideAlt))
+                .with(Condition.condition().term(BlockStateProperties.WEST, true), variant(sideAlt).with(VariantProperties.Y_ROT, Rotation.R90));
 
         // every connection pattern gets the center post, except for straight runs (north+south or east+west only),
         // which get the "noside" pieces instead
@@ -365,11 +361,8 @@ public class MModelProvider extends FabricModelProvider {
         ResourceLocation off = make(gen, c, ModelTemplates.CUBE_ALL, "", new TextureMapping().put(TextureSlot.ALL, c.blockTexture()));
         ResourceLocation on = make(gen, c, ModelTemplates.CUBE_ALL, "_on", new TextureMapping().put(TextureSlot.ALL, c.blockTexture("_on")));
 
-        gen.blockStateOutput.accept(MultiVariantGenerator.dispatch(c.block()).with(
-                PropertyDispatch.initial(BlockStateProperties.LIT)
-                        .select(false, plainVariant(off))
-                        .select(true, plainVariant(on))
-        ));
+        gen.blockStateOutput.accept(MultiVariantGenerator.multiVariant(c.block())
+                .with(BlockModelGenerators.createBooleanModelDispatch(BlockStateProperties.LIT, on, off)));
     }
 
     private static void meshGate(BlockModelGenerators gen, Ctx c) {
@@ -381,22 +374,34 @@ public class MModelProvider extends FabricModelProvider {
         for (String[] shape : shapes) {
             boolean inWall = Boolean.parseBoolean(shape[1]);
             boolean open = Boolean.parseBoolean(shape[2]);
-            MultiVariant model = plainVariant(make(gen, c, MTemplates.gate(shape[0]), shape[0], textures));
-            MultiVariant modelV = plainVariant(make(gen, c, MTemplates.gate(shape[0] + "_v"), shape[0] + "_v", textures));
+            ResourceLocation model = make(gen, c, MTemplates.gate(shape[0]), shape[0], textures);
+            ResourceLocation modelV = make(gen, c, MTemplates.gate(shape[0] + "_v"), shape[0] + "_v", textures);
 
             for (Direction facing : Direction.Plane.HORIZONTAL) {
-                var cond = BlockModelGenerators.condition()
+                Condition.TerminalCondition cond = Condition.condition()
                         .term(BlockStateProperties.HORIZONTAL_FACING, facing)
                         .term(BlockStateProperties.OPEN, open)
                         .term(BlockStateProperties.IN_WALL, inWall);
-                VariantMutator rot = switch (facing) {
-                    case EAST -> Y_ROT_90;
-                    case SOUTH -> Y_ROT_180;
-                    case WEST -> Y_ROT_270;
-                    default -> NOP;
-                };
-                mp.with(cond, model.with(rot).with(VariantMutator.UV_LOCK.withValue(true)));
-                mp.with(cond, modelV.with(rot));
+                Variant v = variant(model);
+                Variant vV = variant(modelV);
+                switch (facing) {
+                    case EAST -> {
+                        v.with(VariantProperties.Y_ROT, Rotation.R90);
+                        vV.with(VariantProperties.Y_ROT, Rotation.R90);
+                    }
+                    case SOUTH -> {
+                        v.with(VariantProperties.Y_ROT, Rotation.R180);
+                        vV.with(VariantProperties.Y_ROT, Rotation.R180);
+                    }
+                    case WEST -> {
+                        v.with(VariantProperties.Y_ROT, Rotation.R270);
+                        vV.with(VariantProperties.Y_ROT, Rotation.R270);
+                    }
+                    default -> {}
+                }
+                v.with(VariantProperties.UV_LOCK, true);
+                mp.with(cond, v);
+                mp.with(cond, vV);
             }
         }
         make(gen, c, MTemplates.gate("_inventory"), "_inventory", textures);
@@ -412,17 +417,17 @@ public class MModelProvider extends FabricModelProvider {
         ResourceLocation bottom = make(gen, c, MTemplates.TRAPDOOR_BOTTOM, "_bottom", textures);
         ResourceLocation open = make(gen, c, MTemplates.TRAPDOOR_OPEN, "_open", textures);
 
-        gen.blockStateOutput.accept(BlockModelGenerators.createTrapdoor(c.block(), plainVariant(top), plainVariant(bottom), plainVariant(open)));
+        gen.blockStateOutput.accept(BlockModelGenerators.createTrapdoor(c.block(), top, bottom, open));
     }
 
     private static void door(BlockModelGenerators gen, Ctx c) {
         TextureMapping textures = new TextureMapping()
-                .put(TextureSlot.TOP,       c.blockTexture("_top"))
-                .put(TextureSlot.BOTTOM,    c.blockTexture("_bottom"));
+                .put(TextureSlot.TOP, c.blockTexture("_top"))
+                .put(TextureSlot.BOTTOM, c.blockTexture("_bottom"));
 
-        MultiVariant[] v = new MultiVariant[MTemplates.DOOR_PARTS.length];
+        ResourceLocation[] v = new ResourceLocation[MTemplates.DOOR_PARTS.length];
         for (int i = 0; i < v.length; i++) {
-            v[i] = plainVariant(make(gen, c, MTemplates.door(MTemplates.DOOR_PARTS[i]), "_" + MTemplates.DOOR_PARTS[i], textures));
+            v[i] = make(gen, c, MTemplates.door(MTemplates.DOOR_PARTS[i]), "_" + MTemplates.DOOR_PARTS[i], textures);
         }
 
         gen.blockStateOutput.accept(BlockModelGenerators.createDoor(c.block(), v[0], v[1], v[2], v[3], v[4], v[5], v[6], v[7]));
@@ -434,13 +439,25 @@ public class MModelProvider extends FabricModelProvider {
                 .put(MTemplates.BARS_SLOT, s.bars())
                 .put(MTemplates.EDGE_SLOT, s.edge());
 
-        gen.createBars(c.block(),
-                make(gen, c, MTemplates.BARS_POST_ENDS, "_post_ends", textures),
-                make(gen, c, MTemplates.BARS_POST, "_post", textures),
-                make(gen, c, MTemplates.BARS_CAP, "_cap", textures),
-                make(gen, c, MTemplates.BARS_CAP_ALT, "_cap_alt", textures),
-                make(gen, c, MTemplates.BARS_SIDE, "_side", textures),
-                make(gen, c, MTemplates.BARS_SIDE_ALT, "_side_alt", textures));
+        ResourceLocation postEnds = make(gen, c, MTemplates.BARS_POST_ENDS, "_post_ends", textures);
+        ResourceLocation post = make(gen, c, MTemplates.BARS_POST, "_post", textures);
+        ResourceLocation cap = make(gen, c, MTemplates.BARS_CAP, "_cap", textures);
+        ResourceLocation capAlt = make(gen, c, MTemplates.BARS_CAP_ALT, "_cap_alt", textures);
+        ResourceLocation side = make(gen, c, MTemplates.BARS_SIDE, "_side", textures);
+        ResourceLocation sideAlt = make(gen, c, MTemplates.BARS_SIDE_ALT, "_side_alt", textures);
+
+        // Mirrors BlockModelGenerators#createIronBars (no generic createBars helper exists in 1.21.1)
+        gen.blockStateOutput.accept(MultiPartGenerator.multiPart(c.block())
+                .with(variant(postEnds))
+                .with(Condition.condition().term(BlockStateProperties.NORTH, false).term(BlockStateProperties.EAST, false).term(BlockStateProperties.SOUTH, false).term(BlockStateProperties.WEST, false), variant(post))
+                .with(Condition.condition().term(BlockStateProperties.NORTH, true).term(BlockStateProperties.EAST, false).term(BlockStateProperties.SOUTH, false).term(BlockStateProperties.WEST, false), variant(cap))
+                .with(Condition.condition().term(BlockStateProperties.NORTH, false).term(BlockStateProperties.EAST, true).term(BlockStateProperties.SOUTH, false).term(BlockStateProperties.WEST, false), variant(cap).with(VariantProperties.Y_ROT, Rotation.R90))
+                .with(Condition.condition().term(BlockStateProperties.NORTH, false).term(BlockStateProperties.EAST, false).term(BlockStateProperties.SOUTH, true).term(BlockStateProperties.WEST, false), variant(capAlt))
+                .with(Condition.condition().term(BlockStateProperties.NORTH, false).term(BlockStateProperties.EAST, false).term(BlockStateProperties.SOUTH, false).term(BlockStateProperties.WEST, true), variant(capAlt).with(VariantProperties.Y_ROT, Rotation.R90))
+                .with(Condition.condition().term(BlockStateProperties.NORTH, true), variant(side))
+                .with(Condition.condition().term(BlockStateProperties.EAST, true), variant(side).with(VariantProperties.Y_ROT, Rotation.R90))
+                .with(Condition.condition().term(BlockStateProperties.SOUTH, true), variant(sideAlt))
+                .with(Condition.condition().term(BlockStateProperties.WEST, true), variant(sideAlt).with(VariantProperties.Y_ROT, Rotation.R90)));
     }
 
     // ---- chains / lanterns / torches ----
@@ -448,10 +465,13 @@ public class MModelProvider extends FabricModelProvider {
     private static void chain(BlockModelGenerators gen, Ctx c, boolean thick) {
         ResourceLocation model = thick
                 ? make(gen, c, MTemplates.THICK_CHAIN, "", new TextureMapping().put(TextureSlot.ALL, c.blockTexture()))
-                : make(gen, c, ModelTemplates.CHAIN, "", new TextureMapping().put(TextureSlot.TEXTURE, c.blockTexture()));
+                : make(gen, c, MTemplates.CHAIN, "", new TextureMapping()
+                .put(TextureSlot.ALL, c.blockTexture())
+                .put(TextureSlot.PARTICLE, c.blockTexture()));
 
-        gen.createAxisAlignedPillarBlockCustomModel(c.block(), plainVariant(model));
+        gen.createAxisAlignedPillarBlockCustomModel(c.block(), model);
     }
+
 
     private static void lantern(BlockModelGenerators gen, Ctx c, ModelTemplate standingTemplate, ModelTemplate hangingTemplate) {
         TextureMapping textures = new TextureMapping().put(MTemplates.LANTERN_SLOT, c.blockTexture());
@@ -459,22 +479,18 @@ public class MModelProvider extends FabricModelProvider {
         ResourceLocation standing = make(gen, c, standingTemplate, "", textures);
         ResourceLocation hanging = make(gen, c, hangingTemplate, "_hanging", textures);
 
-        gen.blockStateOutput.accept(MultiVariantGenerator.dispatch(c.block()).with(
-                PropertyDispatch.initial(BlockStateProperties.HANGING)
-                        .select(false, plainVariant(standing))
-                        .select(true, plainVariant(hanging))
-        ));
+        gen.blockStateOutput.accept(MultiVariantGenerator.multiVariant(c.block())
+                .with(BlockModelGenerators.createBooleanModelDispatch(BlockStateProperties.HANGING, hanging, standing)));
     }
 
     private static void torch(BlockModelGenerators gen, Ctx c) {
         ResourceLocation model = make(gen, c, ModelTemplates.TORCH, "", new TextureMapping().put(TextureSlot.TORCH, c.blockTexture()));
-        gen.blockStateOutput.accept(MultiVariantGenerator.dispatch(c.block(), plainVariant(model)));
-
+        gen.blockStateOutput.accept(MultiVariantGenerator.multiVariant(c.block(), variant(model)));
     }
 
     private static void wallTorch(BlockModelGenerators gen, Ctx c) {
         ResourceLocation model = make(gen, c, ModelTemplates.WALL_TORCH, "", new TextureMapping().put(TextureSlot.TORCH, c.blockTexture()));
-        gen.blockStateOutput.accept(MultiVariantGenerator.dispatch(c.block(), plainVariant(model)).with(ROTATION_TORCH));
+        gen.blockStateOutput.accept(MultiVariantGenerator.multiVariant(c.block(), variant(model)).with(ROTATION_TORCH));
     }
 
     // ---- items ----
@@ -513,11 +529,12 @@ public class MModelProvider extends FabricModelProvider {
 
     /** A plain flat item: texture {@code <ns>:item/<texture override or own path>}, or the model of the item it reuses. */
     private static void flatItem(ItemModelGenerators gen, ResourceLocation id, Item item, MItem<?> m, ModelTemplate template) {
-        ResourceLocation model = m.reuseModel()
-                .map(other -> mod("item/" + other.getPath()))
-                .orElseGet(() -> template.create(mod("item/" + id.getPath()),
-                        TextureMapping.layer0(m.textureOverride().orElse(id).withPrefix("item/")), gen.modelOutput));
-        gen.itemModelOutput.accept(item, ItemModelUtils.plainModel(model));
+        ResourceLocation itemModelLoc = ModelLocationUtils.getModelLocation(item);
+        m.reuseModel().ifPresentOrElse(
+                other -> gen.output.accept(itemModelLoc, new DelegatedModel(mod("item/" + other.getPath()))),
+                () -> template.create(itemModelLoc,
+                        TextureMapping.layer0(m.textureOverride().orElse(id).withPrefix("item/")), gen.output)
+        );
     }
 
     /**
@@ -525,12 +542,13 @@ public class MModelProvider extends FabricModelProvider {
      * {@code item/<path>}: {@code block/<path>} is the block's own model (e.g. the ladder), writing there would be a duplicate.
      */
     private static void flatItemBlock(ItemModelGenerators gen, ResourceLocation id, Item item, MItem<?> m, ModelTemplate template) {
+        ResourceLocation itemModelLoc = ModelLocationUtils.getModelLocation(item);
         ResourceLocation t = m.textureOverride().orElse(id).withPrefix("block/");
-        ResourceLocation model = m.reuseModel()
-                .map(other -> mod("item/" + other.getPath()))
-                .orElseGet(() -> template.create(mod("item/" + id.getPath()),
-                        TextureMapping.layer0(ResourceLocation.fromNamespaceAndPath(t.getNamespace(), t.getPath().replace("_pane", ""))), gen.modelOutput));
-        gen.itemModelOutput.accept(item, ItemModelUtils.plainModel(model));
+        m.reuseModel().ifPresentOrElse(
+                other -> gen.output.accept(itemModelLoc, new DelegatedModel(mod("item/" + other.getPath()))),
+                () -> template.create(itemModelLoc,
+                        TextureMapping.layer0(ResourceLocation.fromNamespaceAndPath(t.getNamespace(), t.getPath().replace("_pane", ""))), gen.output)
+        );
     }
 
     /**
@@ -556,7 +574,6 @@ public class MModelProvider extends FabricModelProvider {
             }
         }
 
-        ResourceLocation model;
         if (m.textureOverride().isPresent()) {
             throw new IllegalStateException("'" + id + "' is a " + type + " item, it uses the block's model so a texture override has no effect");
         }
@@ -564,22 +581,21 @@ public class MModelProvider extends FabricModelProvider {
             throw new IllegalStateException("The block of '" + id + "' reuses models, so the item has to say which ones as well (.reusing)");
         }
         String path = m.reuseModel().map(MModelProvider::modelPath).orElseGet(() -> modelPath(blockId));
-        model = mod("block/" + path + blockModelSuffix(type));
+        ResourceLocation model = mod("block/" + path + blockModelSuffix(type));
 
-        gen.itemModelOutput.accept(item, ItemModelUtils.plainModel(model));
+        gen.output.accept(ModelLocationUtils.getModelLocation(item), new DelegatedModel(model));
     }
-
 
     private static void grateSlab(BlockModelGenerators gen, Ctx c) {
         MTextures.Slab s = MTextures.grateSlab(c.texId().getPath());
         TextureMapping textures = new TextureMapping()
                 .put(MTemplates.GRATE, s.topBottom())
-                .put(MTemplates.DOUBLE_GRATE,  s.side());
+                .put(MTemplates.DOUBLE_GRATE, s.side());
 
         ResourceLocation bottom = make(gen, c, MTemplates.GRATE_SLAB_BOTTOM, "", textures);
-        ResourceLocation top = make(gen, c,    MTemplates.GRATE_SLAB_TOP, "_top", textures);
-        ResourceLocation dbl = make(gen, c,    MTemplates.GRATE_SLAB_DOUBLE, "_double", textures);
+        ResourceLocation top = make(gen, c, MTemplates.GRATE_SLAB_TOP, "_top", textures);
+        ResourceLocation dbl = make(gen, c, MTemplates.GRATE_SLAB_DOUBLE, "_double", textures);
 
-        gen.blockStateOutput.accept(BlockModelGenerators.createSlab(c.block(), plainVariant(bottom), plainVariant(top), plainVariant(dbl)));
+        gen.blockStateOutput.accept(BlockModelGenerators.createSlab(c.block(), bottom, top, dbl));
     }
 }

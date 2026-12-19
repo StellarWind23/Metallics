@@ -3,7 +3,15 @@ package com.github.stellarwind23.metallics.fabric.datagen.provider;
 import com.github.stellarwind23.metallics.init.Metallics;
 import com.github.stellarwind23.metallics.object.MMeshFenceBlock;
 import net.minecraft.core.Direction;
+import net.minecraft.data.models.BlockModelGenerators;
+import net.minecraft.data.models.blockstates.Condition;
+import net.minecraft.data.models.blockstates.MultiPartGenerator;
+import net.minecraft.data.models.blockstates.Variant;
+import net.minecraft.data.models.blockstates.VariantProperties;
+import net.minecraft.data.models.blockstates.VariantProperties.Rotation;
+import net.minecraft.data.models.model.ModelLocationUtils;
 import net.minecraft.data.models.model.ModelTemplate;
+import net.minecraft.data.models.model.TextureMapping;
 import net.minecraft.data.models.model.TextureSlot;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.Block;
@@ -43,8 +51,6 @@ public final class MeshFenceModels {
     private static final ModelTemplate T_SIDE_TALL_V_ALT = template("_side_tall_v_alt", POST, PARTICLE);
     private static final ModelTemplate T_SIDE_TALL_C_V   = template("_side_tall_c_v",   POST, PARTICLE);
     private static final ModelTemplate T_INVENTORY       = template("_inventory",       MESH, POST, PARTICLE);
-
-    private static final VariantMutator.VariantProperty<Boolean> UV_LOCK = VariantMutator.UV_LOCK;
 
     private MeshFenceModels() {}
 
@@ -130,15 +136,15 @@ public final class MeshFenceModels {
         T_INVENTORY.create(block, shortMesh, out);
     }
 
-    private static MultiVariant model(Block owner, String suffix) {
-        return plainVariant(ModelLocationUtils.getModelLocation(owner, suffix));
+    private static Variant model(Block owner, String suffix) {
+        return Variant.variant().with(VariantProperties.MODEL, ModelLocationUtils.getModelLocation(owner, suffix));
     }
 
     private static MultiPartGenerator createBlockState(Block block, Block owner) {
         MultiPartGenerator mp = MultiPartGenerator.multiPart(block);
 
         // Center post
-        mp.with(BlockModelGenerators.condition().term(MMeshFenceBlock.UP, true), model(owner, "_post"));
+        mp.with(Condition.condition().term(MMeshFenceBlock.UP, true), model(owner, "_post"));
 
         for (WallSide height : new WallSide[]{WallSide.LOW, WallSide.TALL}) {
             boolean tall = height == WallSide.TALL;
@@ -153,7 +159,7 @@ public final class MeshFenceModels {
             String postAlt = tall ? "_post_alt_tall" : "_post_alt";
 
             // Connected on all four sides: only a center column, no up post
-            var all = BlockModelGenerators.condition().term(MMeshFenceBlock.UP, false);
+            Condition.TerminalCondition all = Condition.condition().term(MMeshFenceBlock.UP, false);
             for (Direction d : Direction.Plane.HORIZONTAL) {
                 all.term(MMeshFenceBlock.PROPERTY_BY_DIRECTION.get(d), height);
             }
@@ -172,13 +178,13 @@ public final class MeshFenceModels {
                 Rot rot = Rot.of(d);
 
                 // up = false : full-length arm
-                var noPost = BlockModelGenerators.condition().term(prop, height).term(MMeshFenceBlock.UP, false);
-                mp.with(noPost, rot.apply(model(owner, side)).with(UV_LOCK.withValue(true)));
+                Condition.TerminalCondition noPost = Condition.condition().term(prop, height).term(MMeshFenceBlock.UP, false);
+                mp.with(noPost, rot.apply(model(owner, side)).with(VariantProperties.UV_LOCK, true));
                 mp.with(noPost, rot.apply(model(owner, sideV)));
 
                 // up = true : arm is shorter because the post is in the way
-                var withPost = BlockModelGenerators.condition().term(prop, height).term(MMeshFenceBlock.UP, true);
-                mp.with(withPost, rot.apply(model(owner, sideAlt)).with(UV_LOCK.withValue(true)));
+                Condition.TerminalCondition withPost = Condition.condition().term(prop, height).term(MMeshFenceBlock.UP, true);
+                mp.with(withPost, rot.apply(model(owner, sideAlt)).with(VariantProperties.UV_LOCK, true));
                 mp.with(withPost, rot.apply(model(owner, sideVAlt)));
             }
         }
@@ -186,7 +192,7 @@ public final class MeshFenceModels {
     }
 
     private static void straightRun(MultiPartGenerator mp, Block owner, WallSide height, Direction a, Direction b, Direction emptyA, Direction emptyB, String centerV, String center, Rot first, Rot second) {
-        var cond = BlockModelGenerators.condition()
+        Condition.TerminalCondition cond = Condition.condition()
                 .term(MMeshFenceBlock.UP, false)
                 .term(MMeshFenceBlock.PROPERTY_BY_DIRECTION.get(a), height)
                 .term(MMeshFenceBlock.PROPERTY_BY_DIRECTION.get(b), height)
@@ -195,22 +201,22 @@ public final class MeshFenceModels {
 
         mp.with(cond, model(owner, centerV));
         // the mesh crossing is drawn twice, once per orientation, so both faces get the right texture direction
-        mp.with(cond, first.apply(model(owner, center)).with(UV_LOCK.withValue(true)));
-        mp.with(cond, second.apply(model(owner, center)).with(UV_LOCK.withValue(true)));
+        mp.with(cond, first.apply(model(owner, center)).with(VariantProperties.UV_LOCK, true));
+        mp.with(cond, second.apply(model(owner, center)).with(VariantProperties.UV_LOCK, true));
     }
 
-    /** Y rotations, wrapping the existing mutators so R0 is a no-op. */
+    /** Y rotations using 1.21.1's {@link VariantProperties.Rotation}, with R0 as a no-op. */
     private enum Rot {
-        R0(MModelProvider.NOP), R90(MModelProvider.Y_ROT_90), R180(MModelProvider.Y_ROT_180), R270(MModelProvider.Y_ROT_270);
+        R0(null), R90(Rotation.R90), R180(Rotation.R180), R270(Rotation.R270);
 
-        private final VariantMutator mutator;
+        private final Rotation rotation;
 
-        Rot(VariantMutator mutator) {
-            this.mutator = mutator;
+        Rot(Rotation rotation) {
+            this.rotation = rotation;
         }
 
-        MultiVariant apply(MultiVariant variant) {
-            return this == R0 ? variant : variant.with(mutator);
+        Variant apply(Variant variant) {
+            return this.rotation == null ? variant : variant.with(VariantProperties.Y_ROT, this.rotation);
         }
 
         static Rot of(Direction d) {

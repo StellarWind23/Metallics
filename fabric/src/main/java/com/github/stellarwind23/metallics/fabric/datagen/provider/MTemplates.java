@@ -7,7 +7,6 @@ import net.minecraft.resources.ResourceLocation;
 
 import java.util.Optional;
 
-/** Model templates that vanilla's {@code ModelTemplates} doesn't provide. The suffix is never set here, {@link MModelProvider} adds suffixes itself. */
 public final class MTemplates {
 
     public static final TextureSlot LANTERN_SLOT = TextureSlot.create("lantern");
@@ -40,8 +39,7 @@ public final class MTemplates {
     );
 
     // cube with a different location than the slab bottom (both would otherwise be block/<slab>)
-    public static final ModelTemplate CUBE_ALL_FACES = vanilla("block/cube",
-            TextureSlot.PARTICLE, TextureSlot.DOWN, TextureSlot.UP, TextureSlot.NORTH, TextureSlot.SOUTH, TextureSlot.EAST, TextureSlot.WEST);
+    public static final ModelTemplate CUBE_ALL_FACES = vanilla("block/cube", TextureSlot.PARTICLE, TextureSlot.DOWN, TextureSlot.UP, TextureSlot.NORTH, TextureSlot.SOUTH, TextureSlot.EAST, TextureSlot.WEST);
 
     public static final ModelTemplate LADDER = mod("block/template_ladder", TextureSlot.TEXTURE);
     public static final ModelTemplate THICK_CHAIN = mod("block/template_thick_chain", TextureSlot.ALL);
@@ -57,12 +55,16 @@ public final class MTemplates {
     public static final ModelTemplate TRAPDOOR_BOTTOM = vanilla("block/template_trapdoor_bottom", TextureSlot.TEXTURE);
     public static final ModelTemplate TRAPDOOR_OPEN = vanilla("block/template_trapdoor_open", TextureSlot.TEXTURE);
 
-    public static final ModelTemplate BARS_POST_ENDS = vanilla("block/template_bars_post_ends", BARS_SLOT, EDGE_SLOT);
-    public static final ModelTemplate BARS_POST = vanilla("block/template_bars_post", BARS_SLOT, EDGE_SLOT);
-    public static final ModelTemplate BARS_CAP = vanilla("block/template_bars_cap", BARS_SLOT, EDGE_SLOT);
-    public static final ModelTemplate BARS_CAP_ALT = vanilla("block/template_bars_cap_alt", BARS_SLOT, EDGE_SLOT);
-    public static final ModelTemplate BARS_SIDE = vanilla("block/template_bars_side", BARS_SLOT, EDGE_SLOT);
-    public static final ModelTemplate BARS_SIDE_ALT = vanilla("block/template_bars_side_alt", BARS_SLOT, EDGE_SLOT);
+    public static final ModelTemplate CHAIN = vanilla("block/chain", TextureSlot.ALL, TextureSlot.PARTICLE);
+
+    // NOTE: minecraft:block/template_bars_* was added after 1.21.1 (with copper bars in 1.21.9+).
+    // Place your own parent JSONs under assets/metallics/models/block/template_bars_*.json and keep using mod(...).
+    public static final ModelTemplate BARS_POST_ENDS = mod("block/template_bars_post_ends", BARS_SLOT, EDGE_SLOT);
+    public static final ModelTemplate BARS_POST = mod("block/template_bars_post", BARS_SLOT, EDGE_SLOT);
+    public static final ModelTemplate BARS_CAP = mod("block/template_bars_cap", BARS_SLOT, EDGE_SLOT);
+    public static final ModelTemplate BARS_CAP_ALT = mod("block/template_bars_cap_alt", BARS_SLOT, EDGE_SLOT);
+    public static final ModelTemplate BARS_SIDE = mod("block/template_bars_side", BARS_SLOT, EDGE_SLOT);
+    public static final ModelTemplate BARS_SIDE_ALT = mod("block/template_bars_side_alt", BARS_SLOT, EDGE_SLOT);
 
     // glass panes (vanilla's pane templates, slots pane + edge)
     public static final ModelTemplate PANE_POST = vanilla("block/template_glass_pane_post", TextureSlot.PANE, TextureSlot.EDGE);
@@ -87,8 +89,7 @@ public final class MTemplates {
     }
 
     /** The 8 door models, in the order bottom_left, bottom_left_open, bottom_right, bottom_right_open, top_left, top_left_open, top_right, top_right_open. */
-    public static final String[] DOOR_PARTS = {"bottom_left", "bottom_left_open", "bottom_right", "bottom_right_open",
-            "top_left", "top_left_open", "top_right", "top_right_open"};
+    public static final String[] DOOR_PARTS = {"bottom_left", "bottom_left_open", "bottom_right", "bottom_right_open", "top_left", "top_left_open", "top_right", "top_right_open"};
 
     public static ModelTemplate door(String part) {
         return vanilla("block/door_" + part, TextureSlot.TOP, TextureSlot.BOTTOM);
