@@ -6,9 +6,9 @@ import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.tags.BlockTags;
-import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -24,6 +24,7 @@ import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.NotNull;
 
+import java.util.EnumMap;
 import java.util.Map;
 import java.util.function.Function;
 
@@ -46,6 +47,7 @@ public class MMeshFenceBlock extends Block implements SimpleWaterloggedBlock {
     private static final VoxelShape TEST_SHAPE_POST;
     private static final Map<Direction, VoxelShape> TEST_SHAPES_WALL;
 
+    @Override
     public @NotNull MapCodec<MMeshFenceBlock> codec() {
         return CODEC;
     }
@@ -57,11 +59,17 @@ public class MMeshFenceBlock extends Block implements SimpleWaterloggedBlock {
         this.collisionShapes = this.makeShapes(24.0F, 24.0F);
     }
 
+    /**
+     * 1.21.1 has no getShapeForEachState / Block.column / Block.boxZ / Shapes.rotateHorizontal, so (like vanilla's WallBlock)
+     * the shape of every possible state is worked out up front and kept in a map.
+     */
     private Function<BlockState, VoxelShape> makeShapes(float f, float g) {
-        VoxelShape voxelShape = Block.column(4.0F, 0.0F, f);
-        Map<Direction, VoxelShape> map = Shapes.rotateHorizontal(Block.boxZ(2.0F, 0.0F, g, 0.0F, 9.0F));
-        Map<Direction, VoxelShape> map2 = Shapes.rotateHorizontal(Block.boxZ(2.0F, 0.0F, f, 0.0F, 9.0F));
-        return this.getShapeForEachState(blockState -> {
+        VoxelShape voxelShape = Block.box(6.0, 0.0, 6.0, 10.0, f, 10.0);
+        Map<Direction, VoxelShape> map = sideShapes(g);
+        Map<Direction, VoxelShape> map2 = sideShapes(f);
+        ImmutableMap.Builder<BlockState, VoxelShape> builder = ImmutableMap.builder();
+
+        for(BlockState blockState : this.stateDefinition.getPossibleStates()) {
             VoxelShape voxelShape2 = blockState.getValue(UP) ? voxelShape : Shapes.empty();
 
             for(Map.Entry<Direction, EnumProperty<WallSide>> entry : PROPERTY_BY_DIRECTION.entrySet()) {
@@ -76,18 +84,34 @@ public class MMeshFenceBlock extends Block implements SimpleWaterloggedBlock {
                 voxelShape2 = Shapes.or(voxelShape2, var10001);
             }
 
-            return voxelShape2;
-        }, WATERLOGGED);
+            builder.put(blockState, voxelShape2);
+        }
+
+        Map<BlockState, VoxelShape> shapeByState = builder.build();
+        return shapeByState::get;
     }
 
+    /** The 2px thick arm for each direction, from the block's middle out to its edge, up to {@code maxY}. */
+    private static Map<Direction, VoxelShape> sideShapes(double maxY) {
+        Map<Direction, VoxelShape> map = new EnumMap<>(Direction.class);
+        map.put(Direction.NORTH, Block.box(7.0, 0.0, 0.0, 9.0, maxY, 9.0));
+        map.put(Direction.EAST,  Block.box(7.0, 0.0, 7.0, 16.0, maxY, 9.0));
+        map.put(Direction.SOUTH, Block.box(7.0, 0.0, 7.0, 9.0, maxY, 16.0));
+        map.put(Direction.WEST,  Block.box(0.0, 0.0, 7.0, 9.0, maxY, 9.0));
+        return map;
+    }
+
+    @Override
     protected @NotNull VoxelShape getShape(BlockState blockState, BlockGetter blockGetter, BlockPos blockPos, CollisionContext collisionContext) {
         return this.shapes.apply(blockState);
     }
 
+    @Override
     protected @NotNull VoxelShape getCollisionShape(BlockState blockState, BlockGetter blockGetter, BlockPos blockPos, CollisionContext collisionContext) {
         return this.collisionShapes.apply(blockState);
     }
 
+    @Override
     protected boolean isPathfindable(BlockState blockState, PathComputationType pathComputationType) {
         return false;
     }
@@ -98,6 +122,7 @@ public class MMeshFenceBlock extends Block implements SimpleWaterloggedBlock {
         return blockState.is(BlockTags.WALLS) || !isExceptionForConnection(blockState) && bl || block instanceof IronBarsBlock || bl2;
     }
 
+    @Override
     public BlockState getStateForPlacement(BlockPlaceContext blockPlaceContext) {
         LevelReader levelReader = blockPlaceContext.getLevel();
         BlockPos blockPos = blockPlaceContext.getClickedPos();
@@ -120,15 +145,17 @@ public class MMeshFenceBlock extends Block implements SimpleWaterloggedBlock {
         return this.updateShape(levelReader, blockState6, blockPos6, blockState5, bl, bl2, bl3, bl4);
     }
 
-    protected @NotNull BlockState updateShape(BlockState blockState, LevelReader levelReader, ScheduledTickAccess scheduledTickAccess, BlockPos blockPos, Direction direction, BlockPos blockPos2, BlockState blockState2, RandomSource randomSource) {
+    // 1.21.1: the old signature, with a LevelAccessor (which is also a LevelReader) in place of LevelReader + ScheduledTickAccess + RandomSource
+    @Override
+    protected @NotNull BlockState updateShape(BlockState blockState, Direction direction, BlockState blockState2, LevelAccessor levelAccessor, BlockPos blockPos, BlockPos blockPos2) {
         if (blockState.getValue(WATERLOGGED)) {
-            scheduledTickAccess.scheduleTick(blockPos, Fluids.WATER, Fluids.WATER.getTickDelay(levelReader));
+            levelAccessor.scheduleTick(blockPos, Fluids.WATER, Fluids.WATER.getTickDelay(levelAccessor));
         }
 
         if (direction == Direction.DOWN) {
-            return super.updateShape(blockState, levelReader, scheduledTickAccess, blockPos, direction, blockPos2, blockState2, randomSource);
+            return super.updateShape(blockState, direction, blockState2, levelAccessor, blockPos, blockPos2);
         } else {
-            return direction == Direction.UP ? this.topUpdate(levelReader, blockState, blockPos2, blockState2) : this.sideUpdate(levelReader, blockPos, blockState, blockPos2, blockState2, direction);
+            return direction == Direction.UP ? this.topUpdate(levelAccessor, blockState, blockPos2, blockState2) : this.sideUpdate(levelAccessor, blockPos, blockState, blockPos2, blockState2, direction);
         }
     }
 
@@ -236,18 +263,23 @@ public class MMeshFenceBlock extends Block implements SimpleWaterloggedBlock {
         }
     }
 
+    @Override
     protected @NotNull FluidState getFluidState(BlockState blockState) {
         return blockState.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(blockState);
     }
 
-    protected boolean propagatesSkylightDown(BlockState blockState) {
+    // 1.21.1 still passes the level & position here (1.21.2+ dropped them)
+    @Override
+    protected boolean propagatesSkylightDown(BlockState blockState, BlockGetter blockGetter, BlockPos blockPos) {
         return !blockState.getValue(WATERLOGGED);
     }
 
+    @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         builder.add(UP, NORTH, EAST, WEST, SOUTH, WATERLOGGED);
     }
 
+    @Override
     protected @NotNull BlockState rotate(BlockState blockState, Rotation rotation) {
         switch (rotation) {
             case CLOCKWISE_180 -> {
@@ -265,6 +297,7 @@ public class MMeshFenceBlock extends Block implements SimpleWaterloggedBlock {
         }
     }
 
+    @Override
     protected @NotNull BlockState mirror(BlockState blockState, Mirror mirror) {
         switch (mirror) {
             case LEFT_RIGHT -> {
@@ -287,7 +320,7 @@ public class MMeshFenceBlock extends Block implements SimpleWaterloggedBlock {
         WEST = BlockStateProperties.WEST_WALL;
         PROPERTY_BY_DIRECTION = ImmutableMap.copyOf(Maps.newEnumMap(Map.of(Direction.NORTH, NORTH, Direction.EAST, EAST, Direction.SOUTH, SOUTH, Direction.WEST, WEST)));
         WATERLOGGED = BlockStateProperties.WATERLOGGED;
-        TEST_SHAPE_POST = Block.column(4.0F, 0.0F, 14.0F);
-        TEST_SHAPES_WALL = Shapes.rotateHorizontal(Block.boxZ(2.0F, 16.0F, 0.0F, 9.0F));
+        TEST_SHAPE_POST = Block.box(6.0, 0.0, 6.0, 10.0, 14.0, 10.0);
+        TEST_SHAPES_WALL = sideShapes(16.0);
     }
 }
