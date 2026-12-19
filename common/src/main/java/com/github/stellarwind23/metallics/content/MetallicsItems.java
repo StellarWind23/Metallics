@@ -789,19 +789,8 @@ public class MetallicsItems {
 
         overrideItem("lantern",         MItem.vanillaOverride(MDL_FLAT, Items.LANTERN).texture(modLoc("iron_lantern")));
         overrideItem("soul_lantern",    MItem.vanillaOverride(MDL_FLAT, Items.SOUL_LANTERN).texture(modLoc("iron_soul_lantern")));
-        overrideItem("iron_chain",      MItem.vanillaOverride(MDL_FLAT, Items.CHAIN).texture(modLoc("iron_chain")));
+        overrideItem("chain",      MItem.vanillaOverride(MDL_FLAT, Items.CHAIN).texture(modLoc("iron_chain")));
 
-        // (the copper lantern items keep vanilla's icons, only their block models are replaced)
-        for (String stage : new String[]{"", "exposed_", "weathered_", "oxidized_"}) {
-            String name = stage + "copper_chain";
-            overrideItem(name,            MItem.vanillaOverride(MDL_FLAT, vanillaItem(name)).texture(modLoc(name)));
-            overrideItem("waxed_" + name, MItem.vanillaOverride(MDL_FLAT, vanillaItem("waxed_" + name)).reusing(vanLoc(name)));
-
-            //Bars
-            String bars = stage + "copper_bars";
-            overrideItem(bars,            MItem.vanillaOverride(MDL_FLAT_BLOCK, vanillaItem(bars)).texture(modLoc(bars)));
-            overrideItem("waxed_" + bars, MItem.vanillaOverride(MDL_FLAT_BLOCK, vanillaItem("waxed_" + bars)).reusing(vanLoc(bars)));
-        }
 
         Metallics.LOGGER.info("Declared {} items...", MItem.MOD_ITEMS.size());
     }
@@ -866,15 +855,6 @@ public class MetallicsItems {
 
     private static ResourceLocation modLoc(String path) {
         return ResourceLocation.fromNamespaceAndPath(Metallics.MOD_ID, path);
-    }
-
-    // Items.COPPER_CHAIN etc. may be bundles rather than Items, so variants are looked up by registry id.
-    private static Item vanillaItem(String name) {
-        ResourceLocation id = vanLoc(name);
-        if(!BuiltInRegistries.ITEM.containsKey(id)) {
-            throw new IllegalStateException("There is no vanilla item " + id);
-        }
-        return BuiltInRegistries.ITEM.get(id);
     }
 
     /** Registers a vanilla item that this mod re-textures, so datagen treats it like one of the mod's own items. */

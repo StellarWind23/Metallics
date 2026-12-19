@@ -554,7 +554,7 @@ public class MetallicsBlocks {
     static final StrPair IRN_GRT = IRN_STR.multi(GRT_MULT);
     static final StrPair GLD_GRT = GLD_STR.multi(GRT_MULT);
     static final StrPair NTR_GRT = NTR_STR.multi(GRT_MULT);
-    
+
     static final StrPair CPR_LNT = CPR_STR.multi(LNT_MULT);
     static final StrPair IRN_LNT = IRN_STR.multi(LNT_MULT);
     static final StrPair GLD_LNT = GLD_STR.multi(LNT_MULT);
@@ -701,20 +701,20 @@ public class MetallicsBlocks {
         EXPOSED_COPPER_CHAIN = registerBlock("exposed_copper_chain", MBlock.normal(MDL_THICK_CHAIN, copperChainTags, props -> new MWeatheringChain(props, WeatheringCopper.WeatherState.UNAFFECTED), chainProps.strength(CPR_MSH).getCopy()));
         WEATHERED_COPPER_CHAIN = registerBlock("weathered_copper_chain", MBlock.normal(MDL_THICK_CHAIN, copperChainTags, props -> new MWeatheringChain(props, WeatheringCopper.WeatherState.UNAFFECTED), chainProps.strength(CPR_MSH).getCopy()));
         OXIDIZED_COPPER_CHAIN = registerBlock("oxidized_copper_chain", MBlock.normal(MDL_THICK_CHAIN, copperChainTags, props -> new MWeatheringChain(props, WeatheringCopper.WeatherState.UNAFFECTED), chainProps.strength(CPR_MSH).getCopy()));
-        WAXED_COPPER_CHAIN = registerBlock("waxed_copper_chain", MBlock.normal(MDL_THICK_CHAIN, copperChainTags, ChainBlock::new, chainProps.strength(CPR_MSH).getCopy()).reusing(modLoc("waxed_copper_chain")));
-        WAXED_EXPOSED_COPPER_CHAIN = registerBlock("waxed_exposed_copper_chain", MBlock.normal(MDL_THICK_CHAIN, copperChainTags, ChainBlock::new, chainProps.strength(CPR_MSH).getCopy()).reusing(modLoc("waxed_exposed_copper_chain")));
-        WAXED_WEATHERED_COPPER_CHAIN = registerBlock("waxed_weathered_copper_chain", MBlock.normal(MDL_THICK_CHAIN, copperChainTags, ChainBlock::new, chainProps.strength(CPR_MSH).getCopy()).reusing(modLoc("waxed_weathered_copper_chain")));
-        WAXED_OXIDIZED_COPPER_CHAIN = registerBlock("waxed_oxidized_copper_chain", MBlock.normal(MDL_THICK_CHAIN, copperChainTags, ChainBlock::new, chainProps.strength(CPR_MSH).getCopy()).reusing(modLoc("waxed_oxidized_copper_chain")));
+        WAXED_COPPER_CHAIN = registerBlock("waxed_copper_chain", MBlock.normal(MDL_THICK_CHAIN, copperChainTags, ChainBlock::new, chainProps.strength(CPR_MSH).getCopy()).reusing(modLoc("copper_chain")));
+        WAXED_EXPOSED_COPPER_CHAIN = registerBlock("waxed_exposed_copper_chain", MBlock.normal(MDL_THICK_CHAIN, copperChainTags, ChainBlock::new, chainProps.strength(CPR_MSH).getCopy()).reusing(modLoc("exposed_copper_chain")));
+        WAXED_WEATHERED_COPPER_CHAIN = registerBlock("waxed_weathered_copper_chain", MBlock.normal(MDL_THICK_CHAIN, copperChainTags, ChainBlock::new, chainProps.strength(CPR_MSH).getCopy()).reusing(modLoc("weathered_copper_chain")));
+        WAXED_OXIDIZED_COPPER_CHAIN = registerBlock("waxed_oxidized_copper_chain", MBlock.normal(MDL_THICK_CHAIN, copperChainTags, ChainBlock::new, chainProps.strength(CPR_MSH).getCopy()).reusing(modLoc("oxidized_copper_chain")));
 
             //Bars
         COPPER_BARS = registerBlock("copper_bars", MBlock.normal(MDL_BARS, copperBarsTags, props -> new MWeatheringBars(WeatheringCopper.WeatherState.UNAFFECTED, props), chainProps.strength(CPR_STR).getCopy()));
         EXPOSED_COPPER_BARS = registerBlock("exposed_copper_bars", MBlock.normal(MDL_BARS, copperBarsTags, props -> new MWeatheringBars(WeatheringCopper.WeatherState.EXPOSED, props), chainProps.strength(CPR_STR).getCopy()));
         WEATHERED_COPPER_BARS = registerBlock("weathered_copper_bars", MBlock.normal(MDL_THICK_CHAIN, copperBarsTags, props -> new MWeatheringBars(WeatheringCopper.WeatherState.WEATHERED, props), barsProps.strength(CPR_STR).getCopy()));
         OXIDIZED_COPPER_BARS = registerBlock("oxidized_copper_bars", MBlock.normal(MDL_BARS, copperBarsTags, props -> new MWeatheringBars(WeatheringCopper.WeatherState.OXIDIZED, props), barsProps.strength(CPR_STR).getCopy()));
-        WAXED_COPPER_BARS = registerBlock("waxed_copper_bars", MBlock.normal(MDL_BARS, copperBarsTags, IronBarsBlock::new, barsProps.strength(CPR_STR).getCopy()).reusing(modLoc("waxed_copper_bars")));
-        WAXED_EXPOSED_COPPER_BARS = registerBlock("waxed_exposed_copper_bars", MBlock.normal(MDL_BARS, copperBarsTags, IronBarsBlock::new, barsProps.strength(CPR_STR).getCopy()).reusing(modLoc("waxed_exposed_copper_bars")));
-        WAXED_WEATHERED_COPPER_BARS = registerBlock("waxed_weathered_copper_bars", MBlock.normal(MDL_BARS, copperBarsTags, IronBarsBlock::new, barsProps.strength(CPR_STR).getCopy()).reusing(modLoc("waxed_weathered_copper_bars")));
-        WAXED_OXIDIZED_COPPER_BARS = registerBlock("waxed_oxidized_copper_bars", MBlock.normal(MDL_BARS, copperBarsTags, IronBarsBlock::new, barsProps.strength(CPR_STR).getCopy()).reusing(modLoc("waxed_oxidized_copper_bars")));
+        WAXED_COPPER_BARS = registerBlock("waxed_copper_bars", MBlock.normal(MDL_BARS, copperBarsTags, IronBarsBlock::new, barsProps.strength(CPR_STR).getCopy()).reusing(modLoc("copper_bars")));
+        WAXED_EXPOSED_COPPER_BARS = registerBlock("waxed_exposed_copper_bars", MBlock.normal(MDL_BARS, copperBarsTags, IronBarsBlock::new, barsProps.strength(CPR_STR).getCopy()).reusing(modLoc("exposed_copper_bars")));
+        WAXED_WEATHERED_COPPER_BARS = registerBlock("waxed_weathered_copper_bars", MBlock.normal(MDL_BARS, copperBarsTags, IronBarsBlock::new, barsProps.strength(CPR_STR).getCopy()).reusing(modLoc("weathered_copper_bars")));
+        WAXED_OXIDIZED_COPPER_BARS = registerBlock("waxed_oxidized_copper_bars", MBlock.normal(MDL_BARS, copperBarsTags, IronBarsBlock::new, barsProps.strength(CPR_STR).getCopy()).reusing(modLoc("oxidized_copper_bars")));
 
             //Regular lantern
         COPPER_LANTERN = registerBlock("copper_lantern", MBlock.normal(MDL_THICK_LANTERN, lanternTags, props -> new MWeatheringLanternBlock(WeatheringCopper.WeatherState.UNAFFECTED, props), lanternProps.strength(CPR_LNT).getCopy()));
@@ -748,7 +748,7 @@ public class MetallicsBlocks {
 
         BRUSHING_COPPER_BLOCK = registerBlock("brushing_copper_block", MBlock.normal(MDL_CUBE, basicCopperTags, props -> new MBrushingBlock(4, 3, ResourceLocation.fromNamespaceAndPath(Metallics.MOD_ID, "brushed_copper_block"), SoundEvents.BRUSH_GENERIC, SoundEvents.COPPER_PLACE, props), blockProps.strength(CPR_GRT).getCopy()).texture(vanLoc("copper_block")));
         BRUSHING_COPPER_SLAB = registerBlock("brushing_copper_slab", MBlock.normal(MDL_SLAB, basicCopperTags, props -> new MBrushingSlab(4, 3, ResourceLocation.fromNamespaceAndPath(Metallics.MOD_ID, "brushed_copper_slab"), SoundEvents.BRUSH_GENERIC, SoundEvents.COPPER_PLACE, props), stairSlabProps.strength(CPR_GRT).getCopy()));
-        
+
         COPPER_LADDER = registerBlock("copper_ladder", MBlock.normal(MDL_LADDER, copperLadderTags, props -> new MWeatheringLadderBlock(props, WeatheringCopper.WeatherState.UNAFFECTED), ladderProps.strength(CPR_GRT).getCopy()));
         EXPOSED_COPPER_LADDER = registerBlock("exposed_copper_ladder", MBlock.normal(MDL_LADDER, copperLadderTags, props -> new MWeatheringLadderBlock(props, WeatheringCopper.WeatherState.EXPOSED), ladderProps.strength(CPR_GRT).getCopy()));
         WEATHERED_COPPER_LADDER = registerBlock("weathered_copper_ladder", MBlock.normal(MDL_LADDER, copperLadderTags, props -> new MWeatheringLadderBlock(props, WeatheringCopper.WeatherState.WEATHERED), ladderProps.strength(CPR_GRT).getCopy()));
@@ -1065,23 +1065,7 @@ public class MetallicsBlocks {
         overrideBlock("soul_lantern",   MBlock.vanillaOverride(MDL_VANILLA_LANTERN, Blocks.SOUL_LANTERN).texture(modLoc("iron_soul_lantern")));
 
         // the iron chain keeps vanilla's thin chain shape, the copper chains & lanterns use the mod's thick versions
-        overrideBlock("iron_chain",     MBlock.vanillaOverride(MDL_VANILLA_CHAIN,   Blocks.CHAIN).texture(modLoc("iron_chain")));
-        for (String stage : new String[]{"", "exposed_", "weathered_", "oxidized_"}) {
-            String chain = stage + "copper_chain";
-            overrideBlock(chain,            MBlock.vanillaOverride(MDL_THICK_CHAIN, vanillaBlock(chain)).texture(modLoc(chain)));
-            // waxed variants look the same as the un-waxed ones, so they reuse its models
-            overrideBlock("waxed_" + chain, MBlock.vanillaOverride(MDL_THICK_CHAIN, vanillaBlock("waxed_" + chain)).reusing(vanLoc(chain)));
-
-            String lantern = stage + "copper_lantern";
-            String newLantern = lantern.replace("copper", "veridian");
-            overrideBlock(lantern,            MBlock.vanillaOverride(MDL_THICK_LANTERN, vanillaBlock(lantern)).texture(modLoc(newLantern)));
-            overrideBlock("waxed_" + lantern, MBlock.vanillaOverride(MDL_THICK_LANTERN, vanillaBlock("waxed_" + lantern)).reusing(vanLoc(lantern)));
-
-            //Bars
-            String bars = stage + "copper_bars";
-            overrideBlock(bars,            MBlock.vanillaOverride(MDL_BARS, vanillaBlock(bars)).texture(modLoc(bars)));
-            overrideBlock("waxed_" + bars, MBlock.vanillaOverride(MDL_BARS, vanillaBlock("waxed_" + bars)).reusing(vanLoc(bars)));
-        }
+        overrideBlock("chain",     MBlock.vanillaOverride(MDL_VANILLA_CHAIN,   Blocks.CHAIN).texture(modLoc("iron_chain")));
 
         Metallics.LOGGER.info("Declared {} blocks...", MBlock.BLOCKS.size());
     }
