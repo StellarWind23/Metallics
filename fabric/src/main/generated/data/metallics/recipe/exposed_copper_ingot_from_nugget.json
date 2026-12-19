@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "exposed_copper_ingot",
+  "key": {
+    "#": "metallics:exposed_copper_nugget"
+  },
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "result": {
+    "id": "metallics:exposed_copper_ingot"
+  }
+}

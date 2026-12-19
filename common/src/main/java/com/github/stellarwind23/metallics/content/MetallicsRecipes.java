@@ -73,12 +73,18 @@ public class MetallicsRecipes {
             String blk;
 
             if(!stage.isEmpty()) {
-                craft(MSC, modLoc(stage + "copper_nugget"), 9, MRecipe.RCT_SHAPELESS, false, ing);
-                craft(MSC, modLoc(stage + "copper_ingot"),  1, MRecipe.RCT_RECT_3_3,  false, nug);
                 blk = vanLoc(stage + "copper");
+                // ingot <-> nugget
+                MRecipe.group(MSC, i(modLoc(rL(nug) + "_from_ingot")), i(nug), 9, MRecipe.RCT_SHAPELESS, rL(nug), ing);
+                MRecipe.group(MSC, i(modLoc(rL(ing) + "_from_nugget")), i(ing), 1, MRecipe.RCT_RECT_3_3, rL(ing), nug);
+                // block <-> ingot
+                MRecipe.group(MSC, i(modLoc(rL(ing) + "_from_block")), i(ing), 9, MRecipe.RCT_SHAPELESS, rL(ing), blk);
+                MRecipe.group(MSC, i(modLoc(rL(blk) + "_from_ingot")), i(blk), 1, MRecipe.RCT_RECT_3_3, rL(blk), ing);
             } else {
                 blk = vanLoc(stage + "copper_block");
             }
+
+
 
             //Vanilla lantern, with this mod's nuggets
             craft(DEC, vanLoc(stage + "copper_lantern"), 1, MRecipe.RCT_SURROUND_ADJ, false, vanLoc("copper_torch"), nug);
@@ -344,6 +350,14 @@ public class MetallicsRecipes {
             return "#minecraft:" + path.replace("#", "");
         } else {
             return "minecraft:" + path;
+        }
+    }
+
+    private static String rL(String path) {
+        if (path.contains(":")) {
+            return path.split(":")[1];
+        } else {
+            return path;
         }
     }
 }

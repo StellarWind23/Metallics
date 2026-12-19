@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "metallics:weathered_copper_nugget"
+        "recipe": "metallics:weathered_copper_from_ingot"
       },
       "trigger": "minecraft:recipe_unlocked"
     },
@@ -26,7 +26,7 @@
   ],
   "rewards": {
     "recipes": [
-      "metallics:weathered_copper_nugget"
+      "metallics:weathered_copper_from_ingot"
     ]
   }
 }
