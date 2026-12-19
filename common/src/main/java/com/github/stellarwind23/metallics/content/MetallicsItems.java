@@ -36,6 +36,7 @@ public class MetallicsItems {
     //Copper
     public static RegistrySupplier<Item> COPPER_SALT;
 
+    public static RegistrySupplier<Item> COPPER_NUGGET;
     public static RegistrySupplier<Item> EXPOSED_COPPER_NUGGET;
     public static RegistrySupplier<Item> WEATHERED_COPPER_NUGGET;
     public static RegistrySupplier<Item> OXIDIZED_COPPER_NUGGET;
@@ -133,8 +134,8 @@ public class MetallicsItems {
     public static RegistrySupplier<BlockItem> WAXED_WEATHERED_COPPER_SLAB;
     public static RegistrySupplier<BlockItem> WAXED_OXIDIZED_COPPER_SLAB;
 
-    public static RegistrySupplier<BlockItem> VIRIDIAN_CAMPFIRE;
-    public static RegistrySupplier<BlockItem> VIRIDIAN_JACK_O_LANTERN;
+    public static RegistrySupplier<BlockItem> VERIDIAN_CAMPFIRE;
+    public static RegistrySupplier<BlockItem> VERIDIAN_JACK_O_LANTERN;
 
     public static RegistrySupplier<BlockItem> COPPER_LANTERN;
     public static RegistrySupplier<BlockItem> EXPOSED_COPPER_LANTERN;
@@ -380,13 +381,14 @@ public class MetallicsItems {
         SOUL_JACK_O_LANTERN = registerItem("soul_jack_o_lantern", MItem.normal(MDL_BLOCK_ITEM,props -> new BlockItem(MetallicsBlocks.SOUL_JACK_O_LANTERN.get(), props)));
 
         //Copper
+        COPPER_NUGGET = registerItem("copper_nugget", MItem.withTags(MDL_FLAT, copperNuggetTags, Item::new));
         EXPOSED_COPPER_NUGGET = registerItem("exposed_copper_nugget", MItem.withTags(MDL_FLAT, copperNuggetTags, Item::new));
         WEATHERED_COPPER_NUGGET = registerItem("weathered_copper_nugget", MItem.withTags(MDL_FLAT, copperNuggetTags, Item::new));
         OXIDIZED_COPPER_NUGGET = registerItem("oxidized_copper_nugget", MItem.withTags(MDL_FLAT, copperNuggetTags, Item::new));
 
         COPPER_SALT = registerItem("copper_salt", MItem.normal(MDL_FLAT, Item::new));
-        VIRIDIAN_CAMPFIRE = registerItem("viridian_campfire", MItem.normal(MDL_BLOCK_ITEM,props -> new BlockItem(MetallicsBlocks.VIRIDIAN_CAMPFIRE.get(), props.component(DataComponents.CONTAINER, ItemContainerContents.EMPTY))));
-        VIRIDIAN_JACK_O_LANTERN = registerItem("viridian_jack_o_lantern", MItem.normal(MDL_BLOCK_ITEM,props -> new BlockItem(MetallicsBlocks.VIRIDIAN_JACK_O_LANTERN.get(), props)));
+        VERIDIAN_CAMPFIRE = registerItem("veridian_campfire", MItem.normal(MDL_BLOCK_ITEM,props -> new BlockItem(MetallicsBlocks.VERIDIAN_CAMPFIRE.get(), props.component(DataComponents.CONTAINER, ItemContainerContents.EMPTY))));
+        VERIDIAN_JACK_O_LANTERN = registerItem("veridian_jack_o_lantern", MItem.normal(MDL_BLOCK_ITEM,props -> new BlockItem(MetallicsBlocks.VERIDIAN_JACK_O_LANTERN.get(), props)));
 
         //TODO: figure out how armor trims are gotten from items in 1.21.1?
         EXPOSED_COPPER_INGOT = registerItem("exposed_copper_ingot", MItem.withTags(MDL_FLAT, copperIngotsTags, Item::new));
