@@ -8,11 +8,11 @@ import net.minecraft.world.level.block.WeatheringCopper;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.NotNull;
 
-public class WeatheringCopperBarsBlock extends IronBarsBlock implements WeatheringCopper {
+public class MWeatheringBars extends IronBarsBlock implements WeatheringCopper {
 
     public WeatherState weatherState;
 
-    public WeatheringCopperBarsBlock(WeatherState weatherState,Properties properties) {
+    public MWeatheringBars(WeatherState weatherState, Properties properties) {
         super(properties);
         this.weatherState = weatherState;
     }

@@ -3,16 +3,16 @@ package com.github.stellarwind23.metallics.object;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.level.block.LanternBlock;
+import net.minecraft.world.level.block.ChainBlock;
 import net.minecraft.world.level.block.WeatheringCopper;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.NotNull;
 
-public class WeatheringLanternBlock extends LanternBlock implements WeatheringCopper {
+public class MWeatheringChain extends ChainBlock implements WeatheringCopper {
 
     public WeatherState weatherState;
 
-    public WeatheringLanternBlock( WeatherState weatherState, Properties properties) {
+    public MWeatheringChain(Properties properties, WeatherState weatherState) {
         super(properties);
         this.weatherState = weatherState;
     }

@@ -14,7 +14,7 @@ import net.minecraft.sounds.SoundEvent;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.util.ExtraCodecs;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.*;
@@ -34,10 +34,12 @@ import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
-import org.jspecify.annotations.NonNull;
 
 import java.util.Objects;
 
+/**
+ * Based on {@link net.minecraft.world.level.block.SlabBlock}
+ */
 public class MBrushingSlab extends BaseEntityBlock implements MBrushable, SimpleWaterloggedBlock {
 
     public static final MapCodec<MBrushingSlab> CODEC = RecordCodecBuilder.mapCodec((instance) -> instance.group(
@@ -112,12 +114,12 @@ public class MBrushingSlab extends BaseEntityBlock implements MBrushable, Simple
     }
 
     @Override
-    public void animateTick(@NonNull BlockState blockState, @NonNull Level level, @NonNull BlockPos blockPos, @NonNull RandomSource randomSource) {
+    public void animateTick(BlockState blockState, Level level, BlockPos blockPos, RandomSource randomSource) {
         this.animateTickBrushable(blockState, level, blockPos, randomSource);
     }
 
     @Override
-    public void onPlace(@NonNull BlockState blockState, @NonNull Level level, @NonNull BlockPos blockPos, @NonNull BlockState blockState2, boolean bl) {
+    public void onPlace(BlockState blockState, Level level, BlockPos blockPos, BlockState blockState2, boolean bl) {
         this.onPlaceBrushable(level, blockPos);
     }
 
@@ -127,12 +129,12 @@ public class MBrushingSlab extends BaseEntityBlock implements MBrushable, Simple
     }
 
     @Override
-    public @Nullable BlockEntity newBlockEntity(@NonNull BlockPos blockPos, @NonNull BlockState blockState) {
+    public @Nullable BlockEntity newBlockEntity(BlockPos blockPos, BlockState blockState) {
         return new MBrushingBlockEntity(blockPos, blockState);
     }
 
     @Override
-    public void tick(@NonNull BlockState blockState, @NonNull ServerLevel serverLevel, @NonNull BlockPos blockPos, @NonNull RandomSource randomSource) {
+    public void tick(BlockState blockState, ServerLevel serverLevel, BlockPos blockPos, RandomSource randomSource) {
         this.tickBrushable(serverLevel, blockPos);
     }
 
@@ -140,7 +142,7 @@ public class MBrushingSlab extends BaseEntityBlock implements MBrushable, Simple
         return blockState.getValue(TYPE) != SlabType.DOUBLE;
     }
 
-    protected @NotNull VoxelShape getShape(BlockState blockState, @NonNull BlockGetter blockGetter, @NonNull BlockPos blockPos, @NonNull CollisionContext collisionContext) {
+    protected @NotNull VoxelShape getShape(BlockState blockState, BlockGetter blockGetter, BlockPos blockPos, CollisionContext collisionContext) {
         VoxelShape var10000;
         switch (blockState.getValue(TYPE)) {
             case TOP -> var10000 = SHAPE_TOP;
@@ -191,23 +193,23 @@ public class MBrushingSlab extends BaseEntityBlock implements MBrushable, Simple
     }
 
     @Override
-    public boolean placeLiquid(@NonNull LevelAccessor levelAccessor, @NonNull BlockPos blockPos, BlockState blockState, @NonNull FluidState fluidState) {
+    public boolean placeLiquid(LevelAccessor levelAccessor, BlockPos blockPos, BlockState blockState, FluidState fluidState) {
         return blockState.getValue(TYPE) != SlabType.DOUBLE && SimpleWaterloggedBlock.super.placeLiquid(levelAccessor, blockPos, blockState, fluidState);
     }
 
-    public boolean canPlaceLiquid(@Nullable LivingEntity livingEntity, @NonNull BlockGetter blockGetter, @NonNull BlockPos blockPos, BlockState blockState, @NonNull Fluid fluid) {
-        return blockState.getValue(TYPE) != SlabType.DOUBLE && SimpleWaterloggedBlock.super.canPlaceLiquid(livingEntity, blockGetter, blockPos, blockState, fluid);
+    public boolean canPlaceLiquid(@Nullable Player player, BlockGetter blockGetter, BlockPos blockPos, BlockState blockState, Fluid fluid) {
+        return blockState.getValue(TYPE) != SlabType.DOUBLE && SimpleWaterloggedBlock.super.canPlaceLiquid(player, blockGetter, blockPos, blockState, fluid);
     }
 
-    protected @NotNull BlockState updateShape(BlockState blockState, @NonNull LevelReader levelReader, @NonNull ScheduledTickAccess scheduledTickAccess, @NonNull BlockPos blockPos, @NonNull Direction direction, @NonNull BlockPos blockPos2, @NonNull BlockState blockState2, @NonNull RandomSource randomSource) {
+    protected @NotNull BlockState updateShape(BlockState blockState, Direction direction, BlockState blockState2, LevelAccessor levelAccessor, BlockPos blockPos, BlockPos blockPos2) {
         if (blockState.getValue(WATERLOGGED)) {
-            scheduledTickAccess.scheduleTick(blockPos, Fluids.WATER, Fluids.WATER.getTickDelay(levelReader));
+            levelAccessor.scheduleTick(blockPos, Fluids.WATER, Fluids.WATER.getTickDelay(levelAccessor));
         }
 
-        return super.updateShape(blockState, levelReader, scheduledTickAccess, blockPos, direction, blockPos2, blockState2, randomSource);
+        return super.updateShape(blockState, direction, blockState2, levelAccessor, blockPos, blockPos2);
     }
 
-    protected boolean isPathfindable(@NonNull BlockState blockState, @NonNull PathComputationType pathComputationType) {
+    protected boolean isPathfindable(BlockState blockState, PathComputationType pathComputationType) {
         if (Objects.requireNonNull(pathComputationType) == PathComputationType.WATER) {
             return blockState.getFluidState().is(FluidTags.WATER);
         }
@@ -217,8 +219,8 @@ public class MBrushingSlab extends BaseEntityBlock implements MBrushable, Simple
     static {
         TYPE = BlockStateProperties.SLAB_TYPE;
         WATERLOGGED = BlockStateProperties.WATERLOGGED;
-        SHAPE_BOTTOM = Block.column(16.0F, 0.0F, 8.0F);
-        SHAPE_TOP = Block.column(16.0F, 8.0F, 16.0F);
+        SHAPE_BOTTOM = Block.box(0.0F, 0.0F, 0.0F, 16.0F, 8.0F, 16.0F);
+        SHAPE_TOP = Block.box(0.0F, 8.0F, 0.0F, 16.0F, 16.0F, 16.0F);
         DUSTED = BlockStateProperties.DUSTED;
     }
 }
