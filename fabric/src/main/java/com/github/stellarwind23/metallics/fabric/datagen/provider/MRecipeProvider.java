@@ -5,6 +5,7 @@ import com.github.stellarwind23.metallics.util.MRecipe;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricRecipeProvider;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.RecipeOutput;
@@ -44,7 +45,7 @@ public class MRecipeProvider extends FabricRecipeProvider {
 
                 //Handle shapeless
                 case MRecipe.RCT_SHAPELESS -> {
-                    var r = shapeless(recipe.category(), itemLookup.getOrThrow(rKey(recipe.result())).value(), recipe.count());
+                    var r = shapeless(recipe.category(), itemLookup(rKey(recipe.result())), recipe.count());
 
                     //Add Group
                     if(recipe.group().isPresent()) r.group(recipe.group().get());
@@ -53,7 +54,7 @@ public class MRecipeProvider extends FabricRecipeProvider {
                         if(s.startsWith("#")) {
                             r.requires(tKey(ResourceLocation.parse(s.replace("#",""))));
                         } else {
-                            r.requires(itemLookup.getOrThrow(rKey(ResourceLocation.parse(s))).value());
+                            r.requires(itemLookup(rKey(ResourceLocation.parse(s))));
                         }
                     }
 
@@ -62,16 +63,16 @@ public class MRecipeProvider extends FabricRecipeProvider {
                         var u = tKey(ResourceLocation.parse(us.replace("#","")));
                         r.unlockedBy("has_" + u.location().getPath(), has(u));
                     } else {
-                        var u = itemLookup.getOrThrow(rKey(ResourceLocation.parse(us))).value();
+                        var u = itemLookup(rKey(ResourceLocation.parse(us)));
                         r.unlockedBy(getHasName(u), has(u));
                     }
-
-                    r.save(exporter, rId(recipe.id()));
+                    
+                    r.save(exporter);
                 }
 
                 //Handle surround_full
                 case MRecipe.RCT_SURROUND_FULL -> {
-                    var r = shaped(recipe.category(), itemLookup.getOrThrow(rKey(recipe.result())).value(), recipe.count());
+                    var r = shaped(recipe.category(), itemLookup(rKey(recipe.result())), recipe.count());
 
                     //Add group
                     if(recipe.group().isPresent()) r.group(recipe.group().get());
@@ -85,7 +86,7 @@ public class MRecipeProvider extends FabricRecipeProvider {
                         var m = tKey(ResourceLocation.parse(ms.replace("#","")));
                         r.define('#', m);
                     } else {
-                        var m = itemLookup.getOrThrow(rKey(ResourceLocation.parse(ms))).value();
+                        var m = itemLookup(rKey(ResourceLocation.parse(ms)));
                         r.define('#', m);
                     }
 
@@ -95,17 +96,17 @@ public class MRecipeProvider extends FabricRecipeProvider {
                         r.define('.', s);
                         r.unlockedBy("has_" + s.location().getPath(), has(s));
                     } else {
-                        var s = itemLookup.getOrThrow(rKey(ResourceLocation.parse(ss))).value();
+                        var s = itemLookup(rKey(ResourceLocation.parse(ss)));
                         r.define('.', s);
                         r.unlockedBy(getHasName(s), has(s));
                     }
 
-                    r.save(exporter, rId(recipe.id()));
+                    r.save(exporter);
                 }
 
                 //Handle surround_full
                 case MRecipe.RCT_SURROUND_ADJ -> {
-                    var r = shaped(recipe.category(), itemLookup.getOrThrow(rKey(recipe.result())).value(), recipe.count());
+                    var r = shaped(recipe.category(), itemLookup(rKey(recipe.result())), recipe.count());
 
                     //Add group
                     if(recipe.group().isPresent()) r.group(recipe.group().get());
@@ -119,7 +120,7 @@ public class MRecipeProvider extends FabricRecipeProvider {
                         var m = tKey(ResourceLocation.parse(ms.replace("#","")));
                         r.define('#', m);
                     } else {
-                        var m = itemLookup.getOrThrow(rKey(ResourceLocation.parse(ms))).value();
+                        var m = itemLookup(rKey(ResourceLocation.parse(ms)));
                         r.define('#', m);
                     }
 
@@ -129,17 +130,17 @@ public class MRecipeProvider extends FabricRecipeProvider {
                         r.define('.', s);
                         r.unlockedBy("has_" + s.location().getPath(), has(s));
                     } else {
-                        var s = itemLookup.getOrThrow(rKey(ResourceLocation.parse(ss))).value();
+                        var s = itemLookup(rKey(ResourceLocation.parse(ss)));
                         r.define('.', s);
                         r.unlockedBy(getHasName(s), has(s));
                     }
 
-                    r.save(exporter, rId(recipe.id()));
+                    r.save(exporter);
                 }
 
                 //Handle vertical line
                 case MRecipe.RCT_LINE_VERT -> {
-                    var r = shaped(recipe.category(), itemLookup.getOrThrow(rKey(recipe.result())).value(), recipe.count());
+                    var r = shaped(recipe.category(), itemLookup(rKey(recipe.result())), recipe.count());
 
                     //Add group
                     if(recipe.group().isPresent()) r.group(recipe.group().get());
@@ -154,17 +155,17 @@ public class MRecipeProvider extends FabricRecipeProvider {
                         r.define('#', m);
                         r.unlockedBy("has_" + m.location().getPath(), has(m));
                     } else {
-                        var m = itemLookup.getOrThrow(rKey(ResourceLocation.parse(ms))).value();
+                        var m = itemLookup(rKey(ResourceLocation.parse(ms)));
                         r.define('#', m);
                         r.unlockedBy(getHasName(m), has(m));
                     }
 
-                    r.save(exporter, rId(recipe.id()));
+                    r.save(exporter);
                 }
 
                 //Handle horizontal line
                 case MRecipe.RCT_LINE_HOR -> {
-                    var r = shaped(recipe.category(), itemLookup.getOrThrow(rKey(recipe.result())).value(), recipe.count());
+                    var r = shaped(recipe.category(), itemLookup(rKey(recipe.result())), recipe.count());
 
                     //Add group
                     if(recipe.group().isPresent()) r.group(recipe.group().get());
@@ -177,17 +178,17 @@ public class MRecipeProvider extends FabricRecipeProvider {
                         r.define('#', m);
                         r.unlockedBy("has_" + m.location().getPath(), has(m));
                     } else {
-                        var m = itemLookup.getOrThrow(rKey(ResourceLocation.parse(ms))).value();
+                        var m = itemLookup(rKey(ResourceLocation.parse(ms)));
                         r.define('#', m);
                         r.unlockedBy(getHasName(m), has(m));
                     }
 
-                    r.save(exporter, rId(recipe.id()));
+                    r.save(exporter);
                 }
 
                 //Handle hollow full
                 case MRecipe.RCT_HOLLOW_FULL -> {
-                    var r = shaped(recipe.category(), itemLookup.getOrThrow(rKey(recipe.result())).value(), recipe.count());
+                    var r = shaped(recipe.category(), itemLookup(rKey(recipe.result())), recipe.count());
 
                     //Add group
                     if(recipe.group().isPresent()) r.group(recipe.group().get());
@@ -202,17 +203,17 @@ public class MRecipeProvider extends FabricRecipeProvider {
                         r.define('#', m);
                         r.unlockedBy("has_" + m.location().getPath(), has(m));
                     } else {
-                        var m = itemLookup.getOrThrow(rKey(ResourceLocation.parse(ms))).value();
+                        var m = itemLookup(rKey(ResourceLocation.parse(ms)));
                         r.define('#', m);
                         r.unlockedBy(getHasName(m), has(m));
                     }
 
-                    r.save(exporter, rId(recipe.id()));
+                    r.save(exporter);
                 }
 
                 //Handle hollow full
                 case MRecipe.RCT_HOLLOW_ADJ -> {
-                    var r = shaped(recipe.category(), itemLookup.getOrThrow(rKey(recipe.result())).value(), recipe.count());
+                    var r = shaped(recipe.category(), itemLookup(rKey(recipe.result())), recipe.count());
 
                     //Add group
                     if(recipe.group().isPresent()) r.group(recipe.group().get());
@@ -227,17 +228,17 @@ public class MRecipeProvider extends FabricRecipeProvider {
                         r.define('#', m);
                         r.unlockedBy("has_" + m.location().getPath(), has(m));
                     } else {
-                        var m = itemLookup.getOrThrow(rKey(ResourceLocation.parse(ms))).value();
+                        var m = itemLookup(rKey(ResourceLocation.parse(ms)));
                         r.define('#', m);
                         r.unlockedBy(getHasName(m), has(m));
                     }
 
-                    r.save(exporter, rId(recipe.id()));
+                    r.save(exporter);
                 }
 
                 //Handle rect 2x2
                 case MRecipe.RCT_RECT_2_2 -> {
-                    var r = shaped(recipe.category(), itemLookup.getOrThrow(rKey(recipe.result())).value(), recipe.count());
+                    var r = shaped(recipe.category(), itemLookup(rKey(recipe.result())), recipe.count());
 
                     //Add group
                     if(recipe.group().isPresent()) r.group(recipe.group().get());
@@ -251,17 +252,17 @@ public class MRecipeProvider extends FabricRecipeProvider {
                         r.define('#', m);
                         r.unlockedBy("has_" + m.location().getPath(), has(m));
                     } else {
-                        var m = itemLookup.getOrThrow(rKey(ResourceLocation.parse(ms))).value();
+                        var m = itemLookup(rKey(ResourceLocation.parse(ms)));
                         r.define('#', m);
                         r.unlockedBy(getHasName(m), has(m));
                     }
 
-                    r.save(exporter, rId(recipe.id()));
+                    r.save(exporter);
                 }
 
                 //Handle rect 2x1
                 case MRecipe.RCT_RECT_2_1 -> {
-                    var r = shaped(recipe.category(), itemLookup.getOrThrow(rKey(recipe.result())).value(), recipe.count());
+                    var r = shaped(recipe.category(), itemLookup(rKey(recipe.result())), recipe.count());
 
                     //Add group
                     if(recipe.group().isPresent()) r.group(recipe.group().get());
@@ -274,17 +275,17 @@ public class MRecipeProvider extends FabricRecipeProvider {
                         r.define('#', m);
                         r.unlockedBy("has_" + m.location().getPath(), has(m));
                     } else {
-                        var m = itemLookup.getOrThrow(rKey(ResourceLocation.parse(ms))).value();
+                        var m = itemLookup(rKey(ResourceLocation.parse(ms)));
                         r.define('#', m);
                         r.unlockedBy(getHasName(m), has(m));
                     }
 
-                    r.save(exporter, rId(recipe.id()));
+                    r.save(exporter);
                 }
 
                 //Handle rect 1x2
                 case MRecipe.RCT_RECT_1_2 -> {
-                    var r = shaped(recipe.category(), itemLookup.getOrThrow(rKey(recipe.result())).value(), recipe.count());
+                    var r = shaped(recipe.category(), itemLookup(rKey(recipe.result())), recipe.count());
 
                     //Add group
                     if(recipe.group().isPresent()) r.group(recipe.group().get());
@@ -298,17 +299,17 @@ public class MRecipeProvider extends FabricRecipeProvider {
                         r.define('#', m);
                         r.unlockedBy("has_" + m.location().getPath(), has(m));
                     } else {
-                        var m = itemLookup.getOrThrow(rKey(ResourceLocation.parse(ms))).value();
+                        var m = itemLookup(rKey(ResourceLocation.parse(ms)));
                         r.define('#', m);
                         r.unlockedBy(getHasName(m), has(m));
                     }
 
-                    r.save(exporter, rId(recipe.id()));
+                    r.save(exporter);
                 }
 
                 //Handle rect 3x3
                 case MRecipe.RCT_RECT_3_3 -> {
-                    var r = shaped(recipe.category(), itemLookup.getOrThrow(rKey(recipe.result())).value(), recipe.count());
+                    var r = shaped(recipe.category(), itemLookup(rKey(recipe.result())), recipe.count());
 
                     //Add group
                     if(recipe.group().isPresent()) r.group(recipe.group().get());
@@ -323,17 +324,17 @@ public class MRecipeProvider extends FabricRecipeProvider {
                         r.define('#', m);
                         r.unlockedBy("has_" + m.location().getPath(), has(m));
                     } else {
-                        var m = itemLookup.getOrThrow(rKey(ResourceLocation.parse(ms))).value();
+                        var m = itemLookup(rKey(ResourceLocation.parse(ms)));
                         r.define('#', m);
                         r.unlockedBy(getHasName(m), has(m));
                     }
 
-                    r.save(exporter, rId(recipe.id()));
+                    r.save(exporter);
                 }
 
                 //Handle rect 3x2
                 case MRecipe.RCT_RECT_3_2 -> {
-                    var r = shaped(recipe.category(), itemLookup.getOrThrow(rKey(recipe.result())).value(), recipe.count());
+                    var r = shaped(recipe.category(), itemLookup(rKey(recipe.result())), recipe.count());
 
                     //Add group
                     if(recipe.group().isPresent()) r.group(recipe.group().get());
@@ -347,17 +348,17 @@ public class MRecipeProvider extends FabricRecipeProvider {
                         r.define('#', m);
                         r.unlockedBy("has_" + m.location().getPath(), has(m));
                     } else {
-                        var m = itemLookup.getOrThrow(rKey(ResourceLocation.parse(ms))).value();
+                        var m = itemLookup(rKey(ResourceLocation.parse(ms)));
                         r.define('#', m);
                         r.unlockedBy(getHasName(m), has(m));
                     }
 
-                    r.save(exporter, rId(recipe.id()));
+                    r.save(exporter);
                 }
 
                 //Handle rect 2x3
                 case MRecipe.RCT_RECT_2_3 -> {
-                    var r = shaped(recipe.category(), itemLookup.getOrThrow(rKey(recipe.result())).value(), recipe.count());
+                    var r = shaped(recipe.category(), itemLookup(rKey(recipe.result())), recipe.count());
 
                     //Add group
                     if(recipe.group().isPresent()) r.group(recipe.group().get());
@@ -372,17 +373,17 @@ public class MRecipeProvider extends FabricRecipeProvider {
                         r.define('#', m);
                         r.unlockedBy("has_" + m.location().getPath(), has(m));
                     } else {
-                        var m = itemLookup.getOrThrow(rKey(ResourceLocation.parse(ms))).value();
+                        var m = itemLookup(rKey(ResourceLocation.parse(ms)));
                         r.define('#', m);
                         r.unlockedBy(getHasName(m), has(m));
                     }
 
-                    r.save(exporter, rId(recipe.id()));
+                    r.save(exporter);
                 }
 
                 //Handle vertical combine
                 case MRecipe.RTC_VERT_COMBINE -> {
-                    var r = shaped(recipe.category(), itemLookup.getOrThrow(rKey(recipe.result())).value(), recipe.count());
+                    var r = shaped(recipe.category(), itemLookup(rKey(recipe.result())), recipe.count());
 
                     //Add group
                     if(recipe.group().isPresent()) r.group(recipe.group().get());
@@ -395,7 +396,7 @@ public class MRecipeProvider extends FabricRecipeProvider {
                         var m = tKey(ResourceLocation.parse(ms.replace("#","")));
                         r.define('#', m);
                     } else {
-                        var m = itemLookup.getOrThrow(rKey(ResourceLocation.parse(ms))).value();
+                        var m = itemLookup(rKey(ResourceLocation.parse(ms)));
                         r.define('#', m);
                     }
 
@@ -405,17 +406,17 @@ public class MRecipeProvider extends FabricRecipeProvider {
                         r.define('.', s);
                         r.unlockedBy("has_" + s.location().getPath(), has(s));
                     } else {
-                        var s = itemLookup.getOrThrow(rKey(ResourceLocation.parse(ss))).value();
+                        var s = itemLookup(rKey(ResourceLocation.parse(ss)));
                         r.define('.', s);
                         r.unlockedBy(getHasName(s), has(s));
                     }
 
-                    r.save(exporter, rId(recipe.id()));
+                    r.save(exporter);
                 }
 
                 //Handle fence
                 case MRecipe.RCT_MESH_FENCE -> {
-                    var r = shaped(recipe.category(), itemLookup.getOrThrow(rKey(recipe.result())).value(), recipe.count());
+                    var r = shaped(recipe.category(), itemLookup(rKey(recipe.result())), recipe.count());
 
                     //Add group
                     if(recipe.group().isPresent()) r.group(recipe.group().get());
@@ -429,7 +430,7 @@ public class MRecipeProvider extends FabricRecipeProvider {
                         r.define('#', m);
                         r.unlockedBy("has_" + m.location().getPath(), has(m));
                     } else {
-                        var m = itemLookup.getOrThrow(rKey(ResourceLocation.parse(ms))).value();
+                        var m = itemLookup(rKey(ResourceLocation.parse(ms)));
                         r.define('#', m);
                         r.unlockedBy(getHasName(m), has(m));
                     }
@@ -439,16 +440,16 @@ public class MRecipeProvider extends FabricRecipeProvider {
                         var s = tKey(ResourceLocation.parse(ss.replace("#","")));
                         r.define('.', s);
                     } else {
-                        var s = itemLookup.getOrThrow(rKey(ResourceLocation.parse(ss))).value();
+                        var s = itemLookup(rKey(ResourceLocation.parse(ss)));
                         r.define('.', s);
                     }
 
-                    r.save(exporter, rId(recipe.id()));
+                    r.save(exporter);
                 }
 
                 //Handle door
                 case MRecipe.RTC_MESH_DOOR -> {
-                    var r = shaped(recipe.category(), itemLookup.getOrThrow(rKey(recipe.result())).value(), recipe.count());
+                    var r = shaped(recipe.category(), itemLookup(rKey(recipe.result())), recipe.count());
 
                     //Add group
                     if(recipe.group().isPresent()) r.group(recipe.group().get());
@@ -463,7 +464,7 @@ public class MRecipeProvider extends FabricRecipeProvider {
                         r.define('#', m);
                         r.unlockedBy("has_" + m.location().getPath(), has(m));
                     } else {
-                        var m = itemLookup.getOrThrow(rKey(ResourceLocation.parse(ms))).value();
+                        var m = itemLookup(rKey(ResourceLocation.parse(ms)));
                         r.define('#', m);
                         r.unlockedBy(getHasName(m), has(m));
                     }
@@ -473,15 +474,15 @@ public class MRecipeProvider extends FabricRecipeProvider {
                         var s = tKey(ResourceLocation.parse(ss.replace("#","")));
                         r.define('.', s);
                     } else {
-                        var s = itemLookup.getOrThrow(rKey(ResourceLocation.parse(ss))).value();
+                        var s = itemLookup(rKey(ResourceLocation.parse(ss)));
                         r.define('.', s);
                     }
-                    r.save(exporter, rId(recipe.id()));
+                    r.save(exporter);
                 }
 
                 //Handle door
                 case MRecipe.RTC_MESH_TRAPDOOR -> {
-                    var r = shaped(recipe.category(), itemLookup.getOrThrow(rKey(recipe.result())).value(), recipe.count());
+                    var r = shaped(recipe.category(), itemLookup(rKey(recipe.result())), recipe.count());
 
                     //Add group
                     if(recipe.group().isPresent()) r.group(recipe.group().get());
@@ -495,7 +496,7 @@ public class MRecipeProvider extends FabricRecipeProvider {
                         r.define('#', m);
                         r.unlockedBy("has_" + m.location().getPath(), has(m));
                     } else {
-                        var m = itemLookup.getOrThrow(rKey(ResourceLocation.parse(ms))).value();
+                        var m = itemLookup(rKey(ResourceLocation.parse(ms)));
                         r.define('#', m);
                         r.unlockedBy(getHasName(m), has(m));
                     }
@@ -505,16 +506,16 @@ public class MRecipeProvider extends FabricRecipeProvider {
                         var s = tKey(ResourceLocation.parse(ss.replace("#","")));
                         r.define('.', s);
                     } else {
-                        var s = itemLookup.getOrThrow(rKey(ResourceLocation.parse(ss))).value();
+                        var s = itemLookup(rKey(ResourceLocation.parse(ss)));
                         r.define('.', s);
                     }
 
-                    r.save(exporter, rId(recipe.id()));
+                    r.save(exporter);
                 }
 
                 //Handle stairs
                 case MRecipe.RCT_STAIRS -> {
-                    var r = shaped(recipe.category(), itemLookup.getOrThrow(rKey(recipe.result())).value(), recipe.count());
+                    var r = shaped(recipe.category(), itemLookup(rKey(recipe.result())), recipe.count());
 
                     //Add group
                     if(recipe.group().isPresent()) r.group(recipe.group().get());
@@ -529,17 +530,17 @@ public class MRecipeProvider extends FabricRecipeProvider {
                         r.define('#', m);
                         r.unlockedBy("has_" + m.location().getPath(), has(m));
                     } else {
-                        var m = itemLookup.getOrThrow(rKey(ResourceLocation.parse(ms))).value();
+                        var m = itemLookup(rKey(ResourceLocation.parse(ms)));
                         r.define('#', m);
                         r.unlockedBy(getHasName(m), has(m));
                     }
 
-                    r.save(exporter, rId(recipe.id()));
+                    r.save(exporter);
                 }
 
                 //Handle ladder
                 case MRecipe.RCT_LADDER -> {
-                    var r = shaped(recipe.category(), itemLookup.getOrThrow(rKey(recipe.result())).value(), recipe.count());
+                    var r = shaped(recipe.category(), itemLookup(rKey(recipe.result())), recipe.count());
 
                     //Add group
                     if(recipe.group().isPresent()) r.group(recipe.group().get());
@@ -554,17 +555,17 @@ public class MRecipeProvider extends FabricRecipeProvider {
                         r.define('#', m);
                         r.unlockedBy("has_" + m.location().getPath(), has(m));
                     } else {
-                        var m = itemLookup.getOrThrow(rKey(ResourceLocation.parse(ms))).value();
+                        var m = itemLookup(rKey(ResourceLocation.parse(ms)));
                         r.define('#', m);
                         r.unlockedBy(getHasName(m), has(m));
                     }
 
-                    r.save(exporter, rId(recipe.id()));
+                    r.save(exporter);
                 }
 
                 //Handle campfire
                 case MRecipe.RCT_CAMPFIRE -> {
-                    var r = shaped(recipe.category(), itemLookup.getOrThrow(rKey(recipe.result())).value(), recipe.count());
+                    var r = shaped(recipe.category(), itemLookup(rKey(recipe.result())), recipe.count());
 
                     //Add group
                     if(recipe.group().isPresent()) r.group(recipe.group().get());
@@ -579,7 +580,7 @@ public class MRecipeProvider extends FabricRecipeProvider {
                         r.define('m', m);
                         r.unlockedBy("has_" + m.location().getPath(), has(m));
                     } else {
-                        var m = itemLookup.getOrThrow(rKey(ResourceLocation.parse(ms))).value();
+                        var m = itemLookup(rKey(ResourceLocation.parse(ms)));
                         r.define('m', m);
                         r.unlockedBy(getHasName(m), has(m));
                     }
@@ -587,12 +588,12 @@ public class MRecipeProvider extends FabricRecipeProvider {
                     r.define('/', tKey(comLoc("rods/wooden")));
                     r.define('#', tKey(vanLoc("logs")));
 
-                    r.save(exporter, rId(recipe.id()));
+                    r.save(exporter);
                 }
 
                 //Handle campfire
                 case MRecipe.RCT_COL_TORCH -> {
-                    var r = shaped(recipe.category(), itemLookup.getOrThrow(rKey(recipe.result())).value(), recipe.count());
+                    var r = shaped(recipe.category(), itemLookup(rKey(recipe.result())), recipe.count());
 
                     //Add group
                     if(recipe.group().isPresent()) r.group(recipe.group().get());
@@ -607,7 +608,7 @@ public class MRecipeProvider extends FabricRecipeProvider {
                         r.define('m', m);
                         r.unlockedBy("has_" + m.location().getPath(), has(m));
                     } else {
-                        var m = itemLookup.getOrThrow(rKey(ResourceLocation.parse(ms))).value();
+                        var m = itemLookup(rKey(ResourceLocation.parse(ms)));
                         r.define('m', m);
                         r.unlockedBy(getHasName(m), has(m));
                     }
@@ -615,7 +616,7 @@ public class MRecipeProvider extends FabricRecipeProvider {
                     r.define('/', tKey(comLoc("rods/wooden")));
                     r.define('.', tKey(comLoc("coal")));
 
-                    r.save(exporter, rId(recipe.id()));
+                    r.save(exporter);
                 }
             }
         }
@@ -627,14 +628,6 @@ public class MRecipeProvider extends FabricRecipeProvider {
 
     private static ResourceKey<Item> rKey(ResourceLocation id) {
         return ResourceKey.create(Registries.ITEM, id);
-    }
-
-    private static ResourceKey<Recipe<?>> rId(ResourceLocation id) {
-        return ResourceKey.create(Registries.RECIPE, id);
-    }
-
-    private static ResourceLocation modLoc(String path) {
-        return ResourceLocation.fromNamespaceAndPath(Metallics.MOD_ID, path);
     }
 
     private static ResourceLocation vanLoc(String path) {
@@ -651,6 +644,14 @@ public class MRecipeProvider extends FabricRecipeProvider {
 
     private static ShapedRecipeBuilder shaped(RecipeCategory category, Item result, int count) {
         return ShapedRecipeBuilder.shaped(category, result, count);
+    }
+    
+    private static Item itemLookup(ResourceKey<Item> id) {
+        if(!BuiltInRegistries.ITEM.containsKey(id)) {
+            throw new IllegalStateException("Recipe references unkown item: " + id);
+        } else {
+            return BuiltInRegistries.ITEM.get(id);
+        }
     }
 
 
