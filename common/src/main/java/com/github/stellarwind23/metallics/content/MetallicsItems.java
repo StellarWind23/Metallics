@@ -9,10 +9,10 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.*;
+import net.minecraft.world.item.armortrim.TrimMaterial;
 import net.minecraft.world.item.component.ItemContainerContents;
-import net.minecraft.world.item.equipment.trim.TrimMaterial;
 
 import java.util.HashMap;
 import java.util.function.BiFunction;
@@ -363,9 +363,9 @@ public class MetallicsItems {
 
         ITEMS = DeferredRegister.create(Metallics.MOD_ID, Registries.ITEM);
 
-        EXPOSED_COPPER_TRIM = ResourceKey.create(Registries.TRIM_MATERIAL, Identifier.fromNamespaceAndPath(Metallics.MOD_ID, "exposed_copper"));
-        WEATHERED_COPPER_TRIM = ResourceKey.create(Registries.TRIM_MATERIAL, Identifier.fromNamespaceAndPath(Metallics.MOD_ID, "weathered_copper"));
-        OXIDIZED_COPPER_TRIM = ResourceKey.create(Registries.TRIM_MATERIAL, Identifier.fromNamespaceAndPath(Metallics.MOD_ID, "oxidized_copper"));
+        EXPOSED_COPPER_TRIM = ResourceKey.create(Registries.TRIM_MATERIAL, ResourceLocation.fromNamespaceAndPath(Metallics.MOD_ID, "exposed_copper"));
+        WEATHERED_COPPER_TRIM = ResourceKey.create(Registries.TRIM_MATERIAL, ResourceLocation.fromNamespaceAndPath(Metallics.MOD_ID, "weathered_copper"));
+        OXIDIZED_COPPER_TRIM = ResourceKey.create(Registries.TRIM_MATERIAL, ResourceLocation.fromNamespaceAndPath(Metallics.MOD_ID, "oxidized_copper"));
 
         //Register stuff here ▼▼▼
         VITRALITE = registerItem("vitralite", MItem.normal(MDL_FLAT, Item::new));
@@ -388,9 +388,10 @@ public class MetallicsItems {
         VIRIDIAN_CAMPFIRE = registerItem("viridian_campfire", MItem.normal(MDL_BLOCK_ITEM,props -> new BlockItem(MetallicsBlocks.VIRIDIAN_CAMPFIRE.get(), props.component(DataComponents.CONTAINER, ItemContainerContents.EMPTY))));
         VIRIDIAN_JACK_O_LANTERN = registerItem("viridian_jack_o_lantern", MItem.normal(MDL_BLOCK_ITEM,props -> new BlockItem(MetallicsBlocks.VIRIDIAN_JACK_O_LANTERN.get(), props)));
 
-        EXPOSED_COPPER_INGOT = registerItem("exposed_copper_ingot", MItem.withTags(MDL_FLAT, copperIngotsTags, props -> new Item(props.trimMaterial(EXPOSED_COPPER_TRIM))));
-        WEATHERED_COPPER_INGOT = registerItem("weathered_copper_ingot", MItem.withTags(MDL_FLAT, copperIngotsTags, props -> new Item(props.trimMaterial(WEATHERED_COPPER_TRIM))));
-        OXIDIZED_COPPER_INGOT = registerItem("oxidized_copper_ingot", MItem.withTags(MDL_FLAT, copperIngotsTags, props -> new Item(props.trimMaterial(OXIDIZED_COPPER_TRIM))));
+        //TODO: figure out how armor trims are gotten from items in 1.21.1?
+        EXPOSED_COPPER_INGOT = registerItem("exposed_copper_ingot", MItem.withTags(MDL_FLAT, copperIngotsTags, Item::new));
+        WEATHERED_COPPER_INGOT = registerItem("weathered_copper_ingot", MItem.withTags(MDL_FLAT, copperIngotsTags, Item::new));
+        OXIDIZED_COPPER_INGOT = registerItem("oxidized_copper_ingot", MItem.withTags(MDL_FLAT, copperIngotsTags, Item::new));
 
         COPPER_LANTERN = registerItem("copper_lantern", MItem.normal(MDL_FLAT, props -> new BlockItem(MetallicsBlocks.COPPER_LANTERN.get(), props)));
         EXPOSED_COPPER_LANTERN = registerItem("exposed_copper_lantern", MItem.normal(MDL_FLAT, props -> new BlockItem(MetallicsBlocks.EXPOSED_COPPER_LANTERN.get(), props)));
@@ -576,7 +577,7 @@ public class MetallicsItems {
 
         //Iron
         IRON_SALT = registerItem("iron_salt", MItem.normal(MDL_FLAT, Item::new));
-        FERROUS_TORCH = registerItem("ferrous_torch", MItem.normal(MDL_FLAT_BLOCK, props -> new StandingAndWallBlockItem(MetallicsBlocks.FERROUS_TORCH.get(), MetallicsBlocks.FERROUS_WALL_TORCH.get(), Direction.DOWN, props)));
+        FERROUS_TORCH = registerItem("ferrous_torch", MItem.normal(MDL_FLAT_BLOCK, props -> new StandingAndWallBlockItem(MetallicsBlocks.FERROUS_TORCH.get(), MetallicsBlocks.FERROUS_WALL_TORCH.get(), props, Direction.DOWN)));
         FERROUS_CAMPFIRE = registerItem("ferrous_campfire", MItem.normal(MDL_BLOCK_ITEM,props -> new BlockItem(MetallicsBlocks.FERROUS_CAMPFIRE.get(), props.component(DataComponents.CONTAINER, ItemContainerContents.EMPTY))));
         FERROUS_JACK_O_LANTERN = registerItem("ferrous_jack_o_lantern", MItem.normal(MDL_BLOCK_ITEM,props -> new BlockItem(MetallicsBlocks.FERROUS_JACK_O_LANTERN.get(), props)));
         FERROUS_LANTERN = registerItem("ferrous_lantern", MItem.normal(MDL_FLAT,props -> new BlockItem(MetallicsBlocks.FERROUS_LANTERN.get(), props)));
@@ -607,7 +608,7 @@ public class MetallicsItems {
         //Blue Iron
         BLUE_IRON_NUGGET = registerItem("blue_iron_nugget", MItem.normal(MDL_FLAT, Item::new));
         BLUE_IRON_SALT = registerItem("blue_iron_salt", MItem.normal(MDL_FLAT, Item::new));
-        PALE_TORCH = registerItem("pale_torch", MItem.normal(MDL_FLAT_BLOCK, props -> new StandingAndWallBlockItem(MetallicsBlocks.PALE_TORCH.get(), MetallicsBlocks.PALE_WALL_TORCH.get(), Direction.DOWN, props)));
+        PALE_TORCH = registerItem("pale_torch", MItem.normal(MDL_FLAT_BLOCK, props -> new StandingAndWallBlockItem(MetallicsBlocks.PALE_TORCH.get(), MetallicsBlocks.PALE_WALL_TORCH.get(), props, Direction.DOWN)));
         PALE_CAMPFIRE = registerItem("pale_campfire", MItem.normal(MDL_BLOCK_ITEM,props -> new BlockItem(MetallicsBlocks.PALE_CAMPFIRE.get(), props.component(DataComponents.CONTAINER, ItemContainerContents.EMPTY))));
         PALE_JACK_O_LANTERN = registerItem("pale_jack_o_lantern", MItem.normal(MDL_BLOCK_ITEM,props -> new BlockItem(MetallicsBlocks.PALE_JACK_O_LANTERN.get(), props)));
         BLUE_IRON_LANTERN = registerItem("blue_iron_lantern", MItem.normal(MDL_FLAT,props -> new BlockItem(MetallicsBlocks.BLUE_IRON_LANTERN.get(), props)).texture(vanLoc("lantern")));
@@ -645,7 +646,7 @@ public class MetallicsItems {
 
         //Gold
         GOLD_SALT = registerItem("gold_salt", MItem.normal(MDL_FLAT, Item::new));
-        AZURE_TORCH = registerItem("azure_torch", MItem.normal(MDL_FLAT_BLOCK, props -> new StandingAndWallBlockItem(MetallicsBlocks.AZURE_TORCH.get(), MetallicsBlocks.AZURE_WALL_TORCH.get(), Direction.DOWN, props)));
+        AZURE_TORCH = registerItem("azure_torch", MItem.normal(MDL_FLAT_BLOCK, props -> new StandingAndWallBlockItem(MetallicsBlocks.AZURE_TORCH.get(), MetallicsBlocks.AZURE_WALL_TORCH.get(), props, Direction.DOWN)));
         AZURE_CAMPFIRE = registerItem("azure_campfire", MItem.normal(MDL_BLOCK_ITEM,props -> new BlockItem(MetallicsBlocks.AZURE_CAMPFIRE.get(), props.component(DataComponents.CONTAINER, ItemContainerContents.EMPTY))));
         AZURE_JACK_O_LANTERN = registerItem("azure_jack_o_lantern", MItem.normal(MDL_BLOCK_ITEM,props -> new BlockItem(MetallicsBlocks.AZURE_JACK_O_LANTERN.get(), props)));
         GOLD_LANTERN = registerItem("gold_lantern", MItem.normal(MDL_FLAT, props -> new BlockItem(MetallicsBlocks.GOLD_LANTERN.get(), props)));
@@ -682,7 +683,7 @@ public class MetallicsItems {
         //Netherite
         NETHERITE_NUGGET = registerItem("netherite_nugget", MItem.normal(MDL_FLAT, props -> new Item(props.fireResistant())));
         NETHERITE_SALT = registerItem("netherite_salt", MItem.normal(MDL_FLAT, Item::new));
-        INFERNAL_TORCH = registerItem("infernal_torch", MItem.normal(MDL_FLAT_BLOCK, props -> new StandingAndWallBlockItem(MetallicsBlocks.INFERNAL_TORCH.get(), MetallicsBlocks.INFERNAL_WALL_TORCH.get(), Direction.DOWN, props)));
+        INFERNAL_TORCH = registerItem("infernal_torch", MItem.normal(MDL_FLAT_BLOCK, props -> new StandingAndWallBlockItem(MetallicsBlocks.INFERNAL_TORCH.get(), MetallicsBlocks.INFERNAL_WALL_TORCH.get(), props, Direction.DOWN)));
         INFERNAL_CAMPFIRE = registerItem("infernal_campfire", MItem.normal(MDL_BLOCK_ITEM,props -> new BlockItem(MetallicsBlocks.INFERNAL_CAMPFIRE.get(), props.component(DataComponents.CONTAINER, ItemContainerContents.EMPTY))));
         INFERNAL_JACK_O_LANTERN = registerItem("infernal_jack_o_lantern", MItem.normal(MDL_BLOCK_ITEM,props -> new BlockItem(MetallicsBlocks.INFERNAL_JACK_O_LANTERN.get(), props.fireResistant())));
         NETHERITE_LANTERN = registerItem("netherite_lantern", MItem.normal(MDL_FLAT, props -> new BlockItem(MetallicsBlocks.NETHERITE_LANTERN.get(), props.fireResistant())));
@@ -730,7 +731,7 @@ public class MetallicsItems {
 
         overrideItem("lantern",         MItem.vanillaOverride(MDL_FLAT, Items.LANTERN).texture(modLoc("iron_lantern")));
         overrideItem("soul_lantern",    MItem.vanillaOverride(MDL_FLAT, Items.SOUL_LANTERN).texture(modLoc("iron_soul_lantern")));
-        overrideItem("iron_chain",      MItem.vanillaOverride(MDL_FLAT, Items.IRON_CHAIN).texture(modLoc("iron_chain")));
+        overrideItem("iron_chain",      MItem.vanillaOverride(MDL_FLAT, Items.CHAIN).texture(modLoc("iron_chain")));
 
         // (the copper lantern items keep vanilla's icons, only their block models are replaced)
         for (String stage : new String[]{"", "exposed_", "weathered_", "oxidized_"}) {
@@ -753,13 +754,13 @@ public class MetallicsItems {
 
     @SuppressWarnings("UnstableApiUsage")
     private static <T extends Item> RegistrySupplier<T> registerItem(String name, MItem<T> mItem) {
-        Identifier id = Identifier.fromNamespaceAndPath(Metallics.MOD_ID, name);
+        ResourceLocation id = ResourceLocation.fromNamespaceAndPath(Metallics.MOD_ID, name);
         ResourceKey<Item> key = ResourceKey.create(Registries.ITEM, id);
 
         mItem.declare(id);
         // Constructed inside the supplier so that it runs during the registry event (BlockItems need their block to be registered).
         return ITEMS.register(id, () -> {
-            T item = mItem.itemSource().resolve(new Item.Properties().setId(key).arch$tab(MetallicsTabs.TAB));
+            T item = mItem.itemSource().resolve(new Item.Properties().arch$tab(MetallicsTabs.TAB));
             mItem.setInstance(item);
             return item;
         });
@@ -769,13 +770,13 @@ public class MetallicsItems {
     private static <T extends Item> HashMap<String, RegistrySupplier<T>> registerVariants(String[] names, String modelType, BiFunction<String, Item.Properties, T> constructor) {
         HashMap<String, RegistrySupplier<T>> r = new HashMap<>();
         for(String name : names) {
-            Identifier id = Identifier.fromNamespaceAndPath(Metallics.MOD_ID, name);
+            ResourceLocation id = ResourceLocation.fromNamespaceAndPath(Metallics.MOD_ID, name);
             ResourceKey<Item> key = ResourceKey.create(Registries.ITEM, id);
 
             MItem<T> mItem = MItem.normal(modelType, props -> constructor.apply(name, props));
             mItem.declare(id);
             r.put(name, ITEMS.register(id, () -> {
-                T item = mItem.itemSource().resolve(new Item.Properties().setId(key).arch$tab(MetallicsTabs.VARIANTS));
+                T item = mItem.itemSource().resolve(new Item.Properties().arch$tab(MetallicsTabs.VARIANTS));
                 mItem.setInstance(item);
                 return item;
             }));
@@ -784,16 +785,16 @@ public class MetallicsItems {
     }
 
     @SuppressWarnings("UnstableApiUsage")
-    private static <T extends Item> HashMap<String, RegistrySupplier<T>> registerVariants(String[] names, String modelType, BiFunction<String, Item.Properties, T> constructor, Function<String, Identifier> reuseFunction) {
+    private static <T extends Item> HashMap<String, RegistrySupplier<T>> registerVariants(String[] names, String modelType, BiFunction<String, Item.Properties, T> constructor, Function<String, ResourceLocation> reuseFunction) {
         HashMap<String, RegistrySupplier<T>> r = new HashMap<>();
         for(String name : names) {
-            Identifier id = Identifier.fromNamespaceAndPath(Metallics.MOD_ID, name);
+            ResourceLocation id = ResourceLocation.fromNamespaceAndPath(Metallics.MOD_ID, name);
             ResourceKey<Item> key = ResourceKey.create(Registries.ITEM, id);
 
             MItem<T> mItem = MItem.normal(modelType, props -> constructor.apply(name, props)).reusing(reuseFunction.apply(name));
             mItem.declare(id);
             r.put(name, ITEMS.register(id, () -> {
-                T item = mItem.itemSource().resolve(new Item.Properties().setId(key).arch$tab(MetallicsTabs.VARIANTS));
+                T item = mItem.itemSource().resolve(new Item.Properties().arch$tab(MetallicsTabs.VARIANTS));
                 mItem.setInstance(item);
                 return item;
             }));
@@ -801,26 +802,26 @@ public class MetallicsItems {
         return r;
     }
 
-    private static Identifier vanLoc(String path) {
-        return Identifier.withDefaultNamespace(path);
+    private static ResourceLocation vanLoc(String path) {
+        return ResourceLocation.withDefaultNamespace(path);
     }
 
-    private static Identifier modLoc(String path) {
-        return Identifier.fromNamespaceAndPath(Metallics.MOD_ID, path);
+    private static ResourceLocation modLoc(String path) {
+        return ResourceLocation.fromNamespaceAndPath(Metallics.MOD_ID, path);
     }
 
     // Items.COPPER_CHAIN etc. may be bundles rather than Items, so variants are looked up by registry id.
     private static Item vanillaItem(String name) {
-        Identifier id = vanLoc(name);
+        ResourceLocation id = vanLoc(name);
         if(!BuiltInRegistries.ITEM.containsKey(id)) {
             throw new IllegalStateException("There is no vanilla item " + id);
         }
-        return BuiltInRegistries.ITEM.getValue(id);
+        return BuiltInRegistries.ITEM.get(id);
     }
 
     /** Registers a vanilla item that this mod re-textures, so datagen treats it like one of the mod's own items. */
     private static <T extends Item> void overrideItem(String name, MItem<T> mItem) {
-        Identifier id = Identifier.withDefaultNamespace(name);
+        ResourceLocation id = ResourceLocation.withDefaultNamespace(name);
         if(!BuiltInRegistries.ITEM.containsKey(id)) {
             throw new IllegalStateException("There is no vanilla item " + id);
         }

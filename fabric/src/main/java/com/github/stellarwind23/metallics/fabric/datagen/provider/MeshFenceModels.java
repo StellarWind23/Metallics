@@ -2,23 +2,15 @@ package com.github.stellarwind23.metallics.fabric.datagen.provider;
 
 import com.github.stellarwind23.metallics.init.Metallics;
 import com.github.stellarwind23.metallics.object.MMeshFenceBlock;
-import net.minecraft.client.data.models.BlockModelGenerators;
-import net.minecraft.client.data.models.MultiVariant;
-import net.minecraft.client.data.models.blockstates.MultiPartGenerator;
-import net.minecraft.client.data.models.model.ModelLocationUtils;
-import net.minecraft.client.data.models.model.ModelTemplate;
-import net.minecraft.client.data.models.model.TextureMapping;
-import net.minecraft.client.data.models.model.TextureSlot;
-import net.minecraft.client.renderer.block.model.VariantMutator;
 import net.minecraft.core.Direction;
-import net.minecraft.resources.Identifier;
+import net.minecraft.data.models.model.ModelTemplate;
+import net.minecraft.data.models.model.TextureSlot;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.level.block.state.properties.WallSide;
 
 import java.util.Optional;
-
-import static net.minecraft.client.data.models.BlockModelGenerators.plainVariant;
 
 /**
  * Generates the blockstate + models for every mesh fence (copper x4 weathering stages, iron, blue iron, gold, netherite)
@@ -58,20 +50,20 @@ public final class MeshFenceModels {
 
     private static ModelTemplate template(String suffix, TextureSlot... slots) {
         return new ModelTemplate(
-                Optional.of(Identifier.fromNamespaceAndPath(Metallics.MOD_ID, "block/template_mesh_fence" + suffix)),
+                Optional.of(ResourceLocation.fromNamespaceAndPath(Metallics.MOD_ID, "block/template_mesh_fence" + suffix)),
                 Optional.of(suffix),
                 slots
         );
     }
 
     /** Texture set for one metal. */
-    private record Metal(Identifier mesh, Identifier tallMesh, Identifier post, Identifier particle) {
+    private record Metal(ResourceLocation mesh, ResourceLocation tallMesh, ResourceLocation post, ResourceLocation particle) {
         static Metal copperFamily(String prefix) {
             return new Metal(
                     mod("block/" + prefix + "_mesh_short"),
-                    Identifier.withDefaultNamespace("block/" + prefix + "_grate"),
+                    ResourceLocation.withDefaultNamespace("block/" + prefix + "_grate"),
                     mod("block/" + prefix + "_misc"),
-                    Identifier.withDefaultNamespace("block/" + (prefix.equals("copper") ? "copper_block" : prefix))
+                    ResourceLocation.withDefaultNamespace("block/" + (prefix.equals("copper") ? "copper_block" : prefix))
             );
         }
 
@@ -85,8 +77,8 @@ public final class MeshFenceModels {
         }
     }
 
-    private static Identifier mod(String path) {
-        return Identifier.fromNamespaceAndPath(Metallics.MOD_ID, path);
+    private static ResourceLocation mod(String path) {
+        return ResourceLocation.fromNamespaceAndPath(Metallics.MOD_ID, path);
     }
 
     private static Metal metalFor(String unwaxedPath) {
@@ -101,7 +93,7 @@ public final class MeshFenceModels {
     /**
      * @param modelOwner the block whose models this fence uses: the fence itself, or (waxed fences) its un-waxed counterpart.
      */
-    public static void generate(BlockModelGenerators gen, Identifier id, Block block, Block modelOwner) {
+    public static void generate(BlockModelGenerators gen, ResourceLocation id, Block block, Block modelOwner) {
         if (modelOwner == block) {
             generateModels(gen, block, metalFor(id.getPath()));
         }

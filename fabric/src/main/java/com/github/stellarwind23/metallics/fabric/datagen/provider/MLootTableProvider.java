@@ -8,7 +8,7 @@ import net.fabricmc.fabric.api.datagen.v1.provider.FabricBlockLootTableProvider;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.enchantment.Enchantment;
@@ -89,23 +89,23 @@ public class MLootTableProvider extends FabricBlockLootTableProvider {
         return table.blocks().length > 1 ? item(table.blocks()[1]) : block(table.blocks()[0]).asItem();
     }
 
-    private static Block block(Identifier id) {
+    private static Block block(ResourceLocation id) {
         MBlock<?> mBlock = MBlock.BLOCKS.get(id);
         if (mBlock != null) {
             Block block = MBlock.REGISTERED_BLOCKS.get(mBlock);
             if (block == null) throw new IllegalStateException("Block '" + id + "' is declared, but has no instance");
             return block;
         }
-        return BuiltInRegistries.BLOCK.get(id).orElseThrow(() -> new IllegalStateException("Loot table for unknown block '" + id + "'")).value();
+        return BuiltInRegistries.BLOCK.get(id);
     }
 
-    private static Item item(Identifier id) {
+    private static Item item(ResourceLocation id) {
         MItem<?> mItem = MItem.MOD_ITEMS.get(id);
         if (mItem != null) {
             Item item = MItem.REGISTERED_MOD_ITEMS.get(mItem);
             if (item == null) throw new IllegalStateException("Item '" + id + "' is declared, but has no instance");
             return item;
         }
-        return BuiltInRegistries.ITEM.get(id).orElseThrow(() -> new IllegalStateException("Loot table drops unknown item '" + id + "'")).value();
+        return BuiltInRegistries.ITEM.get(id);
     }
 }

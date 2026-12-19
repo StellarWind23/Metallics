@@ -1,7 +1,7 @@
 package com.github.stellarwind23.metallics.fabric.datagen.provider;
 
 import com.github.stellarwind23.metallics.init.Metallics;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 
 /**
  * Works out which textures the slab / stairs / button / pressure plate / ladder models use, from the block's registry path.
@@ -18,19 +18,19 @@ import net.minecraft.resources.Identifier;
 public final class MTextures {
 
     /** Face texture used on the top/bottom of a slab, and the texture used on its sides. */
-    public record Slab(Identifier topBottom, Identifier side) {}
-    public record Bars(Identifier bars, Identifier edge) {}
+    public record Slab(ResourceLocation topBottom, ResourceLocation side) {}
+    public record Bars(ResourceLocation bars, ResourceLocation edge) {}
 
     private static final String[] COPPER_STAGES = {"exposed_", "weathered_", "oxidized_"};
 
     private MTextures() {}
 
-    private static Identifier mod(String path) {
-        return Identifier.fromNamespaceAndPath(Metallics.MOD_ID, path);
+    private static ResourceLocation mod(String path) {
+        return ResourceLocation.fromNamespaceAndPath(Metallics.MOD_ID, path);
     }
 
-    private static Identifier vanilla(String path) {
-        return Identifier.withDefaultNamespace(path);
+    private static ResourceLocation vanilla(String path) {
+        return ResourceLocation.withDefaultNamespace(path);
     }
 
     public static boolean isWaxed(String path) {
@@ -63,7 +63,7 @@ public final class MTextures {
     }
 
     /** The plain (un-brushed) block face: vanilla copper textures for copper, {@code <metal>_plated_block} for the rest. */
-    private static Identifier plated(String stem) {
+    private static ResourceLocation plated(String stem) {
         if (isCopper(stem)) {
             return vanilla(stem.equals("copper") ? "block/copper_block" : "block/" + stem);
         }
@@ -73,7 +73,7 @@ public final class MTextures {
     public static Slab grateSlab(String path) {
         String stem = stem(path, "_slab"); // exposed_copper_grate_slab -> exposed_copper_grate || gold_grate_slab -> gold_grate
 
-        Identifier grate;
+        ResourceLocation grate;
         // stem is "<metal>_grate": the metal is what says whether it is copper (isCopper wants a stem that ends with "copper")
         if(isCopper(stem.substring(0, stem.length() - "_grate".length()))) { //Is copper
             grate = vanilla("block/" + stem); // exposed_copper_grate -> minecraft:block/exposed_copper_grate
@@ -81,14 +81,14 @@ public final class MTextures {
             grate = mod("block/" + stem); // gold_grate -> metallics:block/gold_grate
         }
 
-        Identifier doubleGrate = mod("block/" + path + "_double"); // gold_grate_slab -> block/gold_grate_slab_double
+        ResourceLocation doubleGrate = mod("block/" + path + "_double"); // gold_grate_slab -> block/gold_grate_slab_double
 
         return new Slab(grate, doubleGrate);
     }
 
     public static Bars bars(String path) {
-        Identifier bars = mod("block/" + path); // gold_grate -> metallics:block/gold_grate
-        Identifier edge = mod("block/" + path + "_edge"); // gold_grate_slab -> block/gold_grate_slab_double
+        ResourceLocation bars = mod("block/" + path); // gold_grate -> metallics:block/gold_grate
+        ResourceLocation edge = mod("block/" + path + "_edge"); // gold_grate_slab -> block/gold_grate_slab_double
         return new Bars(bars, edge);
     }
 
@@ -96,7 +96,7 @@ public final class MTextures {
         String stem = stem(path, "_slab");
 
         if (stem.startsWith("cut_")) {
-            Identifier cut = mod("block/" + stem + "_block");
+            ResourceLocation cut = mod("block/" + stem + "_block");
             return new Slab(cut, cut);
         }
 
@@ -119,7 +119,7 @@ public final class MTextures {
     }
 
     /** Stairs only exist as cut blocks; every face uses the cut block texture. */
-    public static Identifier stairs(String path) {
+    public static ResourceLocation stairs(String path) {
         String stem = stem(path, "_stairs");
         if (!stem.startsWith("cut_")) {
             throw new IllegalArgumentException("No stairs texture rule for '" + path + "'");
@@ -127,7 +127,7 @@ public final class MTextures {
         return mod("block/" + stem + "_block");
     }
 
-    public static Identifier button(String path) {
+    public static ResourceLocation button(String path) {
         String stem = stem(path, "_button");
         if (isCopper(stem)) {
             return mod("block/" + stage(stem) + "brushed_copper_block");
@@ -135,11 +135,11 @@ public final class MTextures {
         return mod("block/brushed_" + stem + "_block");
     }
 
-    public static Identifier pressurePlate(String path) {
+    public static ResourceLocation pressurePlate(String path) {
         return plated(stem(path, "_pressure_plate"));
     }
 
-    public static Identifier ladder(String path) {
+    public static ResourceLocation ladder(String path) {
         return mod("block/" + unwaxed(path));
     }
 }

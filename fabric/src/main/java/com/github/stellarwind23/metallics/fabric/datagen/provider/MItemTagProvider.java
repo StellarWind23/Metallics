@@ -9,10 +9,9 @@ import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagProvider;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
-import org.jspecify.annotations.NonNull;
 
 import java.util.LinkedHashSet;
 import java.util.List;
@@ -31,7 +30,7 @@ public class MItemTagProvider extends FabricTagProvider.ItemTagProvider {
 
     @SuppressWarnings("unchecked")
     @Override
-    protected void addTags(HolderLookup.@NonNull Provider wrapperLookup) {
+    protected void addTags(HolderLookup. Provider wrapperLookup) {
         // tag id -> every item in it
         Multimap<String, Item> items = LinkedHashMultimap.create();
         Multimap<String, TagKey<Item>> tagRefs = LinkedHashMultimap.create();
@@ -43,13 +42,13 @@ public class MItemTagProvider extends FabricTagProvider.ItemTagProvider {
             for(String entry : iTag.values()) {
                 //Handle values/tag refs differently
                 if(entry.startsWith("#")) {
-                    tagRefs.put(id, TagKey.create(Registries.ITEM, Identifier.parse(entry.replace("#",""))));
+                    tagRefs.put(id, TagKey.create(Registries.ITEM, ResourceLocation.parse(entry.replace("#",""))));
                 } else {
-                    Identifier entryId = Identifier.parse(entry);
+                    ResourceLocation entryId = ResourceLocation.parse(entry);
                     if (!BuiltInRegistries.ITEM.containsKey(entryId)) {
                         throw new IllegalStateException("Tag '" + id + "' lists '" + entry + "', which isn't a registered item");
                     }
-                    items.put(id, BuiltInRegistries.ITEM.getValue(entryId));
+                    items.put(id, BuiltInRegistries.ITEM.get(entryId));
                 }
             }
         }
@@ -69,7 +68,7 @@ public class MItemTagProvider extends FabricTagProvider.ItemTagProvider {
         allTags.addAll(tagRefs.keySet());
 
         for (String tag : allTags) {
-            var builder = valueLookupBuilder(TagKey.create(Registries.ITEM, Identifier.parse(tag)));
+            var builder = valueLookupBuilder(TagKey.create(Registries.ITEM, ResourceLocation.parse(tag)));
             builder.setReplace(false);
 
             //Add all the blocks

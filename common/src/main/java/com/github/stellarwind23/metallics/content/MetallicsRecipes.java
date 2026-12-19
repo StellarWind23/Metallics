@@ -4,7 +4,7 @@ import com.github.stellarwind23.metallics.init.Metallics;
 import com.github.stellarwind23.metallics.util.MItem;
 import com.github.stellarwind23.metallics.util.MRecipe;
 import net.minecraft.data.recipes.RecipeCategory;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 
 import java.util.Arrays;
 
@@ -22,7 +22,7 @@ public class MetallicsRecipes {
 //    }
 //
 //    private static <T extends CustomRecipe> RegistrySupplier<RecipeSerializer<T>> registerCustomRecipe(String name, CustomRecipe.Serializer.Factory<T> customRecipe) {
-//        Identifier id = Identifier.fromNamespaceAndPath(Metallics.MOD_ID, name);
+//        ResourceLocation id = ResourceLocation.fromNamespaceAndPath(Metallics.MOD_ID, name);
 //        return SERIALIZERS.register(id, () -> new CustomRecipe.Serializer<T>(customRecipe));
 //    }
 
@@ -235,7 +235,7 @@ public class MetallicsRecipes {
         // ---- Transmuting: {from, to}
         java.util.List<String[]> transmuting = new java.util.ArrayList<>();
 
-        for(Identifier id : MItem.MOD_ITEMS.keySet()) {
+        for(ResourceLocation id : MItem.MOD_ITEMS.keySet()) {
             assert id != null;
             if(!id.getNamespace().equals(Metallics.MOD_ID)) continue;
             String path = id.getPath();
@@ -280,7 +280,7 @@ public class MetallicsRecipes {
         }
 
         for(String[] w : waxing) {
-            Identifier result = i(w[1]);
+            ResourceLocation result = i(w[1]);
             if(w[2].equals("single")) {
                 MRecipe.group(BLD, result.withSuffix("_from_honeycomb"), result, 1, MRecipe.RCT_SHAPELESS, result.getPath(), honeycomb, w[0]);
             }
@@ -288,7 +288,7 @@ public class MetallicsRecipes {
         }
 
         for(String[] t : transmuting) {
-            Identifier result = i(t[1]);
+            ResourceLocation result = i(t[1]);
             MRecipe.group(BLD, result.withSuffix("_from_vitralite"), result, 1, MRecipe.RCT_SHAPELESS, result.getPath(), vitralite, t[0]);
             MRecipe.group(BLD, result.withSuffix("_from_vitralite_block"), result, 5, MRecipe.RCT_SHAPELESS, result.getPath(), vitraliteBlock, t[0], t[0], t[0], t[0], t[0]);
         }
@@ -325,8 +325,8 @@ public class MetallicsRecipes {
         return id.substring(0, colon + 1) + "waxed_" + id.substring(colon + 1);
     }
 
-    private static Identifier i(String raw) {
-        return Identifier.parse(raw);
+    private static ResourceLocation i(String raw) {
+        return ResourceLocation.parse(raw);
     }
 
     private static String modLoc(String path) {

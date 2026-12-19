@@ -9,7 +9,7 @@ import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagProvider;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
@@ -32,7 +32,7 @@ public class MBlockTagProvider extends FabricTagProvider.BlockTagProvider {
 
     @SuppressWarnings("unchecked")
     @Override
-    protected void addTags(HolderLookup.@NonNull Provider wrapperLookup) {
+    protected void addTags(HolderLookup.Provider wrapperLookup) {
         // tag id -> every block in it
         Multimap<String, Block> blocks = LinkedHashMultimap.create();
         Multimap<String, TagKey<Block>> tagRefs = LinkedHashMultimap.create();
@@ -45,13 +45,13 @@ public class MBlockTagProvider extends FabricTagProvider.BlockTagProvider {
 
                 //Handle values/tag refs differently
                 if(entry.startsWith("#")) {
-                    tagRefs.put(id, TagKey.create(Registries.BLOCK, Identifier.parse(entry.replace("#",""))));
+                    tagRefs.put(id, TagKey.create(Registries.BLOCK, ResourceLocation.parse(entry.replace("#",""))));
                 } else {
-                    Identifier entryId = Identifier.parse(entry);
+                    ResourceLocation entryId = ResourceLocation.parse(entry);
                     if (!BuiltInRegistries.BLOCK.containsKey(entryId)) {
                         throw new IllegalStateException("Tag '" + id + "' lists '" + entry + "', which isn't a registered block");
                     }
-                    blocks.put(id, BuiltInRegistries.BLOCK.getValue(entryId));
+                    blocks.put(id, BuiltInRegistries.BLOCK.get(entryId));
                 }
             }
         }
@@ -71,7 +71,7 @@ public class MBlockTagProvider extends FabricTagProvider.BlockTagProvider {
         allTags.addAll(tagRefs.keySet());
 
         for (String tag : allTags) {
-            var builder = valueLookupBuilder(TagKey.create(Registries.BLOCK, Identifier.parse(tag)));
+            var builder = valueLookupBuilder(TagKey.create(Registries.BLOCK, ResourceLocation.parse(tag)));
             builder.setReplace(false);
 
             //Add all the blocks

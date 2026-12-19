@@ -9,6 +9,7 @@ import dev.architectury.registry.registries.RegistrySupplier;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.block.*;
@@ -172,12 +173,12 @@ public class MetallicsBlocks {
     public static RegistrySupplier<SlabBlock> WAXED_WEATHERED_BRUSHED_COPPER_SLAB;
     public static RegistrySupplier<SlabBlock> WAXED_WEATHERED_OXIDIZED_COPPER_SLAB;
 
-    public static WeatheringCopper BRUSHED_COPPER_SLABS;
+    public static WeatheringCopperBlocks BRUSHED_COPPER_SLABS;
 
-    public static RegistrySupplier<IronBarsBlock> COPPER_MESH;
-    public static RegistrySupplier<IronBarsBlock> EXPOSED_COPPER_MESH;
-    public static RegistrySupplier<IronBarsBlock> WEATHERED_COPPER_MESH;
-    public static RegistrySupplier<IronBarsBlock> OXIDIZED_COPPER_MESH;
+    public static RegistrySupplier<WeatheringCopperBarsBlock> COPPER_MESH;
+    public static RegistrySupplier<WeatheringCopperBarsBlock> EXPOSED_COPPER_MESH;
+    public static RegistrySupplier<WeatheringCopperBarsBlock> WEATHERED_COPPER_MESH;
+    public static RegistrySupplier<WeatheringCopperBarsBlock> OXIDIZED_COPPER_MESH;
     public static RegistrySupplier<IronBarsBlock> WAXED_COPPER_MESH;
     public static RegistrySupplier<IronBarsBlock> WAXED_EXPOSED_COPPER_MESH;
     public static RegistrySupplier<IronBarsBlock> WAXED_WEATHERED_COPPER_MESH;
@@ -218,10 +219,10 @@ public class MetallicsBlocks {
 
     public static WeatheringCopperBlocks COPPER_MESH_GATES;
 
-    public static RegistrySupplier<LadderBlock> COPPER_LADDER;
-    public static RegistrySupplier<LadderBlock> EXPOSED_COPPER_LADDER;
-    public static RegistrySupplier<LadderBlock> WEATHERED_COPPER_LADDER;
-    public static RegistrySupplier<LadderBlock> OXIDIZED_COPPER_LADDER;
+    public static RegistrySupplier<MWeatheringLadderBlock> COPPER_LADDER;
+    public static RegistrySupplier<MWeatheringLadderBlock> EXPOSED_COPPER_LADDER;
+    public static RegistrySupplier<MWeatheringLadderBlock> WEATHERED_COPPER_LADDER;
+    public static RegistrySupplier<MWeatheringLadderBlock> OXIDIZED_COPPER_LADDER;
     public static RegistrySupplier<LadderBlock> WAXED_COPPER_LADDER;
     public static RegistrySupplier<LadderBlock> WAXED_EXPOSED_COPPER_LADDER;
     public static RegistrySupplier<LadderBlock> WAXED_WEATHERED_COPPER_LADDER;
@@ -287,10 +288,10 @@ public class MetallicsBlocks {
 
     public static WeatheringCopperBlocks COPPER_SOUL_LANTERNS;
 
-    public static RegistrySupplier<Block> COPPER_LAMP;
-    public static RegistrySupplier<Block> EXPOSED_COPPER_LAMP;
-    public static RegistrySupplier<Block> WEATHERED_COPPER_LAMP;
-    public static RegistrySupplier<Block> OXIDIZED_COPPER_LAMP;
+    public static RegistrySupplier<MWeatheringLampBlock> COPPER_LAMP;
+    public static RegistrySupplier<MWeatheringLampBlock> EXPOSED_COPPER_LAMP;
+    public static RegistrySupplier<MWeatheringLampBlock> WEATHERED_COPPER_LAMP;
+    public static RegistrySupplier<MWeatheringLampBlock> OXIDIZED_COPPER_LAMP;
     public static RegistrySupplier<RedstoneLampBlock> WAXED_COPPER_LAMP;
     public static RegistrySupplier<RedstoneLampBlock> WAXED_EXPOSED_COPPER_LAMP;
     public static RegistrySupplier<RedstoneLampBlock> WAXED_WEATHERED_COPPER_LAMP;
@@ -567,7 +568,7 @@ public class MetallicsBlocks {
                 false,
                 false,
                 BlockSetType.PressurePlateSensitivity.MOBS,
-                SoundType.IRON,
+                SoundType.METAL,
                 SoundEvents.IRON_DOOR_CLOSE,
                 SoundEvents.IRON_DOOR_OPEN,
                 SoundEvents.IRON_TRAPDOOR_CLOSE,
@@ -601,7 +602,7 @@ public class MetallicsBlocks {
                         false,
                         false,
                         BlockSetType.PressurePlateSensitivity.MOBS,
-                        SoundType.IRON,
+                        SoundType.METAL,
                         SoundEvents.IRON_DOOR_CLOSE,
                         SoundEvents.IRON_DOOR_OPEN,
                         SoundEvents.IRON_TRAPDOOR_CLOSE,
@@ -678,8 +679,8 @@ public class MetallicsBlocks {
         WAXED_WEATHERED_COPPER_SOUL_LANTERN = registerBlock("waxed_weathered_copper_soul_lantern", MBlock.normal(MDL_THICK_LANTERN, soulLanternTags, props -> new LanternBlock(props.lightLevel((state) -> soulLL)), lanternProps.strength(CPR_LNT).getCopy()).reusing(modLoc("weathered_copper_soul_lantern")));
         WAXED_OXIDIZED_COPPER_SOUL_LANTERN = registerBlock("waxed_oxidized_copper_soul_lantern", MBlock.normal(MDL_THICK_LANTERN, soulLanternTags, props -> new LanternBlock(props.lightLevel((state) -> soulLL)), lanternProps.strength(CPR_LNT).getCopy()).reusing(modLoc("oxidized_copper_soul_lantern")));
 
-        BRUSHING_COPPER_BLOCK = registerBlock("brushing_copper_block", MBlock.normal(MDL_CUBE, basicCopperTags, props -> new MBrushingBlock(4, 3, Identifier.fromNamespaceAndPath(Metallics.MOD_ID, "brushed_copper_block"), SoundEvents.BRUSH_GENERIC, SoundEvents.COPPER_PLACE, props), blockProps.strength(CPR_GRT).getCopy()).texture(vanLoc("copper_block")));
-        BRUSHING_COPPER_SLAB = registerBlock("brushing_copper_slab", MBlock.normal(MDL_SLAB, basicCopperTags, props -> new MBrushingSlab(4, 3, Identifier.fromNamespaceAndPath(Metallics.MOD_ID, "brushed_copper_slab"), SoundEvents.BRUSH_GENERIC, SoundEvents.COPPER_PLACE, props), stairSlabProps.strength(CPR_GRT).getCopy()));
+        BRUSHING_COPPER_BLOCK = registerBlock("brushing_copper_block", MBlock.normal(MDL_CUBE, basicCopperTags, props -> new MBrushingBlock(4, 3, ResourceLocation.fromNamespaceAndPath(Metallics.MOD_ID, "brushed_copper_block"), SoundEvents.BRUSH_GENERIC, SoundEvents.COPPER_PLACE, props), blockProps.strength(CPR_GRT).getCopy()).texture(vanLoc("copper_block")));
+        BRUSHING_COPPER_SLAB = registerBlock("brushing_copper_slab", MBlock.normal(MDL_SLAB, basicCopperTags, props -> new MBrushingSlab(4, 3, ResourceLocation.fromNamespaceAndPath(Metallics.MOD_ID, "brushed_copper_slab"), SoundEvents.BRUSH_GENERIC, SoundEvents.COPPER_PLACE, props), stairSlabProps.strength(CPR_GRT).getCopy()));
         
         COPPER_LADDER = registerBlock("copper_ladder", MBlock.normal(MDL_LADDER, copperLadderTags, props -> new MWeatheringLadderBlock(props, WeatheringCopper.WeatherState.UNAFFECTED), ladderProps.strength(CPR_GRT).getCopy()));
         EXPOSED_COPPER_LADDER = registerBlock("exposed_copper_ladder", MBlock.normal(MDL_LADDER, copperLadderTags, props -> new MWeatheringLadderBlock(props, WeatheringCopper.WeatherState.EXPOSED), ladderProps.strength(CPR_GRT).getCopy()));
@@ -831,8 +832,8 @@ public class MetallicsBlocks {
         //Iron
         IRON_PLATED_BLOCK = registerBlock("iron_plated_block", MBlock.normal(MDL_CUBE, basicIronTags, Block::new, blockProps.strength(IRN_GRT).getCopy()));
         IRON_SLAB = registerBlock("iron_slab", MBlock.normal(MDL_SLAB, basicIronTags, SlabBlock::new, stairSlabProps.strength(IRN_GRT).getCopy()));
-        BRUSHING_IRON_BLOCK = registerBlock("brushing_iron_block", MBlock.normal(MDL_CUBE, basicIronTags, props -> new MBrushingBlock(4, 3, Identifier.fromNamespaceAndPath(Metallics.MOD_ID, "brushed_iron_block"), SoundEvents.BRUSH_GENERIC, SoundEvents.COPPER_PLACE, props), blockProps.strength(IRN_GRT).getCopy()).texture(modLoc("iron_plated_block")));
-        BRUSHING_IRON_SLAB = registerBlock("brushing_iron_slab", MBlock.normal(MDL_SLAB, basicIronTags, props -> new MBrushingSlab(4, 3, Identifier.fromNamespaceAndPath(Metallics.MOD_ID, "brushed_iron_slab"), SoundEvents.BRUSH_GENERIC, SoundEvents.COPPER_PLACE, props), stairSlabProps.strength(IRN_GRT).getCopy()));
+        BRUSHING_IRON_BLOCK = registerBlock("brushing_iron_block", MBlock.normal(MDL_CUBE, basicIronTags, props -> new MBrushingBlock(4, 3, ResourceLocation.fromNamespaceAndPath(Metallics.MOD_ID, "brushed_iron_block"), SoundEvents.BRUSH_GENERIC, SoundEvents.COPPER_PLACE, props), blockProps.strength(IRN_GRT).getCopy()).texture(modLoc("iron_plated_block")));
+        BRUSHING_IRON_SLAB = registerBlock("brushing_iron_slab", MBlock.normal(MDL_SLAB, basicIronTags, props -> new MBrushingSlab(4, 3, ResourceLocation.fromNamespaceAndPath(Metallics.MOD_ID, "brushed_iron_slab"), SoundEvents.BRUSH_GENERIC, SoundEvents.COPPER_PLACE, props), stairSlabProps.strength(IRN_GRT).getCopy()));
 
         BRUSHED_IRON_BLOCK = registerBlock("brushed_iron_block", MBlock.normal(MDL_CUBE, basicIronTags, Block::new, blockProps.strength(IRN_GRT).getCopy()));
         BRUSHED_IRON_SLAB = registerBlock("brushed_iron_slab", MBlock.normal(MDL_SLAB, basicIronTags, SlabBlock::new, stairSlabProps.strength(IRN_GRT).getCopy()));
@@ -870,8 +871,8 @@ public class MetallicsBlocks {
         BLUE_IRON_BLOCK = registerBlock("blue_iron_block",  MBlock.normal(MDL_CUBE, basicIronTags, Block::new, blockProps.strength(IRN_GRT).getCopy()));
         BLUE_IRON_PLATED_BLOCK = registerBlock("blue_iron_plated_block", MBlock.normal(MDL_CUBE, basicIronTags, Block::new, blockProps.strength(IRN_GRT).getCopy()));
         BLUE_IRON_SLAB = registerBlock("blue_iron_slab", MBlock.normal(MDL_SLAB, basicIronTags, SlabBlock::new, stairSlabProps.strength(IRN_GRT).getCopy()));
-        BRUSHING_BLUE_IRON_BLOCK = registerBlock("brushing_blue_iron_block", MBlock.normal(MDL_CUBE, basicIronTags, props -> new MBrushingBlock(4, 3, Identifier.fromNamespaceAndPath(Metallics.MOD_ID, "brushed_blue_iron_block"), SoundEvents.BRUSH_GENERIC, SoundEvents.COPPER_PLACE, props), blockProps.strength(IRN_GRT).getCopy()).texture(modLoc("blue_iron_plated_block")));
-        BRUSHING_BLUE_IRON_SLAB = registerBlock("brushing_blue_iron_slab", MBlock.normal(MDL_SLAB, basicIronTags, props -> new MBrushingSlab(4, 3, Identifier.fromNamespaceAndPath(Metallics.MOD_ID, "brushed_blue_iron_slab"), SoundEvents.BRUSH_GENERIC, SoundEvents.COPPER_PLACE, props), stairSlabProps.strength(IRN_GRT).getCopy()));
+        BRUSHING_BLUE_IRON_BLOCK = registerBlock("brushing_blue_iron_block", MBlock.normal(MDL_CUBE, basicIronTags, props -> new MBrushingBlock(4, 3, ResourceLocation.fromNamespaceAndPath(Metallics.MOD_ID, "brushed_blue_iron_block"), SoundEvents.BRUSH_GENERIC, SoundEvents.COPPER_PLACE, props), blockProps.strength(IRN_GRT).getCopy()).texture(modLoc("blue_iron_plated_block")));
+        BRUSHING_BLUE_IRON_SLAB = registerBlock("brushing_blue_iron_slab", MBlock.normal(MDL_SLAB, basicIronTags, props -> new MBrushingSlab(4, 3, ResourceLocation.fromNamespaceAndPath(Metallics.MOD_ID, "brushed_blue_iron_slab"), SoundEvents.BRUSH_GENERIC, SoundEvents.COPPER_PLACE, props), stairSlabProps.strength(IRN_GRT).getCopy()));
         BRUSHED_BLUE_IRON_BLOCK = registerBlock("brushed_blue_iron_block", MBlock.normal(MDL_CUBE, basicIronTags, Block::new, blockProps.strength(IRN_GRT).getCopy()));
         BRUSHED_BLUE_IRON_SLAB = registerBlock("brushed_blue_iron_slab", MBlock.normal(MDL_SLAB, basicIronTags, SlabBlock::new, stairSlabProps.strength(IRN_GRT).getCopy()));
         CUT_BLUE_IRON_BLOCK = registerBlock("cut_blue_iron_block", MBlock.normal(MDL_CUBE, basicIronTags, Block::new, blockProps.strength(IRN_GRT).getCopy()));
@@ -909,8 +910,8 @@ public class MetallicsBlocks {
         GOLD_SOUL_LANTERN = registerBlock("gold_soul_lantern", MBlock.normal(MDL_ALT_LANTERN, goldSoulLanternTags, props -> new LanternBlock(props.lightLevel(s -> soulLL)), lanternProps.strength(GLD_LNT).getCopy()));
         GOLD_PLATED_BLOCK = registerBlock("gold_plated_block", MBlock.normal(MDL_CUBE, basicGoldTags, Block::new, blockProps.strength(GLD_GRT).getCopy()));
         GOLD_SLAB = registerBlock("gold_slab", MBlock.normal(MDL_SLAB, basicGoldTags, SlabBlock::new, stairSlabProps.strength(GLD_GRT).getCopy()));
-        BRUSHING_GOLD_BLOCK = registerBlock("brushing_gold_block", MBlock.normal(MDL_CUBE, basicGoldTags, props -> new MBrushingBlock(4, 3, Identifier.fromNamespaceAndPath(Metallics.MOD_ID, "brushed_gold_block"), SoundEvents.BRUSH_GENERIC, SoundEvents.COPPER_PLACE, props), blockProps.strength(GLD_GRT).getCopy()).texture(modLoc("gold_plated_block")));
-        BRUSHING_GOLD_SLAB = registerBlock("brushing_gold_slab", MBlock.normal(MDL_SLAB, basicGoldTags, props -> new MBrushingSlab(4, 3, Identifier.fromNamespaceAndPath(Metallics.MOD_ID, "brushed_gold_slab"), SoundEvents.BRUSH_GENERIC, SoundEvents.COPPER_PLACE, props), stairSlabProps.strength(GLD_GRT).getCopy()));
+        BRUSHING_GOLD_BLOCK = registerBlock("brushing_gold_block", MBlock.normal(MDL_CUBE, basicGoldTags, props -> new MBrushingBlock(4, 3, ResourceLocation.fromNamespaceAndPath(Metallics.MOD_ID, "brushed_gold_block"), SoundEvents.BRUSH_GENERIC, SoundEvents.COPPER_PLACE, props), blockProps.strength(GLD_GRT).getCopy()).texture(modLoc("gold_plated_block")));
+        BRUSHING_GOLD_SLAB = registerBlock("brushing_gold_slab", MBlock.normal(MDL_SLAB, basicGoldTags, props -> new MBrushingSlab(4, 3, ResourceLocation.fromNamespaceAndPath(Metallics.MOD_ID, "brushed_gold_slab"), SoundEvents.BRUSH_GENERIC, SoundEvents.COPPER_PLACE, props), stairSlabProps.strength(GLD_GRT).getCopy()));
         BRUSHED_GOLD_BLOCK = registerBlock("brushed_gold_block", MBlock.normal(MDL_CUBE, basicGoldTags, Block::new, blockProps.strength(GLD_GRT).getCopy()));
         BRUSHED_GOLD_SLAB = registerBlock("brushed_gold_slab", MBlock.normal(MDL_SLAB, basicGoldTags, SlabBlock::new, stairSlabProps.strength(GLD_GRT).getCopy()));
         CUT_GOLD_BLOCK = registerBlock("cut_gold_block", MBlock.normal(MDL_CUBE, basicGoldTags, Block::new, blockProps.strength(GLD_GRT).getCopy()));
@@ -948,8 +949,8 @@ public class MetallicsBlocks {
         NETHERITE_BARS = registerBlock("netherite_bars", MBlock.normal(MDL_BARS, netheriteBarsTags, IronBarsBlock::new, barsProps.strength(NTR_STR).getCopy()));
         NETHERITE_PLATED_BLOCK = registerBlock("netherite_plated_block", MBlock.normal(MDL_CUBE, basicNetheriteTags, Block::new, blockProps.strength(NTR_GRT).getCopy()));
         NETHERITE_SLAB = registerBlock("netherite_slab", MBlock.normal(MDL_SLAB, basicNetheriteTags, SlabBlock::new, stairSlabProps.strength(NTR_GRT).getCopy()));
-        BRUSHING_NETHERITE_BLOCK = registerBlock("brushing_netherite_block", MBlock.normal(MDL_CUBE, basicNetheriteTags, props -> new MBrushingBlock(4, 3, Identifier.fromNamespaceAndPath(Metallics.MOD_ID, "brushed_netherite_block"), SoundEvents.BRUSH_GENERIC, SoundEvents.COPPER_PLACE, props), blockProps.strength(NTR_GRT).getCopy()).texture(modLoc("netherite_plated_block")));
-        BRUSHING_NETHERITE_SLAB = registerBlock("brushing_netherite_slab", MBlock.normal(MDL_SLAB, basicNetheriteTags, props -> new MBrushingSlab(4, 3, Identifier.fromNamespaceAndPath(Metallics.MOD_ID, "brushed_netherite_slab"), SoundEvents.BRUSH_GENERIC, SoundEvents.COPPER_PLACE, props), stairSlabProps.strength(NTR_GRT).getCopy()));
+        BRUSHING_NETHERITE_BLOCK = registerBlock("brushing_netherite_block", MBlock.normal(MDL_CUBE, basicNetheriteTags, props -> new MBrushingBlock(4, 3, ResourceLocation.fromNamespaceAndPath(Metallics.MOD_ID, "brushed_netherite_block"), SoundEvents.BRUSH_GENERIC, SoundEvents.COPPER_PLACE, props), blockProps.strength(NTR_GRT).getCopy()).texture(modLoc("netherite_plated_block")));
+        BRUSHING_NETHERITE_SLAB = registerBlock("brushing_netherite_slab", MBlock.normal(MDL_SLAB, basicNetheriteTags, props -> new MBrushingSlab(4, 3, ResourceLocation.fromNamespaceAndPath(Metallics.MOD_ID, "brushed_netherite_slab"), SoundEvents.BRUSH_GENERIC, SoundEvents.COPPER_PLACE, props), stairSlabProps.strength(NTR_GRT).getCopy()));
         BRUSHED_NETHERITE_BLOCK = registerBlock("brushed_netherite_block", MBlock.normal(MDL_CUBE, basicNetheriteTags, Block::new, blockProps.strength(NTR_GRT).getCopy()));
         BRUSHED_NETHERITE_SLAB = registerBlock("brushed_netherite_slab", MBlock.normal(MDL_SLAB, basicNetheriteTags, SlabBlock::new, stairSlabProps.strength(NTR_GRT).getCopy()));
         CUT_NETHERITE_BLOCK = registerBlock("cut_netherite_block", MBlock.normal(MDL_CUBE, basicNetheriteTags, Block::new, blockProps.strength(NTR_GRT).getCopy()));
@@ -997,7 +998,7 @@ public class MetallicsBlocks {
         overrideBlock("soul_lantern",   MBlock.vanillaOverride(MDL_VANILLA_LANTERN, Blocks.SOUL_LANTERN).texture(modLoc("iron_soul_lantern")));
 
         // the iron chain keeps vanilla's thin chain shape, the copper chains & lanterns use the mod's thick versions
-        overrideBlock("iron_chain",     MBlock.vanillaOverride(MDL_VANILLA_CHAIN,   Blocks.IRON_CHAIN).texture(modLoc("iron_chain")));
+        overrideBlock("iron_chain",     MBlock.vanillaOverride(MDL_VANILLA_CHAIN,   Blocks.CHAIN).texture(modLoc("iron_chain")));
         for (String stage : new String[]{"", "exposed_", "weathered_", "oxidized_"}) {
             String chain = stage + "copper_chain";
             overrideBlock(chain,            MBlock.vanillaOverride(MDL_THICK_CHAIN, vanillaBlock(chain)).texture(modLoc(chain)));
@@ -1260,16 +1261,16 @@ public class MetallicsBlocks {
         );
     }
 
-    private static Identifier vanLoc(String path) {
-        return Identifier.withDefaultNamespace(path);
+    private static ResourceLocation vanLoc(String path) {
+        return ResourceLocation.withDefaultNamespace(path);
     }
 
-    private static Identifier modLoc(String path) {
-        return Identifier.fromNamespaceAndPath(Metallics.MOD_ID, path);
+    private static ResourceLocation modLoc(String path) {
+        return ResourceLocation.fromNamespaceAndPath(Metallics.MOD_ID, path);
     }
 
     private static <T extends Block> RegistrySupplier<T> registerBlock(String name, MBlock<T> mBlock) {
-        Identifier id = Identifier.fromNamespaceAndPath(Metallics.MOD_ID, name);
+        ResourceLocation id = ResourceLocation.fromNamespaceAndPath(Metallics.MOD_ID, name);
         ResourceKey<Block> key = ResourceKey.create(Registries.BLOCK, id);
 
         mBlock.declare(id);
@@ -1278,9 +1279,9 @@ public class MetallicsBlocks {
         return BLOCKS.register(id, () -> {
             T block;
             if(mBlock.feedInProps().isPresent()) {
-                block = mBlock.blockSource().resolve(mBlock.feedInProps().orElseThrow().setId(key));
+                block = mBlock.blockSource().resolve(mBlock.feedInProps().orElseThrow());
             } else {
-                block = mBlock.blockSource().resolve(BlockBehaviour.Properties.of().setId(key));
+                block = mBlock.blockSource().resolve(BlockBehaviour.Properties.of());
             }
             mBlock.setInstance(block);
             return block;
@@ -1289,11 +1290,10 @@ public class MetallicsBlocks {
 
     //Variants MUST BE registered after the blocks they are based on.
     //Variants are individually accessible given the name(resource location minus namespace)
-    //TODO: MOVE THESE TO THEIR OWN ADDON
 //    private static <T extends Block> HashMap<String, RegistrySupplier<T>> registerVariants(String[] names, String modelType, String[] tags, BiFunction<String, BlockBehaviour.Properties, T> constructor, BlockBehaviour.Properties feedInProps) {
 //        HashMap<String, RegistrySupplier<T>> r = new HashMap<>();
 //        for(String name : names) {
-//            Identifier id = Identifier.fromNamespaceAndPath(Metallics.MOD_ID, name);
+//            ResourceLocation id = ResourceLocation.fromNamespaceAndPath(Metallics.MOD_ID, name);
 //            ResourceKey<Block> key = ResourceKey.create(Registries.BLOCK, id);
 //
 //            MBlock<T> mBlock = MBlock.normal(modelType, tags, props -> constructor.apply(name, props), feedInProps.setId(key));
@@ -1306,10 +1306,10 @@ public class MetallicsBlocks {
 //    }
 
 
-//    private static <T extends Block> HashMap<String, RegistrySupplier<T>> registerVariants(String[] names, String modelType, String[] tags, BiFunction<String, BlockBehaviour.Properties, T> constructor, BlockBehaviour.Properties feedInProps, Function<String, Identifier> reuseFunction) {
+//    private static <T extends Block> HashMap<String, RegistrySupplier<T>> registerVariants(String[] names, String modelType, String[] tags, BiFunction<String, BlockBehaviour.Properties, T> constructor, BlockBehaviour.Properties feedInProps, Function<String, ResourceLocation> reuseFunction) {
 //        HashMap<String, RegistrySupplier<T>> r = new HashMap<>();
 //        for(String name : names) {
-//            Identifier id = Identifier.fromNamespaceAndPath(Metallics.MOD_ID, name);
+//            ResourceLocation id = ResourceLocation.fromNamespaceAndPath(Metallics.MOD_ID, name);
 //            ResourceKey<Block> key = ResourceKey.create(Registries.BLOCK, id);
 //
 //            MBlock<T> mBlock = MBlock.normal(modelType, tags, props -> constructor.apply(name, props), feedInProps.setId(key)).reusing(reuseFunction.apply(name));
@@ -1323,7 +1323,7 @@ public class MetallicsBlocks {
 
     /** Registers a vanilla block that this mod re-textures, so datagen treats it like one of the mod's own blocks. */
     private static <T extends Block> void overrideBlock(String name, MBlock<T> mBlock) {
-        Identifier id = vanLoc(name);
+        ResourceLocation id = vanLoc(name);
         if(!BuiltInRegistries.BLOCK.containsKey(id)) {
             throw new IllegalStateException("There is no vanilla block " + id);
         }
@@ -1332,10 +1332,10 @@ public class MetallicsBlocks {
 
     // Blocks.COPPER_CHAIN etc. are WeatheringCopperBlocks bundles rather than Blocks, so variants are looked up by registry id.
     private static Block vanillaBlock(String name) {
-        Identifier id = vanLoc(name);
+        ResourceLocation id = vanLoc(name);
         if(!BuiltInRegistries.BLOCK.containsKey(id)) {
             throw new IllegalStateException("There is no vanilla block " + id);
         }
-        return BuiltInRegistries.BLOCK.getValue(id);
+        return BuiltInRegistries.BLOCK.get(id);
     }
 }
