@@ -5,7 +5,7 @@ import com.github.stellarwind23.metallics.client.init.MetallicsClient;
 import com.github.stellarwind23.metallics.client.renderer.MCampfireRenderer;
 import com.github.stellarwind23.metallics.content.MetallicsBlockEntityTypes;
 import net.fabricmc.api.ClientModInitializer;
-import net.fabricmc.fabric.api.client.particle.v1.ParticleFactoryRegistry;
+import net.fabricmc.fabric.api.client.particle.v1.ParticleProviderRegistry;
 import net.minecraft.client.particle.FlameParticle;
 import net.minecraft.client.particle.LavaParticle;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderers;
@@ -15,7 +15,7 @@ public final class MetallicsFabricClient implements ClientModInitializer {
     public void onInitializeClient() {
         MetallicsClient.init();
 
-        ParticleFactoryRegistry particleFR = ParticleFactoryRegistry.getInstance();
+        ParticleProviderRegistry particleFR = ParticleProviderRegistry.getInstance();
 
         particleFR.register(MetallicsParticleTypes.COPPER_EMBER.get(), LavaParticle.Provider::new);
         particleFR.register(MetallicsParticleTypes.FERROUS_FLAME.get(), FlameParticle.Provider::new);

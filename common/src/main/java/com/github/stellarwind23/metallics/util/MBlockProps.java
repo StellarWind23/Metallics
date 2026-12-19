@@ -108,7 +108,6 @@ public class MBlockProps {
         copy.isRedstoneConductor(this.isRedstoneConductor);
         copy.isSuffocating(this.isSuffocating);
         copy.isViewBlocking(this.isViewBlocking);
-        copy.hasPostProcess(this.hasPostProcess);
         copy.emissiveRendering(this.emissiveRendering);
 
         return copy;

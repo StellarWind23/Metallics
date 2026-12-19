@@ -175,7 +175,7 @@ public class MGrateSlabBlock extends TransparentBlock implements BucketPickup, L
 
     public @NonNull ItemStack pickupBlock(@Nullable LivingEntity livingEntity, @NonNull LevelAccessor levelAccessor, @NonNull BlockPos blockPos, BlockState blockState) {
         if (blockState.getValue(BlockStateProperties.WATERLOGGED)) {
-            levelAccessor.setBlock(blockPos, (BlockState)blockState.setValue(BlockStateProperties.WATERLOGGED, false), 3);
+            levelAccessor.setBlock(blockPos, blockState.setValue(BlockStateProperties.WATERLOGGED, false), 3);
             if (!blockState.canSurvive(levelAccessor, blockPos)) {
                 levelAccessor.destroyBlock(blockPos, true);
             }

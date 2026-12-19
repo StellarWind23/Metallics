@@ -3,8 +3,8 @@ package com.github.stellarwind23.metallics.fabric.datagen.provider;
 import com.github.stellarwind23.metallics.util.MBlock;
 import com.github.stellarwind23.metallics.util.MItem;
 import com.github.stellarwind23.metallics.util.MLootTable;
-import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
-import net.fabricmc.fabric.api.datagen.v1.provider.FabricBlockLootTableProvider;
+import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
+import net.fabricmc.fabric.api.datagen.v1.provider.FabricBlockLootSubProvider;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -29,9 +29,9 @@ import java.util.concurrent.CompletableFuture;
  * Generates the block loot table of every {@link MLootTable}, see there for what the ids in it mean.
  * Blocks without an MLootTable get no table (and the provider complains about them).
  */
-public class MLootTableProvider extends FabricBlockLootTableProvider {
+public class MLootTableProvider extends FabricBlockLootSubProvider {
 
-    public MLootTableProvider(FabricDataOutput dataOutput, CompletableFuture<HolderLookup.Provider> registryLookup) {
+    public MLootTableProvider(FabricPackOutput dataOutput, CompletableFuture<HolderLookup.Provider> registryLookup) {
         super(dataOutput, registryLookup);
     }
 

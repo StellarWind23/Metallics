@@ -64,10 +64,10 @@ public class MCampfireBlockEntity extends BlockEntity implements Clearable {
             ItemStack itemStack = campfireBlockEntity.items.get(i);
             if (!itemStack.isEmpty()) {
                 bl = true;
-                int var10002 = campfireBlockEntity.cookingProgress[i]++;
+                campfireBlockEntity.cookingProgress[i]++;
                 if (campfireBlockEntity.cookingProgress[i] >= campfireBlockEntity.cookingTime[i]) {
                     SingleRecipeInput singleRecipeInput = new SingleRecipeInput(itemStack);
-                    ItemStack itemStack2 = cachedCheck.getRecipeFor(singleRecipeInput, serverLevel).map((recipeHolder) -> recipeHolder.value().assemble(singleRecipeInput, serverLevel.registryAccess())).orElse(itemStack);
+                    ItemStack itemStack2 = cachedCheck.getRecipeFor(singleRecipeInput, serverLevel).map((recipeHolder) -> recipeHolder.value().assemble(singleRecipeInput)).orElse(itemStack);
                     if (itemStack2.isItemEnabled(serverLevel.enabledFeatures())) {
                         Containers.dropItemStack(serverLevel, blockPos.getX(), blockPos.getY(), blockPos.getZ(), itemStack2);
                         campfireBlockEntity.items.set(i, ItemStack.EMPTY);
@@ -101,7 +101,7 @@ public class MCampfireBlockEntity extends BlockEntity implements Clearable {
     }
 
     public static void particleTick(Level level, BlockPos blockPos, BlockState blockState, MCampfireBlockEntity campfireBlockEntity) {
-        RandomSource randomSource = level.random;
+        RandomSource randomSource = level.getRandom();
         if (randomSource.nextFloat() < 0.11F) {
             for(int i = 0; i < randomSource.nextInt(2) + 2; ++i) {
                 CampfireBlock.makeParticles(level, blockPos, blockState.getValue(CampfireBlock.SIGNAL_FIRE), false);

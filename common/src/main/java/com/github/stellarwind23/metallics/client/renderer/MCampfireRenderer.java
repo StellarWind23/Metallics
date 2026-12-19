@@ -10,13 +10,14 @@ import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.feature.ModelFeatureRenderer;
 import net.minecraft.client.renderer.item.ItemModelResolver;
 import net.minecraft.client.renderer.item.ItemStackRenderState;
-import net.minecraft.client.renderer.state.CameraRenderState;
+import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.Direction;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.NonNull;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -33,7 +34,7 @@ public class MCampfireRenderer implements BlockEntityRenderer<MCampfireBlockEnti
     }
 
     @Override
-    public void extractRenderState(MCampfireBlockEntity campfireBlockEntity, MCampfireRenderState campfireRenderState, float f, Vec3 vec3, @Nullable ModelFeatureRenderer.CrumblingOverlay crumblingOverlay) {
+    public void extractRenderState(@NonNull MCampfireBlockEntity campfireBlockEntity, @NonNull MCampfireRenderState campfireRenderState, float f, @NonNull Vec3 vec3, @Nullable ModelFeatureRenderer.CrumblingOverlay crumblingOverlay) {
         BlockEntityRenderer.super.extractRenderState(campfireBlockEntity, campfireRenderState, f, vec3, crumblingOverlay);
         campfireRenderState.facing = campfireBlockEntity.getBlockState().getValue(MCampfireBlock.FACING);
         int i = (int)campfireBlockEntity.getBlockPos().asLong();
@@ -48,7 +49,7 @@ public class MCampfireRenderer implements BlockEntityRenderer<MCampfireBlockEnti
     }
 
     @Override
-    public void submit(MCampfireRenderState campfireRenderState, PoseStack poseStack, SubmitNodeCollector submitNodeCollector, CameraRenderState cameraRenderState) {
+    public void submit(MCampfireRenderState campfireRenderState, @NonNull PoseStack poseStack, @NonNull SubmitNodeCollector submitNodeCollector, @NonNull CameraRenderState camera) {
         Direction direction = campfireRenderState.facing;
         List<ItemStackRenderState> list = campfireRenderState.items;
 

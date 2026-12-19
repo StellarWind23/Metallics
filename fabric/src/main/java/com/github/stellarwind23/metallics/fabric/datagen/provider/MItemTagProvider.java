@@ -4,8 +4,8 @@ import com.github.stellarwind23.metallics.util.MItem;
 import com.github.stellarwind23.metallics.util.MTag;
 import com.google.common.collect.LinkedHashMultimap;
 import com.google.common.collect.Multimap;
-import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
-import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagProvider;
+import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
+import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagsProvider;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -23,9 +23,9 @@ import java.util.concurrent.CompletableFuture;
  * Writes every tag listed in the {@code tags} of a MItem, adding that item to it.
  * Tags are generated with {@code replace: false}, so they extend other tag files instead of overriding them.
  */
-public class MItemTagProvider extends FabricTagProvider.ItemTagProvider {
+public class MItemTagProvider extends FabricTagsProvider.ItemTagsProvider {
 
-    public MItemTagProvider(FabricDataOutput output, CompletableFuture<HolderLookup.Provider> registriesFuture) {
+    public MItemTagProvider(FabricPackOutput output, CompletableFuture<HolderLookup.Provider> registriesFuture) {
         super(output, registriesFuture);
     }
 

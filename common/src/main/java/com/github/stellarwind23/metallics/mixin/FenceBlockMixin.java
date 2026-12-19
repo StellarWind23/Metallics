@@ -13,8 +13,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public class FenceBlockMixin {
 
     @Inject(method = "connectsTo", at = @At("HEAD"), cancellable = true)
-    private void connectsTo(BlockState blockState, boolean bl, Direction direction, CallbackInfoReturnable<Boolean> cir) {
-        if(blockState.getBlock() instanceof MMeshGate && MMeshGate.connectsToDirection(blockState, direction)) {
+    private void connectsTo(BlockState state, boolean faceSolid, Direction direction, CallbackInfoReturnable<Boolean> cir) {
+        if(state.getBlock() instanceof MMeshGate && MMeshGate.connectsToDirection(state, direction)) {
             cir.setReturnValue(true);
         }
     }

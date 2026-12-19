@@ -9,7 +9,8 @@ import net.minecraft.client.data.models.model.ModelLocationUtils;
 import net.minecraft.client.data.models.model.ModelTemplate;
 import net.minecraft.client.data.models.model.TextureMapping;
 import net.minecraft.client.data.models.model.TextureSlot;
-import net.minecraft.client.renderer.block.model.VariantMutator;
+import net.minecraft.client.renderer.block.dispatch.VariantMutator;
+import net.minecraft.client.resources.model.sprite.Material;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.block.Block;
@@ -19,6 +20,7 @@ import net.minecraft.world.level.block.state.properties.WallSide;
 import java.util.Optional;
 
 import static net.minecraft.client.data.models.BlockModelGenerators.plainVariant;
+import static net.minecraft.client.renderer.block.dispatch.VariantMutator.UV_LOCK;
 
 /**
  * Generates the blockstate + models for every mesh fence (copper x4 weathering stages, iron, blue iron, gold, netherite)
@@ -51,8 +53,6 @@ public final class MeshFenceModels {
     private static final ModelTemplate T_SIDE_TALL_V_ALT = template("_side_tall_v_alt", POST, PARTICLE);
     private static final ModelTemplate T_SIDE_TALL_C_V   = template("_side_tall_c_v",   POST, PARTICLE);
     private static final ModelTemplate T_INVENTORY       = template("_inventory",       MESH, POST, PARTICLE);
-
-    private static final VariantMutator.VariantProperty<Boolean> UV_LOCK = VariantMutator.UV_LOCK;
 
     private MeshFenceModels() {}
 
@@ -110,10 +110,10 @@ public final class MeshFenceModels {
     }
 
     private static void generateModels(BlockModelGenerators gen, Block block, Metal m) {
-        TextureMapping post = new TextureMapping().put(POST, m.post()).put(PARTICLE, m.particle());
-        TextureMapping edge = new TextureMapping().put(EDGE, m.post()).put(PARTICLE, m.particle());
-        TextureMapping shortMesh = new TextureMapping().put(MESH, m.mesh()).put(POST, m.post()).put(PARTICLE, m.particle());
-        TextureMapping tallMesh = new TextureMapping().put(MESH, m.tallMesh()).put(POST, m.post()).put(PARTICLE, m.particle());
+        TextureMapping post = new TextureMapping().put(POST, new Material(m.post())).put(PARTICLE, new Material(m.particle()));
+        TextureMapping edge = new TextureMapping().put(EDGE, new Material(m.post())).put(PARTICLE, new Material(m.particle()));
+        TextureMapping shortMesh = new TextureMapping().put(MESH, new Material(m.mesh())).put(POST, new Material(m.post())).put(PARTICLE, new Material(m.particle()));
+        TextureMapping tallMesh = new TextureMapping().put(MESH, new Material(m.tallMesh())).put(POST, new Material(m.post())).put(PARTICLE, new Material(m.particle()));
 
         var out = gen.modelOutput;
 
@@ -209,7 +209,10 @@ public final class MeshFenceModels {
 
     /** Y rotations, wrapping the existing mutators so R0 is a no-op. */
     private enum Rot {
-        R0(MModelProvider.NOP), R90(MModelProvider.Y_ROT_90), R180(MModelProvider.Y_ROT_180), R270(MModelProvider.Y_ROT_270);
+        R0(BlockModelGenerators.NOP),
+        R90(BlockModelGenerators.Y_ROT_90),
+        R180(BlockModelGenerators.Y_ROT_180),
+        R270(BlockModelGenerators.Y_ROT_270);
 
         private final VariantMutator mutator;
 

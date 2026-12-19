@@ -2,21 +2,17 @@ architectury {
     common rootProject.enabled_platforms.split(',')
 }
 
-dependencies {
-    // We depend on Fabric Loader here to use the Fabric @Environment annotations,
-    // which get remapped to the correct annotations on each platform.
-    // Do NOT use other classes from Fabric Loader.
-    modImplementation "net.fabricmc:fabric-loader:$rootProject.fabric_loader_version"
-
-    modImplementation "dev.architectury:architectury:$rootProject.architectury_api_version"
+repositories {
+    maven { url "https://maven.terraformersmc.com/releases/" }
 }
 
-sourceSets {
-    main {
-        resources {
-            srcDirs += [
-                    '../fabric/src/main/generated'
-            ]
-        }
-    }
+dependencies {
+    // Fabric Loader is only here for the @Environment annotations.
+    // Do NOT use other classes from Fabric Loader.
+    implementation "net.fabricmc:fabric-loader:$rootProject.fabric_loader_version"
+
+    implementation "dev.architectury:architectury:$rootProject.architectury_api_version"
+
+    // DO NOT USE ANY FABRIC SPECIFIC CLASSES!!!
+    implementation "net.fabricmc.fabric-api:fabric-api:$rootProject.fabric_api_version+$rootProject.minecraft_version"
 }

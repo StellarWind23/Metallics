@@ -74,24 +74,24 @@ public final class MetallicsFabric implements ModInitializer {
 
         MetallicsBlocks.oxidizationInit();
 
-        OxidizableBlocksRegistry.registerCopperBlockSet(MetallicsBlocks.BRUSHED_COPPER_BLOCKS);
-        OxidizableBlocksRegistry.registerCopperBlockSet(MetallicsBlocks.BRUSHED_COPPER_SLABS);
-        OxidizableBlocksRegistry.registerCopperBlockSet(MetallicsBlocks.COPPER_LADDERS);
-        OxidizableBlocksRegistry.registerCopperBlockSet(MetallicsBlocks.COPPER_MESHES);
-        OxidizableBlocksRegistry.registerCopperBlockSet(MetallicsBlocks.COPPER_SOUL_LANTERNS);
-        OxidizableBlocksRegistry.registerCopperBlockSet(MetallicsBlocks.COPPER_LAMPS);
-        OxidizableBlocksRegistry.registerCopperBlockSet(MetallicsBlocks.COPPER_SLABS);
-        OxidizableBlocksRegistry.registerCopperBlockSet(MetallicsBlocks.COPPER_MESH_FENCES);
-        OxidizableBlocksRegistry.registerCopperBlockSet(MetallicsBlocks.COPPER_MESH_GATES);
-        OxidizableBlocksRegistry.registerCopperBlockSet(MetallicsBlocks.COPPER_MESH_DOORS);
-        OxidizableBlocksRegistry.registerCopperBlockSet(MetallicsBlocks.COPPER_MESH_TRAPDOORS);
-        OxidizableBlocksRegistry.registerCopperBlockSet(MetallicsBlocks.COPPER_BUTTONS);
-        OxidizableBlocksRegistry.registerCopperBlockSet(MetallicsBlocks.COPPER_PRESSURE_PLATES);
-        OxidizableBlocksRegistry.registerCopperBlockSet(MetallicsBlocks.COPPER_GLASS_BLOCKS);
-        OxidizableBlocksRegistry.registerCopperBlockSet(MetallicsBlocks.COPPER_GLASS_PANES);
-        OxidizableBlocksRegistry.registerCopperBlockSet(MetallicsBlocks.COPPER_TINTED_GLASS_BLOCKS);
-        OxidizableBlocksRegistry.registerCopperBlockSet(MetallicsBlocks.COPPER_LANTERNS);
-        OxidizableBlocksRegistry.registerCopperBlockSet(MetallicsBlocks.COPPER_GRATE_SLABS);
+        OxidizableBlocksRegistry.registerWeatheringCopperBlocks(MetallicsBlocks.BRUSHED_COPPER_BLOCKS);
+        OxidizableBlocksRegistry.registerWeatheringCopperBlocks(MetallicsBlocks.BRUSHED_COPPER_SLABS);
+        OxidizableBlocksRegistry.registerWeatheringCopperBlocks(MetallicsBlocks.COPPER_LADDERS);
+        OxidizableBlocksRegistry.registerWeatheringCopperBlocks(MetallicsBlocks.COPPER_MESHES);
+        OxidizableBlocksRegistry.registerWeatheringCopperBlocks(MetallicsBlocks.COPPER_SOUL_LANTERNS);
+        OxidizableBlocksRegistry.registerWeatheringCopperBlocks(MetallicsBlocks.COPPER_LAMPS);
+        OxidizableBlocksRegistry.registerWeatheringCopperBlocks(MetallicsBlocks.COPPER_SLABS);
+        OxidizableBlocksRegistry.registerWeatheringCopperBlocks(MetallicsBlocks.COPPER_MESH_FENCES);
+        OxidizableBlocksRegistry.registerWeatheringCopperBlocks(MetallicsBlocks.COPPER_MESH_GATES);
+        OxidizableBlocksRegistry.registerWeatheringCopperBlocks(MetallicsBlocks.COPPER_MESH_DOORS);
+        OxidizableBlocksRegistry.registerWeatheringCopperBlocks(MetallicsBlocks.COPPER_MESH_TRAPDOORS);
+        OxidizableBlocksRegistry.registerWeatheringCopperBlocks(MetallicsBlocks.COPPER_BUTTONS);
+        OxidizableBlocksRegistry.registerWeatheringCopperBlocks(MetallicsBlocks.COPPER_PRESSURE_PLATES);
+        OxidizableBlocksRegistry.registerWeatheringCopperBlocks(MetallicsBlocks.COPPER_GLASS_BLOCKS);
+        OxidizableBlocksRegistry.registerWeatheringCopperBlocks(MetallicsBlocks.COPPER_GLASS_PANES);
+        OxidizableBlocksRegistry.registerWeatheringCopperBlocks(MetallicsBlocks.COPPER_TINTED_GLASS_BLOCKS);
+        OxidizableBlocksRegistry.registerWeatheringCopperBlocks(MetallicsBlocks.COPPER_LANTERNS);
+        OxidizableBlocksRegistry.registerWeatheringCopperBlocks(MetallicsBlocks.COPPER_GRATE_SLABS);
 
         BiomeModifications.addFeature(
                 BiomeSelectors.tag(TagKey.create(

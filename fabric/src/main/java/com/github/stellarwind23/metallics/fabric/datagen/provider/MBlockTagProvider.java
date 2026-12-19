@@ -4,14 +4,13 @@ import com.github.stellarwind23.metallics.util.MBlock;
 import com.github.stellarwind23.metallics.util.MTag;
 import com.google.common.collect.LinkedHashMultimap;
 import com.google.common.collect.Multimap;
-import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
-import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagProvider;
+import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
+import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagsProvider;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.tags.TagKey;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import org.jspecify.annotations.NonNull;
 
@@ -24,9 +23,9 @@ import java.util.concurrent.CompletableFuture;
  * Writes every tag listed in the {@code tags} of a MBlock, adding that block to it.
  * Tags are generated with {@code replace: false}, so they extend other tag files instead of overriding them.
  */
-public class MBlockTagProvider extends FabricTagProvider.BlockTagProvider {
+public class MBlockTagProvider extends FabricTagsProvider.BlockTagsProvider {
 
-    public MBlockTagProvider(FabricDataOutput output, CompletableFuture<HolderLookup.Provider> registriesFuture) {
+    public MBlockTagProvider(FabricPackOutput output, CompletableFuture<HolderLookup.Provider> registriesFuture) {
         super(output, registriesFuture);
     }
 
