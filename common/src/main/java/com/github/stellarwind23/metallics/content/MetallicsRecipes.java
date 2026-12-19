@@ -32,6 +32,7 @@ public class MetallicsRecipes {
     private static final RecipeCategory MSC = RecipeCategory.MISC;
 
     private static final String[] STAGES = {"", "exposed_", "weathered_", "oxidized_"};
+    private static final String vit = "vitralite";
 
     /**
      * Has to run after the blocks & items are declared.
@@ -51,7 +52,7 @@ public class MetallicsRecipes {
         //Blue iron start
         var bii = "blue_iron_ingot";
         var biId = i(modLoc(bii));
-        MRecipe.group(MSC, biId, biId, 1, MRecipe.RCT_SHAPELESS, bii, modLoc("vitralite"), vanLoc("iron_ingot"));
+        MRecipe.group(MSC, biId, biId, 1, MRecipe.RCT_SHAPELESS, bii, modLoc(vit), vanLoc("iron_ingot"));
 
         var hc = "honeycomb";
         MRecipe.normal(MSC, i(modLoc(hc +"_from_block")), i(vanLoc(hc)), 4, MRecipe.RCT_SHAPELESS, vanLoc("honeycomb_block"));
@@ -61,7 +62,7 @@ public class MetallicsRecipes {
 
         //Copper: the base copper & the 3 weathering stages. Waxed versions are made by craft()
         String copperSalt = modLoc("copper_salt");
-        craft(MSC, copperSalt, 3, MRecipe.RCT_SHAPELESS, false, modLoc("#copper_nuggets"));
+        craft(MSC, copperSalt, 3, MRecipe.RCT_SHAPELESS, false, modLoc(vit), modLoc("#copper_nuggets"));
         craft(DEC, modLoc("viridian_campfire"), 1, MRecipe.RCT_CAMPFIRE, false, copperSalt);
         craft(DEC, modLoc("viridian_jack_o_lantern"), 1, MRecipe.RTC_VERT_COMBINE, false, pumpkin, vanLoc("copper_torch"));
 
@@ -102,7 +103,7 @@ public class MetallicsRecipes {
         String plated = modLoc(metal + "_plated_block");
         String flameTorch = modLoc(flame + "_torch");
 
-        craft(MSC, salt, 3, MRecipe.RCT_SHAPELESS, false, nug);
+        craft(MSC, salt, 3, MRecipe.RCT_SHAPELESS, false, modLoc(vit), nug);
         craft(DEC, flameTorch, 4, MRecipe.RCT_COL_TORCH, false, salt);
         craft(DEC, modLoc(flame + "_campfire"), 1, MRecipe.RCT_CAMPFIRE, false, salt);
         craft(DEC, modLoc(flame + "_jack_o_lantern"), 1, MRecipe.RTC_VERT_COMBINE, false, vanLoc("carved_pumpkin"), flameTorch);
