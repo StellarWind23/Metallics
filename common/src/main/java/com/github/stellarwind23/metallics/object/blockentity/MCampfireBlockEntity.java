@@ -1,10 +1,6 @@
 package com.github.stellarwind23.metallics.object.blockentity;
 
 import com.github.stellarwind23.metallics.content.MetallicsBlockEntityTypes;
-import com.mojang.logging.LogUtils;
-import java.util.Arrays;
-import java.util.Optional;
-
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
@@ -16,7 +12,6 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Mth;
-import net.minecraft.util.ProblemReporter;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.Clearable;
 import net.minecraft.world.ContainerHelper;
@@ -25,9 +20,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.ItemContainerContents;
 import net.minecraft.world.item.crafting.CampfireCookingRecipe;
-import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeManager;
-import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.item.crafting.SingleRecipeInput;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.CampfireBlock;
@@ -37,13 +30,11 @@ import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.level.gameevent.GameEvent.Context;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
-import org.slf4j.Logger;
 
 /**
  * Based on {@link net.minecraft.world.level.block.entity.CampfireBlockEntity}
  */
 public class MCampfireBlockEntity extends BlockEntity implements Clearable {
-    private static final Logger LOGGER = LogUtils.getLogger();
     private final NonNullList<ItemStack> items;
     private final int[] cookingProgress;
     private final int[] cookingTime;
@@ -121,26 +112,21 @@ public class MCampfireBlockEntity extends BlockEntity implements Clearable {
                 }
             }
         }
-
     }
 
-    public NonNullList<ItemStack> getItems() {
-        return this.items;
-    }
-
-    protected void loadAdditional(ValueInput valueInput) {
-        super.loadAdditional(valueInput);
+    protected void loadAdditional(CompoundTag compoundTag, HolderLookup.Provider provider) {
+        super.loadAdditional(compoundTag, provider);
         this.items.clear();
-        ContainerHelper.loadAllItems(valueInput, this.items);
-        valueInput.getIntArray("CookingTimes").ifPresentOrElse((is) -> System.arraycopy(is, 0, this.cookingProgress, 0, Math.min(this.cookingTime.length, is.length)), () -> Arrays.fill(this.cookingProgress, 0));
-        valueInput.getIntArray("CookingTotalTimes").ifPresentOrElse((is) -> System.arraycopy(is, 0, this.cookingTime, 0, Math.min(this.cookingTime.length, is.length)), () -> Arrays.fill(this.cookingTime, 0));
+        ContainerHelper.loadAllItems(compoundTag, this.items, provider);
+        compoundTag.getIntArray("CookingTimes");
+        compoundTag.getIntArray("CookingTotalTimes");
     }
 
-    protected void saveAdditional(ValueOutput valueOutput) {
-        super.saveAdditional(valueOutput);
-        ContainerHelper.saveAllItems(valueOutput, this.items, true);
-        valueOutput.putIntArray("CookingTimes", this.cookingProgress);
-        valueOutput.putIntArray("CookingTotalTimes", this.cookingTime);
+    protected void saveAdditional(CompoundTag compoundTag, HolderLookup.Provider provider) {
+        super.saveAdditional(compoundTag, provider);
+        ContainerHelper.saveAllItems(compoundTag, this.items, true, provider);
+        compoundTag.putIntArray("CookingTimes", this.cookingProgress);
+        compoundTag.putIntArray("CookingTotalTimes", this.cookingTime);
     }
 
     public ClientboundBlockEntityDataPacket getUpdatePacket() {
@@ -148,26 +134,20 @@ public class MCampfireBlockEntity extends BlockEntity implements Clearable {
     }
 
     public @NotNull CompoundTag getUpdateTag(HolderLookup.Provider provider) {
-        try (ProblemReporter.ScopedCollector scopedCollector = new ProblemReporter.ScopedCollector(this.problemPath(), LOGGER)) {
-            TagValueOutput tagValueOutput = TagValueOutput.createWithContext(scopedCollector, provider);
-            ContainerHelper.saveAllItems(tagValueOutput, this.items, true);
-            return tagValueOutput.buildResult();
-        }
+        CompoundTag compoundTag = new CompoundTag();
+        ContainerHelper.saveAllItems(compoundTag, this.items, true, provider);
+        return compoundTag;
     }
 
-    public boolean placeFood(ServerLevel serverLevel, @Nullable LivingEntity livingEntity, ItemStack itemStack) {
-        for(int i = 0; i < this.items.size(); ++i) {
-            ItemStack itemStack2 = this.items.get(i);
+    public boolean placeFood(@Nullable LivingEntity livingEntity, ItemStack itemStack, int i) {
+        for(int j = 0; j < this.items.size(); ++j) {
+            ItemStack itemStack2 = this.items.get(j);
             if (itemStack2.isEmpty()) {
-                Optional<RecipeHolder<CampfireCookingRecipe>> optional = serverLevel.recipeAccess().getRecipeFor(RecipeType.CAMPFIRE_COOKING, new SingleRecipeInput(itemStack), serverLevel);
-                if (optional.isEmpty()) {
-                    return false;
-                }
-
-                this.cookingTime[i] = ((CampfireCookingRecipe)((RecipeHolder<?>)optional.get()).value()).cookingTime();
-                this.cookingProgress[i] = 0;
-                this.items.set(i, itemStack.consumeAndReturn(1, livingEntity));
-                serverLevel.gameEvent(GameEvent.BLOCK_CHANGE, this.getBlockPos(), Context.of(livingEntity, this.getBlockState()));
+                this.cookingTime[j] = i;
+                this.cookingProgress[j] = 0;
+                this.items.set(j, itemStack.consumeAndReturn(1, livingEntity));
+                assert this.level != null;
+                this.level.gameEvent(GameEvent.BLOCK_CHANGE, this.getBlockPos(), Context.of(livingEntity, this.getBlockState()));
                 this.markUpdated();
                 return true;
             }
@@ -188,22 +168,23 @@ public class MCampfireBlockEntity extends BlockEntity implements Clearable {
 
     public void preRemoveSideEffects(BlockPos blockPos, BlockState blockState) {
         if (this.level != null) {
-            Containers.dropContents(this.level, blockPos, this.getItems());
+            Containers.dropContents(this.level, blockPos, this.items);
         }
     }
 
-    protected void applyImplicitComponents(DataComponentGetter dataComponentGetter) {
-        super.applyImplicitComponents(dataComponentGetter);
-        dataComponentGetter.getOrDefault(DataComponents.CONTAINER, ItemContainerContents.EMPTY).copyInto(this.getItems());
+    protected void applyImplicitComponents(BlockEntity.DataComponentInput dataComponentInput) {
+        super.applyImplicitComponents(dataComponentInput);
+        ((ItemContainerContents)dataComponentInput.getOrDefault(DataComponents.CONTAINER, ItemContainerContents.EMPTY)).copyInto(this.items);
     }
 
     protected void collectImplicitComponents(DataComponentMap.Builder builder) {
         super.collectImplicitComponents(builder);
-        builder.set(DataComponents.CONTAINER, ItemContainerContents.fromItems(this.getItems()));
+        builder.set(DataComponents.CONTAINER, ItemContainerContents.fromItems(this.items));
     }
 
-
-    public void removeComponentsFromTag(ValueOutput valueOutput) {
-        valueOutput.discard("Items");
+    @SuppressWarnings("deprecation")
+    @Override
+    public void removeComponentsFromTag(CompoundTag compoundTag) {
+        compoundTag.remove("Items");
     }
 }

@@ -6,14 +6,16 @@ import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricRecipeProvider;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.RecipeOutput;
+import net.minecraft.data.recipes.ShapedRecipeBuilder;
+import net.minecraft.data.recipes.ShapelessRecipeBuilder;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.crafting.Recipe;
 import org.jetbrains.annotations.NotNull;
-import org.jspecify.annotations.NonNull;
 
 import java.util.concurrent.CompletableFuture;
 
@@ -35,8 +37,6 @@ public class MRecipeProvider extends FabricRecipeProvider {
         
     @Override
     public void buildRecipes(RecipeOutput exporter) {
-
-        HolderLookup.RegistryLookup<Item> itemLookup = registries.lookupOrThrow(Registries.ITEM);
 
         //Build recipes here
         for(MRecipe recipe : MRecipe.RECIPES) {
@@ -643,6 +643,14 @@ public class MRecipeProvider extends FabricRecipeProvider {
 
     private static ResourceLocation comLoc(String path) {
         return ResourceLocation.fromNamespaceAndPath("c", path);
+    }
+
+    private static ShapelessRecipeBuilder shapeless(RecipeCategory category, Item result, int count) {
+        return ShapelessRecipeBuilder.shapeless(category, result, count);
+    }
+
+    private static ShapedRecipeBuilder shaped(RecipeCategory category, Item result, int count) {
+        return ShapedRecipeBuilder.shaped(category, result, count);
     }
 
 

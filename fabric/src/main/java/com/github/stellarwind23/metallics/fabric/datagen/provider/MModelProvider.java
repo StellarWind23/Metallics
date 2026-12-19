@@ -9,9 +9,11 @@ import net.fabricmc.fabric.api.datagen.v1.provider.FabricModelProvider;
 import net.minecraft.core.Direction;
 import net.minecraft.data.models.BlockModelGenerators;
 import net.minecraft.data.models.ItemModelGenerators;
+import net.minecraft.data.models.blockstates.MultiVariantGenerator;
 import net.minecraft.data.models.model.ModelTemplate;
 import net.minecraft.data.models.model.ModelTemplates;
 import net.minecraft.data.models.model.TextureMapping;
+import net.minecraft.data.models.model.TextureSlot;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
@@ -22,7 +24,6 @@ import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import java.util.*;
 
 import static com.github.stellarwind23.metallics.content.MetallicsBlocks.*;
-import static net.minecraft.client.data.models.BlockModelGenerators.*;
 
 /**
  * Generates blockstates, models and item models for every {@link MBlock} / {@link MItem} and for the vanilla
