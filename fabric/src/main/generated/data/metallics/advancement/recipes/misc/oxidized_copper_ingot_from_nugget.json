@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "metallics:oxidized_copper_ingot"
+        "recipe": "metallics:oxidized_copper_ingot_from_nugget"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -26,7 +26,7 @@
   ],
   "rewards": {
     "recipes": [
-      "metallics:oxidized_copper_ingot"
+      "metallics:oxidized_copper_ingot_from_nugget"
     ]
   }
 }

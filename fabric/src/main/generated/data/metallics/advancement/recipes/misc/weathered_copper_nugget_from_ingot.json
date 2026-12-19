@@ -3,15 +3,15 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "metallics:weathered_copper_ingot"
+        "recipe": "metallics:weathered_copper_nugget_from_ingot"
       },
       "trigger": "minecraft:recipe_unlocked"
     },
-    "has_weathered_copper_nugget": {
+    "has_weathered_copper_ingot": {
       "conditions": {
         "items": [
           {
-            "items": "metallics:weathered_copper_nugget"
+            "items": "metallics:weathered_copper_ingot"
           }
         ]
       },
@@ -21,12 +21,12 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_weathered_copper_nugget"
+      "has_weathered_copper_ingot"
     ]
   ],
   "rewards": {
     "recipes": [
-      "metallics:weathered_copper_ingot"
+      "metallics:weathered_copper_nugget_from_ingot"
     ]
   }
 }

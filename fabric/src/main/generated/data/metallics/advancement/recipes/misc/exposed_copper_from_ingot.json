@@ -1,11 +1,11 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_exposed_copper_nugget": {
+    "has_exposed_copper_ingot": {
       "conditions": {
         "items": [
           {
-            "items": "metallics:exposed_copper_nugget"
+            "items": "metallics:exposed_copper_ingot"
           }
         ]
       },
@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "metallics:exposed_copper_ingot"
+        "recipe": "metallics:exposed_copper_from_ingot"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -21,12 +21,12 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_exposed_copper_nugget"
+      "has_exposed_copper_ingot"
     ]
   ],
   "rewards": {
     "recipes": [
-      "metallics:exposed_copper_ingot"
+      "metallics:exposed_copper_from_ingot"
     ]
   }
 }
