@@ -1,7 +1,10 @@
 {
-  "asset_name": "weathered_copper",
+  "asset_name": "oxidized_copper",
   "description": {
     "color": "#6C975C",
-    "translate": "trim_material.metallics.weathered_copper"
-  }
+    "translate": "trim_material.metallics.oxidized_copper"
+  },
+  "ingredient": "metallics:oxidized_copper_ingot",
+  "item_model_index": 1
 }
+

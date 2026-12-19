@@ -286,5 +286,8 @@
     "item.metallics.iron_grate_slab": "Iron Grate Slab",
     "item.metallics.blue_iron_grate_slab": "Blue Iron Grate Slab",
     "item.metallics.gold_grate_slab": "Gold Grate Slab",
-    "item.metallics.netherite_grate_slab": "Netherite Grate Slab"
+    "item.metallics.netherite_grate_slab": "Netherite Grate Slab",
+    "trim_material.metallics.exposed_copper": "Exposed Copper",
+    "trim_material.metallics.weathered_copper": "Weathered Copper",
+    "trim_material.metallics.oxidized_copper": "Oxidized Copper"
 }
