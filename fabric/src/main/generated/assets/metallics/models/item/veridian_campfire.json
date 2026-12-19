@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "metallics:item/viridian_campfire"
+    "layer0": "metallics:item/veridian_campfire"
   }
 }
