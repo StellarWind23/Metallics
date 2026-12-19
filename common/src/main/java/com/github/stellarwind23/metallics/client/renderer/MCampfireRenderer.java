@@ -12,7 +12,6 @@ import net.minecraft.core.NonNullList;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.CampfireBlock;
-import org.jetbrains.annotations.NotNull;
 
 /**
  * Based on {@link net.minecraft.client.renderer.blockentity.CampfireRenderer}
@@ -23,10 +22,6 @@ public class MCampfireRenderer implements BlockEntityRenderer<MCampfireBlockEnti
 
     public MCampfireRenderer(BlockEntityRendererProvider.Context context) {
         this.itemRenderer = context.getItemRenderer();
-    }
-
-    public @NotNull MCampfireRenderState createRenderState() {
-        return new MCampfireRenderState();
     }
 
 //    @Override

@@ -3,7 +3,7 @@ package com.github.stellarwind23.metallics.content;
 import com.github.stellarwind23.metallics.init.Metallics;
 import com.github.stellarwind23.metallics.util.MBlock;
 import com.github.stellarwind23.metallics.util.MLootTable;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 
 import java.util.HashSet;
 import java.util.Objects;
@@ -19,10 +19,10 @@ public class MetallicsLootTables {
         // Silk touch: the block, otherwise 2-5 vitralite (fortune applies)
         MLootTable.ore(2, 5, modLoc("vitralite_block"), modLoc("vitralite"));
 
-        Set<Identifier> covered = new HashSet<>();
+        Set<ResourceLocation> covered = new HashSet<>();
         for (MLootTable table : MLootTable.LOOT_TABLES) covered.add(table.blocks()[0]);
 
-        for (Identifier id : MBlock.BLOCKS.keySet()) {
+        for (ResourceLocation id : MBlock.BLOCKS.keySet()) {
             assert id != null;
             if (!id.getNamespace().equals(Metallics.MOD_ID) || covered.contains(id)) continue;
 
@@ -46,7 +46,7 @@ public class MetallicsLootTables {
         }
     }
 
-    private static Identifier modLoc(String path) {
-        return Identifier.fromNamespaceAndPath(Metallics.MOD_ID, path);
+    private static ResourceLocation modLoc(String path) {
+        return ResourceLocation.fromNamespaceAndPath(Metallics.MOD_ID, path);
     }
 }
