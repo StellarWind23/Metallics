@@ -709,7 +709,7 @@ public class MetallicsBlocks {
             //Bars
         COPPER_BARS = registerBlock("copper_bars", MBlock.normal(MDL_BARS, copperBarsTags, props -> new MWeatheringBars(WeatheringCopper.WeatherState.UNAFFECTED, props), chainProps.strength(CPR_STR).getCopy()));
         EXPOSED_COPPER_BARS = registerBlock("exposed_copper_bars", MBlock.normal(MDL_BARS, copperBarsTags, props -> new MWeatheringBars(WeatheringCopper.WeatherState.EXPOSED, props), chainProps.strength(CPR_STR).getCopy()));
-        WEATHERED_COPPER_BARS = registerBlock("weathered_copper_bars", MBlock.normal(MDL_THICK_CHAIN, copperBarsTags, props -> new MWeatheringBars(WeatheringCopper.WeatherState.WEATHERED, props), barsProps.strength(CPR_STR).getCopy()));
+        WEATHERED_COPPER_BARS = registerBlock("weathered_copper_bars", MBlock.normal(MDL_BARS, copperBarsTags, props -> new MWeatheringBars(WeatheringCopper.WeatherState.WEATHERED, props), barsProps.strength(CPR_STR).getCopy()));
         OXIDIZED_COPPER_BARS = registerBlock("oxidized_copper_bars", MBlock.normal(MDL_BARS, copperBarsTags, props -> new MWeatheringBars(WeatheringCopper.WeatherState.OXIDIZED, props), barsProps.strength(CPR_STR).getCopy()));
         WAXED_COPPER_BARS = registerBlock("waxed_copper_bars", MBlock.normal(MDL_BARS, copperBarsTags, IronBarsBlock::new, barsProps.strength(CPR_STR).getCopy()).reusing(modLoc("copper_bars")));
         WAXED_EXPOSED_COPPER_BARS = registerBlock("waxed_exposed_copper_bars", MBlock.normal(MDL_BARS, copperBarsTags, IronBarsBlock::new, barsProps.strength(CPR_STR).getCopy()).reusing(modLoc("exposed_copper_bars")));
@@ -1339,39 +1339,6 @@ public class MetallicsBlocks {
         });
     }
 
-    //Variants MUST BE registered after the blocks they are based on.
-    //Variants are individually accessible given the name(resource location minus namespace)
-//    private static <T extends Block> HashMap<String, RegistrySupplier<T>> registerVariants(String[] names, String modelType, String[] tags, BiFunction<String, BlockBehaviour.Properties, T> constructor, BlockBehaviour.Properties feedInProps) {
-//        HashMap<String, RegistrySupplier<T>> r = new HashMap<>();
-//        for(String name : names) {
-//            ResourceLocation id = ResourceLocation.fromNamespaceAndPath(Metallics.MOD_ID, name);
-//            ResourceKey<Block> key = ResourceKey.create(Registries.BLOCK, id);
-//
-//            MBlock<T> mBlock = MBlock.normal(modelType, tags, props -> constructor.apply(name, props), feedInProps.setId(key));
-//            T block = mBlock.blockSource().resolve(mBlock.feedInProps().orElseThrow());
-//            mBlock.handOverInstance(id, block);
-//
-//            r.put(name, BLOCKS.register(id, () -> block));
-//        }
-//        return r;
-//    }
-
-
-//    private static <T extends Block> HashMap<String, RegistrySupplier<T>> registerVariants(String[] names, String modelType, String[] tags, BiFunction<String, BlockBehaviour.Properties, T> constructor, BlockBehaviour.Properties feedInProps, Function<String, ResourceLocation> reuseFunction) {
-//        HashMap<String, RegistrySupplier<T>> r = new HashMap<>();
-//        for(String name : names) {
-//            ResourceLocation id = ResourceLocation.fromNamespaceAndPath(Metallics.MOD_ID, name);
-//            ResourceKey<Block> key = ResourceKey.create(Registries.BLOCK, id);
-//
-//            MBlock<T> mBlock = MBlock.normal(modelType, tags, props -> constructor.apply(name, props), feedInProps.setId(key)).reusing(reuseFunction.apply(name));
-//            T block = mBlock.blockSource().resolve(mBlock.feedInProps().orElseThrow());
-//            mBlock.handOverInstance(id, block);
-//
-//            r.put(name, BLOCKS.register(id, () -> block));
-//        }
-//        return r;
-//    }
-
     /** Registers a vanilla block that this mod re-textures, so datagen treats it like one of the mod's own blocks. */
     private static <T extends Block> void overrideBlock(String name, MBlock<T> mBlock) {
         ResourceLocation id = vanLoc(name);
@@ -1379,14 +1346,5 @@ public class MetallicsBlocks {
             throw new IllegalStateException("There is no vanilla block " + id);
         }
         mBlock.handOverInstance(id, mBlock.blockSource().resolve(null));
-    }
-
-    // Blocks.COPPER_CHAIN etc. are WeatheringCopperBlocks bundles rather than Blocks, so variants are looked up by registry id.
-    private static Block vanillaBlock(String name) {
-        ResourceLocation id = vanLoc(name);
-        if(!BuiltInRegistries.BLOCK.containsKey(id)) {
-            throw new IllegalStateException("There is no vanilla block " + id);
-        }
-        return BuiltInRegistries.BLOCK.get(id);
     }
 }

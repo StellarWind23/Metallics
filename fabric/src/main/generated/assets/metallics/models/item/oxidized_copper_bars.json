@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "metallics:block/oxidized_copper_bars"
+    "layer0": "metallics:item/oxidized_copper_bars"
   }
 }

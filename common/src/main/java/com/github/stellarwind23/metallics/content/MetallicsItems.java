@@ -813,42 +813,6 @@ public class MetallicsItems {
         });
     }
 
-    @SuppressWarnings("UnstableApiUsage")
-    private static <T extends Item> HashMap<String, RegistrySupplier<T>> registerVariants(String[] names, String modelType, BiFunction<String, Item.Properties, T> constructor) {
-        HashMap<String, RegistrySupplier<T>> r = new HashMap<>();
-        for(String name : names) {
-            ResourceLocation id = ResourceLocation.fromNamespaceAndPath(Metallics.MOD_ID, name);
-            ResourceKey<Item> key = ResourceKey.create(Registries.ITEM, id);
-
-            MItem<T> mItem = MItem.normal(modelType, props -> constructor.apply(name, props));
-            mItem.declare(id);
-            r.put(name, ITEMS.register(id, () -> {
-                T item = mItem.itemSource().resolve(new Item.Properties().arch$tab(MetallicsTabs.VARIANTS));
-                mItem.setInstance(item);
-                return item;
-            }));
-        }
-        return r;
-    }
-
-    @SuppressWarnings("UnstableApiUsage")
-    private static <T extends Item> HashMap<String, RegistrySupplier<T>> registerVariants(String[] names, String modelType, BiFunction<String, Item.Properties, T> constructor, Function<String, ResourceLocation> reuseFunction) {
-        HashMap<String, RegistrySupplier<T>> r = new HashMap<>();
-        for(String name : names) {
-            ResourceLocation id = ResourceLocation.fromNamespaceAndPath(Metallics.MOD_ID, name);
-            ResourceKey<Item> key = ResourceKey.create(Registries.ITEM, id);
-
-            MItem<T> mItem = MItem.normal(modelType, props -> constructor.apply(name, props)).reusing(reuseFunction.apply(name));
-            mItem.declare(id);
-            r.put(name, ITEMS.register(id, () -> {
-                T item = mItem.itemSource().resolve(new Item.Properties().arch$tab(MetallicsTabs.VARIANTS));
-                mItem.setInstance(item);
-                return item;
-            }));
-        }
-        return r;
-    }
-
     private static ResourceLocation vanLoc(String path) {
         return ResourceLocation.withDefaultNamespace(path);
     }
