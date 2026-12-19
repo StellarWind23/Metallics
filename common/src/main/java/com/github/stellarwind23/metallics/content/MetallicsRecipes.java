@@ -63,20 +63,22 @@ public class MetallicsRecipes {
         //Copper: the base copper & the 3 weathering stages. Waxed versions are made by craft()
         String copperSalt = modLoc("copper_salt");
         craft(MSC, copperSalt, 3, MRecipe.RCT_SHAPELESS, false, modLoc(vit), modLoc("#copper_nuggets"));
-        craft(DEC, modLoc("viridian_campfire"), 1, MRecipe.RCT_CAMPFIRE, false, copperSalt);
-        craft(DEC, modLoc("viridian_jack_o_lantern"), 1, MRecipe.RTC_VERT_COMBINE, false, pumpkin, vanLoc("copper_torch"));
+        craft(DEC, modLoc("veridian_campfire"), 1, MRecipe.RCT_CAMPFIRE, false, copperSalt);
+        craft(DEC, modLoc("veridian_jack_o_lantern"), 1, MRecipe.RTC_VERT_COMBINE, false, pumpkin, modLoc("copper_torch"));
 
         for(String stage : STAGES) {
-            String nug = stage.isEmpty() ? vanLoc("copper_nugget") : modLoc(stage + "copper_nugget");
+            // 1.21.1 vanilla has no copper nugget, so every stage uses this mod's
+            String nug = modLoc(stage + "copper_nugget");
             String ing = stage.isEmpty() ? vanLoc("copper_ingot")  : modLoc(stage + "copper_ingot");
+
+            // ingot <-> nugget (also for base copper: vanilla 1.21.1 doesn't have these)
+            MRecipe.group(MSC, i(modLoc(rL(nug) + "_from_ingot")), i(nug), 9, MRecipe.RCT_SHAPELESS, rL(nug), ing);
+            MRecipe.group(MSC, i(modLoc(rL(ing) + "_from_nugget")), i(ing), 1, MRecipe.RCT_RECT_3_3, rL(ing), nug);
 
             String blk;
 
             if(!stage.isEmpty()) {
                 blk = vanLoc(stage + "copper");
-                // ingot <-> nugget
-                MRecipe.group(MSC, i(modLoc(rL(nug) + "_from_ingot")), i(nug), 9, MRecipe.RCT_SHAPELESS, rL(nug), ing);
-                MRecipe.group(MSC, i(modLoc(rL(ing) + "_from_nugget")), i(ing), 1, MRecipe.RCT_RECT_3_3, rL(ing), nug);
                 // block <-> ingot
                 MRecipe.group(MSC, i(modLoc(rL(ing) + "_from_block")), i(ing), 9, MRecipe.RCT_SHAPELESS, rL(ing), blk);
                 MRecipe.group(MSC, i(modLoc(rL(blk) + "_from_ingot")), i(blk), 1, MRecipe.RCT_RECT_3_3, rL(blk), ing);
@@ -84,8 +86,8 @@ public class MetallicsRecipes {
                 blk = vanLoc(stage + "copper_block");
             }
 
-            //Vanilla lantern, with this mod's nuggets
-            craft(DEC, modLoc(stage + "copper_lantern"), 1, MRecipe.RCT_SURROUND_ADJ, false, vanLoc("copper_torch"), nug);
+            //The copper torch lantern (vanilla 1.21.9+'s copper lantern). metallics:copper_lantern is the normal-torch one made in family()
+            craft(DEC, modLoc(stage + "copper_veridian_lantern"), 1, MRecipe.RCT_SURROUND_ADJ, false, modLoc("copper_torch"), nug);
 
             family(stage, "copper", nug, ing, blk, modLoc(stage + "copper_bars"), modLoc(stage + "copper_chain"), vanLoc(stage + "copper_door"), null, true, true, false);
         }
@@ -134,7 +136,7 @@ public class MetallicsRecipes {
         }
 
         String bars  = iron ? vanLoc("iron_bars") : modLoc(metal + "_bars");
-        String chain = iron ? vanLoc("iron_chain") : modLoc(metal + "_chain");
+        String chain = iron ? vanLoc("chain") : modLoc(metal + "_chain");   // 1.21.1: vanilla's iron chain is just "chain"
         String door  = iron ? vanLoc("iron_door") : modLoc(metal + "_door");
         String trap  = iron ? vanLoc("iron_trapdoor") : modLoc(metal + "_trapdoor");
         family("", metal, nug, ing, plated, bars, chain, door, trap, !iron, false, true);
@@ -203,15 +205,18 @@ public class MetallicsRecipes {
     }
 
 
-    /** Vanilla copper things that weather & can be waxed. Every one of them exists with the 4 stages. */
+    /**
+     * Vanilla (1.21.1) copper things that weather & can be waxed. Every one of them exists with the 4 stages.
+     * Copper bars, chains & lanterns are this mod's own items now, so waxing/transmuting for them comes from the MOD_ITEMS loop.
+     */
     private static final String[] VANILLA_COPPER = {
             "copper_block", "cut_copper", "chiseled_copper", "cut_copper_stairs", "cut_copper_slab", "copper_door", "copper_trapdoor",
-            "copper_grate", "copper_bulb", "copper_chest", "copper_golem_statue", "lightning_rod", "copper_bars", "copper_chain", "copper_lantern"
+            "copper_grate", "copper_bulb"
     };
 
     /** Vanilla iron things that have a blue iron version: vanilla id -> this mod's id */
     private static final String[][] VANILLA_IRON = {
-            {"iron_block", "blue_iron_block"}, {"iron_bars", "blue_iron_bars"}, {"iron_chain", "blue_iron_chain"},
+            {"iron_block", "blue_iron_block"}, {"iron_bars", "blue_iron_bars"}, {"chain", "blue_iron_chain"},
             {"iron_door", "blue_iron_door"}, {"iron_trapdoor", "blue_iron_trapdoor"},
             {"lantern", "blue_iron_lantern"}, {"soul_lantern", "blue_iron_soul_lantern"}
     };
