@@ -26,7 +26,7 @@ import static net.minecraft.client.data.models.BlockModelGenerators.*;
 
 /**
  * Generates blockstates, models and item models for every {@link MBlock} / {@link MItem} and for the vanilla
- * {@link VOverrideBlock}s. Everything is driven by the entry's model type ({@code MetallicsBlocks.MDL_*}) and its optional texture override.
+ * . Everything is driven by the entry's model type ({@code MetallicsBlocks.MDL_*}) and its optional texture override.
  */
 public class MModelProvider extends FabricModelProvider {
 
