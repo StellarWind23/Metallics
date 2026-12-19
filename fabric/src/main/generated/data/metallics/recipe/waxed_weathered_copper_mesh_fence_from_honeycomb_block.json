@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "waxed_weathered_copper_mesh_fence",
+  "ingredients": [
+    {
+      "item": "minecraft:honeycomb_block"
+    },
+    {
+      "item": "metallics:weathered_copper_mesh_fence"
+    },
+    {
+      "item": "metallics:weathered_copper_mesh_fence"
+    },
+    {
+      "item": "metallics:weathered_copper_mesh_fence"
+    },
+    {
+      "item": "metallics:weathered_copper_mesh_fence"
+    },
+    {
+      "item": "metallics:weathered_copper_mesh_fence"
+    }
+  ],
+  "result": {
+    "count": 5,
+    "id": "metallics:waxed_weathered_copper_mesh_fence"
+  }
+}

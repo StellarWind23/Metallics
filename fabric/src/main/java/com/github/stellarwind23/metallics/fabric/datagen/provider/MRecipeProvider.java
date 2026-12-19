@@ -65,7 +65,7 @@ public class MRecipeProvider extends FabricRecipeProvider {
                         r.unlockedBy(getHasName(u), has(u));
                     }
                     
-                    r.save(exporter);
+                    r.save(exporter, recipe.id());
                 }
 
                 //Handle surround_full
@@ -99,7 +99,7 @@ public class MRecipeProvider extends FabricRecipeProvider {
                         r.unlockedBy(getHasName(s), has(s));
                     }
 
-                    r.save(exporter);
+                    r.save(exporter, recipe.id());
                 }
 
                 //Handle surround_full
@@ -133,7 +133,7 @@ public class MRecipeProvider extends FabricRecipeProvider {
                         r.unlockedBy(getHasName(s), has(s));
                     }
 
-                    r.save(exporter);
+                    r.save(exporter, recipe.id());
                 }
 
                 //Handle vertical line
@@ -158,7 +158,7 @@ public class MRecipeProvider extends FabricRecipeProvider {
                         r.unlockedBy(getHasName(m), has(m));
                     }
 
-                    r.save(exporter);
+                    r.save(exporter, recipe.id());
                 }
 
                 //Handle horizontal line
@@ -181,7 +181,7 @@ public class MRecipeProvider extends FabricRecipeProvider {
                         r.unlockedBy(getHasName(m), has(m));
                     }
 
-                    r.save(exporter);
+                    r.save(exporter, recipe.id());
                 }
 
                 //Handle hollow full
@@ -206,7 +206,7 @@ public class MRecipeProvider extends FabricRecipeProvider {
                         r.unlockedBy(getHasName(m), has(m));
                     }
 
-                    r.save(exporter);
+                    r.save(exporter, recipe.id());
                 }
 
                 //Handle hollow full
@@ -231,7 +231,7 @@ public class MRecipeProvider extends FabricRecipeProvider {
                         r.unlockedBy(getHasName(m), has(m));
                     }
 
-                    r.save(exporter);
+                    r.save(exporter, recipe.id());
                 }
 
                 //Handle rect 2x2
@@ -255,7 +255,7 @@ public class MRecipeProvider extends FabricRecipeProvider {
                         r.unlockedBy(getHasName(m), has(m));
                     }
 
-                    r.save(exporter);
+                    r.save(exporter, recipe.id());
                 }
 
                 //Handle rect 2x1
@@ -278,7 +278,7 @@ public class MRecipeProvider extends FabricRecipeProvider {
                         r.unlockedBy(getHasName(m), has(m));
                     }
 
-                    r.save(exporter);
+                    r.save(exporter, recipe.id());
                 }
 
                 //Handle rect 1x2
@@ -302,7 +302,7 @@ public class MRecipeProvider extends FabricRecipeProvider {
                         r.unlockedBy(getHasName(m), has(m));
                     }
 
-                    r.save(exporter);
+                    r.save(exporter, recipe.id());
                 }
 
                 //Handle rect 3x3
@@ -327,7 +327,7 @@ public class MRecipeProvider extends FabricRecipeProvider {
                         r.unlockedBy(getHasName(m), has(m));
                     }
 
-                    r.save(exporter);
+                    r.save(exporter, recipe.id());
                 }
 
                 //Handle rect 3x2
@@ -351,7 +351,7 @@ public class MRecipeProvider extends FabricRecipeProvider {
                         r.unlockedBy(getHasName(m), has(m));
                     }
 
-                    r.save(exporter);
+                    r.save(exporter, recipe.id());
                 }
 
                 //Handle rect 2x3
@@ -376,7 +376,7 @@ public class MRecipeProvider extends FabricRecipeProvider {
                         r.unlockedBy(getHasName(m), has(m));
                     }
 
-                    r.save(exporter);
+                    r.save(exporter, recipe.id());
                 }
 
                 //Handle vertical combine
@@ -409,7 +409,7 @@ public class MRecipeProvider extends FabricRecipeProvider {
                         r.unlockedBy(getHasName(s), has(s));
                     }
 
-                    r.save(exporter);
+                    r.save(exporter, recipe.id());
                 }
 
                 //Handle fence
@@ -442,7 +442,7 @@ public class MRecipeProvider extends FabricRecipeProvider {
                         r.define('.', s);
                     }
 
-                    r.save(exporter);
+                    r.save(exporter, recipe.id());
                 }
 
                 //Handle door
@@ -475,7 +475,7 @@ public class MRecipeProvider extends FabricRecipeProvider {
                         var s = itemLookup(rKey(ResourceLocation.parse(ss)));
                         r.define('.', s);
                     }
-                    r.save(exporter);
+                    r.save(exporter, recipe.id());
                 }
 
                 //Handle door
@@ -508,7 +508,7 @@ public class MRecipeProvider extends FabricRecipeProvider {
                         r.define('.', s);
                     }
 
-                    r.save(exporter);
+                    r.save(exporter, recipe.id());
                 }
 
                 //Handle stairs
@@ -533,7 +533,7 @@ public class MRecipeProvider extends FabricRecipeProvider {
                         r.unlockedBy(getHasName(m), has(m));
                     }
 
-                    r.save(exporter);
+                    r.save(exporter, recipe.id());
                 }
 
                 //Handle ladder
@@ -558,7 +558,7 @@ public class MRecipeProvider extends FabricRecipeProvider {
                         r.unlockedBy(getHasName(m), has(m));
                     }
 
-                    r.save(exporter);
+                    r.save(exporter, recipe.id());
                 }
 
                 //Handle campfire
@@ -586,7 +586,7 @@ public class MRecipeProvider extends FabricRecipeProvider {
                     r.define('/', tKey(comLoc("rods/wooden")));
                     r.define('#', tKey(vanLoc("logs")));
 
-                    r.save(exporter);
+                    r.save(exporter, recipe.id());
                 }
 
                 //Handle campfire
@@ -614,7 +614,7 @@ public class MRecipeProvider extends FabricRecipeProvider {
                     r.define('/', tKey(comLoc("rods/wooden")));
                     r.define('.', tKey(comLoc("coal")));
 
-                    r.save(exporter);
+                    r.save(exporter, recipe.id());
                 }
             }
         }

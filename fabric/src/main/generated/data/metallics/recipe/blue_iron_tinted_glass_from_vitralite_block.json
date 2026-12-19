@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "blue_iron_tinted_glass",
+  "ingredients": [
+    {
+      "item": "metallics:vitralite_block"
+    },
+    {
+      "item": "metallics:iron_tinted_glass"
+    },
+    {
+      "item": "metallics:iron_tinted_glass"
+    },
+    {
+      "item": "metallics:iron_tinted_glass"
+    },
+    {
+      "item": "metallics:iron_tinted_glass"
+    },
+    {
+      "item": "metallics:iron_tinted_glass"
+    }
+  ],
+  "result": {
+    "count": 5,
+    "id": "metallics:blue_iron_tinted_glass"
+  }
+}

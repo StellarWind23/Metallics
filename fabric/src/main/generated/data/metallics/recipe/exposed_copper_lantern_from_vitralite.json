@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "exposed_copper_lantern",
+  "ingredients": [
+    {
+      "item": "metallics:vitralite"
+    },
+    {
+      "item": "metallics:copper_lantern"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "metallics:exposed_copper_lantern"
+  }
+}

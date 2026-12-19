@@ -63,8 +63,9 @@ public class MetallicsRecipes {
         //Copper: the base copper & the 3 weathering stages. Waxed versions are made by craft()
         String copperSalt = modLoc("copper_salt");
         craft(MSC, copperSalt, 3, MRecipe.RCT_SHAPELESS, false, modLoc(vit), modLoc("#copper_nuggets"));
+        craft(DEC, modLoc("veridian_torch"), 4, MRecipe.RCT_COL_TORCH, false, copperSalt);
         craft(DEC, modLoc("veridian_campfire"), 1, MRecipe.RCT_CAMPFIRE, false, copperSalt);
-        craft(DEC, modLoc("veridian_jack_o_lantern"), 1, MRecipe.RTC_VERT_COMBINE, false, pumpkin, modLoc("copper_torch"));
+        craft(DEC, modLoc("veridian_jack_o_lantern"), 1, MRecipe.RTC_VERT_COMBINE, false, pumpkin, modLoc("veridian_torch"));
 
         for(String stage : STAGES) {
             // 1.21.1 vanilla has no copper nugget, so every stage uses this mod's
@@ -87,7 +88,7 @@ public class MetallicsRecipes {
             }
 
             //The copper torch lantern (vanilla 1.21.9+'s copper lantern). metallics:copper_lantern is the normal-torch one made in family()
-            craft(DEC, modLoc(stage + "copper_veridian_lantern"), 1, MRecipe.RCT_SURROUND_ADJ, false, modLoc("copper_torch"), nug);
+            craft(DEC, modLoc(stage + "copper_veridian_lantern"), 1, MRecipe.RCT_SURROUND_ADJ, false, modLoc("veridian_torch"), nug);
 
             family(stage, "copper", nug, ing, blk, modLoc(stage + "copper_bars"), modLoc(stage + "copper_chain"), vanLoc(stage + "copper_door"), null, true, true, false);
         }

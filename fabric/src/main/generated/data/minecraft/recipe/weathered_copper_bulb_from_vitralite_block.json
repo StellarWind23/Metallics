@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "weathered_copper_bulb",
+  "ingredients": [
+    {
+      "item": "metallics:vitralite_block"
+    },
+    {
+      "item": "minecraft:exposed_copper_bulb"
+    },
+    {
+      "item": "minecraft:exposed_copper_bulb"
+    },
+    {
+      "item": "minecraft:exposed_copper_bulb"
+    },
+    {
+      "item": "minecraft:exposed_copper_bulb"
+    },
+    {
+      "item": "minecraft:exposed_copper_bulb"
+    }
+  ],
+  "result": {
+    "count": 5,
+    "id": "minecraft:weathered_copper_bulb"
+  }
+}
