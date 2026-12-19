@@ -7,7 +7,7 @@ e4410a59703007c7111eac991ef7a42ff26da0a6 data/metallics/tags/block/iron_blocks.j
 f8a3c7ef9bc268fb595722bc2e2bd6c521dac421 data/metallics/tags/block/netherite_blocks.json
 2d5cce38b13f0ef2c27e372a7348b87516122df7 data/metallics/tags/block/nitre_ore_replaceables.json
 637500fc8959995499a5afbbac72f2fb6aefab8a data/minecraft/tags/block/bars.json
-3a86794123173f78b7639e77835edb20cdd23b58 data/minecraft/tags/block/campfires.json
+83b1b3aced7b0e5be0dfd0f9b6797a0990271c4c data/minecraft/tags/block/campfires.json
 c467d222d2d1486c0b23c7c47f8f50ad2c6af8e7 data/minecraft/tags/block/chains.json
 f15dd22227a20733f48e4cdc0b2f650dc55142f6 data/minecraft/tags/block/climbable.json
 900111042c76d07768601cabe9b8f3066e30a052 data/minecraft/tags/block/guarded_by_piglins.json
@@ -17,7 +17,7 @@ f15dd22227a20733f48e4cdc0b2f650dc55142f6 data/minecraft/tags/block/climbable.jso
 fa89d1d571c0c97f0e64361d7255c694f3fa97b4 data/minecraft/tags/block/incorrect_for_stone_tool.json
 d7af72b0004f3d2d67d7f1c84e506716bc2bb2df data/minecraft/tags/block/incorrect_for_wooden_tool.json
 b66cef5b3079764a1d1d13ce60e679118f52f58b data/minecraft/tags/block/lanterns.json
-89cef869779079d7cc7b5a8f3a4ef05ecc983220 data/minecraft/tags/block/mineable/axe.json
+94e08118b7442bdafc2c99ef886106483a96e713 data/minecraft/tags/block/mineable/axe.json
 d34e798f6dd72c689ca269153758c7d3bd5354b5 data/minecraft/tags/block/mineable/pickaxe.json
 4b44ff8644e0eaaa0fa6213197d30e89f7823fe9 data/minecraft/tags/block/needs_diamond_tool.json
 80576c4a97d988f1ecbc6a3a488431ac0ea0f110 data/minecraft/tags/block/needs_iron_tool.json

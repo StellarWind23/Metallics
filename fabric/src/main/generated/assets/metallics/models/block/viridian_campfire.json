@@ -1,7 +1,0 @@
-{
-  "parent": "minecraft:block/template_campfire",
-  "textures": {
-    "fire": "metallics:block/viridian_campfire_fire",
-    "lit_log": "metallics:block/viridian_campfire_log_lit"
-  }
-}
