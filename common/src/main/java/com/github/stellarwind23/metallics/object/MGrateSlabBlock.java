@@ -5,15 +5,12 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.tags.FluidTags;
-import net.minecraft.util.RandomSource;
-import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.LevelAccessor;
-import net.minecraft.world.level.LevelReader;
-import net.minecraft.world.level.ScheduledTickAccess;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
@@ -26,8 +23,8 @@ import net.minecraft.world.level.pathfinder.PathComputationType;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import org.jspecify.annotations.NonNull;
-import org.jspecify.annotations.Nullable;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.Optional;
 
@@ -48,11 +45,11 @@ public class MGrateSlabBlock extends TransparentBlock implements BucketPickup, L
     static {
         TYPE = BlockStateProperties.SLAB_TYPE;
         WATERLOGGED = BlockStateProperties.WATERLOGGED;
-        SHAPE_BOTTOM = Block.column(16.0F, 0.0F, 8.0F);
-        SHAPE_TOP = Block.column(16.0F, 8.0F, 16.0F);
+        SHAPE_BOTTOM = Block.box(0.0F, 0.0F, 0.0F, 16.0F, 8.0F, 16.0F);
+        SHAPE_TOP = Block.box(0.0F, 8.0F, 0.0F, 16.0F, 16.0F, 16.0F);
     }
 
-    public @NonNull MapCodec<? extends MGrateSlabBlock> codec() {
+    public @NotNull MapCodec<? extends MGrateSlabBlock> codec() {
         return CODEC;
     }
 
@@ -66,7 +63,7 @@ public class MGrateSlabBlock extends TransparentBlock implements BucketPickup, L
     }
 
     @Override
-    protected boolean skipRendering(@NonNull BlockState state, BlockState adjacentState, @NonNull Direction direction) {
+    protected boolean skipRendering(BlockState state, BlockState adjacentState, Direction direction) {
         if (!adjacentState.is(this)) return super.skipRendering(state, adjacentState, direction);
 
         SlabType mine = state.getValue(TYPE);
@@ -82,7 +79,7 @@ public class MGrateSlabBlock extends TransparentBlock implements BucketPickup, L
         builder.add(TYPE, WATERLOGGED);
     }
 
-    protected @NonNull VoxelShape getShape(BlockState blockState, @NonNull BlockGetter blockGetter, @NonNull BlockPos blockPos, @NonNull CollisionContext collisionContext) {
+    protected @NotNull VoxelShape getShape(BlockState blockState, BlockGetter blockGetter, BlockPos blockPos, CollisionContext collisionContext) {
         VoxelShape var10000;
         switch (blockState.getValue(TYPE)) {
             case TOP -> var10000 = SHAPE_TOP;
@@ -94,7 +91,7 @@ public class MGrateSlabBlock extends TransparentBlock implements BucketPickup, L
         return var10000;
     }
 
-    public @Nullable BlockState getStateForPlacement(BlockPlaceContext blockPlaceContext) {
+    public BlockState getStateForPlacement(BlockPlaceContext blockPlaceContext) {
         BlockPos blockPos = blockPlaceContext.getClickedPos();
         BlockState blockState = blockPlaceContext.getLevel().getBlockState(blockPos);
         FluidState fluidState = blockPlaceContext.getLevel().getFluidState(blockPos);
@@ -127,18 +124,18 @@ public class MGrateSlabBlock extends TransparentBlock implements BucketPickup, L
         }
     }
 
-    protected @NonNull FluidState getFluidState(BlockState blockState) {
+    protected @NotNull FluidState getFluidState(BlockState blockState) {
         return blockState.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(blockState);
     }
 
-    protected @NonNull BlockState updateShape(BlockState blockState, @NonNull LevelReader levelReader, @NonNull ScheduledTickAccess scheduledTickAccess, @NonNull BlockPos blockPos, @NonNull Direction direction, @NonNull BlockPos blockPos2, @NonNull BlockState blockState2, @NonNull RandomSource randomSource) {
+    protected @NotNull BlockState updateShape(BlockState blockState, Direction direction, BlockState blockState2, LevelAccessor levelAccessor, BlockPos blockPos, BlockPos blockPos2) {
         if (blockState.getValue(WATERLOGGED)) {
-            scheduledTickAccess.scheduleTick(blockPos, Fluids.WATER, Fluids.WATER.getTickDelay(levelReader));
+            levelAccessor.scheduleTick(blockPos, Fluids.WATER, Fluids.WATER.getTickDelay(levelAccessor));
         }
-        return super.updateShape(blockState, levelReader, scheduledTickAccess, blockPos, direction, blockPos2, blockState2, randomSource);
+        return super.updateShape(blockState, direction, blockState2, levelAccessor, blockPos, blockPos2);
     }
 
-    protected boolean isPathfindable(@NonNull BlockState blockState, PathComputationType pathComputationType) {
+    protected boolean isPathfindable(BlockState blockState, PathComputationType pathComputationType) {
         switch (pathComputationType) {
             case LAND -> {
                 return blockState.getValue(TYPE).equals(SlabType.DOUBLE);
@@ -156,11 +153,11 @@ public class MGrateSlabBlock extends TransparentBlock implements BucketPickup, L
     FLUID STUFF HERE!
      */
 
-    public boolean canPlaceLiquid(@Nullable LivingEntity livingEntity, @NonNull BlockGetter blockGetter, @NonNull BlockPos blockPos, @NonNull BlockState blockState, @NonNull Fluid fluid) {
+    public boolean canPlaceLiquid(@Nullable Player player, BlockGetter blockGetter, BlockPos blockPos, BlockState blockState, Fluid fluid) {
         return fluid == Fluids.WATER;
     }
 
-    public boolean placeLiquid(@NonNull LevelAccessor levelAccessor, @NonNull BlockPos blockPos, BlockState blockState, @NonNull FluidState fluidState) {
+    public boolean placeLiquid(LevelAccessor levelAccessor, BlockPos blockPos, BlockState blockState, FluidState fluidState) {
         if (!(Boolean)blockState.getValue(BlockStateProperties.WATERLOGGED) && fluidState.getType() == Fluids.WATER) {
             if (!levelAccessor.isClientSide()) {
                 levelAccessor.setBlock(blockPos, blockState.setValue(BlockStateProperties.WATERLOGGED, true), 3);
@@ -173,9 +170,9 @@ public class MGrateSlabBlock extends TransparentBlock implements BucketPickup, L
         }
     }
 
-    public @NonNull ItemStack pickupBlock(@Nullable LivingEntity livingEntity, @NonNull LevelAccessor levelAccessor, @NonNull BlockPos blockPos, BlockState blockState) {
+    public @NotNull ItemStack pickupBlock(@Nullable Player player, LevelAccessor levelAccessor, BlockPos blockPos, BlockState blockState) {
         if (blockState.getValue(BlockStateProperties.WATERLOGGED)) {
-            levelAccessor.setBlock(blockPos, (BlockState)blockState.setValue(BlockStateProperties.WATERLOGGED, false), 3);
+            levelAccessor.setBlock(blockPos, blockState.setValue(BlockStateProperties.WATERLOGGED, false), 3);
             if (!blockState.canSurvive(levelAccessor, blockPos)) {
                 levelAccessor.destroyBlock(blockPos, true);
             }
@@ -186,7 +183,7 @@ public class MGrateSlabBlock extends TransparentBlock implements BucketPickup, L
         }
     }
 
-    public @NonNull Optional<SoundEvent> getPickupSound() {
+    public @NotNull Optional<SoundEvent> getPickupSound() {
         return Fluids.WATER.getPickupSound();
     }
 }

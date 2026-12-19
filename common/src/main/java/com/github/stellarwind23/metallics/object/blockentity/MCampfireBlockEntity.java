@@ -9,7 +9,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
-import net.minecraft.core.component.DataComponentGetter;
 import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.particles.ParticleTypes;
@@ -36,14 +35,13 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.level.gameevent.GameEvent.Context;
-import net.minecraft.world.level.storage.TagValueOutput;
-import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.storage.ValueOutput;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
-import org.jspecify.annotations.NonNull;
 import org.slf4j.Logger;
 
+/**
+ * Based on {@link net.minecraft.world.level.block.entity.CampfireBlockEntity}
+ */
 public class MCampfireBlockEntity extends BlockEntity implements Clearable {
     private static final Logger LOGGER = LogUtils.getLogger();
     private final NonNullList<ItemStack> items;
@@ -130,7 +128,7 @@ public class MCampfireBlockEntity extends BlockEntity implements Clearable {
         return this.items;
     }
 
-    protected void loadAdditional(@NonNull ValueInput valueInput) {
+    protected void loadAdditional(ValueInput valueInput) {
         super.loadAdditional(valueInput);
         this.items.clear();
         ContainerHelper.loadAllItems(valueInput, this.items);
@@ -138,7 +136,7 @@ public class MCampfireBlockEntity extends BlockEntity implements Clearable {
         valueInput.getIntArray("CookingTotalTimes").ifPresentOrElse((is) -> System.arraycopy(is, 0, this.cookingTime, 0, Math.min(this.cookingTime.length, is.length)), () -> Arrays.fill(this.cookingTime, 0));
     }
 
-    protected void saveAdditional(@NonNull ValueOutput valueOutput) {
+    protected void saveAdditional(ValueOutput valueOutput) {
         super.saveAdditional(valueOutput);
         ContainerHelper.saveAllItems(valueOutput, this.items, true);
         valueOutput.putIntArray("CookingTimes", this.cookingProgress);
@@ -149,7 +147,7 @@ public class MCampfireBlockEntity extends BlockEntity implements Clearable {
         return ClientboundBlockEntityDataPacket.create(this);
     }
 
-    public @NotNull CompoundTag getUpdateTag(HolderLookup.@NonNull Provider provider) {
+    public @NotNull CompoundTag getUpdateTag(HolderLookup.Provider provider) {
         try (ProblemReporter.ScopedCollector scopedCollector = new ProblemReporter.ScopedCollector(this.problemPath(), LOGGER)) {
             TagValueOutput tagValueOutput = TagValueOutput.createWithContext(scopedCollector, provider);
             ContainerHelper.saveAllItems(tagValueOutput, this.items, true);
@@ -188,24 +186,23 @@ public class MCampfireBlockEntity extends BlockEntity implements Clearable {
         this.items.clear();
     }
 
-    public void preRemoveSideEffects(@NonNull BlockPos blockPos, @NonNull BlockState blockState) {
+    public void preRemoveSideEffects(BlockPos blockPos, BlockState blockState) {
         if (this.level != null) {
             Containers.dropContents(this.level, blockPos, this.getItems());
         }
     }
 
-    protected void applyImplicitComponents(@NonNull DataComponentGetter dataComponentGetter) {
+    protected void applyImplicitComponents(DataComponentGetter dataComponentGetter) {
         super.applyImplicitComponents(dataComponentGetter);
         dataComponentGetter.getOrDefault(DataComponents.CONTAINER, ItemContainerContents.EMPTY).copyInto(this.getItems());
     }
 
-    protected void collectImplicitComponents(DataComponentMap.@NonNull Builder builder) {
+    protected void collectImplicitComponents(DataComponentMap.Builder builder) {
         super.collectImplicitComponents(builder);
         builder.set(DataComponents.CONTAINER, ItemContainerContents.fromItems(this.getItems()));
     }
 
 
-    @SuppressWarnings("deprecation")
     public void removeComponentsFromTag(ValueOutput valueOutput) {
         valueOutput.discard("Items");
     }

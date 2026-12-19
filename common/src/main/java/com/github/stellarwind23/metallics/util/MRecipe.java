@@ -1,14 +1,14 @@
 package com.github.stellarwind23.metallics.util;
 
 import net.minecraft.data.recipes.RecipeCategory;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
 
-public record MRecipe(RecipeCategory category, Identifier id, Identifier result, int count, String recipeType, Optional<String> group, String[] items) {
+public record MRecipe(RecipeCategory category, ResourceLocation id, ResourceLocation result, int count, String recipeType, Optional<String> group, String[] items) {
 
     public static List<MRecipe> RECIPES = new ArrayList<>();
 
@@ -47,25 +47,25 @@ public record MRecipe(RecipeCategory category, Identifier id, Identifier result,
         RECIPES.add(this);
     }
 
-    public static MRecipe normal(RecipeCategory category, Identifier id, Identifier result, int count, String recipeType, String...items) {
+    public static MRecipe normal(RecipeCategory category, ResourceLocation id, ResourceLocation result, int count, String recipeType, String...items) {
         List<String> l = Arrays.stream(items).toList();
         var a = l.toArray(new String[0]);
         return new MRecipe(category, id, result, count, recipeType, Optional.empty(), a);
     }
 
-    public static MRecipe group(RecipeCategory category, Identifier id, Identifier result, int count, String recipeType, String group, String...items) {
+    public static MRecipe group(RecipeCategory category, ResourceLocation id, ResourceLocation result, int count, String recipeType, String group, String...items) {
         List<String> l = Arrays.stream(items).toList();
         var a = l.toArray(new String[0]);
         return new MRecipe(category, id, result, count, recipeType, Optional.of(group), a);
     }
 
-    public static MRecipe vanillaOverride(RecipeCategory category, Identifier id, Identifier result, int count, String recipeType, String...items) {
+    public static MRecipe vanillaOverride(RecipeCategory category, ResourceLocation id, ResourceLocation result, int count, String recipeType, String...items) {
         List<String> l = Arrays.stream(items).toList();
         var a = l.toArray(new String[0]);
-        return new MRecipe(category, Identifier.withDefaultNamespace(id.getPath()), result, count, recipeType, Optional.empty(), a);
+        return new MRecipe(category, ResourceLocation.withDefaultNamespace(id.getPath()), result, count, recipeType, Optional.empty(), a);
     }
 
-    public static MRecipe vanillaOverrideWithGroup(RecipeCategory category, Identifier id, Identifier result, int count, String recipeType, String group, String...items) {
+    public static MRecipe vanillaOverrideWithGroup(RecipeCategory category, ResourceLocation id, ResourceLocation result, int count, String recipeType, String group, String...items) {
         List<String> l = Arrays.stream(items).toList();
         var a = l.toArray(new String[0]);
         return new MRecipe(category, id, result, count, recipeType, Optional.of(group), a);

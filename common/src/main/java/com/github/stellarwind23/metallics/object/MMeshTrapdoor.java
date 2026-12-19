@@ -9,8 +9,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockSetType;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.BlockHitResult;
-import org.jspecify.annotations.NonNull;
-import org.jspecify.annotations.Nullable;
+import org.jetbrains.annotations.NotNull;
 
 public class MMeshTrapdoor extends TrapDoorBlock {
 
@@ -19,12 +18,12 @@ public class MMeshTrapdoor extends TrapDoorBlock {
     }
 
     @Override
-    protected @NonNull InteractionResult useWithoutItem(@NonNull BlockState blockState, @NonNull Level level, @NonNull BlockPos blockPos, @NonNull Player player, @NonNull BlockHitResult blockHitResult) {
+    protected @NotNull InteractionResult useWithoutItem(BlockState blockState, Level level, BlockPos blockPos, Player player, BlockHitResult blockHitResult) {
         this.toggle(blockState, level, blockPos, player);
         return InteractionResult.SUCCESS;
     }
 
-    private void toggle(BlockState blockState, Level level, BlockPos blockPos, @Nullable Player player) {
+    private void toggle(BlockState blockState, Level level, BlockPos blockPos, Player player) {
         BlockState blockState2 = blockState.cycle(OPEN);
         level.setBlock(blockPos, blockState2, 2);
         if (blockState2.getValue(WATERLOGGED)) {

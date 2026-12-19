@@ -2,7 +2,7 @@ package com.github.stellarwind23.metallics.util;
 
 import com.google.common.collect.BiMap;
 import com.google.common.collect.HashBiMap;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 
@@ -22,9 +22,9 @@ import java.util.function.Function;
  * Models are always written to the {@code metallics} namespace, even for vanilla blocks.
  * Equality is by identity: two blocks with the same settings are still different blocks (this also keeps the BiMap valid).
  */
-public record MBlock<T extends Block>(String modelType, Optional<Identifier> textureOverride, Optional<Identifier> reuseModel, Optional<String[]> tags, MBlockSource<T> blockSource, Optional<BlockBehaviour.Properties> feedInProps) {
+public record MBlock<T extends Block>(String modelType, Optional<ResourceLocation> textureOverride, Optional<ResourceLocation> reuseModel, Optional<String[]> tags, MBlockSource<T> blockSource, Optional<BlockBehaviour.Properties> feedInProps) {
 
-    public static final BiMap<Identifier, MBlock<?>> BLOCKS = HashBiMap.create();
+    public static final BiMap<ResourceLocation, MBlock<?>> BLOCKS = HashBiMap.create();
     public static final HashMap<MBlock<?>, Block> REGISTERED_BLOCKS = new HashMap<>();
 
     public static <B extends Block> MBlock<B> normal(String modelType, String[] tags, Function<BlockBehaviour.Properties, B> blockConstructor, BlockBehaviour.Properties feedInProps) {
@@ -45,7 +45,7 @@ public record MBlock<T extends Block>(String modelType, Optional<Identifier> tex
      * The id is a plain registry-style id: {@code metallics:iron_plated_block} means {@code metallics:block/iron_plated_block}
      * (and {@code metallics:item/iron_plated_block} for the item icon), {@code minecraft:lantern} means {@code minecraft:block/lantern}.
      */
-    public MBlock<T> texture(Identifier id) {
+    public MBlock<T> texture(ResourceLocation id) {
         return new MBlock<>(modelType, Optional.of(id), reuseModel, tags, blockSource, feedInProps);
     }
 
@@ -53,21 +53,21 @@ public record MBlock<T extends Block>(String modelType, Optional<Identifier> tex
      * Don't generate models for this block, point its blockstate / item at the models of the block {@code id} instead
      * (waxed blocks reuse the un-waxed block's models). The other block must have the same model type.
      */
-    public MBlock<T> reusing(Identifier id) {
+    public MBlock<T> reusing(ResourceLocation id) {
         return new MBlock<>(modelType, textureOverride, Optional.of(id), tags, blockSource, feedInProps);
     }
 
     /** Known from the moment the block is declared, the instance only exists once the registry event ran ({@link #setInstance}). */
-    public void declare(Identifier identifier) {
-        BLOCKS.put(identifier, this);
+    public void declare(ResourceLocation ResourceLocation) {
+        BLOCKS.put(ResourceLocation, this);
     }
 
     public void setInstance(T block) {
         REGISTERED_BLOCKS.put(this, block);
     }
 
-    public void handOverInstance(Identifier identifier, T block) {
-        declare(identifier);
+    public void handOverInstance(ResourceLocation ResourceLocation, T block) {
+        declare(ResourceLocation);
         setInstance(block);
     }
 

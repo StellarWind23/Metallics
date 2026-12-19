@@ -8,7 +8,6 @@ import net.minecraft.world.level.block.WeatheringCopper;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockSetType;
 import org.jetbrains.annotations.NotNull;
-import org.jspecify.annotations.NonNull;
 
 public class MWeatheringButtonBlock extends ButtonBlock implements WeatheringCopper {
 
@@ -24,7 +23,7 @@ public class MWeatheringButtonBlock extends ButtonBlock implements WeatheringCop
         return this.weatherState;
     }
 
-    public void randomTick(@NonNull BlockState blockState, @NonNull ServerLevel serverLevel, @NonNull BlockPos blockPos, @NonNull RandomSource randomSource) {
+    public void randomTick(BlockState blockState, ServerLevel serverLevel, BlockPos blockPos, RandomSource randomSource) {
         this.changeOverTime(blockState, serverLevel, blockPos, randomSource);
     }
 

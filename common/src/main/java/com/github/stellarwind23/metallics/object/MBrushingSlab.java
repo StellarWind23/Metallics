@@ -8,7 +8,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.tags.FluidTags;
@@ -43,14 +43,14 @@ public class MBrushingSlab extends BaseEntityBlock implements MBrushable, Simple
     public static final MapCodec<MBrushingSlab> CODEC = RecordCodecBuilder.mapCodec((instance) -> instance.group(
             ExtraCodecs.POSITIVE_INT.fieldOf("tick_delay").forGetter(MBrushingSlab::tickDelay),
             ExtraCodecs.POSITIVE_INT.fieldOf("brushes_to_complete").forGetter(MBrushingSlab::brushesToComplete),
-            Identifier.CODEC.fieldOf("turns_into").forGetter(MBrushingSlab::getTurnsInto),
+            ResourceLocation.CODEC.fieldOf("turns_into").forGetter(MBrushingSlab::getTurnsInto),
             BuiltInRegistries.SOUND_EVENT.byNameCodec().fieldOf("brush_sound").forGetter(MBrushingSlab::brushSound),
             BuiltInRegistries.SOUND_EVENT.byNameCodec().fieldOf("brush_completed_sound").forGetter(MBrushingSlab::brushCompletedSound),
             propertiesCodec()).apply(instance, MBrushingSlab::new));
 
     private final int tickDelay;
     private final int brushesToComplete;
-    private final Identifier turnsInto;
+    private final ResourceLocation turnsInto;
     private final SoundEvent brushSound;
     private final SoundEvent brushCompletedSound;
 
@@ -61,7 +61,7 @@ public class MBrushingSlab extends BaseEntityBlock implements MBrushable, Simple
 
     private static final IntegerProperty DUSTED;
 
-    public MBrushingSlab(int tickDelay, int brushesToComplete, Identifier turnsInto, SoundEvent brushSound, SoundEvent brushCompletedSound, Properties properties) {
+    public MBrushingSlab(int tickDelay, int brushesToComplete, ResourceLocation turnsInto, SoundEvent brushSound, SoundEvent brushCompletedSound, Properties properties) {
         super(properties);
         this.tickDelay = tickDelay;
         this.brushesToComplete = brushesToComplete;
@@ -92,7 +92,7 @@ public class MBrushingSlab extends BaseEntityBlock implements MBrushable, Simple
     }
 
     @Override
-    public Identifier getTurnsInto() {
+    public ResourceLocation getTurnsInto() {
         return this.turnsInto;
     }
 

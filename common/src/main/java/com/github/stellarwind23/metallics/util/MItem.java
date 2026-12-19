@@ -2,7 +2,7 @@ package com.github.stellarwind23.metallics.util;
 
 import com.google.common.collect.BiMap;
 import com.google.common.collect.HashBiMap;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 
 import java.util.HashMap;
@@ -14,9 +14,9 @@ import java.util.function.Function;
  * {@code textureOverride} is a plain id: {@code metallics:lantern} means the texture {@code metallics:item/lantern}.
  * Equality is by identity.
  */
-public record MItem<T extends Item>(String modelType, Optional<Identifier> textureOverride, Optional<Identifier> reuseModel, Optional<String[]> tags, MItemSource<T> itemSource) {
+public record MItem<T extends Item>(String modelType, Optional<ResourceLocation> textureOverride, Optional<ResourceLocation> reuseModel, Optional<String[]> tags, MItemSource<T> itemSource) {
 
-    public static final BiMap<Identifier, MItem<?>> MOD_ITEMS = HashBiMap.create();
+    public static final BiMap<ResourceLocation, MItem<?>> MOD_ITEMS = HashBiMap.create();
     public static final HashMap<MItem<?>, Item> REGISTERED_MOD_ITEMS = new HashMap<>();
 
     public static <I extends Item> MItem<I> normal(String modelType, Function<Item.Properties, I> itemConstructor) {
@@ -32,28 +32,28 @@ public record MItem<T extends Item>(String modelType, Optional<Identifier> textu
         return new MItem<>(modelType, Optional.empty(), Optional.empty(), Optional.empty(), new MItemSource.I<>(instance));
     }
 
-    public MItem<T> texture(Identifier id) {
+    public MItem<T> texture(ResourceLocation id) {
         return new MItem<>(modelType, Optional.of(id), reuseModel, tags, itemSource);
     }
 
     /**
      * Don't generate models for this item, point its item entry at the models of the block {@code id} instead
      */
-    public MItem<T> reusing(Identifier id) {
+    public MItem<T> reusing(ResourceLocation id) {
         return new MItem<>(modelType, textureOverride, Optional.of(id), tags, itemSource);
     }
 
     /** Known from the moment the item is declared, the instance only exists once the registry event ran ({@link #setInstance}). */
-    public void declare(Identifier identifier) {
-        MOD_ITEMS.put(identifier, this);
+    public void declare(ResourceLocation ResourceLocation) {
+        MOD_ITEMS.put(ResourceLocation, this);
     }
 
     public void setInstance(T item) {
         REGISTERED_MOD_ITEMS.put(this, item);
     }
 
-    public void handOverInstance(Identifier identifier, T item) {
-        declare(identifier);
+    public void handOverInstance(ResourceLocation ResourceLocation, T item) {
+        declare(ResourceLocation);
         setInstance(item);
     }
 

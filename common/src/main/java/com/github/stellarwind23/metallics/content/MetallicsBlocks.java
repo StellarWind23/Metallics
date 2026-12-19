@@ -9,7 +9,6 @@ import dev.architectury.registry.registries.RegistrySupplier;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.block.*;
@@ -61,7 +60,7 @@ public class MetallicsBlocks {
 
     private static final MBlockProps barsProps = new MBlockProps()
             .requiresCorrectToolForDrops()
-            .sound(SoundType.IRON).noOcclusion();
+            .sound(SoundType.METAL).noOcclusion();
 
     private static final MBlockProps meshProps = new MBlockProps()
             .requiresCorrectToolForDrops()
@@ -173,7 +172,7 @@ public class MetallicsBlocks {
     public static RegistrySupplier<SlabBlock> WAXED_WEATHERED_BRUSHED_COPPER_SLAB;
     public static RegistrySupplier<SlabBlock> WAXED_WEATHERED_OXIDIZED_COPPER_SLAB;
 
-    public static WeatheringCopperBlocks BRUSHED_COPPER_SLABS;
+    public static WeatheringCopper BRUSHED_COPPER_SLABS;
 
     public static RegistrySupplier<IronBarsBlock> COPPER_MESH;
     public static RegistrySupplier<IronBarsBlock> EXPOSED_COPPER_MESH;

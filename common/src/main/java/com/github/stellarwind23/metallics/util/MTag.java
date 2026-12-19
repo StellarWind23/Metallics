@@ -2,7 +2,7 @@ package com.github.stellarwind23.metallics.util;
 
 import com.github.stellarwind23.metallics.init.Metallics;
 import net.minecraft.core.Registry;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.TagKey;
 
@@ -27,18 +27,18 @@ public record MTag<T>(TagKey<T> tagKey, String[] values) {
     public static <O> MTag<O> normal(ResourceKey<Registry<O>> resourceKey, String name, String...values) {
         ArrayList<String> l = new ArrayList<>(List.of(values));
         var a = l.toArray(new String[0]);
-        return new MTag<>(TagKey.create(resourceKey, Identifier.fromNamespaceAndPath(Metallics.MOD_ID, name)), a);
+        return new MTag<>(TagKey.create(resourceKey, ResourceLocation.fromNamespaceAndPath(Metallics.MOD_ID, name)), a);
     }
 
     public static <O> MTag<O> vanilla(ResourceKey<Registry<O>> resourceKey, String name, String...values) {
         ArrayList<String> l = new ArrayList<>(List.of(values));
         var a = l.toArray(new String[0]);
-        return new MTag<>(TagKey.create(resourceKey, Identifier.withDefaultNamespace(name)), a);
+        return new MTag<>(TagKey.create(resourceKey, ResourceLocation.withDefaultNamespace(name)), a);
     }
 
     public static <O> MTag<O> common(ResourceKey<Registry<O>> resourceKey, String name, String...values) {
         ArrayList<String> l = new ArrayList<>(List.of(values));
         var a = l.toArray(new String[0]);
-        return new MTag<>(TagKey.create(resourceKey, Identifier.fromNamespaceAndPath("c", name)), a);
+        return new MTag<>(TagKey.create(resourceKey, ResourceLocation.fromNamespaceAndPath("c", name)), a);
     }
 }
