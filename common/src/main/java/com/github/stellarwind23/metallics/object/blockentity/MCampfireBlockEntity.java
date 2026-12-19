@@ -46,6 +46,10 @@ public class MCampfireBlockEntity extends BlockEntity implements Clearable {
         this.cookingTime = new int[4];
     }
 
+    public NonNullList<ItemStack> getItems() {
+        return this.items;
+    }
+
     public static void cookTick(ServerLevel serverLevel, BlockPos blockPos, BlockState blockState, MCampfireBlockEntity campfireBlockEntity, RecipeManager.CachedCheck<SingleRecipeInput, CampfireCookingRecipe> cachedCheck) {
         boolean bl = false;
 
