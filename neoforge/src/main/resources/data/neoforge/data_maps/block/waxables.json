@@ -186,6 +186,54 @@
     },
     "metallics:oxidized_copper_grate_slab": {
       "waxed": "metallics:waxed_oxidized_copper_grate_slab"
+    },
+    "metallics:copper_chain": {
+      "waxed": "metallics:waxed_copper_chain"
+    },
+    "metallics:exposed_copper_chain": {
+      "waxed": "metallics:waxed_exposed_copper_chain"
+    },
+    "metallics:weathered_copper_chain": {
+      "waxed": "metallics:waxed_weathered_copper_chain"
+    },
+    "metallics:oxidized_copper_chain": {
+      "waxed": "metallics:waxed_oxidized_copper_chain"
+    },
+    "metallics:copper_door": {
+      "waxed": "metallics:waxed_copper_door"
+    },
+    "metallics:exposed_copper_door": {
+      "waxed": "metallics:waxed_exposed_copper_door"
+    },
+    "metallics:weathered_copper_door": {
+      "waxed": "metallics:waxed_weathered_copper_door"
+    },
+    "metallics:oxidized_copper_door": {
+      "waxed": "metallics:waxed_oxidized_copper_door"
+    },
+    "metallics:copper_trapdoor": {
+      "waxed": "metallics:waxed_copper_trapdoor"
+    },
+    "metallics:exposed_copper_trapdoor": {
+      "waxed": "metallics:waxed_exposed_copper_trapdoor"
+    },
+    "metallics:weathered_copper_trapdoor": {
+      "waxed": "metallics:waxed_weathered_copper_trapdoor"
+    },
+    "metallics:oxidized_copper_trapdoor": {
+      "waxed": "metallics:waxed_oxidized_copper_trapdoor"
+    },
+    "metallics:copper_grate": {
+      "waxed": "metallics:waxed_copper_grate"
+    },
+    "metallics:exposed_copper_grate": {
+      "waxed": "metallics:waxed_exposed_copper_grate"
+    },
+    "metallics:weathered_copper_grate": {
+      "waxed": "metallics:waxed_weathered_copper_grate"
+    },
+    "metallics:oxidized_copper_grate": {
+      "waxed": "metallics:waxed_oxidized_copper_grate"
     }
   }
 }

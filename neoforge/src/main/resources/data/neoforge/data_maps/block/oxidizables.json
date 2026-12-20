@@ -162,6 +162,42 @@
     },
     "metallics:weathered_copper_grate_slab": {
       "next_oxidation_stage": "metallics:oxidized_copper_grate_slab"
+    },
+    "metallics:copper_chain": {
+      "next_oxidation_stage": "metallics:exposed_copper_chain"
+    },
+    "metallics:exposed_copper_chain": {
+      "next_oxidation_stage": "metallics:weathered_copper_chain"
+    },
+    "metallics:weathered_copper_chain": {
+      "next_oxidation_stage": "metallics:oxidized_copper_chain"
+    },
+    "metallics:copper_door": {
+      "next_oxidation_stage": "metallics:exposed_copper_door"
+    },
+    "metallics:exposed_copper_door": {
+      "next_oxidation_stage": "metallics:weathered_copper_door"
+    },
+    "metallics:weathered_copper_door": {
+      "next_oxidation_stage": "metallics:oxidized_copper_door"
+    },
+    "metallics:copper_trapdoor": {
+      "next_oxidation_stage": "metallics:exposed_copper_trapdoor"
+    },
+    "metallics:exposed_copper_trapdoor": {
+      "next_oxidation_stage": "metallics:weathered_copper_trapdoor"
+    },
+    "metallics:weathered_copper_trapdoor": {
+      "next_oxidation_stage": "metallics:oxidized_copper_trapdoor"
+    },
+    "metallics:copper_grate": {
+      "next_oxidation_stage": "metallics:exposed_copper_grate"
+    },
+    "metallics:exposed_copper_grate": {
+      "next_oxidation_stage": "metallics:weathered_copper_grate"
+    },
+    "metallics:weathered_copper_grate": {
+      "next_oxidation_stage": "metallics:oxidized_copper_grate"
     }
   }
 }
