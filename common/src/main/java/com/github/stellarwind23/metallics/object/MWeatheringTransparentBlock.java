@@ -1,5 +1,6 @@
 package com.github.stellarwind23.metallics.object;
 
+import com.github.stellarwind23.metallics.object.util.MWeatheringCopper;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
@@ -8,7 +9,7 @@ import net.minecraft.world.level.block.WeatheringCopper;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.NotNull;
 
-public class MWeatheringTransparentBlock extends TransparentBlock implements WeatheringCopper {
+public class MWeatheringTransparentBlock extends TransparentBlock implements MWeatheringCopper {
 
     public WeatherState weatherState;
 
@@ -27,6 +28,6 @@ public class MWeatheringTransparentBlock extends TransparentBlock implements Wea
     }
 
     public boolean isRandomlyTicking(BlockState blockState) {
-        return WeatheringCopper.getNext(blockState.getBlock()).isPresent();
+        return this.getNext(blockState).isPresent();
     }
 }

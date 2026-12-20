@@ -3,15 +3,18 @@ package com.github.stellarwind23.metallics.util;
 import com.mojang.datafixers.util.Pair;
 import net.minecraft.world.level.block.Block;
 
-import java.util.ArrayList;
-import java.util.List;
+import java.util.*;
 
 public record WeatheringCopperBlocks(Block unaffected, Block exposed, Block weathered, Block oxidized, Block waxedUnaffected, Block waxedExposed, Block waxedWeathered, Block waxedOxidized) {
     
     public static List<WeatheringCopperBlocks> WEATHERING_BLOCKS = new ArrayList<>();
+    private static final Map<Block, Block> NEXT_BY_BLOCK = new HashMap<>();
     
     public WeatheringCopperBlocks {
         WEATHERING_BLOCKS.add(this);
+        NEXT_BY_BLOCK.put(this.unaffected(), this.exposed());
+        NEXT_BY_BLOCK.put(this.exposed(), this.weathered());
+        NEXT_BY_BLOCK.put(this.weathered(), this.oxidized());
     }
     
     public Pair<Block, Block> firstOxPair() {
@@ -41,4 +44,10 @@ public record WeatheringCopperBlocks(Block unaffected, Block exposed, Block weat
     public Pair<Block, Block> fourthWaPair() {
         return new Pair<>(oxidized, waxedOxidized);
     }
+
+    // On WeatheringCopperBlocks
+    public static Optional<Block> getNextBlock(Block block) {
+        return Optional.ofNullable(NEXT_BY_BLOCK.get(block));
+    }
+
 }
