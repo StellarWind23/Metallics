@@ -1,5 +1,6 @@
 package com.github.stellarwind23.metallics.util;
 
+import com.github.stellarwind23.metallics.init.Metallics;
 import net.minecraft.resources.ResourceLocation;
 
 import java.util.ArrayList;

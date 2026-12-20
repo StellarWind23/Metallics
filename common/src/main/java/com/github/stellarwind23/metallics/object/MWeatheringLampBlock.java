@@ -28,6 +28,6 @@ public class MWeatheringLampBlock extends RedstoneLampBlock implements MWeatheri
     }
 
     public boolean isRandomlyTicking(BlockState blockState) {
-        return this.getNext(blockState).isPresent();
+        return this.getAge() != WeatherState.OXIDIZED;
     }
 }

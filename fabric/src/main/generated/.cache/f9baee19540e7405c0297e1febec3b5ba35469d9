@@ -1,4 +1,4 @@
-// 1.20.5	2026-12-20T13:17:40.027248804	Metallics/Tags for minecraft:block
+// 1.20.5	2026-12-20T14:11:41.108835379	Metallics/Tags for minecraft:block
 4b44ff8644e0eaaa0fa6213197d30e89f7823fe9 data/minecraft/tags/blocks/needs_diamond_tool.json
 e2c169dcd0abd20c00a39b60161526a66012109f data/metallics/tags/blocks/gold_blocks.json
 5e18a3ddabbb13a1eb33c65237fce6eeb1d8948e data/minecraft/tags/blocks/walls.json
@@ -21,6 +21,6 @@ f8a3c7ef9bc268fb595722bc2e2bd6c521dac421 data/metallics/tags/blocks/netherite_bl
 eda49f74643b14fd59396efa77348f33504c624c data/minecraft/tags/blocks/piglin_repellents.json
 94e08118b7442bdafc2c99ef886106483a96e713 data/minecraft/tags/blocks/mineable/axe.json
 900111042c76d07768601cabe9b8f3066e30a052 data/minecraft/tags/blocks/guarded_by_piglins.json
-b1deef85834b351bd9c203dbc534936c9cb0ba17 data/minecraft/tags/blocks/mineable/pickaxe.json
 29a5fce3bd6f31fb3cc784590d2c42cd40cbda45 data/c/tags/blocks/chains.json
+b1deef85834b351bd9c203dbc534936c9cb0ba17 data/minecraft/tags/blocks/mineable/pickaxe.json
 d6af758111d38ff40f35157ab0254a98df3d66d7 data/metallics/tags/blocks/copper_blocks.json

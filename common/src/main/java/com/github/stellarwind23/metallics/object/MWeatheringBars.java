@@ -28,6 +28,6 @@ public class MWeatheringBars extends IronBarsBlock implements MWeatheringCopper 
     }
 
     public boolean isRandomlyTicking(BlockState blockState) {
-        return this.getNext(blockState).isPresent();
+        return this.getAge() != WeatherState.OXIDIZED;
     }
 }

@@ -28,6 +28,6 @@ public class MWeatheringMeshDoor extends MMeshDoor implements MWeatheringCopper 
     }
 
     public boolean isRandomlyTicking(BlockState blockState) {
-        return this.getNext(blockState).isPresent();
+        return this.getAge() != WeatherState.OXIDIZED;
     }
 }

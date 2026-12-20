@@ -27,6 +27,6 @@ public class MWeatheringMeshFenceBlock extends MMeshFenceBlock implements MWeath
     }
 
     public boolean isRandomlyTicking(BlockState blockState) {
-        return this.getNext(blockState).isPresent();
+        return this.getAge() != WeatherState.OXIDIZED;
     }
 }

@@ -7,9 +7,11 @@ import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricBlockLootTableProvider;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.storage.loot.LootPool;
@@ -64,6 +66,7 @@ public class MLootTableProvider extends FabricBlockLootTableProvider {
     private void ore(MLootTable table, Block block) {
         if (table.blocks().length < 2) throw new IllegalStateException("The ore table of " + table.blocks()[0] + " needs a drop as its second id");
 
+        HolderLookup.RegistryLookup<Enchantment> enchantments = BuiltInRegistries.ENCHANTMENT.asLookup();
         add(block, createSilkTouchDispatchTable(block, applyExplosionDecay(block,
                 LootItem.lootTableItem(item(table.blocks()[1]))
                         .apply(SetItemCountFunction.setCount(UniformGenerator.between(table.count(), max(table))))

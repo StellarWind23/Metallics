@@ -29,6 +29,6 @@ public class MWeatheringPressurePlateBlock extends PressurePlateBlock implements
     }
 
     public boolean isRandomlyTicking(BlockState blockState) {
-        return this.getNext(blockState).isPresent();
+        return this.getAge() != WeatherState.OXIDIZED;
     }
 }
