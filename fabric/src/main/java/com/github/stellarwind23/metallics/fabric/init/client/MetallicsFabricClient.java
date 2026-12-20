@@ -17,7 +17,8 @@ public final class MetallicsFabricClient implements ClientModInitializer {
 
         ParticleFactoryRegistry particleFR = ParticleFactoryRegistry.getInstance();
 
-        particleFR.register(MetallicsParticleTypes.COPPER_EMBER.get(), LavaParticle.Provider::new);
+        particleFR.register(MetallicsParticleTypes.VERIDIAN_FLAME.get(), FlameParticle.Provider::new);
+        particleFR.register(MetallicsParticleTypes.VERIDIAN_EMBER.get(), LavaParticle.Provider::new);
         particleFR.register(MetallicsParticleTypes.FERROUS_FLAME.get(), FlameParticle.Provider::new);
         particleFR.register(MetallicsParticleTypes.FERROUS_EMBER.get(), LavaParticle.Provider::new);
         particleFR.register(MetallicsParticleTypes.AZURE_FLAME.get(), FlameParticle.Provider::new);

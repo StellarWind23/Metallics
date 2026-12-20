@@ -35,6 +35,7 @@ public class MetallicsItems {
 
     //Copper
     public static RegistrySupplier<Item> COPPER_SALT;
+    public static RegistrySupplier<BlockItem> VERIDIAN_TORCH;
 
     public static RegistrySupplier<Item> COPPER_NUGGET;
     public static RegistrySupplier<Item> EXPOSED_COPPER_NUGGET;
@@ -408,6 +409,8 @@ public class MetallicsItems {
         SOUL_JACK_O_LANTERN = registerItem("soul_jack_o_lantern", MItem.normal(MDL_BLOCK_ITEM,props -> new BlockItem(MetallicsBlocks.SOUL_JACK_O_LANTERN.get(), props)));
 
         //Copper
+        VERIDIAN_TORCH = registerItem("veridian_torch", MItem.normal(MDL_FLAT_BLOCK, props -> new StandingAndWallBlockItem(MetallicsBlocks.VERIDIAN_TORCH.get(), MetallicsBlocks.VERIDIAN_WALL_TORCH.get(), props, Direction.DOWN)));
+
         COPPER_NUGGET = registerItem("copper_nugget", MItem.withTags(MDL_FLAT, copperNuggetTags, Item::new));
         EXPOSED_COPPER_NUGGET = registerItem("exposed_copper_nugget", MItem.withTags(MDL_FLAT, copperNuggetTags, Item::new));
         WEATHERED_COPPER_NUGGET = registerItem("weathered_copper_nugget", MItem.withTags(MDL_FLAT, copperNuggetTags, Item::new));
