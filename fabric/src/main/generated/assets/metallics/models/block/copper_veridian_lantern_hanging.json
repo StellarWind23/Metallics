@@ -1,6 +1,0 @@
-{
-  "parent": "metallics:block/template_thick_hanging_lantern",
-  "textures": {
-    "lantern": "metallics:block/copper_veridian_lantern"
-  }
-}

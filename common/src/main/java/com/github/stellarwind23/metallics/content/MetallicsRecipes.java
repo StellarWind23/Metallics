@@ -88,7 +88,7 @@ public class MetallicsRecipes {
             }
 
             //The copper torch lantern (vanilla 1.21.9+'s copper lantern). metallics:copper_lantern is the normal-torch one made in family()
-            craft(DEC, modLoc(stage + "copper_veridian_lantern"), 1, MRecipe.RCT_SURROUND_ADJ, false, modLoc("veridian_torch"), nug);
+            craft(DEC, modLoc(stage + "veridian_lantern"), 1, MRecipe.RCT_SURROUND_ADJ, false, modLoc("veridian_torch"), nug);
 
             family(stage, "copper", nug, ing, blk, modLoc(stage + "copper_bars"), modLoc(stage + "copper_chain"), vanLoc(stage + "copper_door"), null, true, true, false);
         }

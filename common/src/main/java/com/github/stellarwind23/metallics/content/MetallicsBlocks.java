@@ -313,16 +313,16 @@ public class MetallicsBlocks {
 
     public static WeatheringCopperBlocks COPPER_SOUL_LANTERNS;
 
-    public static RegistrySupplier<MWeatheringLanternBlock> COPPER_VERIDIAN_LANTERN;
-    public static RegistrySupplier<MWeatheringLanternBlock> EXPOSED_COPPER_VERIDIAN_LANTERN;
-    public static RegistrySupplier<MWeatheringLanternBlock> WEATHERED_COPPER_VERIDIAN_LANTERN;
-    public static RegistrySupplier<MWeatheringLanternBlock> OXIDIZED_COPPER_VERIDIAN_LANTERN;
-    public static RegistrySupplier<LanternBlock> WAXED_COPPER_VERIDIAN_LANTERN;
-    public static RegistrySupplier<LanternBlock> WAXED_EXPOSED_COPPER_VERIDIAN_LANTERN;
-    public static RegistrySupplier<LanternBlock> WAXED_WEATHERED_COPPER_VERIDIAN_LANTERN;
-    public static RegistrySupplier<LanternBlock> WAXED_OXIDIZED_COPPER_VERIDIAN_LANTERN;
+    public static RegistrySupplier<MWeatheringLanternBlock> VERIDIAN_LANTERN;
+    public static RegistrySupplier<MWeatheringLanternBlock> EXPOSED_VERIDIAN_LANTERN;
+    public static RegistrySupplier<MWeatheringLanternBlock> WEATHERED_VERIDIAN_LANTERN;
+    public static RegistrySupplier<MWeatheringLanternBlock> OXIDIZED_VERIDIAN_LANTERN;
+    public static RegistrySupplier<LanternBlock> WAXED_VERIDIAN_LANTERN;
+    public static RegistrySupplier<LanternBlock> WAXED_EXPOSED_VERIDIAN_LANTERN;
+    public static RegistrySupplier<LanternBlock> WAXED_WEATHERED_VERIDIAN_LANTERN;
+    public static RegistrySupplier<LanternBlock> WAXED_OXIDIZED_VERIDIAN_LANTERN;
 
-    public static WeatheringCopperBlocks COPPER_VERIDIAN_LANTERNS;
+    public static WeatheringCopperBlocks VERIDIAN_LANTERNS;
 
     public static RegistrySupplier<MWeatheringLampBlock> COPPER_LAMP;
     public static RegistrySupplier<MWeatheringLampBlock> EXPOSED_COPPER_LAMP;
@@ -743,14 +743,14 @@ public class MetallicsBlocks {
         WAXED_OXIDIZED_COPPER_SOUL_LANTERN = registerBlock("waxed_oxidized_copper_soul_lantern", MBlock.normal(MDL_THICK_LANTERN, soulLanternTags, props -> new LanternBlock(props.lightLevel((state) -> soulLL)), lanternProps.strength(CPR_LNT).getCopy()).reusing(modLoc("oxidized_copper_soul_lantern")));
 
             //Colored lantern
-        COPPER_VERIDIAN_LANTERN = registerBlock("copper_veridian_lantern", MBlock.normal(MDL_THICK_LANTERN, lanternTags, props -> new MWeatheringLanternBlock(WeatheringCopper.WeatherState.UNAFFECTED, props), lanternProps.strength(CPR_LNT).getCopy()));
-        EXPOSED_COPPER_VERIDIAN_LANTERN = registerBlock("exposed_copper_veridian_lantern", MBlock.normal(MDL_THICK_LANTERN, lanternTags, props -> new MWeatheringLanternBlock(WeatheringCopper.WeatherState.EXPOSED, props), lanternProps.strength(CPR_LNT).getCopy()));
-        WEATHERED_COPPER_VERIDIAN_LANTERN = registerBlock("weathered_copper_veridian_lantern", MBlock.normal(MDL_THICK_LANTERN, lanternTags, props -> new MWeatheringLanternBlock(WeatheringCopper.WeatherState.WEATHERED, props), lanternProps.strength(CPR_LNT).getCopy()));
-        OXIDIZED_COPPER_VERIDIAN_LANTERN = registerBlock("oxidized_copper_veridian_lantern", MBlock.normal(MDL_THICK_LANTERN, lanternTags, props -> new MWeatheringLanternBlock(WeatheringCopper.WeatherState.OXIDIZED, props), lanternProps.strength(CPR_LNT).getCopy()));
-        WAXED_COPPER_VERIDIAN_LANTERN = registerBlock("waxed_copper_veridian_lantern", MBlock.normal(MDL_THICK_LANTERN, lanternTags, LanternBlock::new, lanternProps.strength(CPR_LNT).getCopy()).reusing(modLoc("copper_veridian_lantern")));
-        WAXED_EXPOSED_COPPER_VERIDIAN_LANTERN = registerBlock("waxed_exposed_copper_veridian_lantern", MBlock.normal(MDL_THICK_LANTERN, lanternTags, LanternBlock::new, lanternProps.strength(CPR_LNT).getCopy()).reusing(modLoc("exposed_copper_veridian_lantern")));
-        WAXED_WEATHERED_COPPER_VERIDIAN_LANTERN = registerBlock("waxed_weathered_copper_veridian_lantern", MBlock.normal(MDL_THICK_LANTERN, lanternTags, LanternBlock::new, lanternProps.strength(CPR_LNT).getCopy()).reusing(modLoc("weathered_copper_veridian_lantern")));
-        WAXED_OXIDIZED_COPPER_VERIDIAN_LANTERN = registerBlock("waxed_oxidized_copper_veridian_lantern", MBlock.normal(MDL_THICK_LANTERN, lanternTags, LanternBlock::new, lanternProps.strength(CPR_LNT).getCopy()).reusing(modLoc("oxidized_copper_veridian_lantern")));
+        VERIDIAN_LANTERN = registerBlock("veridian_lantern", MBlock.normal(MDL_THICK_LANTERN, lanternTags, props -> new MWeatheringLanternBlock(WeatheringCopper.WeatherState.UNAFFECTED, props), lanternProps.strength(CPR_LNT).getCopy()));
+        EXPOSED_VERIDIAN_LANTERN = registerBlock("exposed_veridian_lantern", MBlock.normal(MDL_THICK_LANTERN, lanternTags, props -> new MWeatheringLanternBlock(WeatheringCopper.WeatherState.EXPOSED, props), lanternProps.strength(CPR_LNT).getCopy()));
+        WEATHERED_VERIDIAN_LANTERN = registerBlock("weathered_veridian_lantern", MBlock.normal(MDL_THICK_LANTERN, lanternTags, props -> new MWeatheringLanternBlock(WeatheringCopper.WeatherState.WEATHERED, props), lanternProps.strength(CPR_LNT).getCopy()));
+        OXIDIZED_VERIDIAN_LANTERN = registerBlock("oxidized_veridian_lantern", MBlock.normal(MDL_THICK_LANTERN, lanternTags, props -> new MWeatheringLanternBlock(WeatheringCopper.WeatherState.OXIDIZED, props), lanternProps.strength(CPR_LNT).getCopy()));
+        WAXED_VERIDIAN_LANTERN = registerBlock("waxed_veridian_lantern", MBlock.normal(MDL_THICK_LANTERN, lanternTags, LanternBlock::new, lanternProps.strength(CPR_LNT).getCopy()).reusing(modLoc("veridian_lantern")));
+        WAXED_EXPOSED_VERIDIAN_LANTERN = registerBlock("waxed_exposed_veridian_lantern", MBlock.normal(MDL_THICK_LANTERN, lanternTags, LanternBlock::new, lanternProps.strength(CPR_LNT).getCopy()).reusing(modLoc("exposed_veridian_lantern")));
+        WAXED_WEATHERED_VERIDIAN_LANTERN = registerBlock("waxed_weathered_veridian_lantern", MBlock.normal(MDL_THICK_LANTERN, lanternTags, LanternBlock::new, lanternProps.strength(CPR_LNT).getCopy()).reusing(modLoc("weathered_veridian_lantern")));
+        WAXED_OXIDIZED_VERIDIAN_LANTERN = registerBlock("waxed_oxidized_veridian_lantern", MBlock.normal(MDL_THICK_LANTERN, lanternTags, LanternBlock::new, lanternProps.strength(CPR_LNT).getCopy()).reusing(modLoc("oxidized_veridian_lantern")));
 
         BRUSHING_COPPER_BLOCK = registerBlock("brushing_copper_block", MBlock.normal(MDL_CUBE, basicCopperTags, props -> new MBrushingBlock(4, 3, ResourceLocation.fromNamespaceAndPath(Metallics.MOD_ID, "brushed_copper_block"), SoundEvents.BRUSH_GENERIC, SoundEvents.COPPER_PLACE, props), blockProps.strength(CPR_GRT).getCopy()).texture(vanLoc("copper_block")));
         BRUSHING_COPPER_SLAB = registerBlock("brushing_copper_slab", MBlock.normal(MDL_SLAB, basicCopperTags, props -> new MBrushingSlab(4, 3, ResourceLocation.fromNamespaceAndPath(Metallics.MOD_ID, "brushed_copper_slab"), SoundEvents.BRUSH_GENERIC, SoundEvents.COPPER_PLACE, props), stairSlabProps.strength(CPR_GRT).getCopy()));
