@@ -37,7 +37,7 @@ public class MetallicsLootTables {
                 MLootTable.drops(id, modLoc(path.replace("_wall_torch", "_torch")));
             } else {
                 switch (Objects.requireNonNull(block).modelType()) {
-                    case MetallicsBlocks.MDL_SLAB -> MLootTable.slab(id);
+                    case MetallicsBlocks.MDL_SLAB, MetallicsBlocks.MDL_GRATE_SLAB -> MLootTable.slab(id);
                     case MetallicsBlocks.MDL_DOOR -> MLootTable.door(id);
                     case MetallicsBlocks.MDL_CAMPFIRE -> MLootTable.campfire(id);
                     default -> MLootTable.simple(id);

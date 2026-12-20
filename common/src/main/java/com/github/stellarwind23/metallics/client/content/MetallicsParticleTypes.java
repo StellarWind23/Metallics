@@ -13,7 +13,7 @@ public class MetallicsParticleTypes {
 
     private static DeferredRegister<ParticleType<?>> PARTICLE_TYPES;
 
-    public static RegistrySupplier<MSimpleParticleType> COPPER_EMBER;
+    public static RegistrySupplier<MSimpleParticleType> VERIDIAN_EMBER;
     public static RegistrySupplier<MSimpleParticleType> FERROUS_FLAME;
     public static RegistrySupplier<MSimpleParticleType> FERROUS_EMBER;
     public static RegistrySupplier<MSimpleParticleType> PALE_FLAME;
@@ -26,7 +26,7 @@ public class MetallicsParticleTypes {
     public static void init() {
         PARTICLE_TYPES = DeferredRegister.create(Metallics.MOD_ID, Registries.PARTICLE_TYPE);
 
-        COPPER_EMBER = register("copper_ember", () -> new MSimpleParticleType(false));
+        VERIDIAN_EMBER = register("veridian_ember", () -> new MSimpleParticleType(false));
         FERROUS_FLAME = register("ferrous_flame", () -> new MSimpleParticleType(false));
         FERROUS_EMBER = register("ferrous_ember", () -> new MSimpleParticleType(false));
         PALE_FLAME = register("pale_flame", () -> new MSimpleParticleType(false));
