@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "oxidized_copper_trapdoor",
+  "ingredients": [
+    {
+      "item": "metallics:vitralite"
+    },
+    {
+      "item": "minecraft:weathered_copper_trapdoor"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "minecraft:oxidized_copper_trapdoor"
+  }
+}

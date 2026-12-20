@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    ".": {
+      "tag": "c:coal"
+    },
+    "/": {
+      "tag": "c:rods/wooden"
+    },
+    "m": {
+      "item": "metallics:blue_iron_salt"
+    }
+  },
+  "pattern": [
+    "m",
+    ".",
+    "/"
+  ],
+  "result": {
+    "count": 4,
+    "id": "metallics:pale_torch"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "oxidized_copper_lamp",
+  "ingredients": [
+    {
+      "item": "metallics:vitralite"
+    },
+    {
+      "item": "metallics:weathered_copper_lamp"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "metallics:oxidized_copper_lamp"
+  }
+}

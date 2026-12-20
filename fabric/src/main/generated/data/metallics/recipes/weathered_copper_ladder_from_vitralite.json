@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "weathered_copper_ladder",
+  "ingredients": [
+    {
+      "item": "metallics:vitralite"
+    },
+    {
+      "item": "metallics:exposed_copper_ladder"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "metallics:weathered_copper_ladder"
+  }
+}

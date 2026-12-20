@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "waxed_copper_grate",
+  "ingredients": [
+    {
+      "item": "minecraft:honeycomb_block"
+    },
+    {
+      "item": "minecraft:copper_grate"
+    },
+    {
+      "item": "minecraft:copper_grate"
+    },
+    {
+      "item": "minecraft:copper_grate"
+    },
+    {
+      "item": "minecraft:copper_grate"
+    },
+    {
+      "item": "minecraft:copper_grate"
+    }
+  ],
+  "result": {
+    "count": 5,
+    "id": "minecraft:waxed_copper_grate"
+  }
+}

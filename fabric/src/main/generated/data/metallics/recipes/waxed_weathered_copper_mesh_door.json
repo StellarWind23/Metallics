@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "group": "waxed_weathered_copper_mesh_door",
+  "key": {
+    "#": {
+      "item": "minecraft:waxed_weathered_copper"
+    },
+    ".": {
+      "item": "metallics:waxed_weathered_copper_mesh"
+    }
+  },
+  "pattern": [
+    "#.",
+    "#.",
+    "#."
+  ],
+  "result": {
+    "count": 3,
+    "id": "metallics:waxed_weathered_copper_mesh_door"
+  }
+}

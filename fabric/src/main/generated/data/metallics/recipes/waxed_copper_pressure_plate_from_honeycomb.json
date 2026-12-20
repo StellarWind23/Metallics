@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "waxed_copper_pressure_plate",
+  "ingredients": [
+    {
+      "item": "minecraft:honeycomb"
+    },
+    {
+      "item": "metallics:copper_pressure_plate"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "metallics:waxed_copper_pressure_plate"
+  }
+}

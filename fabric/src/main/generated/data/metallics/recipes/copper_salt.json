@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "metallics:vitralite"
+    },
+    {
+      "tag": "metallics:copper_nuggets"
+    }
+  ],
+  "result": {
+    "count": 3,
+    "id": "metallics:copper_salt"
+  }
+}

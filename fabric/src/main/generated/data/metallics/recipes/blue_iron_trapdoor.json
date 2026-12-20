@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "group": "blue_iron_trapdoor",
+  "key": {
+    "#": {
+      "item": "metallics:blue_iron_ingot"
+    }
+  },
+  "pattern": [
+    "##",
+    "##"
+  ],
+  "result": {
+    "count": 1,
+    "id": "metallics:blue_iron_trapdoor"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "exposed_copper_trapdoor",
+  "ingredients": [
+    {
+      "item": "metallics:vitralite_block"
+    },
+    {
+      "item": "minecraft:copper_trapdoor"
+    },
+    {
+      "item": "minecraft:copper_trapdoor"
+    },
+    {
+      "item": "minecraft:copper_trapdoor"
+    },
+    {
+      "item": "minecraft:copper_trapdoor"
+    },
+    {
+      "item": "minecraft:copper_trapdoor"
+    }
+  ],
+  "result": {
+    "count": 5,
+    "id": "minecraft:exposed_copper_trapdoor"
+  }
+}

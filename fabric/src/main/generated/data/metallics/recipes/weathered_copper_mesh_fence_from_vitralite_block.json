@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "weathered_copper_mesh_fence",
+  "ingredients": [
+    {
+      "item": "metallics:vitralite_block"
+    },
+    {
+      "item": "metallics:exposed_copper_mesh_fence"
+    },
+    {
+      "item": "metallics:exposed_copper_mesh_fence"
+    },
+    {
+      "item": "metallics:exposed_copper_mesh_fence"
+    },
+    {
+      "item": "metallics:exposed_copper_mesh_fence"
+    },
+    {
+      "item": "metallics:exposed_copper_mesh_fence"
+    }
+  ],
+  "result": {
+    "count": 5,
+    "id": "metallics:weathered_copper_mesh_fence"
+  }
+}

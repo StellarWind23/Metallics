@@ -1,0 +1,15 @@
+{
+  "values": [
+    "metallics:copper_chain",
+    "metallics:exposed_copper_chain",
+    "metallics:weathered_copper_chain",
+    "metallics:oxidized_copper_chain",
+    "metallics:waxed_copper_chain",
+    "metallics:waxed_exposed_copper_chain",
+    "metallics:waxed_weathered_copper_chain",
+    "metallics:waxed_oxidized_copper_chain",
+    "metallics:blue_iron_chain",
+    "metallics:gold_chain",
+    "metallics:netherite_chain"
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "exposed_copper_door",
+  "ingredients": [
+    {
+      "item": "metallics:vitralite_block"
+    },
+    {
+      "item": "minecraft:copper_door"
+    },
+    {
+      "item": "minecraft:copper_door"
+    },
+    {
+      "item": "minecraft:copper_door"
+    },
+    {
+      "item": "minecraft:copper_door"
+    },
+    {
+      "item": "minecraft:copper_door"
+    }
+  ],
+  "result": {
+    "count": 5,
+    "id": "minecraft:exposed_copper_door"
+  }
+}
