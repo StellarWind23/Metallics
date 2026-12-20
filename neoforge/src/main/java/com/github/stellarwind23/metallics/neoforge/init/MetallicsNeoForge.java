@@ -7,6 +7,7 @@ import com.github.stellarwind23.metallics.content.MetallicsBlockEntityTypes;
 import com.github.stellarwind23.metallics.content.MetallicsBlocks;
 import com.github.stellarwind23.metallics.init.Metallics;
 import com.github.stellarwind23.metallics.neoforge.event.WeatheringCopperHandler;
+import com.github.stellarwind23.metallics.object.MWeatheringTintedBlock;
 import com.github.stellarwind23.metallics.object.blockentity.MBrushingBlockEntity;
 import com.github.stellarwind23.metallics.object.blockentity.MCampfireBlockEntity;
 import net.minecraft.client.particle.FlameParticle;
@@ -95,6 +96,11 @@ public final class MetallicsNeoForge {
             MetallicsBlocks.postInit();
             MetallicsBlocks.oxidizationInit();
             WeatheringCopperHandler.init();
+
+            //TODO: REMOVE DEBUG LINES!!!!!!!!!!!!!!!!!!!!!!
+            var block = (MWeatheringTintedBlock) MetallicsBlocks.COPPER_TINTED_GLASS_BLOCKS.unaffected();
+            var state = block.defaultBlockState();
+            Metallics.LOGGER.info("cached={} live={}", state.isRandomlyTicking(), block.isRandomlyTicking(state));
         });
         NeoForge.EVENT_BUS.register(WeatheringCopperHandler.class);
     }

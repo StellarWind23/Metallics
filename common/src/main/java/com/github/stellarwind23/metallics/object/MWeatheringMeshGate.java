@@ -30,6 +30,6 @@ public class MWeatheringMeshGate extends MMeshGate implements MWeatheringCopper 
 
     @Override
     public boolean isRandomlyTicking(BlockState blockState) {
-        return this.getAge() != WeatherState.OXIDIZED;
+        return this.getNext(blockState).isPresent();
     }
 }

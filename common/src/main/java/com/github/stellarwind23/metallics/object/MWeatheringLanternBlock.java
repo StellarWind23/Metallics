@@ -30,6 +30,6 @@ public class MWeatheringLanternBlock extends LanternBlock implements MWeathering
 
     @Override
     public boolean isRandomlyTicking(BlockState blockState) {
-        return this.getAge() != WeatherState.OXIDIZED;
+        return this.getNext(blockState).isPresent();
     }
 }

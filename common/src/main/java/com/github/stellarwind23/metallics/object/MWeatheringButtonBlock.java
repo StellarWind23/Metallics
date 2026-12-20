@@ -10,6 +10,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockSetType;
 import org.jetbrains.annotations.NotNull;
 
+
 public class MWeatheringButtonBlock extends ButtonBlock implements MWeatheringCopper {
 
     public WeatherState weatherState;
@@ -31,6 +32,6 @@ public class MWeatheringButtonBlock extends ButtonBlock implements MWeatheringCo
 
     @Override
     public boolean isRandomlyTicking(BlockState blockState) {
-        return this.getAge() != WeatherState.OXIDIZED;
+        return this.getNext(blockState).isPresent();
     }
 }

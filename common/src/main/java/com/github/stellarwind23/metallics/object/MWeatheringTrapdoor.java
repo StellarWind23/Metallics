@@ -29,6 +29,6 @@ public class MWeatheringTrapdoor extends TrapDoorBlock implements MWeatheringCop
 
     @Override
     public boolean isRandomlyTicking(BlockState blockState) {
-        return this.getAge() != WeatherState.OXIDIZED;
+        return this.getNext(blockState).isPresent();
     }
 }

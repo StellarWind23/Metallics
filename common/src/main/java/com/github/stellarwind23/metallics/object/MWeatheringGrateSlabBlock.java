@@ -29,6 +29,6 @@ public class MWeatheringGrateSlabBlock extends MGrateSlabBlock implements MWeath
 
     @Override
     public boolean isRandomlyTicking(BlockState blockState) {
-        return this.getAge() != WeatherState.OXIDIZED;
+        return this.getNext(blockState).isPresent();
     }
 }

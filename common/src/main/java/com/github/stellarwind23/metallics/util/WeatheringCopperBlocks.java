@@ -9,12 +9,12 @@ public record WeatheringCopperBlocks(Block unaffected, Block exposed, Block weat
     
     public static List<WeatheringCopperBlocks> WEATHERING_BLOCKS = new ArrayList<>();
     private static final Map<Block, Block> NEXT_BY_BLOCK = new HashMap<>();
-    
+
     public WeatheringCopperBlocks {
         WEATHERING_BLOCKS.add(this);
-        NEXT_BY_BLOCK.put(this.unaffected(), this.exposed());
-        NEXT_BY_BLOCK.put(this.exposed(), this.weathered());
-        NEXT_BY_BLOCK.put(this.weathered(), this.oxidized());
+        NEXT_BY_BLOCK.put(unaffected, exposed);
+        NEXT_BY_BLOCK.put(exposed, weathered);
+        NEXT_BY_BLOCK.put(weathered, oxidized);
     }
     
     public Pair<Block, Block> firstOxPair() {
@@ -49,5 +49,4 @@ public record WeatheringCopperBlocks(Block unaffected, Block exposed, Block weat
     public static Optional<Block> getNextBlock(Block block) {
         return Optional.ofNullable(NEXT_BY_BLOCK.get(block));
     }
-
 }
