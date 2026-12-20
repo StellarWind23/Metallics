@@ -8,6 +8,7 @@ import com.github.stellarwind23.metallics.content.MetallicsBlocks;
 import com.github.stellarwind23.metallics.init.Metallics;
 import com.github.stellarwind23.metallics.object.blockentity.MBrushingBlockEntity;
 import com.github.stellarwind23.metallics.object.blockentity.MCampfireBlockEntity;
+import net.minecraft.client.particle.FlameParticle;
 import net.minecraft.client.particle.LavaParticle;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderers;
 import net.minecraft.core.registries.Registries;
@@ -100,13 +101,13 @@ public final class MetallicsNeoForge {
 
     private void registerParticleProviders(RegisterParticleProvidersEvent event) {
         event.registerSpriteSet(MetallicsParticleTypes.COPPER_EMBER.get(), LavaParticle.Provider::new);
-        event.registerSpriteSet(MetallicsParticleTypes.FERROUS_FLAME.get(), LavaParticle.Provider::new);
+        event.registerSpriteSet(MetallicsParticleTypes.FERROUS_FLAME.get(), FlameParticle.Provider::new);
         event.registerSpriteSet(MetallicsParticleTypes.FERROUS_EMBER.get(), LavaParticle.Provider::new);
-        event.registerSpriteSet(MetallicsParticleTypes.PALE_FLAME.get(), LavaParticle.Provider::new);
+        event.registerSpriteSet(MetallicsParticleTypes.PALE_FLAME.get(), FlameParticle.Provider::new);
         event.registerSpriteSet(MetallicsParticleTypes.PALE_EMBER.get(), LavaParticle.Provider::new);
-        event.registerSpriteSet(MetallicsParticleTypes.AZURE_FLAME.get(), LavaParticle.Provider::new);
+        event.registerSpriteSet(MetallicsParticleTypes.AZURE_FLAME.get(), FlameParticle.Provider::new);
         event.registerSpriteSet(MetallicsParticleTypes.AZURE_EMBER.get(), LavaParticle.Provider::new);
-        event.registerSpriteSet(MetallicsParticleTypes.INFERNAL_FLAME.get(), LavaParticle.Provider::new);
+        event.registerSpriteSet(MetallicsParticleTypes.INFERNAL_FLAME.get(), FlameParticle.Provider::new);
         event.registerSpriteSet(MetallicsParticleTypes.INFERNAL_EMBER.get(), LavaParticle.Provider::new);
     }
 }
