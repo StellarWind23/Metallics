@@ -17,6 +17,7 @@ abstract class LanternTranslationRedirectMixin {
     )
     private String substituteTranslation(String original) {
         return switch(original) {
+            case "block.minecraft.copper_torch" ->                     "item.metallics.veridian_torch";
             case "block.minecraft.copper_lantern" ->                   "item.metallics.veridian_lantern";
             case "block.minecraft.exposed_copper_lantern" ->           "item.metallics.exposed_veridian_lantern";
             case "block.minecraft.weathered_copper_lantern" ->         "item.metallics.weathered_veridian_lantern";

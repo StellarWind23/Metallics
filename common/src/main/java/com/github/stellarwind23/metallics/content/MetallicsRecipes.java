@@ -84,12 +84,10 @@ public class MetallicsRecipes {
                 blk = vanLoc(stage + "copper_block");
             }
 
-
-
             //Vanilla lantern, with this mod's nuggets
             craft(DEC, vanLoc(stage + "copper_lantern"), 1, MRecipe.RCT_SURROUND_ADJ, false, vanLoc("copper_torch"), nug);
 
-            family(stage, "copper", nug, ing, blk, vanLoc(stage + "copper_bars"), vanLoc(stage + "copper_chain"), vanLoc(stage + "copper_door"), null, true, true, false);
+            family(stage, "copper", nug, ing, blk, vanLoc(stage + "copper_bars"), vanLoc(stage + "copper_chain"), vanLoc(stage + "copper_door"), vanLoc(stage + "copper_trapdoor"), true, true, false);
         }
 
         //Other metals. (iron's bars, chain, door, trapdoor & lantern are vanilla's own, so those get no recipe)
@@ -164,7 +162,7 @@ public class MetallicsRecipes {
             craft(BLD, bars,  2, MRecipe.RCT_RECT_3_2, false, nug);
             craft(BLD, chain, 2, MRecipe.RCT_LINE_VERT, false, nug);
             craft(BLD, door,  3, MRecipe.RCT_RECT_2_3, false, ing);
-            if(trap != null) craft(BLD, trap, 1, MRecipe.RCT_RECT_2_2, false, ing);
+            if(trap != null) craft(BLD, trap, 2, MRecipe.RCT_RECT_2_2, false, ing);
 
             craft(DEC, modLoc(p + "_lantern"),      1, MRecipe.RCT_SURROUND_ADJ, false, vanLoc("torch"), nug);
             craft(DEC, modLoc(p + "_soul_lantern"), 1, MRecipe.RCT_SURROUND_ADJ, false, vanLoc("soul_torch"), nug);
