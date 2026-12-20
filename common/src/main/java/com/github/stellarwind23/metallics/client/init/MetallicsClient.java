@@ -59,6 +59,33 @@ public class MetallicsClient {
         RenderTypeRegistry.register(RenderType.cutout(), MetallicsBlocks.WAXED_WEATHERED_COPPER_BARS.get());
         RenderTypeRegistry.register(RenderType.cutout(), MetallicsBlocks.WAXED_OXIDIZED_COPPER_BARS.get());
 
+        RenderTypeRegistry.register(RenderType.cutout(), MetallicsBlocks.COPPER_DOOR.get());
+        RenderTypeRegistry.register(RenderType.cutout(), MetallicsBlocks.EXPOSED_COPPER_DOOR.get());
+        RenderTypeRegistry.register(RenderType.cutout(), MetallicsBlocks.WEATHERED_COPPER_DOOR.get());
+        RenderTypeRegistry.register(RenderType.cutout(), MetallicsBlocks.OXIDIZED_COPPER_DOOR.get());
+        RenderTypeRegistry.register(RenderType.cutout(), MetallicsBlocks.WAXED_COPPER_DOOR.get());
+        RenderTypeRegistry.register(RenderType.cutout(), MetallicsBlocks.WAXED_EXPOSED_COPPER_DOOR.get());
+        RenderTypeRegistry.register(RenderType.cutout(), MetallicsBlocks.WAXED_WEATHERED_COPPER_DOOR.get());
+        RenderTypeRegistry.register(RenderType.cutout(), MetallicsBlocks.WAXED_OXIDIZED_COPPER_DOOR.get());
+
+        RenderTypeRegistry.register(RenderType.cutout(), MetallicsBlocks.COPPER_TRAPDOOR.get());
+        RenderTypeRegistry.register(RenderType.cutout(), MetallicsBlocks.EXPOSED_COPPER_TRAPDOOR.get());
+        RenderTypeRegistry.register(RenderType.cutout(), MetallicsBlocks.WEATHERED_COPPER_TRAPDOOR.get());
+        RenderTypeRegistry.register(RenderType.cutout(), MetallicsBlocks.OXIDIZED_COPPER_TRAPDOOR.get());
+        RenderTypeRegistry.register(RenderType.cutout(), MetallicsBlocks.WAXED_COPPER_TRAPDOOR.get());
+        RenderTypeRegistry.register(RenderType.cutout(), MetallicsBlocks.WAXED_EXPOSED_COPPER_TRAPDOOR.get());
+        RenderTypeRegistry.register(RenderType.cutout(), MetallicsBlocks.WAXED_WEATHERED_COPPER_TRAPDOOR.get());
+        RenderTypeRegistry.register(RenderType.cutout(), MetallicsBlocks.WAXED_OXIDIZED_COPPER_TRAPDOOR.get());
+
+        RenderTypeRegistry.register(RenderType.cutout(), MetallicsBlocks.COPPER_GRATE.get());
+        RenderTypeRegistry.register(RenderType.cutout(), MetallicsBlocks.EXPOSED_COPPER_GRATE.get());
+        RenderTypeRegistry.register(RenderType.cutout(), MetallicsBlocks.WEATHERED_COPPER_GRATE.get());
+        RenderTypeRegistry.register(RenderType.cutout(), MetallicsBlocks.OXIDIZED_COPPER_GRATE.get());
+        RenderTypeRegistry.register(RenderType.cutout(), MetallicsBlocks.WAXED_COPPER_GRATE.get());
+        RenderTypeRegistry.register(RenderType.cutout(), MetallicsBlocks.WAXED_EXPOSED_COPPER_GRATE.get());
+        RenderTypeRegistry.register(RenderType.cutout(), MetallicsBlocks.WAXED_WEATHERED_COPPER_GRATE.get());
+        RenderTypeRegistry.register(RenderType.cutout(), MetallicsBlocks.WAXED_OXIDIZED_COPPER_GRATE.get());
+
         RenderTypeRegistry.register(RenderType.cutout(), MetallicsBlocks.COPPER_LANTERN.get());
         RenderTypeRegistry.register(RenderType.cutout(), MetallicsBlocks.EXPOSED_COPPER_LANTERN.get());
         RenderTypeRegistry.register(RenderType.cutout(), MetallicsBlocks.WEATHERED_COPPER_LANTERN.get());

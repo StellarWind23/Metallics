@@ -1214,6 +1214,50 @@ public class MetallicsBlocks {
                 WAXED_OXIDIZED_COPPER_MESH.get()
         );
 
+        COPPER_CHAINS = new WeatheringCopperBlocks(
+                COPPER_CHAIN.get(),
+                EXPOSED_COPPER_CHAIN.get(),
+                WEATHERED_COPPER_CHAIN.get(),
+                OXIDIZED_COPPER_CHAIN.get(),
+                WAXED_COPPER_CHAIN.get(),
+                WAXED_EXPOSED_COPPER_CHAIN.get(),
+                WAXED_WEATHERED_COPPER_CHAIN.get(),
+                WAXED_OXIDIZED_COPPER_CHAIN.get()
+        );
+
+        COPPER_DOORS = new WeatheringCopperBlocks(
+                COPPER_DOOR.get(),
+                EXPOSED_COPPER_DOOR.get(),
+                WEATHERED_COPPER_DOOR.get(),
+                OXIDIZED_COPPER_DOOR.get(),
+                WAXED_COPPER_DOOR.get(),
+                WAXED_EXPOSED_COPPER_DOOR.get(),
+                WAXED_WEATHERED_COPPER_DOOR.get(),
+                WAXED_OXIDIZED_COPPER_DOOR.get()
+        );
+
+        COPPER_TRAPDOORS = new WeatheringCopperBlocks(
+                COPPER_TRAPDOOR.get(),
+                EXPOSED_COPPER_TRAPDOOR.get(),
+                WEATHERED_COPPER_TRAPDOOR.get(),
+                OXIDIZED_COPPER_TRAPDOOR.get(),
+                WAXED_COPPER_TRAPDOOR.get(),
+                WAXED_EXPOSED_COPPER_TRAPDOOR.get(),
+                WAXED_WEATHERED_COPPER_TRAPDOOR.get(),
+                WAXED_OXIDIZED_COPPER_TRAPDOOR.get()
+        );
+
+        COPPER_GRATES = new WeatheringCopperBlocks(
+                COPPER_GRATE.get(),
+                EXPOSED_COPPER_GRATE.get(),
+                WEATHERED_COPPER_GRATE.get(),
+                OXIDIZED_COPPER_GRATE.get(),
+                WAXED_COPPER_GRATE.get(),
+                WAXED_EXPOSED_COPPER_GRATE.get(),
+                WAXED_WEATHERED_COPPER_GRATE.get(),
+                WAXED_OXIDIZED_COPPER_GRATE.get()
+        );
+
         COPPER_GRATE_SLABS = new WeatheringCopperBlocks(
                 COPPER_GRATE_SLAB.get(),
                 EXPOSED_COPPER_GRATE_SLAB.get(),
