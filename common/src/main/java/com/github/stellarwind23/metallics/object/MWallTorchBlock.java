@@ -22,12 +22,14 @@ public class MWallTorchBlock extends WallTorchBlock {
 
     @Override
     public void animateTick(BlockState blockState, Level level, BlockPos blockPos, RandomSource randomSource) {
+        Direction direction = blockState.getValue(FACING);
         double d = (double)blockPos.getX() + (double)0.5F;
         double e = (double)blockPos.getY() + 0.7;
         double f = (double)blockPos.getZ() + (double)0.5F;
-        level.addParticle(ParticleTypes.SMOKE, d, e, f, (double)0.0F, (double)0.0F, (double)0.0F);
+        Direction direction2 = direction.getOpposite();
+        level.addParticle(ParticleTypes.SMOKE, d, e, f, 0.0F, 0.0F, 0.0F);
         if (BuiltInRegistries.PARTICLE_TYPE.get(this.particleId) instanceof SimpleParticleType flame) {
-            level.addParticle(flame, d, e, f, 0.0, 0.0, 0.0);
+            level.addParticle(flameParticle, d + 0.27 * (double)direction2.getStepX(), e + 0.22, f + 0.27 * (double)direction2.getStepZ(), 0.0F, 0.0F, 0.0F);
         }
     }
 }
