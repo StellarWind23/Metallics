@@ -1,8 +1,0 @@
--proc:none
--d
-/tmp/jx
-common/src/main/java/com/github/stellarwind23/metallics/object/GrateFluidHolder.java
-common/src/main/java/com/github/stellarwind23/metallics/object/GrateFluidState.java
-common/src/main/java/com/github/stellarwind23/metallics/object/MGrateBlock.java
-common/src/main/java/com/github/stellarwind23/metallics/object/MGrateSlabBlock.java
-common/src/main/java/com/github/stellarwind23/metallics/mixin/FlowingFluidMixin.java
