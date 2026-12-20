@@ -84,7 +84,7 @@ public final class MetallicsNeoForge {
             // .get() is called here, inside the supplier, which runs after registration
             HashSet<Block> blocksIn = new HashSet<>();
             for (Supplier<? extends Block> b : blocks) blocksIn.add(b.get());
-            return new BlockEntityType<>(supplier, blocksIn);
+            return new BlockEntityType<>(supplier, blocksIn, null);
         });
     }
 
@@ -101,13 +101,13 @@ public final class MetallicsNeoForge {
     private void registerParticleProviders(RegisterParticleProvidersEvent event) {
         event.registerSpriteSet(MetallicsParticleTypes.VERIDIAN_FLAME.get(), FlameParticle.Provider::new);
         event.registerSpriteSet(MetallicsParticleTypes.VERIDIAN_EMBER.get(), LavaParticle.Provider::new);
-        event.registerSpriteSet(MetallicsParticleTypes.FERROUS_FLAME.get(), LavaParticle.Provider::new);
+        event.registerSpriteSet(MetallicsParticleTypes.FERROUS_FLAME.get(), FlameParticle.Provider::new);
         event.registerSpriteSet(MetallicsParticleTypes.FERROUS_EMBER.get(), LavaParticle.Provider::new);
-        event.registerSpriteSet(MetallicsParticleTypes.PALE_FLAME.get(), LavaParticle.Provider::new);
+        event.registerSpriteSet(MetallicsParticleTypes.PALE_FLAME.get(), FlameParticle.Provider::new);
         event.registerSpriteSet(MetallicsParticleTypes.PALE_EMBER.get(), LavaParticle.Provider::new);
-        event.registerSpriteSet(MetallicsParticleTypes.AZURE_FLAME.get(), LavaParticle.Provider::new);
+        event.registerSpriteSet(MetallicsParticleTypes.AZURE_FLAME.get(), FlameParticle.Provider::new);
         event.registerSpriteSet(MetallicsParticleTypes.AZURE_EMBER.get(), LavaParticle.Provider::new);
-        event.registerSpriteSet(MetallicsParticleTypes.INFERNAL_FLAME.get(), LavaParticle.Provider::new);
+        event.registerSpriteSet(MetallicsParticleTypes.INFERNAL_FLAME.get(), FlameParticle.Provider::new);
         event.registerSpriteSet(MetallicsParticleTypes.INFERNAL_EMBER.get(), LavaParticle.Provider::new);
     }
 }

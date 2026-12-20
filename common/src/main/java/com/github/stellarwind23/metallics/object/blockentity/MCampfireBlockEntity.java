@@ -19,9 +19,7 @@ import net.minecraft.world.Containers;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.ItemContainerContents;
-import net.minecraft.world.item.crafting.CampfireCookingRecipe;
-import net.minecraft.world.item.crafting.RecipeManager;
-import net.minecraft.world.item.crafting.SingleRecipeInput;
+import net.minecraft.world.item.crafting.*;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.CampfireBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -30,6 +28,8 @@ import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.level.gameevent.GameEvent.Context;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
+
+import java.util.Optional;
 
 /**
  * Based on {@link net.minecraft.world.level.block.entity.CampfireBlockEntity}
@@ -118,13 +118,22 @@ public class MCampfireBlockEntity extends BlockEntity implements Clearable {
         }
     }
 
+    @Override
     protected void loadAdditional(CompoundTag compoundTag, HolderLookup.Provider provider) {
         super.loadAdditional(compoundTag, provider);
         this.items.clear();
         ContainerHelper.loadAllItems(compoundTag, this.items, provider);
-        compoundTag.getIntArray("CookingTimes");
-        compoundTag.getIntArray("CookingTotalTimes");
+        if (compoundTag.contains("CookingTimes", 11)) {
+            int[] times = compoundTag.getIntArray("CookingTimes");
+            System.arraycopy(times, 0, this.cookingProgress, 0, Math.min(this.cookingProgress.length, times.length));
+        }
+
+        if (compoundTag.contains("CookingTotalTimes", 11)) {
+            int[] totalTimes = compoundTag.getIntArray("CookingTotalTimes");
+            System.arraycopy(totalTimes, 0, this.cookingTime, 0, Math.min(this.cookingTime.length, totalTimes.length));
+        }
     }
+
 
     protected void saveAdditional(CompoundTag compoundTag, HolderLookup.Provider provider) {
         super.saveAdditional(compoundTag, provider);
@@ -132,6 +141,38 @@ public class MCampfireBlockEntity extends BlockEntity implements Clearable {
         compoundTag.putIntArray("CookingTimes", this.cookingProgress);
         compoundTag.putIntArray("CookingTotalTimes", this.cookingTime);
     }
+
+    private final RecipeManager.CachedCheck<SingleRecipeInput, CampfireCookingRecipe> quickCheck =
+            RecipeManager.createCheck(RecipeType.CAMPFIRE_COOKING);
+
+    public Optional<RecipeHolder<CampfireCookingRecipe>> getCookableRecipe(ItemStack stack) {
+        return this.items.stream().noneMatch(ItemStack::isEmpty)
+                ? Optional.empty()
+                : this.quickCheck.getRecipeFor(new SingleRecipeInput(stack), this.level);
+    }
+
+    public boolean placeFood(@Nullable LivingEntity entity, ItemStack stack, int cookTime) {
+        for (int i = 0; i < this.items.size(); ++i) {
+            ItemStack slot = this.items.get(i);
+            if (slot.isEmpty()) {
+                this.cookingTime[i] = cookTime;
+                this.cookingProgress[i] = 0;
+                this.items.set(i, stack.consumeAndReturn(1, entity));
+                assert this.level != null;
+                this.level.gameEvent(GameEvent.BLOCK_CHANGE, this.getBlockPos(), Context.of(entity, this.getBlockState()));
+                this.markUpdated();
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private void markUpdated() {
+        this.setChanged();
+        assert this.getLevel() != null;
+        this.getLevel().sendBlockUpdated(this.getBlockPos(), this.getBlockState(), this.getBlockState(), 3);
+    }
+
 
     public ClientboundBlockEntityDataPacket getUpdatePacket() {
         return ClientboundBlockEntityDataPacket.create(this);
@@ -143,37 +184,8 @@ public class MCampfireBlockEntity extends BlockEntity implements Clearable {
         return compoundTag;
     }
 
-    public boolean placeFood(@Nullable LivingEntity livingEntity, ItemStack itemStack, int i) {
-        for(int j = 0; j < this.items.size(); ++j) {
-            ItemStack itemStack2 = this.items.get(j);
-            if (itemStack2.isEmpty()) {
-                this.cookingTime[j] = i;
-                this.cookingProgress[j] = 0;
-                this.items.set(j, itemStack.consumeAndReturn(1, livingEntity));
-                assert this.level != null;
-                this.level.gameEvent(GameEvent.BLOCK_CHANGE, this.getBlockPos(), Context.of(livingEntity, this.getBlockState()));
-                this.markUpdated();
-                return true;
-            }
-        }
-
-        return false;
-    }
-
-    private void markUpdated() {
-        this.setChanged();
-        assert this.getLevel() != null;
-        this.getLevel().sendBlockUpdated(this.getBlockPos(), this.getBlockState(), this.getBlockState(), 3);
-    }
-
     public void clearContent() {
         this.items.clear();
-    }
-
-    public void preRemoveSideEffects(BlockPos blockPos, BlockState blockState) {
-        if (this.level != null) {
-            Containers.dropContents(this.level, blockPos, this.items);
-        }
     }
 
     protected void applyImplicitComponents(BlockEntity.DataComponentInput dataComponentInput) {

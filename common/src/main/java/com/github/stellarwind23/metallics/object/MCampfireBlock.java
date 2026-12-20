@@ -3,14 +3,15 @@ package com.github.stellarwind23.metallics.object;
 import com.github.stellarwind23.metallics.content.MetallicsBlockEntityTypes;
 import com.github.stellarwind23.metallics.object.blockentity.MCampfireBlockEntity;
 import com.mojang.serialization.Codec;
-import com.mojang.serialization.DataResult;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -59,18 +60,10 @@ import java.util.Optional;
  */
 public class MCampfireBlock extends BaseEntityBlock implements SimpleWaterloggedBlock {
 
-    protected static final MapCodec<SimpleParticleType> PARTICLE_OPTIONS_FIELD = BuiltInRegistries.PARTICLE_TYPE.byNameCodec().comapFlatMap((particleType) -> {
-        if (particleType instanceof SimpleParticleType simpleParticleType) {
-            return DataResult.success(simpleParticleType);
-        } else {
-            return DataResult.error(() -> "Not a SimpleParticleType: " + particleType);
-        }
-    }, (simpleParticleType) -> simpleParticleType).fieldOf("particle_options");
-
     public static final MapCodec<MCampfireBlock> CODEC = RecordCodecBuilder.mapCodec((instance) ->
             instance.group(
                     Codec.intRange(0, 1000).fieldOf("fire_damage").forGetter((campfireBlock) -> campfireBlock.fireDamage),
-                    PARTICLE_OPTIONS_FIELD.forGetter(campfireBlock -> campfireBlock.campfireParticle),
+                    ResourceLocation.CODEC.fieldOf("particle_type").forGetter(cb -> cb.campfireParticle),
                     propertiesCodec()).apply(instance, MCampfireBlock::new)
     );
     public static final BooleanProperty LIT;
@@ -80,22 +73,28 @@ public class MCampfireBlock extends BaseEntityBlock implements SimpleWaterlogged
     private static final VoxelShape SHAPE;
     private static final VoxelShape SHAPE_VIRTUAL_POST;
     private final int fireDamage;
-    private final SimpleParticleType campfireParticle;
+    private final ResourceLocation campfireParticle;
 
     public @NotNull MapCodec<MCampfireBlock> codec() {
         return CODEC;
     }
 
-    public MCampfireBlock(int fireDamage, SimpleParticleType campfireParticle, BlockBehaviour.Properties properties) {
+    public MCampfireBlock(int fireDamage, ResourceLocation campfireParticle, BlockBehaviour.Properties properties) {
         super(properties);
         this.fireDamage = fireDamage;
         this.campfireParticle = campfireParticle;
         this.registerDefaultState(this.stateDefinition.any().setValue(LIT, true).setValue(SIGNAL_FIRE, false).setValue(WATERLOGGED, false).setValue(FACING, Direction.NORTH));
     }
 
+    @Override
+    protected @NotNull RenderShape getRenderShape(BlockState blockState) {
+        return RenderShape.MODEL;
+    }
+
+
     protected @NotNull ItemInteractionResult useItemOn(ItemStack itemStack, BlockState blockState, Level level, BlockPos blockPos, Player player, InteractionHand interactionHand, BlockHitResult blockHitResult) {
         BlockEntity blockEntity = level.getBlockEntity(blockPos);
-        if (blockEntity instanceof CampfireBlockEntity campfireBlockEntity) {
+        if (blockEntity instanceof MCampfireBlockEntity campfireBlockEntity) {
             ItemStack itemStack2 = player.getItemInHand(interactionHand);
             Optional<RecipeHolder<CampfireCookingRecipe>> optional = campfireBlockEntity.getCookableRecipe(itemStack2);
             if (optional.isPresent()) {
@@ -151,7 +150,9 @@ public class MCampfireBlock extends BaseEntityBlock implements SimpleWaterlogged
 
             if (randomSource.nextInt(5) == 0) {
                 for(int i = 0; i < randomSource.nextInt(1) + 1; ++i) {
-                    level.addParticle(this.campfireParticle, (double)blockPos.getX() + (double)0.5F, (double)blockPos.getY() + (double)0.5F, (double)blockPos.getZ() + (double)0.5F, randomSource.nextFloat() / 2.0F, 5.0E-5, randomSource.nextFloat() / 2.0F);
+                    if (BuiltInRegistries.PARTICLE_TYPE.get(this.campfireParticle) instanceof ParticleOptions particleOptions) {
+                        level.addParticle(particleOptions, (double)blockPos.getX() + (double)0.5F, (double)blockPos.getY() + (double)0.5F, (double)blockPos.getZ() + (double)0.5F, randomSource.nextFloat() / 2.0F, 5.0E-5, randomSource.nextFloat() / 2.0F);
+                    }
                 }
             }
 

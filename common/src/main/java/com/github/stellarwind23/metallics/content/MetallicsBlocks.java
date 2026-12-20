@@ -150,8 +150,8 @@ public class MetallicsBlocks {
     public static RegistrySupplier<Block> SOUL_JACK_O_LANTERN;
 
     //Copper
-    public static RegistrySupplier<TorchBlock> VERIDIAN_TORCH;
-    public static RegistrySupplier<WallTorchBlock> VERIDIAN_WALL_TORCH;
+    public static RegistrySupplier<MTorchBlock> VERIDIAN_TORCH;
+    public static RegistrySupplier<MWallTorchBlock> VERIDIAN_WALL_TORCH;
 
     public static RegistrySupplier<MBrushingBlock> BRUSHING_COPPER_BLOCK;
     public static RegistrySupplier<MBrushingSlab> BRUSHING_COPPER_SLAB;
@@ -419,16 +419,16 @@ public class MetallicsBlocks {
     public static RegistrySupplier<Block> IRON_BUTTON;
     public static RegistrySupplier<Block> IRON_PRESSURE_PLATE;
 
-    public static RegistrySupplier<TorchBlock> FERROUS_TORCH;
-    public static RegistrySupplier<WallTorchBlock> FERROUS_WALL_TORCH;
+    public static RegistrySupplier<MTorchBlock> FERROUS_TORCH;
+    public static RegistrySupplier<MWallTorchBlock> FERROUS_WALL_TORCH;
     public static RegistrySupplier<MCampfireBlock> FERROUS_CAMPFIRE;
     public static RegistrySupplier<Block> FERROUS_JACK_O_LANTERN;
     public static RegistrySupplier<Block> FERROUS_LANTERN;
 
     //Blue Iron
     public static RegistrySupplier<ChainBlock> BLUE_IRON_CHAIN;
-    public static RegistrySupplier<TorchBlock> PALE_TORCH;
-    public static RegistrySupplier<WallTorchBlock> PALE_WALL_TORCH;
+    public static RegistrySupplier<MTorchBlock> PALE_TORCH;
+    public static RegistrySupplier<MWallTorchBlock> PALE_WALL_TORCH;
     public static RegistrySupplier<MCampfireBlock> PALE_CAMPFIRE;
     public static RegistrySupplier<Block> PALE_JACK_O_LANTERN;
     public static RegistrySupplier<LanternBlock> BLUE_IRON_LANTERN;
@@ -467,8 +467,8 @@ public class MetallicsBlocks {
     //Gold
     public static Supplier<BlockSetType> GOLD_SET;
 
-    public static RegistrySupplier<TorchBlock> AZURE_TORCH;
-    public static RegistrySupplier<WallTorchBlock> AZURE_WALL_TORCH;
+    public static RegistrySupplier<MTorchBlock> AZURE_TORCH;
+    public static RegistrySupplier<MWallTorchBlock> AZURE_WALL_TORCH;
     public static RegistrySupplier<MCampfireBlock> AZURE_CAMPFIRE;
     public static RegistrySupplier<Block> AZURE_JACK_O_LANTERN;
     public static RegistrySupplier<Block> GOLD_LANTERN;
@@ -508,7 +508,7 @@ public class MetallicsBlocks {
     public static Supplier<BlockSetType> NETHERITE_SET;
 
     public static RegistrySupplier<Block> INFERNAL_TORCH;
-    public static RegistrySupplier<WallTorchBlock> INFERNAL_WALL_TORCH;
+    public static RegistrySupplier<MWallTorchBlock> INFERNAL_WALL_TORCH;
     public static RegistrySupplier<MCampfireBlock> INFERNAL_CAMPFIRE;
     public static RegistrySupplier<Block> INFERNAL_JACK_O_LANTERN;
     public static RegistrySupplier<Block> NETHERITE_LANTERN;
@@ -700,8 +700,8 @@ public class MetallicsBlocks {
 
         //Copper
             //Torch
-        VERIDIAN_TORCH = registerBlock("veridian_torch", MBlock.normalNoTags(MDL_TORCH, props -> new TorchBlock(MetallicsParticleTypes.VERIDIAN_FLAME.get(), props), torchProps.getCopy()));
-        VERIDIAN_WALL_TORCH = registerBlock("veridian_wall_torch", MBlock.normalNoTags(MDL_WALL_TORCH, props -> new WallTorchBlock(MetallicsParticleTypes.VERIDIAN_FLAME.get(), props), torchProps.getCopy()).texture(modLoc("veridian_torch")));
+        VERIDIAN_TORCH = registerBlock("veridian_torch", MBlock.normalNoTags(MDL_TORCH, props -> new MTorchBlock(modLoc("veridian_flame"), props), torchProps.getCopy()));
+        VERIDIAN_WALL_TORCH = registerBlock("veridian_wall_torch", MBlock.normalNoTags(MDL_WALL_TORCH, props -> new MWallTorchBlock(modLoc("veridian_flame"), props), torchProps.getCopy()).texture(modLoc("veridian_torch")));
             //Chain
         COPPER_CHAIN = registerBlock("copper_chain", MBlock.normal(MDL_THICK_CHAIN, copperChainTags, props -> new MWeatheringChain(props, WeatheringCopper.WeatherState.UNAFFECTED), chainProps.strength(CPR_MSH).getCopy()));
         EXPOSED_COPPER_CHAIN = registerBlock("exposed_copper_chain", MBlock.normal(MDL_THICK_CHAIN, copperChainTags, props -> new MWeatheringChain(props, WeatheringCopper.WeatherState.UNAFFECTED), chainProps.strength(CPR_MSH).getCopy()));
@@ -845,7 +845,7 @@ public class MetallicsBlocks {
         WAXED_WEATHERED_COPPER_SLAB = registerBlock("waxed_weathered_copper_slab", MBlock.normal(MDL_SLAB, basicCopperTags, SlabBlock::new, stairSlabProps.strength(CPR_GRT).getCopy()).reusing(modLoc("weathered_copper_slab")));
         WAXED_OXIDIZED_COPPER_SLAB = registerBlock("waxed_oxidized_copper_slab", MBlock.normal(MDL_SLAB, basicCopperTags, SlabBlock::new, stairSlabProps.strength(CPR_GRT).getCopy()).reusing(modLoc("oxidized_copper_slab")));
 
-        VERIDIAN_CAMPFIRE = registerBlock("veridian_campfire", MBlock.normal(MDL_CAMPFIRE, campfireTags, props -> new MCampfireBlock(1, MetallicsParticleTypes.VERIDIAN_EMBER.get(), props), campfireProps.getCopy()));
+        VERIDIAN_CAMPFIRE = registerBlock("veridian_campfire", MBlock.normal(MDL_CAMPFIRE, campfireTags, props -> new MCampfireBlock(1, modLoc("veridian_ember"), props), campfireProps.getCopy()));
         VERIDIAN_JACK_O_LANTERN = registerBlock("veridian_jack_o_lantern", MBlock.normal(MDL_JACK_O_LANTERN, jackOLanternTags, CarvedPumpkinBlock::new, jackOLanternProps.getCopy()));
 
         COPPER_LAMP = registerBlock("copper_lamp", MBlock.normal(MDL_LAMP, basicCopperTags, props -> new MWeatheringLampBlock(props, WeatheringCopper.WeatherState.UNAFFECTED), lampProps.strength(CPR_LNT).getCopy()));
@@ -930,9 +930,9 @@ public class MetallicsBlocks {
         IRON_BUTTON = registerBlock("iron_button", MBlock.normal(MDL_BUTTON, basicIronTags, props -> new ButtonBlock(IRON_SET.get(), 20, props), buttonProps.strength(IRN_GRT).getCopy()));
         IRON_PRESSURE_PLATE = registerBlock("iron_pressure_plate", MBlock.normal(MDL_PRESSURE_PLATE, basicIronTags, props -> new PressurePlateBlock(IRON_SET.get(), props), buttonProps.strength(IRN_GRT).getCopy()));
 
-        FERROUS_TORCH = registerBlock("ferrous_torch", MBlock.normalNoTags(MDL_TORCH, props -> new TorchBlock(MetallicsParticleTypes.FERROUS_FLAME.get(), props), torchProps.getCopy()));
-        FERROUS_WALL_TORCH = registerBlock("ferrous_wall_torch", MBlock.normalNoTags(MDL_WALL_TORCH, props -> new WallTorchBlock(MetallicsParticleTypes.FERROUS_FLAME.get(), props), torchProps.getCopy()).texture(modLoc("ferrous_torch")));
-        FERROUS_CAMPFIRE = registerBlock("ferrous_campfire", MBlock.normal(MDL_CAMPFIRE, campfireTags, props -> new MCampfireBlock(1, MetallicsParticleTypes.FERROUS_EMBER.get(), props), campfireProps.getCopy()));
+        FERROUS_TORCH = registerBlock("ferrous_torch", MBlock.normalNoTags(MDL_TORCH, props -> new MTorchBlock(modLoc("ferrous_flame"), props), torchProps.getCopy()));
+        FERROUS_WALL_TORCH = registerBlock("ferrous_wall_torch", MBlock.normalNoTags(MDL_WALL_TORCH, props -> new MWallTorchBlock(modLoc("ferrous_flame"), props), torchProps.getCopy()).texture(modLoc("ferrous_torch")));
+        FERROUS_CAMPFIRE = registerBlock("ferrous_campfire", MBlock.normal(MDL_CAMPFIRE, campfireTags, props -> new MCampfireBlock(1, modLoc("ferrous_ember"), props), campfireProps.getCopy()));
         FERROUS_JACK_O_LANTERN = registerBlock("ferrous_jack_o_lantern", MBlock.normal(MDL_JACK_O_LANTERN, jackOLanternTags, CarvedPumpkinBlock::new, jackOLanternProps.getCopy()));
         FERROUS_LANTERN = registerBlock("ferrous_lantern", MBlock.normal(MDL_VANILLA_LANTERN, lanternTags, LanternBlock::new, lanternProps.strength(IRN_LNT).getCopy()));
 
@@ -970,9 +970,9 @@ public class MetallicsBlocks {
         BLUE_IRON_BUTTON = registerBlock("blue_iron_button", MBlock.normal(MDL_BUTTON, basicIronTags, props -> new ButtonBlock(IRON_SET.get(), 20, props), buttonProps.strength(IRN_GRT).getCopy()));
         BLUE_IRON_PRESSURE_PLATE = registerBlock("blue_iron_pressure_plate", MBlock.normal(MDL_PRESSURE_PLATE, basicIronTags, props -> new PressurePlateBlock(IRON_SET.get(), props), buttonProps.strength(IRN_GRT).getCopy()));
 
-        PALE_TORCH = registerBlock("pale_torch", MBlock.normalNoTags(MDL_TORCH, props -> new TorchBlock(MetallicsParticleTypes.PALE_FLAME.get(), props), torchProps.getCopy()));
-        PALE_WALL_TORCH = registerBlock("pale_wall_torch", MBlock.normalNoTags(MDL_WALL_TORCH, props -> new WallTorchBlock(MetallicsParticleTypes.PALE_FLAME.get(), props), torchProps.getCopy()).texture(modLoc("pale_torch")));
-        PALE_CAMPFIRE = registerBlock("pale_campfire", MBlock.normal(MDL_CAMPFIRE, campfireTags, props -> new MCampfireBlock(1, MetallicsParticleTypes.PALE_EMBER.get(), props), campfireProps.getCopy()));
+        PALE_TORCH = registerBlock("pale_torch", MBlock.normalNoTags(MDL_TORCH, props -> new MTorchBlock(modLoc("pale_flame"), props), torchProps.getCopy()));
+        PALE_WALL_TORCH = registerBlock("pale_wall_torch", MBlock.normalNoTags(MDL_WALL_TORCH, props -> new MWallTorchBlock(modLoc("pale_flame"), props), torchProps.getCopy()).texture(modLoc("pale_torch")));
+        PALE_CAMPFIRE = registerBlock("pale_campfire", MBlock.normal(MDL_CAMPFIRE, campfireTags, props -> new MCampfireBlock(1, modLoc("pale_ember"), props), campfireProps.getCopy()));
         PALE_JACK_O_LANTERN = registerBlock("pale_jack_o_lantern", MBlock.normal(MDL_JACK_O_LANTERN, jackOLanternTags, CarvedPumpkinBlock::new, jackOLanternProps.getCopy()));
         PALE_LANTERN = registerBlock("pale_lantern", MBlock.normal(MDL_VANILLA_LANTERN, lanternTags, LanternBlock::new, lanternProps.strength(IRN_LNT).getCopy()));
 
@@ -1009,9 +1009,9 @@ public class MetallicsBlocks {
         GOLD_GLASS_PANE = registerBlock("gold_glass_pane", MBlock.normal(MDL_PANE, basicGoldTags, IronBarsBlock::new, glassProps.strength(GLD_MSH).getCopy()));
         GOLD_TINTED_GLASS = registerBlock("gold_tinted_glass", MBlock.normal(MDL_CUBE, basicGoldTags, TintedGlassBlock::new, glassProps.strength(GLD_GRT).getCopy()));
 
-        AZURE_TORCH = registerBlock("azure_torch", MBlock.normalNoTags(MDL_TORCH, props -> new TorchBlock(MetallicsParticleTypes.AZURE_FLAME.get(), props), torchProps.getCopy()));
-        AZURE_WALL_TORCH = registerBlock("azure_wall_torch", MBlock.normalNoTags(MDL_WALL_TORCH, props -> new WallTorchBlock(MetallicsParticleTypes.AZURE_FLAME.get(), props), torchProps.getCopy()).texture(modLoc("azure_torch")));
-        AZURE_CAMPFIRE = registerBlock("azure_campfire", MBlock.normal(MDL_CAMPFIRE, campfireTags, props -> new MCampfireBlock(1, MetallicsParticleTypes.AZURE_EMBER.get(), props), campfireProps.getCopy()));
+        AZURE_TORCH = registerBlock("azure_torch", MBlock.normalNoTags(MDL_TORCH, props -> new MTorchBlock(modLoc("azure_flame"), props), torchProps.getCopy()));
+        AZURE_WALL_TORCH = registerBlock("azure_wall_torch", MBlock.normalNoTags(MDL_WALL_TORCH, props -> new MWallTorchBlock(modLoc("azure_flame"), props), torchProps.getCopy()).texture(modLoc("azure_torch")));
+        AZURE_CAMPFIRE = registerBlock("azure_campfire", MBlock.normal(MDL_CAMPFIRE, campfireTags, props -> new MCampfireBlock(1, modLoc("azure_ember"), props), campfireProps.getCopy()));
         AZURE_JACK_O_LANTERN = registerBlock("azure_jack_o_lantern", MBlock.normal(MDL_JACK_O_LANTERN, jackOLanternTags, CarvedPumpkinBlock::new, jackOLanternProps.getCopy()));
         AZURE_LANTERN = registerBlock("azure_lantern", MBlock.normal(MDL_ALT_LANTERN, goldLanternTags, LanternBlock::new, lanternProps.strength(GLD_LNT).getCopy()));
 
@@ -1048,9 +1048,9 @@ public class MetallicsBlocks {
         NETHERITE_GLASS_PANE = registerBlock("netherite_glass_pane", MBlock.normal(MDL_PANE, basicNetheriteTags, IronBarsBlock::new, glassProps.strength(NTR_MSH).getCopy()));
         NETHERITE_TINTED_GLASS = registerBlock("netherite_tinted_glass", MBlock.normal(MDL_CUBE, basicNetheriteTags, TintedGlassBlock::new, glassProps.strength(NTR_GRT).getCopy()));
 
-        INFERNAL_TORCH = registerBlock("infernal_torch", MBlock.normalNoTags(MDL_TORCH, props -> new TorchBlock(MetallicsParticleTypes.INFERNAL_FLAME.get(), props), torchProps.getCopy()));
-        INFERNAL_WALL_TORCH = registerBlock("infernal_wall_torch", MBlock.normalNoTags(MDL_WALL_TORCH, props -> new WallTorchBlock(MetallicsParticleTypes.INFERNAL_FLAME.get(), props), torchProps.getCopy()).texture(modLoc("infernal_torch")));
-        INFERNAL_CAMPFIRE = registerBlock("infernal_campfire", MBlock.normal(MDL_CAMPFIRE, campfireTags, props -> new MCampfireBlock(1, MetallicsParticleTypes.INFERNAL_EMBER.get(), props), campfireProps.getCopy()));
+        INFERNAL_TORCH = registerBlock("infernal_torch", MBlock.normalNoTags(MDL_TORCH, props -> new MTorchBlock(modLoc("infernal_flame"), props), torchProps.getCopy()));
+        INFERNAL_WALL_TORCH = registerBlock("infernal_wall_torch", MBlock.normalNoTags(MDL_WALL_TORCH, props -> new MWallTorchBlock(modLoc("infernal_flame"), props), torchProps.getCopy()).texture(modLoc("infernal_torch")));
+        INFERNAL_CAMPFIRE = registerBlock("infernal_campfire", MBlock.normal(MDL_CAMPFIRE, campfireTags, props -> new MCampfireBlock(1, modLoc("infernal_ember"), props), campfireProps.getCopy()));
         INFERNAL_JACK_O_LANTERN = registerBlock("infernal_jack_o_lantern", MBlock.normal(MDL_JACK_O_LANTERN, jackOLanternTags, CarvedPumpkinBlock::new, jackOLanternProps.getCopy()));
         INFERNAL_LANTERN = registerBlock("infernal_lantern", MBlock.normal(MDL_ALT_LANTERN, lanternTags, LanternBlock::new, lanternProps.strength(NTR_LNT).getCopy()));
 
