@@ -7,6 +7,9 @@ import net.minecraft.world.level.block.Block;
 
 public class MetallicsTags {
 
+    //Common
+    public static MTag<Item> common_coal;
+
     //Vanilla
         //Item
     public static MTag<Item> piglin_loved;
@@ -41,6 +44,9 @@ public class MetallicsTags {
     public static MTag<Block> nitre_ore_replaceables;
 
     public static void init() {
+
+        //Common
+        common_coal = MTag.common(Registries.ITEM, "coal", "minecraft:coal", "minecraft:charcoal");
 
         //Vanilla
         piglin_loved = MTag.vanilla(Registries.ITEM, "piglin_loved");
