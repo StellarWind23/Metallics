@@ -66,11 +66,10 @@ public class MLootTableProvider extends FabricBlockLootTableProvider {
     private void ore(MLootTable table, Block block) {
         if (table.blocks().length < 2) throw new IllegalStateException("The ore table of " + table.blocks()[0] + " needs a drop as its second id");
 
-        HolderLookup.RegistryLookup<Enchantment> enchantments = registries.lookupOrThrow(Registries.ENCHANTMENT);
         add(block, createSilkTouchDispatchTable(block, applyExplosionDecay(block,
                 LootItem.lootTableItem(item(table.blocks()[1]))
                         .apply(SetItemCountFunction.setCount(UniformGenerator.between(table.count(), max(table))))
-                        .apply(ApplyBonusCount.addOreBonusCount(enchantments.getOrThrow(Enchantments.FORTUNE))))));
+                        .apply(ApplyBonusCount.addOreBonusCount(Enchantments.FORTUNE)))));
     }
 
     /** An item with a count, that explosions can destroy. */
