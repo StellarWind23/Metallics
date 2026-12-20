@@ -5,5 +5,5 @@
     "translate": "trim_material.metallics.exposed_copper"
   },
   "ingredient": "metallics:exposed_copper_ingot",
-  "item_model_index": 1
+  "item_model_index": 0.51
 }

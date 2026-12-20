@@ -1,0 +1,19 @@
+{
+  "sources": [
+    {
+      "type": "minecraft:paletted_permutations",
+      "textures": [
+        "minecraft:trims/items/helmet_trim",
+        "minecraft:trims/items/chestplate_trim",
+        "minecraft:trims/items/leggings_trim",
+        "minecraft:trims/items/boots_trim"
+      ],
+      "palette_key": "minecraft:trims/color_palettes/trim_palette",
+      "permutations": {
+        "exposed_copper": "metallics:trims/color_palettes/exposed_copper",
+        "weathered_copper": "metallics:trims/color_palettes/weathered_copper",
+        "oxidized_copper": "metallics:trims/color_palettes/oxidized_copper"
+      }
+    }
+  ]
+}
