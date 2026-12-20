@@ -1214,6 +1214,17 @@ public class MetallicsBlocks {
                 WAXED_OXIDIZED_COPPER_MESH.get()
         );
 
+        VERIDIAN_LANTERNS = new WeatheringCopperBlocks(
+                VERIDIAN_LANTERN.get(),
+                EXPOSED_VERIDIAN_LANTERN.get(),
+                WEATHERED_VERIDIAN_LANTERN.get(),
+                OXIDIZED_VERIDIAN_LANTERN.get(),
+                WAXED_VERIDIAN_LANTERN.get(),
+                WAXED_EXPOSED_VERIDIAN_LANTERN.get(),
+                WAXED_WEATHERED_VERIDIAN_LANTERN.get(),
+                WAXED_OXIDIZED_VERIDIAN_LANTERN.get()
+        );
+
         COPPER_CHAINS = new WeatheringCopperBlocks(
                 COPPER_CHAIN.get(),
                 EXPOSED_COPPER_CHAIN.get(),

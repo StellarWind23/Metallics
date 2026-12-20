@@ -163,6 +163,15 @@
     "metallics:weathered_copper_grate_slab": {
       "next_oxidation_stage": "metallics:oxidized_copper_grate_slab"
     },
+    "metallics:veridian_lantern": {
+      "next_oxidation_stage": "metallics:exposed_veridian_lantern"
+    },
+    "metallics:exposed_veridian_lantern": {
+      "next_oxidation_stage": "metallics:weathered_veridian_lantern"
+    },
+    "metallics:weathered_veridian_lantern": {
+      "next_oxidation_stage": "metallics:oxidized_veridian_lantern"
+    },
     "metallics:copper_chain": {
       "next_oxidation_stage": "metallics:exposed_copper_chain"
     },

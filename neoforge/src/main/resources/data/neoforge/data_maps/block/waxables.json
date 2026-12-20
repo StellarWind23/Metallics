@@ -187,6 +187,18 @@
     "metallics:oxidized_copper_grate_slab": {
       "waxed": "metallics:waxed_oxidized_copper_grate_slab"
     },
+    "metallics:veridian_lantern": {
+      "waxed": "metallics:waxed_veridian_lantern"
+    },
+    "metallics:exposed_veridian_lantern": {
+      "waxed": "metallics:waxed_exposed_veridian_lantern"
+    },
+    "metallics:weathered_veridian_lantern": {
+      "waxed": "metallics:waxed_weathered_veridian_lantern"
+    },
+    "metallics:oxidized_veridian_lantern": {
+      "waxed": "metallics:waxed_oxidized_veridian_lantern"
+    },
     "metallics:copper_chain": {
       "waxed": "metallics:waxed_copper_chain"
     },
