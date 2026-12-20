@@ -23,10 +23,12 @@ public class MWeatheringMeshTrapdoor extends MMeshTrapdoor implements MWeatherin
         return this.weatherState;
     }
 
+    @Override
     public void randomTick(BlockState blockState, ServerLevel serverLevel, BlockPos blockPos, RandomSource randomSource) {
         this.changeOverTime(blockState, serverLevel, blockPos, randomSource);
     }
 
+    @Override
     public boolean isRandomlyTicking(BlockState blockState) {
         return this.getAge() != WeatherState.OXIDIZED;
     }

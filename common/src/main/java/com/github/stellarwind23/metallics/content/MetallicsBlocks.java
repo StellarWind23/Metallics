@@ -745,8 +745,8 @@ public class MetallicsBlocks {
         WAXED_OXIDIZED_COPPER_CHAIN = registerBlock("waxed_oxidized_copper_chain", MBlock.normal(MDL_THICK_CHAIN, copperChainTags, ChainBlock::new, chainProps.strength(CPR_MSH).getCopy()).reusing(modLoc("oxidized_copper_chain")));
 
             //Bars
-        COPPER_BARS = registerBlock("copper_bars", MBlock.normal(MDL_BARS, copperBarsTags, props -> new MWeatheringBars(WeatheringCopper.WeatherState.UNAFFECTED, props), chainProps.strength(CPR_STR).getCopy()));
-        EXPOSED_COPPER_BARS = registerBlock("exposed_copper_bars", MBlock.normal(MDL_BARS, copperBarsTags, props -> new MWeatheringBars(WeatheringCopper.WeatherState.EXPOSED, props), chainProps.strength(CPR_STR).getCopy()));
+        COPPER_BARS = registerBlock("copper_bars", MBlock.normal(MDL_BARS, copperBarsTags, props -> new MWeatheringBars(WeatheringCopper.WeatherState.UNAFFECTED, props), barsProps.strength(CPR_STR).getCopy()));
+        EXPOSED_COPPER_BARS = registerBlock("exposed_copper_bars", MBlock.normal(MDL_BARS, copperBarsTags, props -> new MWeatheringBars(WeatheringCopper.WeatherState.EXPOSED, props), barsProps.strength(CPR_STR).getCopy()));
         WEATHERED_COPPER_BARS = registerBlock("weathered_copper_bars", MBlock.normal(MDL_BARS, copperBarsTags, props -> new MWeatheringBars(WeatheringCopper.WeatherState.WEATHERED, props), barsProps.strength(CPR_STR).getCopy()));
         OXIDIZED_COPPER_BARS = registerBlock("oxidized_copper_bars", MBlock.normal(MDL_BARS, copperBarsTags, props -> new MWeatheringBars(WeatheringCopper.WeatherState.OXIDIZED, props), barsProps.strength(CPR_STR).getCopy()));
         WAXED_COPPER_BARS = registerBlock("waxed_copper_bars", MBlock.normal(MDL_BARS, copperBarsTags, IronBarsBlock::new, barsProps.strength(CPR_STR).getCopy()).reusing(modLoc("copper_bars")));

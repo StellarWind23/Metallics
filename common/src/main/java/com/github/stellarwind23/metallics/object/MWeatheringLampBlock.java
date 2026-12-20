@@ -23,10 +23,12 @@ public class MWeatheringLampBlock extends RedstoneLampBlock implements MWeatheri
         return this.weatherState;
     }
 
+    @Override
     public void randomTick(BlockState blockState, ServerLevel serverLevel, BlockPos blockPos, RandomSource randomSource) {
         this.changeOverTime(blockState, serverLevel, blockPos, randomSource);
     }
 
+    @Override
     public boolean isRandomlyTicking(BlockState blockState) {
         return this.getAge() != WeatherState.OXIDIZED;
     }
