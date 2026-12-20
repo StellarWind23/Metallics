@@ -22,7 +22,7 @@ public class MetallicsRecipes {
 //    }
 //
 //    private static <T extends CustomRecipe> RegistrySupplier<RecipeSerializer<T>> registerCustomRecipe(String name, CustomRecipe.Serializer.Factory<T> customRecipe) {
-//        ResourceLocation id = ResourceLocation.fromNamespaceAndPath(Metallics.MOD_ID, name);
+//        ResourceLocation id = new ResourceLocation(Metallics.MOD_ID, name);
 //        return SERIALIZERS.register(id, () -> new CustomRecipe.Serializer<T>(customRecipe));
 //    }
 
@@ -332,7 +332,7 @@ public class MetallicsRecipes {
     }
 
     private static ResourceLocation i(String raw) {
-        return ResourceLocation.parse(raw);
+        return ResourceLocation.tryParse(raw);
     }
 
     private static String modLoc(String path) {

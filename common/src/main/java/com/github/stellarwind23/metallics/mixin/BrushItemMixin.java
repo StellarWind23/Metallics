@@ -58,7 +58,7 @@ public abstract class BrushItemMixin {
                     }
 
                     if (block instanceof MBrushable brushable) {
-                        int j = self.getUseDuration(itemStack, livingEntity) - i + 1;
+                        int j = self.getUseDuration(itemStack) - i + 1;
                         boolean bl = j % 10 == 5;
                         if (bl) {
                             HumanoidArm humanoidArm = livingEntity.getUsedItemHand() == InteractionHand.MAIN_HAND ? player.getMainArm() : player.getMainArm().getOpposite();

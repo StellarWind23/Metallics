@@ -11,7 +11,6 @@ import com.github.stellarwind23.metallics.util.WeatheringCopperBlocks;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
 import net.fabricmc.fabric.api.biome.v1.BiomeSelectors;
-import net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder;
 import net.fabricmc.fabric.api.registry.OxidizableBlocksRegistry;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -102,23 +101,24 @@ public final class MetallicsFabric implements ModInitializer {
         BiomeModifications.addFeature(
                 BiomeSelectors.tag(TagKey.create(
                         Registries.BIOME,
-                        ResourceLocation.fromNamespaceAndPath(
+                        new ResourceLocation(
                                 Metallics.MOD_ID,
                                 "nitre_ore_biomes"
                         )
                 )),
                 GenerationStep.Decoration.UNDERGROUND_ORES,
-                ResourceKey.create(Registries.PLACED_FEATURE, ResourceLocation.fromNamespaceAndPath(Metallics.MOD_ID, "ore_vitralite"))
+                ResourceKey.create(Registries.PLACED_FEATURE, new ResourceLocation(Metallics.MOD_ID, "ore_vitralite"))
         );
     }
 
-    public static <E extends BlockEntity> Supplier<BlockEntityType<E>> registerBlockEntity(String name, FabricBlockEntityTypeBuilder.Factory<? extends E> factory, Block... blocks) {
+    @SuppressWarnings("unchecked")
+    public static <E extends BlockEntity> Supplier<BlockEntityType<E>> registerBlockEntity(String name, BlockEntityType.BlockEntitySupplier<? extends E> factory, Block... blocks) {
         var type = Registry.register(
                 BuiltInRegistries.BLOCK_ENTITY_TYPE,
-                ResourceLocation.fromNamespaceAndPath(Metallics.MOD_ID, name),
-                FabricBlockEntityTypeBuilder.<E>create(factory, blocks).build()
+                new ResourceLocation(Metallics.MOD_ID, name),
+                BlockEntityType.Builder.of(factory, blocks).build()
         );
-        return () -> type;
+        return () -> (BlockEntityType<E>) type;
     }
 
     private static void registerBlockSetType(BlockSetType type) {

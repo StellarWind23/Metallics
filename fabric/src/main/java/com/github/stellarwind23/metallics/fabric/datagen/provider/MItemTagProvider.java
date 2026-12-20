@@ -42,9 +42,9 @@ public class MItemTagProvider extends FabricTagProvider.ItemTagProvider {
             for(String entry : iTag.values()) {
                 //Handle values/tag refs differently
                 if(entry.startsWith("#")) {
-                    tagRefs.put(id, TagKey.create(Registries.ITEM, ResourceLocation.parse(entry.replace("#",""))));
+                    tagRefs.put(id, TagKey.create(Registries.ITEM, ResourceLocation.tryParse(entry.replace("#",""))));
                 } else {
-                    ResourceLocation entryId = ResourceLocation.parse(entry);
+                    ResourceLocation entryId = ResourceLocation.tryParse(entry);
                     if (!BuiltInRegistries.ITEM.containsKey(entryId)) {
                         throw new IllegalStateException("Tag '" + id + "' lists '" + entry + "', which isn't a registered item");
                     }
@@ -68,7 +68,7 @@ public class MItemTagProvider extends FabricTagProvider.ItemTagProvider {
         allTags.addAll(tagRefs.keySet());
 
         for (String tag : allTags) {
-            var builder = getOrCreateTagBuilder(TagKey.create(Registries.ITEM, ResourceLocation.parse(tag)));
+            var builder = getOrCreateTagBuilder(TagKey.create(Registries.ITEM, ResourceLocation.tryParse(tag)));
             builder.setReplace(false);
 
             //Add all the blocks

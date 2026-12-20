@@ -112,7 +112,7 @@ public class MCampfireBlock extends BaseEntityBlock implements SimpleWaterlogged
 
     protected void entityInside(BlockState blockState, Level level, BlockPos blockPos, Entity entity) {
         if (blockState.getValue(LIT) && entity instanceof LivingEntity) {
-            entity.hurt(level.damageSources().campfire(), (float)this.fireDamage);
+            entity.hurt(level.damageSources().inFire(), (float)this.fireDamage);
         }
 
         super.entityInside(blockState, level, blockPos, entity);

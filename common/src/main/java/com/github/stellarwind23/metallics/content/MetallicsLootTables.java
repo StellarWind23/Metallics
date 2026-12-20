@@ -47,6 +47,6 @@ public class MetallicsLootTables {
     }
 
     private static ResourceLocation modLoc(String path) {
-        return ResourceLocation.fromNamespaceAndPath(Metallics.MOD_ID, path);
+        return new ResourceLocation(Metallics.MOD_ID, path);
     }
 }

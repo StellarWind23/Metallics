@@ -46,7 +46,7 @@ public class MModelProvider extends FabricModelProvider {
     private static final PropertyDispatch ROTATION_TORCH = BlockModelGenerators.createTorchHorizontalDispatch();
 
     private static ResourceLocation mod(String path) {
-        return ResourceLocation.fromNamespaceAndPath(Metallics.MOD_ID, path);
+        return new ResourceLocation(Metallics.MOD_ID, path);
     }
 
     private static Variant variant(ResourceLocation model) {
@@ -80,7 +80,7 @@ public class MModelProvider extends FabricModelProvider {
         }
 
         ResourceLocation blockTexture(String suffix) {
-            return ResourceLocation.fromNamespaceAndPath(texId().getNamespace(), "block/" + texId().getPath() + suffix);
+            return new ResourceLocation(texId().getNamespace(), "block/" + texId().getPath() + suffix);
         }
 
         /** The model this block would generate itself. */
@@ -229,8 +229,8 @@ public class MModelProvider extends FabricModelProvider {
     private static void jackOLantern(BlockModelGenerators gen, Ctx c) {
         TextureMapping textures = new TextureMapping()
                 .put(TextureSlot.FRONT, c.blockTexture())
-                .put(TextureSlot.SIDE, ResourceLocation.withDefaultNamespace("block/pumpkin_side"))
-                .put(TextureSlot.TOP, ResourceLocation.withDefaultNamespace("block/pumpkin_top"));
+                .put(TextureSlot.SIDE, new ResourceLocation("minecraft", "block/pumpkin_side"))
+                .put(TextureSlot.TOP, new ResourceLocation("minecraft", "block/pumpkin_top"));
 
         ResourceLocation model = make(gen, c, ModelTemplates.CUBE_ORIENTABLE, "", textures);
 
@@ -319,7 +319,7 @@ public class MModelProvider extends FabricModelProvider {
     private static void mesh(BlockModelGenerators gen, Ctx c) {
         String metal = metalPrefix(c, "_mesh");
         ResourceLocation grate = COPPER_FAMILY.contains(metal)
-                ? ResourceLocation.withDefaultNamespace("block/" + metal + "_grate")
+                ? new ResourceLocation("minecraft", "block/" + metal + "_grate")
                 : modTex(metal + "_grate");
         TextureMapping textures = new TextureMapping()
                 .put(MTemplates.MESH_SLOT, grate)
@@ -547,7 +547,7 @@ public class MModelProvider extends FabricModelProvider {
         m.reuseModel().ifPresentOrElse(
                 other -> gen.output.accept(itemModelLoc, new DelegatedModel(mod("item/" + other.getPath()))),
                 () -> template.create(itemModelLoc,
-                        TextureMapping.layer0(ResourceLocation.fromNamespaceAndPath(t.getNamespace(), t.getPath().replace("_pane", ""))), gen.output)
+                        TextureMapping.layer0(new ResourceLocation(t.getNamespace(), t.getPath().replace("_pane", ""))), gen.output)
         );
     }
 
@@ -580,7 +580,10 @@ public class MModelProvider extends FabricModelProvider {
         if (m.reuseModel().isEmpty() && block.reuseModel().isPresent()) {
             throw new IllegalStateException("The block of '" + id + "' reuses models, so the item has to say which ones as well (.reusing)");
         }
-        String path = m.reuseModel().map(MModelProvider::modelPath).orElseGet(() -> modelPath(blockId));
+        String path = m.reuseModel().map(MModelProvider::modelPath).orElseGet(() -> {
+            assert blockId != null;
+            return modelPath(blockId);
+        });
         ResourceLocation model = mod("block/" + path + blockModelSuffix(type));
 
         gen.output.accept(ModelLocationUtils.getModelLocation(item), new DelegatedModel(model));

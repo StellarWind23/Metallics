@@ -62,7 +62,7 @@ public record MRecipe(RecipeCategory category, ResourceLocation id, ResourceLoca
     public static MRecipe vanillaOverride(RecipeCategory category, ResourceLocation id, ResourceLocation result, int count, String recipeType, String...items) {
         List<String> l = Arrays.stream(items).toList();
         var a = l.toArray(new String[0]);
-        return new MRecipe(category, ResourceLocation.withDefaultNamespace(id.getPath()), result, count, recipeType, Optional.empty(), a);
+        return new MRecipe(category, new ResourceLocation(id.getPath()), result, count, recipeType, Optional.empty(), a);
     }
 
     public static MRecipe vanillaOverrideWithGroup(RecipeCategory category, ResourceLocation id, ResourceLocation result, int count, String recipeType, String group, String...items) {

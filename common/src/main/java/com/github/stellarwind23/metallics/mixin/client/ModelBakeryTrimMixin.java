@@ -19,7 +19,7 @@ public abstract class ModelBakeryTrimMixin {
 
     @Unique
     private static final ResourceLocation METALLICS$TRIM_TYPE =
-            ResourceLocation.withDefaultNamespace("trim_type");
+            new ResourceLocation("minecraft", "trim_type");
 
     // Must match the item_model_index values in data/metallics/trim_material/*.json
     @Unique
@@ -47,7 +47,7 @@ public abstract class ModelBakeryTrimMixin {
 
         String itemPath = resourceLocation.getPath(); // e.g. "item/diamond_chestplate"
         for (TrimEntry trim : METALLICS$TRIMS) {
-            ResourceLocation childModel = ResourceLocation.fromNamespaceAndPath(
+            ResourceLocation childModel = new ResourceLocation(
                     Metallics.MOD_ID,
                     itemPath + "_" + trim.name() + "_trim"
             );

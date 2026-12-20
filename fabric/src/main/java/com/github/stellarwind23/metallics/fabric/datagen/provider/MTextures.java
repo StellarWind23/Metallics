@@ -26,11 +26,11 @@ public final class MTextures {
     private MTextures() {}
 
     private static ResourceLocation mod(String path) {
-        return ResourceLocation.fromNamespaceAndPath(Metallics.MOD_ID, path);
+        return new ResourceLocation(Metallics.MOD_ID, path);
     }
 
     private static ResourceLocation vanilla(String path) {
-        return ResourceLocation.withDefaultNamespace(path);
+        return new ResourceLocation("minecraft", path);
     }
 
     public static boolean isWaxed(String path) {

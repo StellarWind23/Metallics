@@ -18,21 +18,21 @@ public final class MTemplates {
     public static final TextureSlot DOUBLE_GRATE = TextureSlot.create("double_grate");
 
     public static final ModelTemplate GRATE_SLAB_TOP = new ModelTemplate(
-            Optional.of(ResourceLocation.fromNamespaceAndPath(Metallics.MOD_ID, "block/template_grate_slab_top")),
+            Optional.of(new ResourceLocation(Metallics.MOD_ID, "block/template_grate_slab_top")),
             Optional.of("_top"),
             GRATE,
             DOUBLE_GRATE
     );
 
     public static final ModelTemplate GRATE_SLAB_BOTTOM = new ModelTemplate(
-            Optional.of(ResourceLocation.fromNamespaceAndPath(Metallics.MOD_ID, "block/template_grate_slab")),
+            Optional.of(new ResourceLocation(Metallics.MOD_ID, "block/template_grate_slab")),
             Optional.empty(),
             GRATE,
             DOUBLE_GRATE
     );
 
     public static final ModelTemplate GRATE_SLAB_DOUBLE = new ModelTemplate(
-            Optional.of(ResourceLocation.fromNamespaceAndPath(Metallics.MOD_ID, "block/template_grate_slab_double")),
+            Optional.of(new ResourceLocation(Metallics.MOD_ID, "block/template_grate_slab_double")),
             Optional.of("_double"),
             GRATE,
             DOUBLE_GRATE
@@ -98,10 +98,10 @@ public final class MTemplates {
     private MTemplates() {}
 
     private static ModelTemplate vanilla(String parent, TextureSlot... slots) {
-        return new ModelTemplate(Optional.of(ResourceLocation.withDefaultNamespace(parent)), Optional.empty(), slots);
+        return new ModelTemplate(Optional.of(new ResourceLocation("minecraft", parent)), Optional.empty(), slots);
     }
 
     private static ModelTemplate mod(String parent, TextureSlot... slots) {
-        return new ModelTemplate(Optional.of(ResourceLocation.fromNamespaceAndPath(Metallics.MOD_ID, parent)), Optional.empty(), slots);
+        return new ModelTemplate(Optional.of(new ResourceLocation(Metallics.MOD_ID, parent)), Optional.empty(), slots);
     }
 }

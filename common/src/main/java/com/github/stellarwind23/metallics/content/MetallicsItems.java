@@ -388,9 +388,9 @@ public class MetallicsItems {
 
         ITEMS = DeferredRegister.create(Metallics.MOD_ID, Registries.ITEM);
 
-        EXPOSED_COPPER_TRIM = ResourceKey.create(Registries.TRIM_MATERIAL, ResourceLocation.fromNamespaceAndPath(Metallics.MOD_ID, "exposed_copper"));
-        WEATHERED_COPPER_TRIM = ResourceKey.create(Registries.TRIM_MATERIAL, ResourceLocation.fromNamespaceAndPath(Metallics.MOD_ID, "weathered_copper"));
-        OXIDIZED_COPPER_TRIM = ResourceKey.create(Registries.TRIM_MATERIAL, ResourceLocation.fromNamespaceAndPath(Metallics.MOD_ID, "oxidized_copper"));
+        EXPOSED_COPPER_TRIM = ResourceKey.create(Registries.TRIM_MATERIAL, new ResourceLocation(Metallics.MOD_ID, "exposed_copper"));
+        WEATHERED_COPPER_TRIM = ResourceKey.create(Registries.TRIM_MATERIAL, new ResourceLocation(Metallics.MOD_ID, "weathered_copper"));
+        OXIDIZED_COPPER_TRIM = ResourceKey.create(Registries.TRIM_MATERIAL, new ResourceLocation(Metallics.MOD_ID, "oxidized_copper"));
 
         //Register stuff here ▼▼▼
         VITRALITE = registerItem("vitralite", MItem.normal(MDL_FLAT, Item::new));
@@ -800,7 +800,7 @@ public class MetallicsItems {
 
     @SuppressWarnings("UnstableApiUsage")
     private static <T extends Item> RegistrySupplier<T> registerItem(String name, MItem<T> mItem) {
-        ResourceLocation id = ResourceLocation.fromNamespaceAndPath(Metallics.MOD_ID, name);
+        ResourceLocation id = new ResourceLocation(Metallics.MOD_ID, name);
         ResourceKey<Item> key = ResourceKey.create(Registries.ITEM, id);
 
         mItem.declare(id);
@@ -813,16 +813,16 @@ public class MetallicsItems {
     }
 
     private static ResourceLocation vanLoc(String path) {
-        return ResourceLocation.withDefaultNamespace(path);
+        return new ResourceLocation("minecraft", path);
     }
 
     private static ResourceLocation modLoc(String path) {
-        return ResourceLocation.fromNamespaceAndPath(Metallics.MOD_ID, path);
+        return new ResourceLocation(Metallics.MOD_ID, path);
     }
 
     /** Registers a vanilla item that this mod re-textures, so datagen treats it like one of the mod's own items. */
     private static <T extends Item> void overrideItem(String name, MItem<T> mItem) {
-        ResourceLocation id = ResourceLocation.withDefaultNamespace(name);
+        ResourceLocation id = new ResourceLocation("minecraft", name);
         if(!BuiltInRegistries.ITEM.containsKey(id)) {
             throw new IllegalStateException("There is no vanilla item " + id);
         }

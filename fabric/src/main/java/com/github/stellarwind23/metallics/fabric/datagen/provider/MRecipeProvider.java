@@ -50,18 +50,18 @@ public class MRecipeProvider extends FabricRecipeProvider {
 
                     for(String s : recipe.items()) {
                         if(s.startsWith("#")) {
-                            r.requires(tKey(ResourceLocation.parse(s.replace("#",""))));
+                            r.requires(tKey(ResourceLocation.tryParse(s.replace("#",""))));
                         } else {
-                            r.requires(itemLookup(rKey(ResourceLocation.parse(s))));
+                            r.requires(itemLookup(rKey(ResourceLocation.tryParse(s))));
                         }
                     }
 
                     var us = recipe.items()[0]; // 0 = unlock item
                     if(us.startsWith("#")) {
-                        var u = tKey(ResourceLocation.parse(us.replace("#","")));
+                        var u = tKey(ResourceLocation.tryParse(us.replace("#","")));
                         r.unlockedBy("has_" + u.location().getPath(), has(u));
                     } else {
-                        var u = itemLookup(rKey(ResourceLocation.parse(us)));
+                        var u = itemLookup(rKey(ResourceLocation.tryParse(us)));
                         r.unlockedBy(getHasName(u), has(u));
                     }
                     
@@ -81,20 +81,20 @@ public class MRecipeProvider extends FabricRecipeProvider {
 
                     var ms = recipe.items()[0]; // 0 = middle item
                     if(ms.startsWith("#")) {
-                        var m = tKey(ResourceLocation.parse(ms.replace("#","")));
+                        var m = tKey(ResourceLocation.tryParse(ms.replace("#","")));
                         r.define('#', m);
                     } else {
-                        var m = itemLookup(rKey(ResourceLocation.parse(ms)));
+                        var m = itemLookup(rKey(ResourceLocation.tryParse(ms)));
                         r.define('#', m);
                     }
 
                     var ss = recipe.items()[1]; // 1 = surround item
                     if(ss.startsWith("#")) {
-                        var s = tKey(ResourceLocation.parse(ss.replace("#","")));
+                        var s = tKey(ResourceLocation.tryParse(ss.replace("#","")));
                         r.define('.', s);
                         r.unlockedBy("has_" + s.location().getPath(), has(s));
                     } else {
-                        var s = itemLookup(rKey(ResourceLocation.parse(ss)));
+                        var s = itemLookup(rKey(ResourceLocation.tryParse(ss)));
                         r.define('.', s);
                         r.unlockedBy(getHasName(s), has(s));
                     }
@@ -115,20 +115,20 @@ public class MRecipeProvider extends FabricRecipeProvider {
 
                     var ms = recipe.items()[0]; // 0 = middle item
                     if(ms.startsWith("#")) {
-                        var m = tKey(ResourceLocation.parse(ms.replace("#","")));
+                        var m = tKey(ResourceLocation.tryParse(ms.replace("#","")));
                         r.define('#', m);
                     } else {
-                        var m = itemLookup(rKey(ResourceLocation.parse(ms)));
+                        var m = itemLookup(rKey(ResourceLocation.tryParse(ms)));
                         r.define('#', m);
                     }
 
                     var ss = recipe.items()[1]; // 1 = surround item
                     if(ss.startsWith("#")) {
-                        var s = tKey(ResourceLocation.parse(ss.replace("#","")));
+                        var s = tKey(ResourceLocation.tryParse(ss.replace("#","")));
                         r.define('.', s);
                         r.unlockedBy("has_" + s.location().getPath(), has(s));
                     } else {
-                        var s = itemLookup(rKey(ResourceLocation.parse(ss)));
+                        var s = itemLookup(rKey(ResourceLocation.tryParse(ss)));
                         r.define('.', s);
                         r.unlockedBy(getHasName(s), has(s));
                     }
@@ -149,11 +149,11 @@ public class MRecipeProvider extends FabricRecipeProvider {
 
                     var ms = recipe.items()[0]; // 0 = middle item
                     if(ms.startsWith("#")) {
-                        var m = tKey(ResourceLocation.parse(ms.replace("#","")));
+                        var m = tKey(ResourceLocation.tryParse(ms.replace("#","")));
                         r.define('#', m);
                         r.unlockedBy("has_" + m.location().getPath(), has(m));
                     } else {
-                        var m = itemLookup(rKey(ResourceLocation.parse(ms)));
+                        var m = itemLookup(rKey(ResourceLocation.tryParse(ms)));
                         r.define('#', m);
                         r.unlockedBy(getHasName(m), has(m));
                     }
@@ -172,11 +172,11 @@ public class MRecipeProvider extends FabricRecipeProvider {
 
                     var ms = recipe.items()[0]; // 0 = middle item
                     if(ms.startsWith("#")) {
-                        var m = tKey(ResourceLocation.parse(ms.replace("#","")));
+                        var m = tKey(ResourceLocation.tryParse(ms.replace("#","")));
                         r.define('#', m);
                         r.unlockedBy("has_" + m.location().getPath(), has(m));
                     } else {
-                        var m = itemLookup(rKey(ResourceLocation.parse(ms)));
+                        var m = itemLookup(rKey(ResourceLocation.tryParse(ms)));
                         r.define('#', m);
                         r.unlockedBy(getHasName(m), has(m));
                     }
@@ -197,11 +197,11 @@ public class MRecipeProvider extends FabricRecipeProvider {
 
                     var ms = recipe.items()[0]; // 0 = middle item
                     if(ms.startsWith("#")) {
-                        var m = tKey(ResourceLocation.parse(ms.replace("#","")));
+                        var m = tKey(ResourceLocation.tryParse(ms.replace("#","")));
                         r.define('#', m);
                         r.unlockedBy("has_" + m.location().getPath(), has(m));
                     } else {
-                        var m = itemLookup(rKey(ResourceLocation.parse(ms)));
+                        var m = itemLookup(rKey(ResourceLocation.tryParse(ms)));
                         r.define('#', m);
                         r.unlockedBy(getHasName(m), has(m));
                     }
@@ -222,11 +222,11 @@ public class MRecipeProvider extends FabricRecipeProvider {
 
                     var ms = recipe.items()[0]; // 0 = middle item
                     if(ms.startsWith("#")) {
-                        var m = tKey(ResourceLocation.parse(ms.replace("#","")));
+                        var m = tKey(ResourceLocation.tryParse(ms.replace("#","")));
                         r.define('#', m);
                         r.unlockedBy("has_" + m.location().getPath(), has(m));
                     } else {
-                        var m = itemLookup(rKey(ResourceLocation.parse(ms)));
+                        var m = itemLookup(rKey(ResourceLocation.tryParse(ms)));
                         r.define('#', m);
                         r.unlockedBy(getHasName(m), has(m));
                     }
@@ -246,11 +246,11 @@ public class MRecipeProvider extends FabricRecipeProvider {
 
                     var ms = recipe.items()[0]; // 0 = middle item
                     if(ms.startsWith("#")) {
-                        var m = tKey(ResourceLocation.parse(ms.replace("#","")));
+                        var m = tKey(ResourceLocation.tryParse(ms.replace("#","")));
                         r.define('#', m);
                         r.unlockedBy("has_" + m.location().getPath(), has(m));
                     } else {
-                        var m = itemLookup(rKey(ResourceLocation.parse(ms)));
+                        var m = itemLookup(rKey(ResourceLocation.tryParse(ms)));
                         r.define('#', m);
                         r.unlockedBy(getHasName(m), has(m));
                     }
@@ -269,11 +269,11 @@ public class MRecipeProvider extends FabricRecipeProvider {
 
                     var ms = recipe.items()[0]; // 0 = middle item
                     if(ms.startsWith("#")) {
-                        var m = tKey(ResourceLocation.parse(ms.replace("#","")));
+                        var m = tKey(ResourceLocation.tryParse(ms.replace("#","")));
                         r.define('#', m);
                         r.unlockedBy("has_" + m.location().getPath(), has(m));
                     } else {
-                        var m = itemLookup(rKey(ResourceLocation.parse(ms)));
+                        var m = itemLookup(rKey(ResourceLocation.tryParse(ms)));
                         r.define('#', m);
                         r.unlockedBy(getHasName(m), has(m));
                     }
@@ -293,11 +293,11 @@ public class MRecipeProvider extends FabricRecipeProvider {
 
                     var ms = recipe.items()[0]; // 0 = middle item
                     if(ms.startsWith("#")) {
-                        var m = tKey(ResourceLocation.parse(ms.replace("#","")));
+                        var m = tKey(ResourceLocation.tryParse(ms.replace("#","")));
                         r.define('#', m);
                         r.unlockedBy("has_" + m.location().getPath(), has(m));
                     } else {
-                        var m = itemLookup(rKey(ResourceLocation.parse(ms)));
+                        var m = itemLookup(rKey(ResourceLocation.tryParse(ms)));
                         r.define('#', m);
                         r.unlockedBy(getHasName(m), has(m));
                     }
@@ -318,11 +318,11 @@ public class MRecipeProvider extends FabricRecipeProvider {
 
                     var ms = recipe.items()[0]; // 0 = middle item
                     if(ms.startsWith("#")) {
-                        var m = tKey(ResourceLocation.parse(ms.replace("#","")));
+                        var m = tKey(ResourceLocation.tryParse(ms.replace("#","")));
                         r.define('#', m);
                         r.unlockedBy("has_" + m.location().getPath(), has(m));
                     } else {
-                        var m = itemLookup(rKey(ResourceLocation.parse(ms)));
+                        var m = itemLookup(rKey(ResourceLocation.tryParse(ms)));
                         r.define('#', m);
                         r.unlockedBy(getHasName(m), has(m));
                     }
@@ -342,11 +342,11 @@ public class MRecipeProvider extends FabricRecipeProvider {
 
                     var ms = recipe.items()[0]; // 0 = middle item
                     if(ms.startsWith("#")) {
-                        var m = tKey(ResourceLocation.parse(ms.replace("#","")));
+                        var m = tKey(ResourceLocation.tryParse(ms.replace("#","")));
                         r.define('#', m);
                         r.unlockedBy("has_" + m.location().getPath(), has(m));
                     } else {
-                        var m = itemLookup(rKey(ResourceLocation.parse(ms)));
+                        var m = itemLookup(rKey(ResourceLocation.tryParse(ms)));
                         r.define('#', m);
                         r.unlockedBy(getHasName(m), has(m));
                     }
@@ -367,11 +367,11 @@ public class MRecipeProvider extends FabricRecipeProvider {
 
                     var ms = recipe.items()[0]; // 0 = middle item
                     if(ms.startsWith("#")) {
-                        var m = tKey(ResourceLocation.parse(ms.replace("#","")));
+                        var m = tKey(ResourceLocation.tryParse(ms.replace("#","")));
                         r.define('#', m);
                         r.unlockedBy("has_" + m.location().getPath(), has(m));
                     } else {
-                        var m = itemLookup(rKey(ResourceLocation.parse(ms)));
+                        var m = itemLookup(rKey(ResourceLocation.tryParse(ms)));
                         r.define('#', m);
                         r.unlockedBy(getHasName(m), has(m));
                     }
@@ -391,20 +391,20 @@ public class MRecipeProvider extends FabricRecipeProvider {
 
                     var ms = recipe.items()[0]; // 0 = top
                     if(ms.startsWith("#")) {
-                        var m = tKey(ResourceLocation.parse(ms.replace("#","")));
+                        var m = tKey(ResourceLocation.tryParse(ms.replace("#","")));
                         r.define('#', m);
                     } else {
-                        var m = itemLookup(rKey(ResourceLocation.parse(ms)));
+                        var m = itemLookup(rKey(ResourceLocation.tryParse(ms)));
                         r.define('#', m);
                     }
 
                     var ss = recipe.items()[1]; // 1 = bottom
                     if(ss.startsWith("#")) {
-                        var s = tKey(ResourceLocation.parse(ss.replace("#","")));
+                        var s = tKey(ResourceLocation.tryParse(ss.replace("#","")));
                         r.define('.', s);
                         r.unlockedBy("has_" + s.location().getPath(), has(s));
                     } else {
-                        var s = itemLookup(rKey(ResourceLocation.parse(ss)));
+                        var s = itemLookup(rKey(ResourceLocation.tryParse(ss)));
                         r.define('.', s);
                         r.unlockedBy(getHasName(s), has(s));
                     }
@@ -424,21 +424,21 @@ public class MRecipeProvider extends FabricRecipeProvider {
 
                     var ms = recipe.items()[0]; // 0 = outer
                     if(ms.startsWith("#")) {
-                        var m = tKey(ResourceLocation.parse(ms.replace("#","")));
+                        var m = tKey(ResourceLocation.tryParse(ms.replace("#","")));
                         r.define('#', m);
                         r.unlockedBy("has_" + m.location().getPath(), has(m));
                     } else {
-                        var m = itemLookup(rKey(ResourceLocation.parse(ms)));
+                        var m = itemLookup(rKey(ResourceLocation.tryParse(ms)));
                         r.define('#', m);
                         r.unlockedBy(getHasName(m), has(m));
                     }
 
                     var ss = recipe.items()[1]; // 1 = inner
                     if(ss.startsWith("#")) {
-                        var s = tKey(ResourceLocation.parse(ss.replace("#","")));
+                        var s = tKey(ResourceLocation.tryParse(ss.replace("#","")));
                         r.define('.', s);
                     } else {
-                        var s = itemLookup(rKey(ResourceLocation.parse(ss)));
+                        var s = itemLookup(rKey(ResourceLocation.tryParse(ss)));
                         r.define('.', s);
                     }
 
@@ -458,21 +458,21 @@ public class MRecipeProvider extends FabricRecipeProvider {
 
                     var ms = recipe.items()[0]; // 0 = right
                     if(ms.startsWith("#")) {
-                        var m = tKey(ResourceLocation.parse(ms.replace("#","")));
+                        var m = tKey(ResourceLocation.tryParse(ms.replace("#","")));
                         r.define('#', m);
                         r.unlockedBy("has_" + m.location().getPath(), has(m));
                     } else {
-                        var m = itemLookup(rKey(ResourceLocation.parse(ms)));
+                        var m = itemLookup(rKey(ResourceLocation.tryParse(ms)));
                         r.define('#', m);
                         r.unlockedBy(getHasName(m), has(m));
                     }
 
                     var ss = recipe.items()[1]; // 1 = left
                     if(ss.startsWith("#")) {
-                        var s = tKey(ResourceLocation.parse(ss.replace("#","")));
+                        var s = tKey(ResourceLocation.tryParse(ss.replace("#","")));
                         r.define('.', s);
                     } else {
-                        var s = itemLookup(rKey(ResourceLocation.parse(ss)));
+                        var s = itemLookup(rKey(ResourceLocation.tryParse(ss)));
                         r.define('.', s);
                     }
                     r.save(exporter, recipe.id());
@@ -490,21 +490,21 @@ public class MRecipeProvider extends FabricRecipeProvider {
 
                     var ms = recipe.items()[0]; // 0 = bottom
                     if(ms.startsWith("#")) {
-                        var m = tKey(ResourceLocation.parse(ms.replace("#","")));
+                        var m = tKey(ResourceLocation.tryParse(ms.replace("#","")));
                         r.define('#', m);
                         r.unlockedBy("has_" + m.location().getPath(), has(m));
                     } else {
-                        var m = itemLookup(rKey(ResourceLocation.parse(ms)));
+                        var m = itemLookup(rKey(ResourceLocation.tryParse(ms)));
                         r.define('#', m);
                         r.unlockedBy(getHasName(m), has(m));
                     }
 
                     var ss = recipe.items()[1]; // 1 = top
                     if(ss.startsWith("#")) {
-                        var s = tKey(ResourceLocation.parse(ss.replace("#","")));
+                        var s = tKey(ResourceLocation.tryParse(ss.replace("#","")));
                         r.define('.', s);
                     } else {
-                        var s = itemLookup(rKey(ResourceLocation.parse(ss)));
+                        var s = itemLookup(rKey(ResourceLocation.tryParse(ss)));
                         r.define('.', s);
                     }
 
@@ -524,11 +524,11 @@ public class MRecipeProvider extends FabricRecipeProvider {
 
                     var ms = recipe.items()[0]; // 0 = middle item
                     if(ms.startsWith("#")) {
-                        var m = tKey(ResourceLocation.parse(ms.replace("#","")));
+                        var m = tKey(ResourceLocation.tryParse(ms.replace("#","")));
                         r.define('#', m);
                         r.unlockedBy("has_" + m.location().getPath(), has(m));
                     } else {
-                        var m = itemLookup(rKey(ResourceLocation.parse(ms)));
+                        var m = itemLookup(rKey(ResourceLocation.tryParse(ms)));
                         r.define('#', m);
                         r.unlockedBy(getHasName(m), has(m));
                     }
@@ -549,11 +549,11 @@ public class MRecipeProvider extends FabricRecipeProvider {
 
                     var ms = recipe.items()[0]; // 0 = middle item
                     if(ms.startsWith("#")) {
-                        var m = tKey(ResourceLocation.parse(ms.replace("#","")));
+                        var m = tKey(ResourceLocation.tryParse(ms.replace("#","")));
                         r.define('#', m);
                         r.unlockedBy("has_" + m.location().getPath(), has(m));
                     } else {
-                        var m = itemLookup(rKey(ResourceLocation.parse(ms)));
+                        var m = itemLookup(rKey(ResourceLocation.tryParse(ms)));
                         r.define('#', m);
                         r.unlockedBy(getHasName(m), has(m));
                     }
@@ -574,11 +574,11 @@ public class MRecipeProvider extends FabricRecipeProvider {
 
                     var ms = recipe.items()[0]; // 0 = fire item
                     if(ms.startsWith("#")) {
-                        var m = tKey(ResourceLocation.parse(ms.replace("#","")));
+                        var m = tKey(ResourceLocation.tryParse(ms.replace("#","")));
                         r.define('m', m);
                         r.unlockedBy("has_" + m.location().getPath(), has(m));
                     } else {
-                        var m = itemLookup(rKey(ResourceLocation.parse(ms)));
+                        var m = itemLookup(rKey(ResourceLocation.tryParse(ms)));
                         r.define('m', m);
                         r.unlockedBy(getHasName(m), has(m));
                     }
@@ -602,11 +602,11 @@ public class MRecipeProvider extends FabricRecipeProvider {
 
                     var ms = recipe.items()[0]; // 0 = fire item
                     if(ms.startsWith("#")) {
-                        var m = tKey(ResourceLocation.parse(ms.replace("#","")));
+                        var m = tKey(ResourceLocation.tryParse(ms.replace("#","")));
                         r.define('m', m);
                         r.unlockedBy("has_" + m.location().getPath(), has(m));
                     } else {
-                        var m = itemLookup(rKey(ResourceLocation.parse(ms)));
+                        var m = itemLookup(rKey(ResourceLocation.tryParse(ms)));
                         r.define('m', m);
                         r.unlockedBy(getHasName(m), has(m));
                     }
@@ -629,11 +629,11 @@ public class MRecipeProvider extends FabricRecipeProvider {
     }
 
     private static ResourceLocation vanLoc(String path) {
-        return ResourceLocation.withDefaultNamespace(path);
+        return new ResourceLocation("minecraft", path);
     }
 
     private static ResourceLocation comLoc(String path) {
-        return ResourceLocation.fromNamespaceAndPath("c", path);
+        return new ResourceLocation("c", path);
     }
 
     private static ShapelessRecipeBuilder shapeless(RecipeCategory category, Item result, int count) {

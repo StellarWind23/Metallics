@@ -32,6 +32,9 @@ import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.NotNull;
 
+/**
+ * {@link net.minecraft.world.level.block.FenceGateBlock}
+ */
 public class MMeshGate extends HorizontalDirectionalBlock {
 
     public static final MapCodec<MMeshGate> CODEC = RecordCodecBuilder.mapCodec((instance) -> instance.group(
@@ -154,7 +157,7 @@ public class MMeshGate extends HorizontalDirectionalBlock {
     // 1.21.1 passes a plain Level here (ServerLevel is 1.21.2+)
     @Override
     public void onExplosionHit(BlockState blockState, Level level, BlockPos blockPos, Explosion explosion, BiConsumer<ItemStack, BlockPos> biConsumer) {
-        if (explosion.canTriggerBlocks() && !blockState.getValue(POWERED)) {
+        if (explosion.getBlockInteraction() == Explosion.BlockInteraction.TRIGGER_BLOCK && !level.isClientSide() && !(Boolean)blockState.getValue(POWERED)) {
             boolean bl = blockState.getValue(OPEN);
             level.setBlockAndUpdate(blockPos, blockState.setValue(OPEN, !bl));
             level.playSound(null, blockPos, bl ? this.blockSetType.trapdoorClose() : this.blockSetType.trapdoorOpen(), SoundSource.BLOCKS, 1.0F, level.getRandom().nextFloat() * 0.1F + 0.9F);

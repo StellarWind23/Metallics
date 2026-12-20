@@ -27,18 +27,18 @@ public record MTag<T>(TagKey<T> tagKey, String[] values) {
     public static <O> MTag<O> normal(ResourceKey<Registry<O>> resourceKey, String name, String...values) {
         ArrayList<String> l = new ArrayList<>(List.of(values));
         var a = l.toArray(new String[0]);
-        return new MTag<>(TagKey.create(resourceKey, ResourceLocation.fromNamespaceAndPath(Metallics.MOD_ID, name)), a);
+        return new MTag<>(TagKey.create(resourceKey, new ResourceLocation(Metallics.MOD_ID, name)), a);
     }
 
     public static <O> MTag<O> vanilla(ResourceKey<Registry<O>> resourceKey, String name, String...values) {
         ArrayList<String> l = new ArrayList<>(List.of(values));
         var a = l.toArray(new String[0]);
-        return new MTag<>(TagKey.create(resourceKey, ResourceLocation.withDefaultNamespace(name)), a);
+        return new MTag<>(TagKey.create(resourceKey, new ResourceLocation("minecraft", name)), a);
     }
 
     public static <O> MTag<O> common(ResourceKey<Registry<O>> resourceKey, String name, String...values) {
         ArrayList<String> l = new ArrayList<>(List.of(values));
         var a = l.toArray(new String[0]);
-        return new MTag<>(TagKey.create(resourceKey, ResourceLocation.fromNamespaceAndPath("c", name)), a);
+        return new MTag<>(TagKey.create(resourceKey, new ResourceLocation("c", name)), a);
     }
 }

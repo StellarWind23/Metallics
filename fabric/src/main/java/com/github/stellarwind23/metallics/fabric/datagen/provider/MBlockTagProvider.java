@@ -43,9 +43,9 @@ public class MBlockTagProvider extends FabricTagProvider.BlockTagProvider {
 
                 //Handle values/tag refs differently
                 if(entry.startsWith("#")) {
-                    tagRefs.put(id, TagKey.create(Registries.BLOCK, ResourceLocation.parse(entry.replace("#",""))));
+                    tagRefs.put(id, TagKey.create(Registries.BLOCK, ResourceLocation.tryParse(entry.replace("#",""))));
                 } else {
-                    ResourceLocation entryId = ResourceLocation.parse(entry);
+                    ResourceLocation entryId = ResourceLocation.tryParse(entry);
                     if (!BuiltInRegistries.BLOCK.containsKey(entryId)) {
                         throw new IllegalStateException("Tag '" + id + "' lists '" + entry + "', which isn't a registered block");
                     }
@@ -69,7 +69,7 @@ public class MBlockTagProvider extends FabricTagProvider.BlockTagProvider {
         allTags.addAll(tagRefs.keySet());
 
         for (String tag : allTags) {
-            var builder = getOrCreateTagBuilder(TagKey.create(Registries.BLOCK, ResourceLocation.parse(tag)));
+            var builder = getOrCreateTagBuilder(TagKey.create(Registries.BLOCK, ResourceLocation.tryParse(tag)));
             builder.setReplace(false);
 
             //Add all the blocks
