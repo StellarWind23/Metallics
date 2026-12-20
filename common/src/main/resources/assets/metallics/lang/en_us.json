@@ -298,5 +298,13 @@
     "block.metallics.waxed_copper_bars": "Waxed Copper Bars",
     "block.metallics.waxed_exposed_copper_bars": "Waxed Exposed Copper Bars",
     "block.metallics.waxed_weathered_copper_bars": "Waxed Weathered Copper Bars",
-    "block.metallics.waxed_oxidized_copper_bars": "Waxed Oxidized Copper Bars"
+    "block.metallics.waxed_oxidized_copper_bars": "Waxed Oxidized Copper Bars",
+    "block.metallics.copper_chain": "Copper Chain",
+    "block.metallics.exposed_copper_chain": "Exposed Copper Chain",
+    "block.metallics.weathered_copper_chain": "Weathered Copper Chain",
+    "block.metallics.oxidized_copper_chain": "Oxidized Copper Chain",
+    "block.metallics.waxed_copper_chain": "Waxed Copper Chain",
+    "block.metallics.waxed_exposed_copper_chain": "Waxed Exposed Copper Chain",
+    "block.metallics.waxed_weathered_copper_chain": "Waxed Weathered Copper Chain",
+    "block.metallics.waxed_oxidized_copper_chain": "Waxed Oxidized Copper Chain"
 }
