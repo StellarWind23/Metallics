@@ -1225,6 +1225,17 @@ public class MetallicsBlocks {
                 WAXED_OXIDIZED_COPPER_CHAIN.get()
         );
 
+        COPPER_BAR_SET = new WeatheringCopperBlocks(
+                COPPER_BARS.get(),
+                EXPOSED_COPPER_BARS.get(),
+                WEATHERED_COPPER_BARS.get(),
+                OXIDIZED_COPPER_BARS.get(),
+                WAXED_COPPER_BARS.get(),
+                WAXED_EXPOSED_COPPER_BARS.get(),
+                WAXED_WEATHERED_COPPER_BARS.get(),
+                WAXED_OXIDIZED_COPPER_BARS.get()
+        );
+
         COPPER_DOORS = new WeatheringCopperBlocks(
                 COPPER_DOOR.get(),
                 EXPOSED_COPPER_DOOR.get(),

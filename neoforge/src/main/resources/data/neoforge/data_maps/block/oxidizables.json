@@ -172,6 +172,15 @@
     "metallics:weathered_copper_chain": {
       "next_oxidation_stage": "metallics:oxidized_copper_chain"
     },
+    "metallics:copper_bars": {
+      "next_oxidation_stage": "metallics:exposed_copper_bars"
+    },
+    "metallics:exposed_copper_bars": {
+      "next_oxidation_stage": "metallics:weathered_copper_bars"
+    },
+    "metallics:weathered_copper_bars": {
+      "next_oxidation_stage": "metallics:oxidized_copper_bars"
+    },
     "metallics:copper_door": {
       "next_oxidation_stage": "metallics:exposed_copper_door"
     },

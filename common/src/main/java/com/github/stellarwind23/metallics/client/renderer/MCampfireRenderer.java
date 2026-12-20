@@ -1,5 +1,6 @@
 package com.github.stellarwind23.metallics.client.renderer;
 
+import com.github.stellarwind23.metallics.object.MCampfireBlock;
 import com.github.stellarwind23.metallics.object.blockentity.MCampfireBlockEntity;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
@@ -11,7 +12,6 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.NonNullList;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.block.CampfireBlock;
 
 /**
  * Based on {@link net.minecraft.client.renderer.blockentity.CampfireRenderer}
@@ -62,7 +62,7 @@ public class MCampfireRenderer implements BlockEntityRenderer<MCampfireBlockEnti
 //    }
 
     public void render(MCampfireBlockEntity campfireBlockEntity, float f, PoseStack poseStack, MultiBufferSource multiBufferSource, int i, int j) {
-        Direction direction = campfireBlockEntity.getBlockState().getValue(CampfireBlock.FACING);
+        Direction direction = campfireBlockEntity.getBlockState().getValue(MCampfireBlock.FACING);
         NonNullList<ItemStack> nonNullList = campfireBlockEntity.getItems();
         int k = (int) campfireBlockEntity.getBlockPos().asLong();
 

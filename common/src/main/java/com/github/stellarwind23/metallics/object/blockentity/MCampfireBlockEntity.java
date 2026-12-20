@@ -62,24 +62,24 @@ public class MCampfireBlockEntity extends BlockEntity implements Clearable {
             ServerLevel serverLevel,
             BlockPos blockPos,
             BlockState blockState,
-            MCampfireBlockEntity campfireBlockEntity,
+            MCampfireBlockEntity mCampfireBlockEntity,
             RecipeManager.CachedCheck<Container, CampfireCookingRecipe> cachedCheck
     ) {
         boolean bl = false;
 
-        for (int i = 0; i < campfireBlockEntity.items.size(); ++i) {
-            ItemStack itemStack = campfireBlockEntity.items.get(i);
+        for (int i = 0; i < mCampfireBlockEntity.items.size(); ++i) {
+            ItemStack itemStack = mCampfireBlockEntity.items.get(i);
             if (!itemStack.isEmpty()) {
                 bl = true;
-                campfireBlockEntity.cookingProgress[i]++;
-                if (campfireBlockEntity.cookingProgress[i] >= campfireBlockEntity.cookingTime[i]) {
+                mCampfireBlockEntity.cookingProgress[i]++;
+                if (mCampfireBlockEntity.cookingProgress[i] >= mCampfireBlockEntity.cookingTime[i]) {
                     Container container = new SimpleContainer(itemStack);
                     ItemStack itemStack2 = cachedCheck.getRecipeFor(container, serverLevel)
                             .map(recipeHolder -> recipeHolder.value().assemble(container, serverLevel.registryAccess()))
                             .orElse(itemStack);
                     if (itemStack2.isItemEnabled(serverLevel.enabledFeatures())) {
                         Containers.dropItemStack(serverLevel, blockPos.getX(), blockPos.getY(), blockPos.getZ(), itemStack2);
-                        campfireBlockEntity.items.set(i, ItemStack.EMPTY);
+                        mCampfireBlockEntity.items.set(i, ItemStack.EMPTY);
                         serverLevel.sendBlockUpdated(blockPos, blockState, blockState, 3);
                         serverLevel.gameEvent(GameEvent.BLOCK_CHANGE, blockPos, Context.of(blockState));
                     }
@@ -92,13 +92,13 @@ public class MCampfireBlockEntity extends BlockEntity implements Clearable {
         }
     }
 
-    public static void cooldownTick(Level level, BlockPos blockPos, BlockState blockState, MCampfireBlockEntity campfireBlockEntity) {
+    public static void cooldownTick(Level level, BlockPos blockPos, BlockState blockState, MCampfireBlockEntity mCampfireBlockEntity) {
         boolean bl = false;
 
-        for (int i = 0; i < campfireBlockEntity.items.size(); ++i) {
-            if (campfireBlockEntity.cookingProgress[i] > 0) {
+        for (int i = 0; i < mCampfireBlockEntity.items.size(); ++i) {
+            if (mCampfireBlockEntity.cookingProgress[i] > 0) {
                 bl = true;
-                campfireBlockEntity.cookingProgress[i] = Mth.clamp(campfireBlockEntity.cookingProgress[i] - 2, 0, campfireBlockEntity.cookingTime[i]);
+                mCampfireBlockEntity.cookingProgress[i] = Mth.clamp(mCampfireBlockEntity.cookingProgress[i] - 2, 0, mCampfireBlockEntity.cookingTime[i]);
             }
         }
 
@@ -107,7 +107,7 @@ public class MCampfireBlockEntity extends BlockEntity implements Clearable {
         }
     }
 
-    public static void particleTick(Level level, BlockPos blockPos, BlockState blockState, MCampfireBlockEntity campfireBlockEntity) {
+    public static void particleTick(Level level, BlockPos blockPos, BlockState blockState, MCampfireBlockEntity mCampfireBlockEntity) {
         RandomSource randomSource = level.random;
         if (randomSource.nextFloat() < 0.11F) {
             for (int i = 0; i < randomSource.nextInt(2) + 2; ++i) {
@@ -117,8 +117,8 @@ public class MCampfireBlockEntity extends BlockEntity implements Clearable {
 
         int i = blockState.getValue(CampfireBlock.FACING).get2DDataValue();
 
-        for (int j = 0; j < campfireBlockEntity.items.size(); ++j) {
-            if (!campfireBlockEntity.items.get(j).isEmpty() && randomSource.nextFloat() < 0.2F) {
+        for (int j = 0; j < mCampfireBlockEntity.items.size(); ++j) {
+            if (!mCampfireBlockEntity.items.get(j).isEmpty() && randomSource.nextFloat() < 0.2F) {
                 Direction direction = Direction.from2DDataValue(Math.floorMod(j + i, 4));
                 double d = blockPos.getX() + 0.5 - (direction.getStepX() * 0.3125F) + (direction.getClockWise().getStepX() * 0.3125F);
                 double e = blockPos.getY() + 0.5;

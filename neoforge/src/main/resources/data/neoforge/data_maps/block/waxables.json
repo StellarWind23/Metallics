@@ -199,6 +199,18 @@
     "metallics:oxidized_copper_chain": {
       "waxed": "metallics:waxed_oxidized_copper_chain"
     },
+    "metallics:copper_bars": {
+      "waxed": "metallics:waxed_copper_bars"
+    },
+    "metallics:exposed_copper_bars": {
+      "waxed": "metallics:waxed_exposed_copper_bars"
+    },
+    "metallics:weathered_copper_bars": {
+      "waxed": "metallics:waxed_weathered_copper_bars"
+    },
+    "metallics:oxidized_copper_bars": {
+      "waxed": "metallics:waxed_oxidized_copper_bars"
+    },
     "metallics:copper_door": {
       "waxed": "metallics:waxed_copper_door"
     },
