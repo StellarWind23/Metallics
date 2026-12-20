@@ -290,5 +290,13 @@
     "block.metallics.netherite_grate_slab": "Netherite Grate Slab",
     "trim_material.metallics.exposed_copper": "Exposed Copper",
     "trim_material.metallics.weathered_copper": "Weathered Copper",
-    "trim_material.metallics.oxidized_copper": "Oxidized Copper"
+    "trim_material.metallics.oxidized_copper": "Oxidized Copper",
+    "block.metallics.copper_bars": "Copper Bars",
+    "block.metallics.exposed_copper_bars": "Exposed Copper Bars",
+    "block.metallics.weathered_copper_bars": "Weathered Copper Bars",
+    "block.metallics.oxidized_copper_bars": "Oxidized Copper Bars",
+    "block.metallics.waxed_copper_bars": "Waxed Copper Bars",
+    "block.metallics.waxed_exposed_copper_bars": "Waxed Exposed Copper Bars",
+    "block.metallics.waxed_weathered_copper_bars": "Waxed Weathered Copper Bars",
+    "block.metallics.waxed_oxidized_copper_bars": "Waxed Oxidized Copper Bars"
 }

@@ -1,9 +1,9 @@
 {
     "ambientocclusion": false,
     "textures": {
-        "particle": "bars",
         "bars": "bars",
-        "edge": "bars"
+        "edge": "bars",
+        "particle": "#bars"
     },
     "elements": [
         {   "from": [ 8, 0, 7 ],
