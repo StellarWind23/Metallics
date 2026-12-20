@@ -1288,40 +1288,6 @@ public class MetallicsBlocks {
         });
     }
 
-    //Variants MUST BE registered after the blocks they are based on.
-    //Variants are individually accessible given the name(resource location minus namespace)
-    //TODO: MOVE THESE TO THEIR OWN ADDON
-//    private static <T extends Block> HashMap<String, RegistrySupplier<T>> registerVariants(String[] names, String modelType, String[] tags, BiFunction<String, BlockBehaviour.Properties, T> constructor, BlockBehaviour.Properties feedInProps) {
-//        HashMap<String, RegistrySupplier<T>> r = new HashMap<>();
-//        for(String name : names) {
-//            Identifier id = Identifier.fromNamespaceAndPath(Metallics.MOD_ID, name);
-//            ResourceKey<Block> key = ResourceKey.create(Registries.BLOCK, id);
-//
-//            MBlock<T> mBlock = MBlock.normal(modelType, tags, props -> constructor.apply(name, props), feedInProps.setId(key));
-//            T block = mBlock.blockSource().resolve(mBlock.feedInProps().orElseThrow());
-//            mBlock.handOverInstance(id, block);
-//
-//            r.put(name, BLOCKS.register(id, () -> block));
-//        }
-//        return r;
-//    }
-
-
-//    private static <T extends Block> HashMap<String, RegistrySupplier<T>> registerVariants(String[] names, String modelType, String[] tags, BiFunction<String, BlockBehaviour.Properties, T> constructor, BlockBehaviour.Properties feedInProps, Function<String, Identifier> reuseFunction) {
-//        HashMap<String, RegistrySupplier<T>> r = new HashMap<>();
-//        for(String name : names) {
-//            Identifier id = Identifier.fromNamespaceAndPath(Metallics.MOD_ID, name);
-//            ResourceKey<Block> key = ResourceKey.create(Registries.BLOCK, id);
-//
-//            MBlock<T> mBlock = MBlock.normal(modelType, tags, props -> constructor.apply(name, props), feedInProps.setId(key)).reusing(reuseFunction.apply(name));
-//            T block = mBlock.blockSource().resolve(mBlock.feedInProps().orElseThrow());
-//            mBlock.handOverInstance(id, block);
-//
-//            r.put(name, BLOCKS.register(id, () -> block));
-//        }
-//        return r;
-//    }
-
     /** Registers a vanilla block that this mod re-textures, so datagen treats it like one of the mod's own blocks. */
     private static <T extends Block> void overrideBlock(String name, MBlock<T> mBlock) {
         Identifier id = vanLoc(name);

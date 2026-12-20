@@ -25,6 +25,7 @@ abstract class LanternTranslationRedirectMixin {
             case "block.minecraft.waxed_exposed_copper_lantern" ->     "item.metallics.waxed_exposed_veridian_lantern";
             case "block.minecraft.waxed_weathered_copper_lantern" ->   "item.metallics.waxed_weathered_veridian_lantern";
             case "block.minecraft.waxed_oxidized_copper_lantern" ->    "item.metallics.waxed_oxidized_veridian_lantern";
+            case "block.minecraft.copper_torch" ->                     "item.metallics.veridian_torch";
             default -> original;
         };
     }
