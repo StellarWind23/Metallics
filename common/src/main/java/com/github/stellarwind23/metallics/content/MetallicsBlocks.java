@@ -1,6 +1,5 @@
 package com.github.stellarwind23.metallics.content;
 
-import com.github.stellarwind23.metallics.client.content.MetallicsParticleTypes;
 import com.github.stellarwind23.metallics.init.Metallics;
 import com.github.stellarwind23.metallics.object.*;
 import com.github.stellarwind23.metallics.util.*;
@@ -8,7 +7,6 @@ import dev.architectury.registry.registries.DeferredRegister;
 import dev.architectury.registry.registries.RegistrySupplier;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.item.DyeColor;
@@ -1076,14 +1074,6 @@ public class MetallicsBlocks {
         Metallics.LOGGER.info("Declared {} blocks...", MBlock.BLOCKS.size());
     }
 
-    private static WeatheringCopper.WeatherState getWState(String string) {
-        string = string.toLowerCase().strip();
-        if(string.contains("exposed")) return WeatheringCopper.WeatherState.EXPOSED;
-        else if(string.contains("weathered")) return WeatheringCopper.WeatherState.WEATHERED;
-        else if(string.contains("oxidized")) return WeatheringCopper.WeatherState.OXIDIZED;
-        else return WeatheringCopper.WeatherState.UNAFFECTED;
-    }
-
     public static void postInit() {
         registerBrushable(Blocks.COPPER_BLOCK, BRUSHING_COPPER_BLOCK.get());
         registerBrushable(IRON_PLATED_BLOCK.get(), BRUSHING_IRON_BLOCK.get());
@@ -1150,6 +1140,39 @@ public class MetallicsBlocks {
                 WAXED_EXPOSED_COPPER_MESH.get(),
                 WAXED_WEATHERED_COPPER_MESH.get(),
                 WAXED_OXIDIZED_COPPER_MESH.get()
+        );
+
+        COPPER_CHAINS = new WeatheringCopperBlocks(
+                COPPER_CHAIN.get(),
+                EXPOSED_COPPER_CHAIN.get(),
+                WEATHERED_COPPER_CHAIN.get(),
+                OXIDIZED_COPPER_CHAIN.get(),
+                WAXED_COPPER_CHAIN.get(),
+                WAXED_EXPOSED_COPPER_CHAIN.get(),
+                WAXED_WEATHERED_COPPER_CHAIN.get(),
+                WAXED_OXIDIZED_COPPER_CHAIN.get()
+        );
+
+        COPPER_BAR_SET = new WeatheringCopperBlocks(
+                COPPER_BARS.get(),
+                EXPOSED_COPPER_BARS.get(),
+                WEATHERED_COPPER_BARS.get(),
+                OXIDIZED_COPPER_BARS.get(),
+                WAXED_COPPER_BARS.get(),
+                WAXED_EXPOSED_COPPER_BARS.get(),
+                WAXED_WEATHERED_COPPER_BARS.get(),
+                WAXED_OXIDIZED_COPPER_BARS.get()
+        );
+
+        VERIDIAN_LANTERNS = new WeatheringCopperBlocks(
+                VERIDIAN_LANTERN.get(),
+                EXPOSED_VERIDIAN_LANTERN.get(),
+                WEATHERED_VERIDIAN_LANTERN.get(),
+                OXIDIZED_VERIDIAN_LANTERN.get(),
+                WAXED_VERIDIAN_LANTERN.get(),
+                WAXED_EXPOSED_VERIDIAN_LANTERN.get(),
+                WAXED_WEATHERED_VERIDIAN_LANTERN.get(),
+                WAXED_OXIDIZED_VERIDIAN_LANTERN.get()
         );
 
         COPPER_GRATE_SLABS = new WeatheringCopperBlocks(
@@ -1328,7 +1351,6 @@ public class MetallicsBlocks {
 
     private static <T extends Block> RegistrySupplier<T> registerBlock(String name, MBlock<T> mBlock) {
         ResourceLocation id = ResourceLocation.fromNamespaceAndPath(Metallics.MOD_ID, name);
-        ResourceKey<Block> key = ResourceKey.create(Registries.BLOCK, id);
 
         mBlock.declare(id);
         // The block is only constructed inside the supplier: Block's constructor writes to the (frozen once loading is done) block registry,

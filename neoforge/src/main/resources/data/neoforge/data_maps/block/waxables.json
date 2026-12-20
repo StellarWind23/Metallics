@@ -186,6 +186,42 @@
     },
     "metallics:oxidized_copper_grate_slab": {
       "waxed": "metallics:waxed_oxidized_copper_grate_slab"
+    },
+    "metallics:veridian_lantern": {
+      "waxed": "metallics:waxed_veridian_lantern"
+    },
+    "metallics:exposed_veridian_lantern": {
+      "waxed": "metallics:waxed_exposed_veridian_lantern"
+    },
+    "metallics:weathered_veridian_lantern": {
+      "waxed": "metallics:waxed_weathered_veridian_lantern"
+    },
+    "metallics:oxidized_veridian_lantern": {
+      "waxed": "metallics:waxed_oxidized_veridian_lantern"
+    },
+    "metallics:copper_chain": {
+      "waxed": "metallics:waxed_copper_chain"
+    },
+    "metallics:exposed_copper_chain": {
+      "waxed": "metallics:waxed_exposed_copper_chain"
+    },
+    "metallics:weathered_copper_chain": {
+      "waxed": "metallics:waxed_weathered_copper_chain"
+    },
+    "metallics:oxidized_copper_chain": {
+      "waxed": "metallics:waxed_oxidized_copper_chain"
+    },
+    "metallics:copper_bars": {
+      "waxed": "metallics:waxed_copper_bars"
+    },
+    "metallics:exposed_copper_bars": {
+      "waxed": "metallics:waxed_exposed_copper_bars"
+    },
+    "metallics:weathered_copper_bars": {
+      "waxed": "metallics:waxed_weathered_copper_bars"
+    },
+    "metallics:oxidized_copper_bars": {
+      "waxed": "metallics:waxed_oxidized_copper_bars"
     }
   }
 }

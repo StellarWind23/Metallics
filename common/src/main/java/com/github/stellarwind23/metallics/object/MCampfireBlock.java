@@ -91,7 +91,6 @@ public class MCampfireBlock extends BaseEntityBlock implements SimpleWaterlogged
         return RenderShape.MODEL;
     }
 
-
     protected @NotNull ItemInteractionResult useItemOn(ItemStack itemStack, BlockState blockState, Level level, BlockPos blockPos, Player player, InteractionHand interactionHand, BlockHitResult blockHitResult) {
         BlockEntity blockEntity = level.getBlockEntity(blockPos);
         if (blockEntity instanceof MCampfireBlockEntity campfireBlockEntity) {

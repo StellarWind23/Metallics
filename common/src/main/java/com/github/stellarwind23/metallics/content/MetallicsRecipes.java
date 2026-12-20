@@ -165,7 +165,7 @@ public class MetallicsRecipes {
             craft(BLD, bars,  2, MRecipe.RCT_RECT_3_2, false, nug);
             craft(BLD, chain, 2, MRecipe.RCT_LINE_VERT, false, nug);
             craft(BLD, door,  3, MRecipe.RCT_RECT_2_3, false, ing);
-            if(trap != null) craft(BLD, trap, 1, MRecipe.RCT_RECT_2_2, false, ing);
+            if(trap != null) craft(BLD, trap, 2, MRecipe.RCT_RECT_2_2, false, ing);
 
             craft(DEC, modLoc(p + "_lantern"),      1, MRecipe.RCT_SURROUND_ADJ, false, vanLoc("torch"), nug);
             craft(DEC, modLoc(p + "_soul_lantern"), 1, MRecipe.RCT_SURROUND_ADJ, false, vanLoc("soul_torch"), nug);
