@@ -1,11 +1,11 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_oxidized_copper_mesh": {
+    "has_exposed_copper_mesh": {
       "conditions": {
         "items": [
           {
-            "items": "metallics:oxidized_copper_mesh"
+            "items": "metallics:exposed_copper_mesh"
           }
         ]
       },
@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "minecraft:oxidized_copper_grate"
+        "recipe": "metallics:exposed_copper_grate"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -21,12 +21,12 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_oxidized_copper_mesh"
+      "has_exposed_copper_mesh"
     ]
   ],
   "rewards": {
     "recipes": [
-      "minecraft:oxidized_copper_grate"
+      "metallics:exposed_copper_grate"
     ]
   }
 }

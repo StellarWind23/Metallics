@@ -6,6 +6,7 @@ import com.github.stellarwind23.metallics.client.renderer.MCampfireRenderer;
 import com.github.stellarwind23.metallics.content.MetallicsBlockEntityTypes;
 import com.github.stellarwind23.metallics.content.MetallicsBlocks;
 import com.github.stellarwind23.metallics.init.Metallics;
+import com.github.stellarwind23.metallics.neoforge.event.WeatheringCopperHandler;
 import com.github.stellarwind23.metallics.object.blockentity.MBrushingBlockEntity;
 import com.github.stellarwind23.metallics.object.blockentity.MCampfireBlockEntity;
 import net.minecraft.client.particle.FlameParticle;
@@ -21,6 +22,7 @@ import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent;
+import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 import java.util.HashSet;
@@ -89,9 +91,14 @@ public final class MetallicsNeoForge {
     }
 
     private void commonSetup(FMLCommonSetupEvent event) {
-        // All registries are filled by now, so the brushable blocks can be looked up.
-        event.enqueueWork(MetallicsBlocks::postInit);
+        event.enqueueWork(() -> {
+            MetallicsBlocks.postInit();
+            MetallicsBlocks.oxidizationInit();
+            WeatheringCopperHandler.init();
+        });
+        NeoForge.EVENT_BUS.register(WeatheringCopperHandler.class);
     }
+
 
     private void clientSetup(FMLClientSetupEvent event) {
         MetallicsClient.init();

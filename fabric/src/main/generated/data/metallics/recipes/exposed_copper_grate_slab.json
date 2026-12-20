@@ -3,7 +3,7 @@
   "category": "building",
   "key": {
     "#": {
-      "item": "minecraft:exposed_copper_grate"
+      "item": "metallics:exposed_copper_grate"
     }
   },
   "pattern": [

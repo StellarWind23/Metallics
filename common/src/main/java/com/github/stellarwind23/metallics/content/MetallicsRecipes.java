@@ -90,7 +90,7 @@ public class MetallicsRecipes {
             //The copper torch lantern (vanilla 1.21.9+'s copper lantern). metallics:copper_lantern is the normal-torch one made in family()
             craft(DEC, modLoc(stage + "veridian_lantern"), 1, MRecipe.RCT_SURROUND_ADJ, false, modLoc("veridian_torch"), nug);
 
-            family(stage, "copper", nug, ing, blk, modLoc(stage + "copper_bars"), modLoc(stage + "copper_chain"), modLoc(stage + "copper_door"), null, true, true, false);
+            family(stage, "copper", nug, ing, blk, modLoc(stage + "copper_bars"), modLoc(stage + "copper_chain"), modLoc(stage + "copper_door"), modLoc(stage + "copper_trapdoor"), true, true, false);
         }
 
         //Other metals. (iron's bars, chain, door, trapdoor & lantern are vanilla's own, so those get no recipe)
@@ -171,13 +171,11 @@ public class MetallicsRecipes {
             craft(DEC, modLoc(p + "_soul_lantern"), 1, MRecipe.RCT_SURROUND_ADJ, false, vanLoc("soul_torch"), nug);
         }
 
-        String grate = metal.equals("copper") ? vanLoc(p + "_grate") : modLoc(p + "_grate");
-
         // Bars -> ladder & mesh, mesh -> grate & the mesh blocks
         craft(BLD, modLoc(p + "_ladder"), 3, MRecipe.RCT_LADDER,     w, "~" + bars);
         craft(BLD, mesh,                  4, MRecipe.RCT_HOLLOW_ADJ, w, "~" + bars);
-        craft(BLD, grate,                 2, MRecipe.RCT_HOLLOW_ADJ, w, "~" + mesh);
-        craft(BLD, modLoc(p + "_grate_slab"), 6, MRecipe.RCT_LINE_HOR, w, "~" + grate);
+        craft(BLD, modLoc(p + "_grate"),                 2, MRecipe.RCT_HOLLOW_ADJ, w, "~" + mesh);
+        craft(BLD, modLoc(p + "_grate_slab"), 6, MRecipe.RCT_LINE_HOR, w, "~" + modLoc(p + "_grate"));
         craft(BLD, modLoc(p + "_mesh_fence"),     4, MRecipe.RCT_MESH_FENCE,   w, "~" + blk, "~" + mesh);   // outer, inner
         craft(BLD, modLoc(p + "_mesh_gate"),      4, MRecipe.RCT_MESH_FENCE,   w, "~" + mesh, "~" + blk);
         craft(BLD, modLoc(p + "_mesh_door"),      3, MRecipe.RTC_MESH_DOOR,    w, "~" + blk, "~" + mesh);

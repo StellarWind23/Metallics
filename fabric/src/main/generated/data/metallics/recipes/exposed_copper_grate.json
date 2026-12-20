@@ -1,10 +1,9 @@
 {
   "type": "minecraft:crafting_shaped",
   "category": "building",
-  "group": "waxed_exposed_copper_grate",
   "key": {
     "#": {
-      "item": "metallics:waxed_exposed_copper_mesh"
+      "item": "metallics:exposed_copper_mesh"
     }
   },
   "pattern": [
@@ -14,6 +13,6 @@
   ],
   "result": {
     "count": 2,
-    "id": "minecraft:waxed_exposed_copper_grate"
+    "id": "metallics:exposed_copper_grate"
   }
 }

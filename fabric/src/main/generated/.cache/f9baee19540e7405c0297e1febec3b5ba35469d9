@@ -1,4 +1,4 @@
-// 1.20.5	2026-12-20T12:07:00.500822511	Metallics/Tags for minecraft:block
+// 1.20.5	2026-12-20T13:17:40.027248804	Metallics/Tags for minecraft:block
 4b44ff8644e0eaaa0fa6213197d30e89f7823fe9 data/minecraft/tags/blocks/needs_diamond_tool.json
 e2c169dcd0abd20c00a39b60161526a66012109f data/metallics/tags/blocks/gold_blocks.json
 5e18a3ddabbb13a1eb33c65237fce6eeb1d8948e data/minecraft/tags/blocks/walls.json
@@ -8,8 +8,8 @@ d7af72b0004f3d2d67d7f1c84e506716bc2bb2df data/minecraft/tags/blocks/incorrect_fo
 80576c4a97d988f1ecbc6a3a488431ac0ea0f110 data/minecraft/tags/blocks/needs_iron_tool.json
 4b44ff8644e0eaaa0fa6213197d30e89f7823fe9 data/minecraft/tags/blocks/incorrect_for_iron_tool.json
 f15dd22227a20733f48e4cdc0b2f650dc55142f6 data/minecraft/tags/blocks/climbable.json
-e502c2a52425c6595cba47670b4743cb7a892891 data/minecraft/tags/blocks/bars.json
 29a5fce3bd6f31fb3cc784590d2c42cd40cbda45 data/minecraft/tags/blocks/chains.json
+e502c2a52425c6595cba47670b4743cb7a892891 data/minecraft/tags/blocks/bars.json
 fa89d1d571c0c97f0e64361d7255c694f3fa97b4 data/minecraft/tags/blocks/incorrect_for_stone_tool.json
 ec384488f77201d07c090f6b49f62ecc7d3b7ec4 data/minecraft/tags/blocks/lanterns.json
 2d5cce38b13f0ef2c27e372a7348b87516122df7 data/metallics/tags/blocks/nitre_ore_replaceables.json

@@ -1,6 +1,5 @@
 package com.github.stellarwind23.metallics.neoforge.event;
 
-import com.github.stellarwind23.metallics.init.Metallics;
 import com.github.stellarwind23.metallics.util.WeatheringCopperBlocks;
 import net.minecraft.advancements.CriteriaTriggers;
 import net.minecraft.core.BlockPos;
@@ -14,7 +13,6 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.common.ToolActions;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.event.level.BlockEvent;
@@ -22,7 +20,6 @@ import net.neoforged.neoforge.event.level.BlockEvent;
 import java.util.HashMap;
 import java.util.Map;
 
-@EventBusSubscriber(modid = Metallics.MOD_ID)
 public final class WeatheringCopperHandler {
     public static final Map<Block, Block> NEXT_BY_BLOCK = new HashMap<>();
     public static final Map<Block, Block> PREVIOUS_BY_BLOCK = new HashMap<>();

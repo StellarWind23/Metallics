@@ -3,16 +3,15 @@
   "category": "building",
   "key": {
     "#": {
-      "item": "metallics:copper_mesh"
+      "item": "metallics:exposed_copper_ingot"
     }
   },
   "pattern": [
-    " # ",
-    "# #",
-    " # "
+    "##",
+    "##"
   ],
   "result": {
-    "count": 2,
-    "id": "minecraft:copper_grate"
+    "count": 1,
+    "id": "metallics:exposed_copper_trapdoor"
   }
 }

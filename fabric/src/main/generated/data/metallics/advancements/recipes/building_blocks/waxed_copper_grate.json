@@ -3,15 +3,15 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "minecraft:weathered_copper_grate"
+        "recipe": "metallics:waxed_copper_grate"
       },
       "trigger": "minecraft:recipe_unlocked"
     },
-    "has_weathered_copper_mesh": {
+    "has_waxed_copper_mesh": {
       "conditions": {
         "items": [
           {
-            "items": "metallics:weathered_copper_mesh"
+            "items": "metallics:waxed_copper_mesh"
           }
         ]
       },
@@ -21,12 +21,12 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_weathered_copper_mesh"
+      "has_waxed_copper_mesh"
     ]
   ],
   "rewards": {
     "recipes": [
-      "minecraft:weathered_copper_grate"
+      "metallics:waxed_copper_grate"
     ]
   }
 }
