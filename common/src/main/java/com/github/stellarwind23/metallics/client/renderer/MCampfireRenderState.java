@@ -4,8 +4,8 @@
 //import net.minecraft.client.renderer.item.ItemStackRenderState;
 //import net.minecraft.core.Direction;
 //
-//import java.util.Collections;
-//import java.util.List;
+//import java.event.Collections;
+//import java.event.List;
 //
 //public class MCampfireRenderState extends BlockEntityRenderState {
 //    public List<ItemStackRenderState> items;
