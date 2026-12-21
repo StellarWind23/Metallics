@@ -1,18 +1,16 @@
 package com.github.stellarwind23.metallics.object;
 
-import com.mojang.serialization.MapCodec;
-import com.mojang.serialization.codecs.RecordCodecBuilder;
 import java.util.EnumMap;
 import java.util.Map;
-import java.util.function.BiConsumer;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Direction.Axis;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.BlockTags;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.*;
 import net.minecraft.world.level.block.Block;
@@ -24,7 +22,6 @@ import net.minecraft.world.level.block.state.properties.BlockSetType;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.gameevent.GameEvent;
-import net.minecraft.world.level.gameevent.GameEvent.Context;
 import net.minecraft.world.level.pathfinder.PathComputationType;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
@@ -35,6 +32,7 @@ import org.jetbrains.annotations.NotNull;
 /**
  * {@link net.minecraft.world.level.block.FenceGateBlock}
  */
+@SuppressWarnings("deprecation")
 public class MMeshGate extends HorizontalDirectionalBlock {
 
     public static final BooleanProperty OPEN;
@@ -64,7 +62,7 @@ public class MMeshGate extends HorizontalDirectionalBlock {
      * Roughly based on {@link net.minecraft.world.level.block.WallBlock}
      */
     @Override
-    protected @NotNull BlockState updateShape(BlockState blockState, Direction direction, BlockState blockState2, LevelAccessor levelAccessor, BlockPos blockPos, BlockPos blockPos2) {
+    public @NotNull BlockState updateShape(BlockState blockState, Direction direction, BlockState blockState2, LevelAccessor levelAccessor, BlockPos blockPos, BlockPos blockPos2) {
         Direction.Axis axis = direction.getAxis();
         if (blockState.getValue(FACING).getClockWise().getAxis() != axis) {
             return super.updateShape(blockState, direction, blockState2, levelAccessor, blockPos, blockPos2);
@@ -94,7 +92,7 @@ public class MMeshGate extends HorizontalDirectionalBlock {
     }
 
     @Override
-    public boolean isPathfindable(BlockState blockState, PathComputationType pathComputationType) {
+    public boolean isPathfindable(BlockState blockState, BlockGetter blockGetter, BlockPos blockPos, PathComputationType pathComputationType) {
         switch (pathComputationType) {
             case LAND, AIR -> {
                 return blockState.getValue(OPEN);
@@ -125,7 +123,7 @@ public class MMeshGate extends HorizontalDirectionalBlock {
     }
 
     @Override
-    public @NotNull InteractionResult useWithoutItem(BlockState blockState, Level level, BlockPos blockPos, Player player, BlockHitResult blockHitResult) {
+    public @NotNull InteractionResult use(BlockState blockState, Level level, BlockPos blockPos, Player player, InteractionHand interactionHand, BlockHitResult blockHitResult) {
         if (blockState.getValue(OPEN)) {
             blockState = blockState.setValue(OPEN, false);
             level.setBlock(blockPos, blockState, 10);
@@ -143,19 +141,6 @@ public class MMeshGate extends HorizontalDirectionalBlock {
         level.playSound(player, blockPos, bl ? this.blockSetType.trapdoorOpen() : this.blockSetType.trapdoorClose(), SoundSource.BLOCKS, 1.0F, level.getRandom().nextFloat() * 0.1F + 0.9F);
         level.gameEvent(player, bl ? GameEvent.BLOCK_OPEN : GameEvent.BLOCK_CLOSE, blockPos);
         return InteractionResult.sidedSuccess(level.isClientSide);
-    }
-
-    // 1.21.1 passes a plain Level here (ServerLevel is 1.21.2+)
-    @Override
-    public void onExplosionHit(BlockState blockState, Level level, BlockPos blockPos, Explosion explosion, BiConsumer<ItemStack, BlockPos> biConsumer) {
-        if (explosion.getBlockInteraction() == Explosion.BlockInteraction.TRIGGER_BLOCK && !level.isClientSide() && !(Boolean)blockState.getValue(POWERED)) {
-            boolean bl = blockState.getValue(OPEN);
-            level.setBlockAndUpdate(blockPos, blockState.setValue(OPEN, !bl));
-            level.playSound(null, blockPos, bl ? this.blockSetType.trapdoorClose() : this.blockSetType.trapdoorOpen(), SoundSource.BLOCKS, 1.0F, level.getRandom().nextFloat() * 0.1F + 0.9F);
-            level.gameEvent(bl ? GameEvent.BLOCK_CLOSE : GameEvent.BLOCK_OPEN, blockPos, Context.of(blockState));
-        }
-
-        super.onExplosionHit(blockState, level, blockPos, explosion, biConsumer);
     }
 
     // 1.21.1 passes the neighbor's BlockPos (Orientation is 1.21.2+)

@@ -2,19 +2,14 @@ package com.github.stellarwind23.metallics.object;
 
 import com.github.stellarwind23.metallics.object.blockentity.MBrushable;
 import com.github.stellarwind23.metallics.object.blockentity.MBrushingBlockEntity;
-import com.mojang.serialization.MapCodec;
-import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.tags.FluidTags;
-import net.minecraft.util.ExtraCodecs;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.*;
@@ -41,6 +36,7 @@ import java.util.Objects;
 /**
  * Based on {@link net.minecraft.world.level.block.SlabBlock}
  */
+@SuppressWarnings("deprecation")
 public class MBrushingSlab extends BaseEntityBlock implements MBrushable, SimpleWaterloggedBlock {
 
     private final int tickDelay;
@@ -67,7 +63,7 @@ public class MBrushingSlab extends BaseEntityBlock implements MBrushable, Simple
     }
 
     @Override
-    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+    public void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         builder.add(TYPE, WATERLOGGED, DUSTED);
     }
 
@@ -107,7 +103,7 @@ public class MBrushingSlab extends BaseEntityBlock implements MBrushable, Simple
     }
 
     @Override
-    protected @NotNull RenderShape getRenderShape(BlockState blockState) {
+    public @NotNull RenderShape getRenderShape(BlockState blockState) {
         return RenderShape.MODEL;
     }
 
@@ -131,20 +127,23 @@ public class MBrushingSlab extends BaseEntityBlock implements MBrushable, Simple
         this.tickBrushable(serverLevel, blockPos);
     }
 
-    protected boolean useShapeForLightOcclusion(BlockState blockState) {
+    public boolean useShapeForLightOcclusion(BlockState blockState) {
         return blockState.getValue(TYPE) != SlabType.DOUBLE;
     }
 
-    protected @NotNull VoxelShape getShape(BlockState blockState, BlockGetter blockGetter, BlockPos blockPos, CollisionContext collisionContext) {
-        VoxelShape var10000;
-        switch (blockState.getValue(TYPE)) {
-            case TOP -> var10000 = SHAPE_TOP;
-            case BOTTOM -> var10000 = SHAPE_BOTTOM;
-            case DOUBLE -> var10000 = Shapes.block();
-            default -> throw new MatchException(null, null);
+    public @NotNull VoxelShape getShape(BlockState blockState, BlockGetter blockGetter, BlockPos blockPos, CollisionContext collisionContext) {
+        SlabType slabType = blockState.getValue(TYPE);
+        switch (slabType) {
+            case DOUBLE -> {
+                return Shapes.block();
+            }
+            case TOP -> {
+                return SHAPE_TOP;
+            }
+            default -> {
+                return SHAPE_BOTTOM;
+            }
         }
-
-        return var10000;
     }
 
     @Nullable
@@ -161,7 +160,7 @@ public class MBrushingSlab extends BaseEntityBlock implements MBrushable, Simple
         }
     }
 
-    protected boolean canBeReplaced(BlockState blockState, BlockPlaceContext blockPlaceContext) {
+    public boolean canBeReplaced(BlockState blockState, BlockPlaceContext blockPlaceContext) {
         ItemStack itemStack = blockPlaceContext.getItemInHand();
         SlabType slabType = blockState.getValue(TYPE);
         if (slabType != SlabType.DOUBLE && itemStack.is(this.asItem())) {
@@ -181,20 +180,19 @@ public class MBrushingSlab extends BaseEntityBlock implements MBrushable, Simple
         }
     }
 
-    protected @NotNull FluidState getFluidState(BlockState blockState) {
+    public @NotNull FluidState getFluidState(BlockState blockState) {
         return blockState.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(blockState);
     }
 
-    @Override
     public boolean placeLiquid(LevelAccessor levelAccessor, BlockPos blockPos, BlockState blockState, FluidState fluidState) {
         return blockState.getValue(TYPE) != SlabType.DOUBLE && SimpleWaterloggedBlock.super.placeLiquid(levelAccessor, blockPos, blockState, fluidState);
     }
 
-    public boolean canPlaceLiquid(@Nullable Player player, BlockGetter blockGetter, BlockPos blockPos, BlockState blockState, Fluid fluid) {
-        return blockState.getValue(TYPE) != SlabType.DOUBLE && SimpleWaterloggedBlock.super.canPlaceLiquid(player, blockGetter, blockPos, blockState, fluid);
+    public boolean canPlaceLiquid(BlockGetter blockGetter, BlockPos blockPos, BlockState blockState, Fluid fluid) {
+        return blockState.getValue(TYPE) != SlabType.DOUBLE && SimpleWaterloggedBlock.super.canPlaceLiquid(blockGetter, blockPos, blockState, fluid);
     }
 
-    protected @NotNull BlockState updateShape(BlockState blockState, Direction direction, BlockState blockState2, LevelAccessor levelAccessor, BlockPos blockPos, BlockPos blockPos2) {
+    public @NotNull BlockState updateShape(BlockState blockState, Direction direction, BlockState blockState2, LevelAccessor levelAccessor, BlockPos blockPos, BlockPos blockPos2) {
         if (blockState.getValue(WATERLOGGED)) {
             levelAccessor.scheduleTick(blockPos, Fluids.WATER, Fluids.WATER.getTickDelay(levelAccessor));
         }
@@ -202,9 +200,9 @@ public class MBrushingSlab extends BaseEntityBlock implements MBrushable, Simple
         return super.updateShape(blockState, direction, blockState2, levelAccessor, blockPos, blockPos2);
     }
 
-    protected boolean isPathfindable(BlockState blockState, PathComputationType pathComputationType) {
+    public boolean isPathfindable(BlockState blockState, BlockGetter blockGetter, BlockPos blockPos, PathComputationType pathComputationType) {
         if (Objects.requireNonNull(pathComputationType) == PathComputationType.WATER) {
-            return blockState.getFluidState().is(FluidTags.WATER);
+            return blockGetter.getFluidState(blockPos).is(FluidTags.WATER);
         }
         return false;
     }

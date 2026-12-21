@@ -32,6 +32,7 @@ import java.util.function.Function;
  * Kind of a mix between
  * {@link WallBlock} & {@link FenceBlock}
  */
+@SuppressWarnings("deprecation")
 public class MMeshFenceBlock extends Block implements SimpleWaterloggedBlock {
 
     public static final BooleanProperty UP;
@@ -96,18 +97,13 @@ public class MMeshFenceBlock extends Block implements SimpleWaterloggedBlock {
     }
 
     @Override
-    protected @NotNull VoxelShape getShape(BlockState blockState, BlockGetter blockGetter, BlockPos blockPos, CollisionContext collisionContext) {
+    public @NotNull VoxelShape getShape(BlockState blockState, BlockGetter blockGetter, BlockPos blockPos, CollisionContext collisionContext) {
         return this.shapes.apply(blockState);
     }
 
     @Override
-    protected @NotNull VoxelShape getCollisionShape(BlockState blockState, BlockGetter blockGetter, BlockPos blockPos, CollisionContext collisionContext) {
+    public @NotNull VoxelShape getCollisionShape(BlockState blockState, BlockGetter blockGetter, BlockPos blockPos, CollisionContext collisionContext) {
         return this.collisionShapes.apply(blockState);
-    }
-
-    @Override
-    protected boolean isPathfindable(BlockState blockState, PathComputationType pathComputationType) {
-        return false;
     }
 
     private boolean connectsTo(BlockState blockState, boolean bl, Direction direction) {
@@ -141,7 +137,7 @@ public class MMeshFenceBlock extends Block implements SimpleWaterloggedBlock {
 
     // 1.21.1: the old signature, with a LevelAccessor (which is also a LevelReader) in place of LevelReader + ScheduledTickAccess + RandomSource
     @Override
-    protected @NotNull BlockState updateShape(BlockState blockState, Direction direction, BlockState blockState2, LevelAccessor levelAccessor, BlockPos blockPos, BlockPos blockPos2) {
+    public @NotNull BlockState updateShape(BlockState blockState, Direction direction, BlockState blockState2, LevelAccessor levelAccessor, BlockPos blockPos, BlockPos blockPos2) {
         if (blockState.getValue(WATERLOGGED)) {
             levelAccessor.scheduleTick(blockPos, Fluids.WATER, Fluids.WATER.getTickDelay(levelAccessor));
         }
@@ -258,23 +254,23 @@ public class MMeshFenceBlock extends Block implements SimpleWaterloggedBlock {
     }
 
     @Override
-    protected @NotNull FluidState getFluidState(BlockState blockState) {
+    public @NotNull FluidState getFluidState(BlockState blockState) {
         return blockState.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(blockState);
     }
 
     // 1.21.1 still passes the level & position here (1.21.2+ dropped them)
     @Override
-    protected boolean propagatesSkylightDown(BlockState blockState, BlockGetter blockGetter, BlockPos blockPos) {
+    public boolean propagatesSkylightDown(BlockState blockState, BlockGetter blockGetter, BlockPos blockPos) {
         return !blockState.getValue(WATERLOGGED);
     }
 
     @Override
-    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+    public void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         builder.add(UP, NORTH, EAST, WEST, SOUTH, WATERLOGGED);
     }
 
     @Override
-    protected @NotNull BlockState rotate(BlockState blockState, Rotation rotation) {
+    public @NotNull BlockState rotate(BlockState blockState, Rotation rotation) {
         switch (rotation) {
             case CLOCKWISE_180 -> {
                 return blockState.setValue(NORTH, blockState.getValue(SOUTH)).setValue(EAST, blockState.getValue(WEST)).setValue(SOUTH, blockState.getValue(NORTH)).setValue(WEST, blockState.getValue(EAST));
@@ -292,7 +288,7 @@ public class MMeshFenceBlock extends Block implements SimpleWaterloggedBlock {
     }
 
     @Override
-    protected @NotNull BlockState mirror(BlockState blockState, Mirror mirror) {
+    public @NotNull BlockState mirror(BlockState blockState, Mirror mirror) {
         switch (mirror) {
             case LEFT_RIGHT -> {
                 return blockState.setValue(NORTH, blockState.getValue(SOUTH)).setValue(SOUTH, blockState.getValue(NORTH));

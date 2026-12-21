@@ -30,14 +30,14 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(BrushItem.class)
 public abstract class BrushItemMixin {
 
-    @Invoker("calcuateHitResult")
-    abstract HitResult calculateHitResult(LivingEntity livingEntity);
+    @Invoker("calculateHitResult")
+    abstract HitResult metallics$calculateHitResult(LivingEntity livingEntity);
 
     @Invoker("spawnDustParticles")
     abstract void metallics$spawnDustParticles(Level level, BlockHitResult result, BlockState state, Vec3 vec3, HumanoidArm humanoidArm);
 
     @Inject(
-            method = "onUseTick(Lnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/item/ItemStack;I)V",
+            method = "onUseTick",
             at = @At("HEAD")
     )
     public void onUseTick(Level level, LivingEntity livingEntity, ItemStack itemStack, int i, CallbackInfo ci) {

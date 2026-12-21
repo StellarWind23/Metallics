@@ -208,10 +208,4 @@ public class MCampfireBlockEntity extends BlockEntity implements Clearable {
         ContainerHelper.saveAllItems(tag, this.items, true);
         return tag;
     }
-
-    @SuppressWarnings("deprecation")
-    @Override
-    public void removeComponentsFromTag(CompoundTag compoundTag) {
-        compoundTag.remove("Items");
-    }
 }

@@ -10,22 +10,6 @@ import java.util.Arrays;
 
 public class MetallicsRecipes {
 
-//    private static DeferredRegister<RecipeSerializer<?>> SERIALIZERS;
-//    public static RegistrySupplier<RecipeSerializer<UnwaxingRecipe>> UNWAXING_RECIPE;
-//
-//    public static void init() {
-//        SERIALIZERS = DeferredRegister.create(Metallics.MOD_ID, Registries.RECIPE_SERIALIZER);
-//
-//        UNWAXING_RECIPE = registerCustomRecipe("unwaxing_with_axe", UnwaxingRecipe::new);
-//
-//        SERIALIZERS.register();
-//    }
-//
-//    private static <T extends CustomRecipe> RegistrySupplier<RecipeSerializer<T>> registerCustomRecipe(String name, CustomRecipe.Serializer.Factory<T> customRecipe) {
-//        ResourceLocation id = new ResourceLocation(Metallics.MOD_ID, name);
-//        return SERIALIZERS.register(id, () -> new CustomRecipe.Serializer<T>(customRecipe));
-//    }
-
     private static final RecipeCategory BLD = RecipeCategory.BUILDING_BLOCKS;
     private static final RecipeCategory DEC = RecipeCategory.DECORATIONS;
     private static final RecipeCategory RED = RecipeCategory.REDSTONE;

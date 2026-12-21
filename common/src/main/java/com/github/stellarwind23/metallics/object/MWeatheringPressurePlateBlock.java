@@ -13,8 +13,8 @@ public class MWeatheringPressurePlateBlock extends PressurePlateBlock implements
 
     public WeatherState weatherState;
 
-    public MWeatheringPressurePlateBlock(BlockSetType blockSetType, Sensitivity sensitivity, Properties properties, WeatherState weatherState) {
-        super(sensitivity, properties, blockSetType);
+    public MWeatheringPressurePlateBlock(BlockSetType blockSetType, Properties properties, WeatherState weatherState) {
+        super(Sensitivity.MOBS, properties, blockSetType);
         this.weatherState = weatherState;
     }
 

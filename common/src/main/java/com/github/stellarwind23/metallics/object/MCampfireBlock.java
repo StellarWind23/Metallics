@@ -2,9 +2,6 @@ package com.github.stellarwind23.metallics.object;
 
 import com.github.stellarwind23.metallics.content.MetallicsBlockEntityTypes;
 import com.github.stellarwind23.metallics.object.blockentity.MCampfireBlockEntity;
-import com.mojang.serialization.Codec;
-import com.mojang.serialization.MapCodec;
-import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleOptions;
@@ -20,7 +17,7 @@ import net.minecraft.tags.BlockTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.Container;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.ItemInteractionResult;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -35,6 +32,7 @@ import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.entity.CampfireBlockEntity;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
@@ -58,14 +56,9 @@ import java.util.Optional;
 /**
  * Based {@link CampfireBlock}
  */
+@SuppressWarnings("deprecation")
 public class MCampfireBlock extends BaseEntityBlock implements SimpleWaterloggedBlock {
-
-    public static final MapCodec<MCampfireBlock> CODEC = RecordCodecBuilder.mapCodec((instance) ->
-            instance.group(
-                    Codec.intRange(0, 1000).fieldOf("fire_damage").forGetter((campfireBlock) -> campfireBlock.fireDamage),
-                    ResourceLocation.CODEC.fieldOf("particle_type").forGetter(cb -> cb.campfireParticle),
-                    propertiesCodec()).apply(instance, MCampfireBlock::new)
-    );
+    
     public static final BooleanProperty LIT;
     public static final BooleanProperty SIGNAL_FIRE;
     public static final BooleanProperty WATERLOGGED;
@@ -75,10 +68,6 @@ public class MCampfireBlock extends BaseEntityBlock implements SimpleWaterlogged
     private final int fireDamage;
     private final ResourceLocation campfireParticle;
 
-    public @NotNull MapCodec<MCampfireBlock> codec() {
-        return CODEC;
-    }
-
     public MCampfireBlock(int fireDamage, ResourceLocation campfireParticle, BlockBehaviour.Properties properties) {
         super(properties);
         this.fireDamage = fireDamage;
@@ -87,30 +76,33 @@ public class MCampfireBlock extends BaseEntityBlock implements SimpleWaterlogged
     }
 
     @Override
-    protected @NotNull RenderShape getRenderShape(BlockState blockState) {
+    public @NotNull RenderShape getRenderShape(BlockState blockState) {
         return RenderShape.MODEL;
     }
 
 
-    protected @NotNull ItemInteractionResult useItemOn(ItemStack itemStack, BlockState blockState, Level level, BlockPos blockPos, Player player, InteractionHand interactionHand, BlockHitResult blockHitResult) {
+    public @NotNull InteractionResult use(BlockState blockState, Level level, BlockPos blockPos, Player player, InteractionHand interactionHand, BlockHitResult blockHitResult) {
         BlockEntity blockEntity = level.getBlockEntity(blockPos);
-        if (blockEntity instanceof MCampfireBlockEntity campfireBlockEntity) {
-            ItemStack itemStack2 = player.getItemInHand(interactionHand);
-            Optional<RecipeHolder<CampfireCookingRecipe>> optional = campfireBlockEntity.getCookableRecipe(itemStack2);
-            if (optional.isPresent()) {
-                if (!level.isClientSide && campfireBlockEntity.placeFood(player, itemStack2, optional.get().value().getCookingTime())) {
-                    player.awardStat(Stats.INTERACT_WITH_CAMPFIRE);
-                    return ItemInteractionResult.SUCCESS;
-                }
+        if (blockEntity instanceof CampfireBlockEntity campfireBlockEntity) {
 
-                return ItemInteractionResult.CONSUME;
+            ItemStack itemStack = player.getItemInHand(interactionHand);
+            Optional<CampfireCookingRecipe> optional = campfireBlockEntity.getCookableRecipe(itemStack);
+
+
+
+            if (optional.isPresent()) {
+                if (!level.isClientSide && campfireBlockEntity.placeFood(player, player.getAbilities().instabuild ? itemStack.copy() : itemStack, ((CampfireCookingRecipe)optional.get()).getCookingTime())) {
+                    player.awardStat(Stats.INTERACT_WITH_CAMPFIRE);
+                    return InteractionResult.SUCCESS;
+                }
+                return InteractionResult.CONSUME;
             }
         }
 
-        return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        return InteractionResult.PASS;
     }
 
-    protected void entityInside(BlockState blockState, Level level, BlockPos blockPos, Entity entity) {
+    public void entityInside(BlockState blockState, Level level, BlockPos blockPos, Entity entity) {
         if (blockState.getValue(LIT) && entity instanceof LivingEntity) {
             entity.hurt(level.damageSources().inFire(), (float)this.fireDamage);
         }
@@ -126,7 +118,7 @@ public class MCampfireBlock extends BaseEntityBlock implements SimpleWaterlogged
         return this.defaultBlockState().setValue(WATERLOGGED, bl).setValue(SIGNAL_FIRE, this.isSmokeSource(levelAccessor.getBlockState(blockPos.below()))).setValue(LIT, !bl).setValue(FACING, blockPlaceContext.getHorizontalDirection());
     }
 
-    protected @NotNull BlockState updateShape(BlockState blockState, Direction direction, BlockState blockState2, LevelAccessor levelAccessor, BlockPos blockPos, BlockPos blockPos2) {
+    public @NotNull BlockState updateShape(BlockState blockState, Direction direction, BlockState blockState2, LevelAccessor levelAccessor, BlockPos blockPos, BlockPos blockPos2) {
         if (blockState.getValue(WATERLOGGED)) {
             levelAccessor.scheduleTick(blockPos, Fluids.WATER, Fluids.WATER.getTickDelay(levelAccessor));
         }
@@ -138,7 +130,7 @@ public class MCampfireBlock extends BaseEntityBlock implements SimpleWaterlogged
         return blockState.is(Blocks.HAY_BLOCK);
     }
 
-    protected @NotNull VoxelShape getShape(BlockState blockState, BlockGetter blockGetter, BlockPos blockPos, CollisionContext collisionContext) {
+    public @NotNull VoxelShape getShape(BlockState blockState, BlockGetter blockGetter, BlockPos blockPos, CollisionContext collisionContext) {
         return SHAPE;
     }
 
@@ -188,7 +180,7 @@ public class MCampfireBlock extends BaseEntityBlock implements SimpleWaterlogged
         }
     }
 
-    protected void onProjectileHit(Level level, BlockState blockState, BlockHitResult blockHitResult, Projectile projectile) {
+    public void onProjectileHit(Level level, BlockState blockState, BlockHitResult blockHitResult, Projectile projectile) {
         BlockPos blockPos = blockHitResult.getBlockPos();
         if (level instanceof ServerLevel serverLevel) {
             if (projectile.isOnFire() && projectile.mayInteract(serverLevel, blockPos) && !(Boolean)blockState.getValue(LIT) && !(Boolean)blockState.getValue(WATERLOGGED)) {
@@ -230,18 +222,18 @@ public class MCampfireBlock extends BaseEntityBlock implements SimpleWaterlogged
         return blockState.hasProperty(LIT) && blockState.is(BlockTags.CAMPFIRES) && blockState.getValue(LIT);
     }
 
-    protected @NotNull FluidState getFluidState(BlockState blockState) {
+    public @NotNull FluidState getFluidState(BlockState blockState) {
         return blockState.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(blockState);
     }
 
-    protected @NotNull BlockState rotate(BlockState blockState, Rotation rotation) {
+    public @NotNull BlockState rotate(BlockState blockState, Rotation rotation) {
         return blockState.setValue(FACING, rotation.rotate(blockState.getValue(FACING)));
     }
 
-    protected @NotNull BlockState mirror(BlockState blockState, Mirror mirror) {        return blockState.rotate(mirror.getRotation(blockState.getValue(FACING)));
+    public @NotNull BlockState mirror(BlockState blockState, Mirror mirror) {        return blockState.rotate(mirror.getRotation(blockState.getValue(FACING)));
     }
 
-    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+    public void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         builder.add(LIT, SIGNAL_FIRE, WATERLOGGED, FACING);
     }
 
@@ -263,7 +255,7 @@ public class MCampfireBlock extends BaseEntityBlock implements SimpleWaterlogged
         }
     }
 
-    protected boolean isPathfindable(BlockState blockState, PathComputationType pathComputationType) {
+    public boolean isPathfindable(BlockState blockState, PathComputationType pathComputationType) {
         return false;
     }
 
