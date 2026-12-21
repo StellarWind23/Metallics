@@ -5,14 +5,11 @@ import com.github.stellarwind23.metallics.object.blockentity.MBrushingBlockEntit
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.tags.FluidTags;
-import net.minecraft.util.ExtraCodecs;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.*;
@@ -39,6 +36,7 @@ import java.util.Objects;
 /**
  * Based on {@link net.minecraft.world.level.block.SlabBlock}
  */
+@SuppressWarnings("deprecation")
 public class MBrushingSlab extends BaseEntityBlock implements MBrushable, SimpleWaterloggedBlock {
 
     private final int tickDelay;
@@ -134,12 +132,11 @@ public class MBrushingSlab extends BaseEntityBlock implements MBrushable, Simple
     }
 
     public @NotNull VoxelShape getShape(BlockState blockState, BlockGetter blockGetter, BlockPos blockPos, CollisionContext collisionContext) {
-        VoxelShape var10000;
+        VoxelShape var10000 = null;
         switch (blockState.getValue(TYPE)) {
             case TOP -> var10000 = SHAPE_TOP;
             case BOTTOM -> var10000 = SHAPE_BOTTOM;
             case DOUBLE -> var10000 = Shapes.block();
-            default -> throw new MatchException(null, null);
         }
 
         return var10000;

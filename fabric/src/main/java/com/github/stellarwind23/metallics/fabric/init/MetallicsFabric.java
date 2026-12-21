@@ -24,23 +24,20 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.properties.BlockSetType;
 import net.minecraft.world.level.levelgen.GenerationStep;
 
-import java.util.Map;
 import java.util.function.Supplier;
 
 public final class MetallicsFabric implements ModInitializer {
 
-    private static Map<String, BlockSetType> BLOCK_SETS;
     @Override
     public void onInitialize() {
 
         //Handle set type fabric weirdness
-        BLOCK_SETS = BlockSetTypeAccessor.metallics$getTypes();
 
         MetallicsBlocks.InitSetTypes();
+        registerBlockSetType(MetallicsBlocks.COPPER_SET.get());
+        registerBlockSetType(MetallicsBlocks.IRON_SET.get());
         registerBlockSetType(MetallicsBlocks.GOLD_SET.get());
         registerBlockSetType(MetallicsBlocks.NETHERITE_SET.get());
-
-        BlockSetTypeAccessor.metallics$setTypes(BLOCK_SETS);
 
         //Normal Init stuff
         MetallicsParticleTypes.init();
@@ -116,12 +113,12 @@ public final class MetallicsFabric implements ModInitializer {
         var type = Registry.register(
                 BuiltInRegistries.BLOCK_ENTITY_TYPE,
                 new ResourceLocation(Metallics.MOD_ID, name),
-                BlockEntityType.Builder.of(factory, blocks).build()
+                BlockEntityType.Builder.of(factory, blocks).build(null)
         );
         return () -> (BlockEntityType<E>) type;
     }
 
     private static void registerBlockSetType(BlockSetType type) {
-        BLOCK_SETS.put(type.name(), type);
+        BlockSetTypeAccessor.register(type);
     }
 }

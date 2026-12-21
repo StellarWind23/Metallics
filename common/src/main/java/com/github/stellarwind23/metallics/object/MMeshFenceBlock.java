@@ -67,12 +67,11 @@ public class MMeshFenceBlock extends Block implements SimpleWaterloggedBlock {
             VoxelShape voxelShape2 = blockState.getValue(UP) ? voxelShape : Shapes.empty();
 
             for(Map.Entry<Direction, EnumProperty<WallSide>> entry : PROPERTY_BY_DIRECTION.entrySet()) {
-                VoxelShape var10001;
+                VoxelShape var10001 = null;
                 switch (blockState.getValue(entry.getValue())) {
                     case NONE -> var10001 = Shapes.empty();
                     case LOW -> var10001 = map.get(entry.getKey());
                     case TALL -> var10001 = map2.get(entry.getKey());
-                    default -> throw new MatchException(null, null);
                 }
 
                 voxelShape2 = Shapes.or(voxelShape2, var10001);

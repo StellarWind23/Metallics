@@ -2,17 +2,17 @@ package com.github.stellarwind23.metallics.fabric.mixin;
 
 import net.minecraft.world.level.block.state.properties.BlockSetType;
 import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.Mutable;
 import org.spongepowered.asm.mixin.gen.Accessor;
+import org.spongepowered.asm.mixin.gen.Invoker;
 
-import java.util.Map;
+import java.util.Set;
 
 @Mixin(BlockSetType.class)
 public interface BlockSetTypeAccessor {
 
-    @Accessor("TYPES")
-    static Map<String, BlockSetType> metallics$getTypes() { throw new AssertionError(); }
+    @Accessor("VALUES")
+    static Set<BlockSetType> metallics$getTypes() { throw new AssertionError(); }
 
-    @Accessor("TYPES") @Mutable
-    static void metallics$setTypes(Map<String, BlockSetType> types) { throw new AssertionError(); }
+    @Invoker("register")
+    static BlockSetType register(BlockSetType blockSetType) { throw new AssertionError();}
 }

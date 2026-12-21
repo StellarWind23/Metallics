@@ -3,27 +3,21 @@ package com.github.stellarwind23.metallics.fabric.datagen.provider;
 import com.github.stellarwind23.metallics.util.MRecipe;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricRecipeProvider;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.data.recipes.RecipeCategory;
-import net.minecraft.data.recipes.RecipeOutput;
-import net.minecraft.data.recipes.ShapedRecipeBuilder;
-import net.minecraft.data.recipes.ShapelessRecipeBuilder;
+import net.minecraft.data.recipes.*;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import org.jetbrains.annotations.NotNull;
 
-import java.util.concurrent.CompletableFuture;
+import java.util.function.Consumer;
 
 public class MRecipeProvider extends FabricRecipeProvider {
 
 
-    public MRecipeProvider(FabricDataOutput output, CompletableFuture<HolderLookup.Provider> registriesFuture) {
-        super(output, registriesFuture);
-    }
+    public MRecipeProvider(FabricDataOutput output) { super(output); }
 
     /**
      * Fabric's default moves every recipe into this mod's namespace, so minecraft:copper_lantern (a vanilla override) and
@@ -33,9 +27,9 @@ public class MRecipeProvider extends FabricRecipeProvider {
     protected ResourceLocation getRecipeIdentifier(ResourceLocation identifier) {
         return identifier;
     }
-        
+
     @Override
-    public void buildRecipes(RecipeOutput exporter) {
+    public void buildRecipes(Consumer<FinishedRecipe> exporter) {
 
         //Build recipes here
         for(MRecipe recipe : MRecipe.RECIPES) {
@@ -64,7 +58,7 @@ public class MRecipeProvider extends FabricRecipeProvider {
                         var u = itemLookup(rKey(ResourceLocation.tryParse(us)));
                         r.unlockedBy(getHasName(u), has(u));
                     }
-                    
+
                     r.save(exporter, recipe.id());
                 }
 
