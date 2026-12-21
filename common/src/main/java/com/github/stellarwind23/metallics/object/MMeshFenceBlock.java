@@ -2,7 +2,6 @@ package com.github.stellarwind23.metallics.object;
 
 import com.google.common.collect.ImmutableMap;
 import com.google.common.collect.Maps;
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.tags.BlockTags;
@@ -32,7 +31,6 @@ import java.util.function.Function;
  * Kind of a mix between
  * {@link WallBlock} & {@link FenceBlock}
  */
-@SuppressWarnings("deprecation")
 public class MMeshFenceBlock extends Block implements SimpleWaterloggedBlock {
 
     public static final BooleanProperty UP;
@@ -104,6 +102,12 @@ public class MMeshFenceBlock extends Block implements SimpleWaterloggedBlock {
     @Override
     public @NotNull VoxelShape getCollisionShape(BlockState blockState, BlockGetter blockGetter, BlockPos blockPos, CollisionContext collisionContext) {
         return this.collisionShapes.apply(blockState);
+    }
+
+    @Override
+    @Override
+    public boolean isPathfindable(BlockState blockState, BlockGetter blockGetter, BlockPos blockPos, PathComputationType pathComputationType) {
+        return false;
     }
 
     private boolean connectsTo(BlockState blockState, boolean bl, Direction direction) {
@@ -265,7 +269,7 @@ public class MMeshFenceBlock extends Block implements SimpleWaterloggedBlock {
     }
 
     @Override
-    public void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         builder.add(UP, NORTH, EAST, WEST, SOUTH, WATERLOGGED);
     }
 

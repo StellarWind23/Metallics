@@ -73,7 +73,7 @@ public abstract class BrushItemMixin {
                                 boolean bl2 = brushableBlockEntity.brush(brushable.brushesToComplete(), level.getGameTime(), serverLevel);
                                 if (bl2) {
                                     EquipmentSlot equipmentSlot = itemStack.equals(player.getItemBySlot(EquipmentSlot.OFFHAND)) ? EquipmentSlot.OFFHAND : EquipmentSlot.MAINHAND;
-                                    itemStack.hurtAndBreak(1, livingEntity, equipmentSlot);
+                                    itemStack.hurtAndBreak(1, livingEntity, entity -> entity.broadcastBreakEvent(equipmentSlot));
                                 }
                             }
                         }

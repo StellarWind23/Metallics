@@ -3,7 +3,6 @@ package com.github.stellarwind23.metallics.object.blockentity;
 import com.github.stellarwind23.metallics.content.MetallicsBlockEntityTypes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
@@ -128,10 +127,10 @@ public class MCampfireBlockEntity extends BlockEntity implements Clearable {
     }
 
     @Override
-    protected void loadAdditional(CompoundTag compoundTag, HolderLookup.Provider provider) {
-        super.loadAdditional(compoundTag, provider);
+    public void load(CompoundTag compoundTag) {
+        super.load(compoundTag);
         this.items.clear();
-        ContainerHelper.loadAllItems(compoundTag, this.items, provider);
+        ContainerHelper.loadAllItems(compoundTag, this.items);
         if (compoundTag.contains("CookingTimes", 11)) {
             int[] times = compoundTag.getIntArray("CookingTimes");
             System.arraycopy(times, 0, this.cookingProgress, 0, Math.min(this.cookingProgress.length, times.length));
@@ -144,14 +143,14 @@ public class MCampfireBlockEntity extends BlockEntity implements Clearable {
     }
 
     @Override
-    protected void saveAdditional(CompoundTag compoundTag, HolderLookup.Provider provider) {
-        super.saveAdditional(compoundTag, provider);
-        ContainerHelper.saveAllItems(compoundTag, this.items, true, provider);
+    protected void saveAdditional(CompoundTag compoundTag) {
+        super.saveAdditional(compoundTag);
+        ContainerHelper.saveAllItems(compoundTag, this.items, true);
         compoundTag.putIntArray("CookingTimes", this.cookingProgress);
         compoundTag.putIntArray("CookingTotalTimes", this.cookingTime);
     }
 
-    public Optional<RecipeHolder<CampfireCookingRecipe>> getCookableRecipe(ItemStack stack) {
+    public Optional<CampfireCookingRecipe> getCookableRecipe(ItemStack stack) {
         return this.items.stream().noneMatch(ItemStack::isEmpty)
                 ? Optional.empty()
                 : this.quickCheck.getRecipeFor(new SimpleContainer(stack), this.level);
@@ -163,9 +162,13 @@ public class MCampfireBlockEntity extends BlockEntity implements Clearable {
             if (slot.isEmpty()) {
                 this.cookingTime[i] = cookTime;
                 this.cookingProgress[i] = 0;
-                ItemStack placed = (entity instanceof Player player && player.getAbilities().instabuild)
-                        ? stack.copyWithCount(1)
-                        : stack.split(1);
+                ItemStack placed;
+                if (entity instanceof Player player && player.getAbilities().instabuild) {
+                    placed = stack.copy();
+                    placed.setCount(1);
+                } else {
+                    placed = stack.split(1);
+                }
                 this.items.set(i, placed);
                 assert this.level != null;
                 this.level.gameEvent(GameEvent.BLOCK_CHANGE, this.getBlockPos(), Context.of(entity, this.getBlockState()));
@@ -188,24 +191,14 @@ public class MCampfireBlockEntity extends BlockEntity implements Clearable {
     }
 
     @Override
-    public @NotNull CompoundTag getUpdateTag(HolderLookup.Provider provider) {
+    public @NotNull CompoundTag getUpdateTag() {
         CompoundTag compoundTag = new CompoundTag();
-        ContainerHelper.saveAllItems(compoundTag, this.items, true, provider);
+        ContainerHelper.saveAllItems(compoundTag, this.items, true);
         return compoundTag;
     }
 
     @Override
     public void clearContent() {
         this.items.clear();
-    }
-
-    @Override public void load(CompoundTag tag) { super.load(tag); /* same body, ContainerHelper.loadAllItems(tag, items) */ }
-
-    @Override protected void saveAdditional(CompoundTag tag) { super.saveAdditional(tag); /* same body */ }
-
-    @Override public @NotNull CompoundTag getUpdateTag() {
-        CompoundTag tag = new CompoundTag();
-        ContainerHelper.saveAllItems(tag, this.items, true);
-        return tag;
     }
 }

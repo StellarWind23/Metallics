@@ -3,7 +3,6 @@ package com.github.stellarwind23.metallics.object.blockentity;
 import com.github.stellarwind23.metallics.content.MetallicsBlockEntityTypes;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
@@ -88,10 +87,12 @@ public class MBrushingBlockEntity extends BlockEntity {
         }
     }
 
-    public @NotNull CompoundTag getUpdateTag(HolderLookup.Provider provider) {
+    @Override
+    public @NotNull CompoundTag getUpdateTag() {
         return super.getUpdateTag();
     }
 
+    @Override
     public ClientboundBlockEntityDataPacket getUpdatePacket() {
         return ClientboundBlockEntityDataPacket.create(this);
     }

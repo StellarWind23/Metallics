@@ -389,10 +389,10 @@ public class MetallicsBlocks {
 
     public static WeatheringCopperBlocks COPPER_PRESSURE_PLATES;
 
-    public static RegistrySupplier<MWeatheringGlass> COPPER_GLASS;
-    public static RegistrySupplier<MWeatheringGlass>EXPOSED_COPPER_GLASS;
-    public static RegistrySupplier<MWeatheringGlass> WEATHERED_COPPER_GLASS;
-    public static RegistrySupplier<MWeatheringGlass> OXIDIZED_COPPER_GLASS;
+    public static RegistrySupplier<MWeatheringGlassBlock> COPPER_GLASS;
+    public static RegistrySupplier<MWeatheringGlassBlock>EXPOSED_COPPER_GLASS;
+    public static RegistrySupplier<MWeatheringGlassBlock> WEATHERED_COPPER_GLASS;
+    public static RegistrySupplier<MWeatheringGlassBlock> OXIDIZED_COPPER_GLASS;
     public static RegistrySupplier<GlassBlock> WAXED_COPPER_GLASS;
     public static RegistrySupplier<GlassBlock> WAXED_EXPOSED_COPPER_GLASS;
     public static RegistrySupplier<GlassBlock> WAXED_WEATHERED_COPPER_GLASS;
@@ -445,7 +445,7 @@ public class MetallicsBlocks {
     public static RegistrySupplier<Block> CUT_IRON_SLAB;
     public static RegistrySupplier<Block> CHISELED_IRON_BLOCK;
     public static RegistrySupplier<Block> IRON_LAMP;
-    public static RegistrySupplier<GlassBlock> IRON_GLASS;
+    public static RegistrySupplier<Block> IRON_GLASS;
     public static RegistrySupplier<Block> IRON_GLASS_PANE;
     public static RegistrySupplier<Block> IRON_TINTED_GLASS;
 
@@ -490,7 +490,7 @@ public class MetallicsBlocks {
     public static RegistrySupplier<Block> CUT_BLUE_IRON_SLAB;
     public static RegistrySupplier<Block> CHISELED_BLUE_IRON_BLOCK;
     public static RegistrySupplier<Block> BLUE_IRON_LAMP;
-    public static RegistrySupplier<GlassBlock> BLUE_IRON_GLASS;
+    public static RegistrySupplier<Block> BLUE_IRON_GLASS;
     public static RegistrySupplier<Block> BLUE_IRON_GLASS_PANE;
     public static RegistrySupplier<Block> BLUE_IRON_TINTED_GLASS;
 
@@ -531,7 +531,7 @@ public class MetallicsBlocks {
     public static RegistrySupplier<Block> CUT_GOLD_SLAB;
     public static RegistrySupplier<Block> CHISELED_GOLD_BLOCK;
     public static RegistrySupplier<Block> GOLD_LAMP;
-    public static RegistrySupplier<GlassBlock> GOLD_GLASS;
+    public static RegistrySupplier<Block> GOLD_GLASS;
     public static RegistrySupplier<Block> GOLD_GLASS_PANE;
     public static RegistrySupplier<Block> GOLD_TINTED_GLASS;
     public static RegistrySupplier<Block> GOLD_BUTTON;
@@ -917,11 +917,11 @@ public class MetallicsBlocks {
         WAXED_EXPOSED_COPPER_PRESSURE_PLATE = registerBlock("waxed_exposed_copper_pressure_plate", MBlock.normal(MDL_PRESSURE_PLATE, basicCopperTags, props -> new PressurePlateBlock(PressurePlateBlock.Sensitivity.MOBS, props, COPPER_SET.get()), buttonProps.strength(CPR_GRT).getCopy()).reusing(modLoc("exposed_copper_pressure_plate")));
         WAXED_WEATHERED_COPPER_PRESSURE_PLATE = registerBlock("waxed_weathered_copper_pressure_plate", MBlock.normal(MDL_PRESSURE_PLATE, basicCopperTags, props -> new PressurePlateBlock(PressurePlateBlock.Sensitivity.MOBS, props, COPPER_SET.get()), buttonProps.strength(CPR_GRT).getCopy()).reusing(modLoc("weathered_copper_pressure_plate")));
         WAXED_OXIDIZED_COPPER_PRESSURE_PLATE = registerBlock("waxed_oxidized_copper_pressure_plate", MBlock.normal(MDL_PRESSURE_PLATE, basicCopperTags, props -> new PressurePlateBlock(PressurePlateBlock.Sensitivity.MOBS, props, COPPER_SET.get()), buttonProps.strength(CPR_GRT).getCopy()).reusing(modLoc("oxidized_copper_pressure_plate")));
-
-        COPPER_GLASS = registerBlock("copper_glass", MBlock.normal(MDL_CUBE, basicCopperTags, props -> new MWeatheringGlass(props, WeatheringCopper.WeatherState.UNAFFECTED), glassProps.strength(CPR_MSH).getCopy()));
-        EXPOSED_COPPER_GLASS = registerBlock("exposed_copper_glass", MBlock.normal(MDL_CUBE, basicCopperTags, props -> new MWeatheringGlass(props, WeatheringCopper.WeatherState.EXPOSED), glassProps.strength(CPR_MSH).getCopy()));
-        WEATHERED_COPPER_GLASS = registerBlock("weathered_copper_glass", MBlock.normal(MDL_CUBE, basicCopperTags, props -> new MWeatheringGlass(props, WeatheringCopper.WeatherState.WEATHERED), glassProps.strength(CPR_MSH).getCopy()));
-        OXIDIZED_COPPER_GLASS = registerBlock("oxidized_copper_glass", MBlock.normal(MDL_CUBE, basicCopperTags, props -> new MWeatheringGlass(props, WeatheringCopper.WeatherState.OXIDIZED), glassProps.strength(CPR_MSH).getCopy()));
+        
+        COPPER_GLASS = registerBlock("copper_glass", MBlock.normal(MDL_CUBE, basicCopperTags, props -> new MWeatheringGlassBlock(props, WeatheringCopper.WeatherState.UNAFFECTED), glassProps.strength(CPR_MSH).getCopy()));
+        EXPOSED_COPPER_GLASS = registerBlock("exposed_copper_glass", MBlock.normal(MDL_CUBE, basicCopperTags, props -> new MWeatheringGlassBlock(props, WeatheringCopper.WeatherState.EXPOSED), glassProps.strength(CPR_MSH).getCopy()));
+        WEATHERED_COPPER_GLASS = registerBlock("weathered_copper_glass", MBlock.normal(MDL_CUBE, basicCopperTags, props -> new MWeatheringGlassBlock(props, WeatheringCopper.WeatherState.WEATHERED), glassProps.strength(CPR_MSH).getCopy()));
+        OXIDIZED_COPPER_GLASS = registerBlock("oxidized_copper_glass", MBlock.normal(MDL_CUBE, basicCopperTags, props -> new MWeatheringGlassBlock(props, WeatheringCopper.WeatherState.OXIDIZED), glassProps.strength(CPR_MSH).getCopy()));
         WAXED_COPPER_GLASS = registerBlock("waxed_copper_glass", MBlock.normal(MDL_CUBE, basicCopperTags, GlassBlock::new, glassProps.strength(CPR_MSH).getCopy()).reusing(modLoc("copper_glass")));
         WAXED_EXPOSED_COPPER_GLASS = registerBlock("waxed_exposed_copper_glass", MBlock.normal(MDL_CUBE, basicCopperTags, GlassBlock::new, glassProps.strength(CPR_MSH).getCopy()).reusing(modLoc("exposed_copper_glass")));
         WAXED_WEATHERED_COPPER_GLASS = registerBlock("waxed_weathered_copper_glass", MBlock.normal(MDL_CUBE, basicCopperTags, GlassBlock::new, glassProps.strength(CPR_MSH).getCopy()).reusing(modLoc("weathered_copper_glass")));
@@ -970,8 +970,8 @@ public class MetallicsBlocks {
         IRON_GLASS_PANE = registerBlock("iron_glass_pane", MBlock.normal(MDL_PANE, basicIronTags, IronBarsBlock::new, glassProps.strength(IRN_MSH).getCopy()));
         IRON_TINTED_GLASS = registerBlock("iron_tinted_glass", MBlock.normal(MDL_CUBE, basicIronTags, TintedGlassBlock::new, glassProps.strength(IRN_GRT).getCopy()));
 
-        IRON_BUTTON = registerBlock("iron_button", MBlock.normal(MDL_BUTTON, basicIronTags, props -> new ButtonBlock(props, IRON_SET.get(), 20, false), buttonProps.strength(IRN_GRT).getCopy()));
-        IRON_PRESSURE_PLATE = registerBlock("iron_pressure_plate", MBlock.normal(MDL_PRESSURE_PLATE, basicIronTags, props -> new PressurePlateBlock(PressurePlateBlock.Sensitivity.MOBS, props, IRON_SET.get()), buttonProps.strength(IRN_GRT).getCopy()));
+        IRON_BUTTON = registerBlock("iron_button", MBlock.normal(MDL_BUTTON, basicIronTags, props -> new ButtonBlock( props, IRON_SET.get(),20, false), buttonProps.strength(IRN_GRT).getCopy()));
+        IRON_PRESSURE_PLATE = registerBlock("iron_pressure_plate", MBlock.normal(MDL_PRESSURE_PLATE, basicIronTags, props -> new PressurePlateBlock(PressurePlateBlock.Sensitivity.MOBS, props,  IRON_SET.get()), buttonProps.strength(IRN_GRT).getCopy()));
 
         FERROUS_TORCH = registerBlock("ferrous_torch", MBlock.normalNoTags(MDL_TORCH, props -> new MTorchBlock(modLoc("ferrous_flame"), props), torchProps.getCopy()));
         FERROUS_WALL_TORCH = registerBlock("ferrous_wall_torch", MBlock.normalNoTags(MDL_WALL_TORCH, props -> new MWallTorchBlock(modLoc("ferrous_flame"), props), torchProps.getCopy()).texture(modLoc("ferrous_torch")));
@@ -1010,7 +1010,7 @@ public class MetallicsBlocks {
         BLUE_IRON_GLASS_PANE = registerBlock("blue_iron_glass_pane", MBlock.normal(MDL_PANE, basicIronTags, IronBarsBlock::new, glassProps.strength(IRN_MSH).getCopy()));
         BLUE_IRON_TINTED_GLASS = registerBlock("blue_iron_tinted_glass", MBlock.normal(MDL_CUBE, basicIronTags, TintedGlassBlock::new, glassProps.strength(IRN_GRT).getCopy()));
 
-        BLUE_IRON_BUTTON = registerBlock("blue_iron_button", MBlock.normal(MDL_BUTTON, basicIronTags, props -> new ButtonBlock(props, IRON_SET.get(), 20, false), buttonProps.strength(IRN_GRT).getCopy()));
+        BLUE_IRON_BUTTON = registerBlock("blue_iron_button", MBlock.normal(MDL_BUTTON, basicIronTags, props -> new ButtonBlock(props, IRON_SET.get(), 20,  false), buttonProps.strength(IRN_GRT).getCopy()));
         BLUE_IRON_PRESSURE_PLATE = registerBlock("blue_iron_pressure_plate", MBlock.normal(MDL_PRESSURE_PLATE, basicIronTags, props -> new PressurePlateBlock(PressurePlateBlock.Sensitivity.MOBS, props, IRON_SET.get()), buttonProps.strength(IRN_GRT).getCopy()));
 
         PALE_TORCH = registerBlock("pale_torch", MBlock.normalNoTags(MDL_TORCH, props -> new MTorchBlock(modLoc("pale_flame"), props), torchProps.getCopy()));

@@ -5,11 +5,14 @@ import com.github.stellarwind23.metallics.object.blockentity.MBrushingBlockEntit
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.tags.FluidTags;
+import net.minecraft.util.ExtraCodecs;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.*;
@@ -36,7 +39,6 @@ import java.util.Objects;
 /**
  * Based on {@link net.minecraft.world.level.block.SlabBlock}
  */
-@SuppressWarnings("deprecation")
 public class MBrushingSlab extends BaseEntityBlock implements MBrushable, SimpleWaterloggedBlock {
 
     private final int tickDelay;
@@ -63,7 +65,7 @@ public class MBrushingSlab extends BaseEntityBlock implements MBrushable, Simple
     }
 
     @Override
-    public void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         builder.add(TYPE, WATERLOGGED, DUSTED);
     }
 
@@ -132,18 +134,15 @@ public class MBrushingSlab extends BaseEntityBlock implements MBrushable, Simple
     }
 
     public @NotNull VoxelShape getShape(BlockState blockState, BlockGetter blockGetter, BlockPos blockPos, CollisionContext collisionContext) {
-        SlabType slabType = blockState.getValue(TYPE);
-        switch (slabType) {
-            case DOUBLE -> {
-                return Shapes.block();
-            }
-            case TOP -> {
-                return SHAPE_TOP;
-            }
-            default -> {
-                return SHAPE_BOTTOM;
-            }
+        VoxelShape var10000;
+        switch (blockState.getValue(TYPE)) {
+            case TOP -> var10000 = SHAPE_TOP;
+            case BOTTOM -> var10000 = SHAPE_BOTTOM;
+            case DOUBLE -> var10000 = Shapes.block();
+            default -> throw new MatchException(null, null);
         }
+
+        return var10000;
     }
 
     @Nullable
@@ -184,10 +183,12 @@ public class MBrushingSlab extends BaseEntityBlock implements MBrushable, Simple
         return blockState.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(blockState);
     }
 
+    @Override
     public boolean placeLiquid(LevelAccessor levelAccessor, BlockPos blockPos, BlockState blockState, FluidState fluidState) {
         return blockState.getValue(TYPE) != SlabType.DOUBLE && SimpleWaterloggedBlock.super.placeLiquid(levelAccessor, blockPos, blockState, fluidState);
     }
 
+    @Override
     public boolean canPlaceLiquid(BlockGetter blockGetter, BlockPos blockPos, BlockState blockState, Fluid fluid) {
         return blockState.getValue(TYPE) != SlabType.DOUBLE && SimpleWaterloggedBlock.super.canPlaceLiquid(blockGetter, blockPos, blockState, fluid);
     }
@@ -200,9 +201,10 @@ public class MBrushingSlab extends BaseEntityBlock implements MBrushable, Simple
         return super.updateShape(blockState, direction, blockState2, levelAccessor, blockPos, blockPos2);
     }
 
+    @Override
     public boolean isPathfindable(BlockState blockState, BlockGetter blockGetter, BlockPos blockPos, PathComputationType pathComputationType) {
         if (Objects.requireNonNull(pathComputationType) == PathComputationType.WATER) {
-            return blockGetter.getFluidState(blockPos).is(FluidTags.WATER);
+            return blockState.getFluidState().is(FluidTags.WATER);
         }
         return false;
     }

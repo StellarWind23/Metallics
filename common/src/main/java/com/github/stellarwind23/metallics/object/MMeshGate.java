@@ -2,7 +2,6 @@ package com.github.stellarwind23.metallics.object;
 
 import java.util.EnumMap;
 import java.util.Map;
-
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Direction.Axis;
@@ -32,7 +31,6 @@ import org.jetbrains.annotations.NotNull;
 /**
  * {@link net.minecraft.world.level.block.FenceGateBlock}
  */
-@SuppressWarnings("deprecation")
 public class MMeshGate extends HorizontalDirectionalBlock {
 
     public static final BooleanProperty OPEN;
@@ -143,7 +141,6 @@ public class MMeshGate extends HorizontalDirectionalBlock {
         return InteractionResult.sidedSuccess(level.isClientSide);
     }
 
-    // 1.21.1 passes the neighbor's BlockPos (Orientation is 1.21.2+)
     @Override
     public void neighborChanged(BlockState blockState, Level level, BlockPos blockPos, Block block, BlockPos neighborPos, boolean bl) {
         if (!level.isClientSide()) {
