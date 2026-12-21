@@ -31,6 +31,7 @@ import java.util.function.Function;
  * Kind of a mix between
  * {@link WallBlock} & {@link FenceBlock}
  */
+@SuppressWarnings("deprecation")
 public class MMeshFenceBlock extends Block implements SimpleWaterloggedBlock {
 
     public static final BooleanProperty UP;
@@ -104,7 +105,6 @@ public class MMeshFenceBlock extends Block implements SimpleWaterloggedBlock {
         return this.collisionShapes.apply(blockState);
     }
 
-    @Override
     @Override
     public boolean isPathfindable(BlockState blockState, BlockGetter blockGetter, BlockPos blockPos, PathComputationType pathComputationType) {
         return false;
