@@ -199,16 +199,14 @@ public class MCampfireBlockEntity extends BlockEntity implements Clearable {
         this.items.clear();
     }
 
-    @Override
-    protected void applyImplicitComponents(BlockEntity.DataComponentInput dataComponentInput) {
-        super.applyImplicitComponents(dataComponentInput);
-        dataComponentInput.getOrDefault(DataComponents.CONTAINER, ItemContainerContents.EMPTY).copyInto(this.items);
-    }
+    @Override public void load(CompoundTag tag) { super.load(tag); /* same body, ContainerHelper.loadAllItems(tag, items) */ }
 
-    @Override
-    protected void collectImplicitComponents(DataComponentMap.Builder builder) {
-        super.collectImplicitComponents(builder);
-        builder.set(DataComponents.CONTAINER, ItemContainerContents.fromItems(this.items));
+    @Override protected void saveAdditional(CompoundTag tag) { super.saveAdditional(tag); /* same body */ }
+
+    @Override public @NotNull CompoundTag getUpdateTag() {
+        CompoundTag tag = new CompoundTag();
+        ContainerHelper.saveAllItems(tag, this.items, true);
+        return tag;
     }
 
     @SuppressWarnings("deprecation")
