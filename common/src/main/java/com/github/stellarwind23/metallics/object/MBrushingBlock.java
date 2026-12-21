@@ -2,7 +2,6 @@ package com.github.stellarwind23.metallics.object;
 
 import com.github.stellarwind23.metallics.object.blockentity.MBrushable;
 import com.github.stellarwind23.metallics.object.blockentity.MBrushingBlockEntity;
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.resources.ResourceLocation;
