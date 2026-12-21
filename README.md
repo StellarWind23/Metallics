@@ -23,3 +23,4 @@ Greatly expands the range of metal-based building blocks. Inspired by mods like 
 [![Metallics](/images/icon_metallics.png)](https://modrinth.com/mod/metallics)
 [![Terrarian Reforging](/images/icon_terrarian_reforging.png)](https://modrinth.com/mod/terrarian-reforging)
 [![ShieldLib](/images/icon_shieldlib.png)](https://modrinth.com/mod/shieldlib)
+[![Basic Shields](/images/icon_basic_shields.png)](https://modrinth.com/mod/basic-shields)
