@@ -65,10 +65,10 @@ public class MetallicsBlocks {
     private static final MBlockProps meshProps = new MBlockProps()
             .requiresCorrectToolForDrops()
             .strength(5.0F, 6.0F)
-            .sound(SoundType.COPPER_GRATE).noOcclusion();
+            .sound(SoundType.METAL).noOcclusion();
 
     private static final MBlockProps grateProps = new MBlockProps()
-            .sound(SoundType.COPPER_GRATE)
+            .sound(SoundType.METAL)
             .noOcclusion().requiresCorrectToolForDrops()
             .isValidSpawn(MBlockProps::never)
             .isRedstoneConductor(MBlockProps::never)
@@ -125,7 +125,7 @@ public class MetallicsBlocks {
             .requiresCorrectToolForDrops()
             .noOcclusion()
             .forceSolidOff()
-            .sound(SoundType.COPPER_GRATE)
+            .sound(SoundType.METAL)
             .pushReaction(PushReaction.DESTROY);
 
     private static final MBlockProps buttonProps = new MBlockProps()

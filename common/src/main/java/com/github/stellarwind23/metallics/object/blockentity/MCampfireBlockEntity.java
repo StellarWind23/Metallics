@@ -5,8 +5,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
-import net.minecraft.core.component.DataComponentMap;
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
@@ -21,9 +19,7 @@ import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.component.ItemContainerContents;
 import net.minecraft.world.item.crafting.CampfireCookingRecipe;
-import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeManager;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.Level;
@@ -75,7 +71,7 @@ public class MCampfireBlockEntity extends BlockEntity implements Clearable {
                 if (mCampfireBlockEntity.cookingProgress[i] >= mCampfireBlockEntity.cookingTime[i]) {
                     Container container = new SimpleContainer(itemStack);
                     ItemStack itemStack2 = cachedCheck.getRecipeFor(container, serverLevel)
-                            .map(recipeHolder -> recipeHolder.value().assemble(container, serverLevel.registryAccess()))
+                            .map(recipeHolder -> recipeHolder.assemble(container, serverLevel.registryAccess()))
                             .orElse(itemStack);
                     if (itemStack2.isItemEnabled(serverLevel.enabledFeatures())) {
                         Containers.dropItemStack(serverLevel, blockPos.getX(), blockPos.getY(), blockPos.getZ(), itemStack2);

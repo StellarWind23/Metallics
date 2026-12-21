@@ -89,7 +89,7 @@ public class MBrushingBlockEntity extends BlockEntity {
     }
 
     public @NotNull CompoundTag getUpdateTag(HolderLookup.Provider provider) {
-        return super.getUpdateTag(provider);
+        return super.getUpdateTag();
     }
 
     public ClientboundBlockEntityDataPacket getUpdatePacket() {

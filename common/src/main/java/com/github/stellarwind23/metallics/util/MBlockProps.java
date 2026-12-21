@@ -103,7 +103,7 @@ public class MBlockProps {
         if (this.dynamicShape) copy.dynamicShape();
 
         // Terrain / visuals
-        if (!this.spawnTerrainParticles) copy.noTerrainParticles();
+        if (!this.spawnTerrainParticles) copy.noParticlesOnBreak();
         copy.isValidSpawn(this.isValidSpawn);
         copy.isRedstoneConductor(this.isRedstoneConductor);
         copy.isSuffocating(this.isSuffocating);

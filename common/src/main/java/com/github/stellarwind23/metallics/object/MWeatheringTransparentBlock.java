@@ -4,8 +4,7 @@ import com.github.stellarwind23.metallics.object.util.MWeatheringCopper;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.level.block.TransparentBlock;
-import net.minecraft.world.level.block.WeatheringCopper;
+import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.NotNull;
 
@@ -13,7 +12,7 @@ public class MWeatheringTransparentBlock extends TransparentBlock implements MWe
 
     public WeatherState weatherState;
 
-    public MWeatheringTransparentBlock(Properties properties, WeatherState weatherState) {
+    public MWeatheringTransparentBlock(BlockBehaviour.Properties properties, WeatherState weatherState) {
         super(properties);
         this.weatherState = weatherState;
     }

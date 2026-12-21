@@ -30,8 +30,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(BrushItem.class)
 public abstract class BrushItemMixin {
 
-    @Invoker("calculateHitResult")
-    abstract HitResult metallics$calculateHitResult(Player player);
+    @Invoker("calcuateHitResult")
+    abstract HitResult calculateHitResult(LivingEntity livingEntity);
 
     @Invoker("spawnDustParticles")
     abstract void metallics$spawnDustParticles(Level level, BlockHitResult result, BlockState state, Vec3 vec3, HumanoidArm humanoidArm);
@@ -62,7 +62,7 @@ public abstract class BrushItemMixin {
                         boolean bl = j % 10 == 5;
                         if (bl) {
                             HumanoidArm humanoidArm = livingEntity.getUsedItemHand() == InteractionHand.MAIN_HAND ? player.getMainArm() : player.getMainArm().getOpposite();
-                            if (blockState.shouldSpawnTerrainParticles() && blockState.getRenderShape() != RenderShape.INVISIBLE) {
+                            if (blockState.shouldSpawnParticlesOnBreak() && blockState.getRenderShape() != RenderShape.INVISIBLE) {
                                 metallics$spawnDustParticles(level, blockHitResult, blockState, livingEntity.getViewVector(0.0F), humanoidArm);
                             }
 
@@ -73,7 +73,7 @@ public abstract class BrushItemMixin {
                                 boolean bl2 = brushableBlockEntity.brush(brushable.brushesToComplete(), level.getGameTime(), serverLevel);
                                 if (bl2) {
                                     EquipmentSlot equipmentSlot = itemStack.equals(player.getItemBySlot(EquipmentSlot.OFFHAND)) ? EquipmentSlot.OFFHAND : EquipmentSlot.MAINHAND;
-                                    itemStack.hurtAndBreak(1, player, equipmentSlot);
+                                    itemStack.hurtAndBreak(1, livingEntity, equipmentSlot);
                                 }
                             }
                         }
