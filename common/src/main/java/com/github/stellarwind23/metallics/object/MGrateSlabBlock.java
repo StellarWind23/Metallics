@@ -1,13 +1,9 @@
 package com.github.stellarwind23.metallics.object;
 
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.sounds.SoundEvent;
 import net.minecraft.tags.FluidTags;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.LevelAccessor;
@@ -20,23 +16,19 @@ import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.level.pathfinder.PathComputationType;
-import net.minecraft.world.phys.shapes.CollisionContext;
-import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
 
-import java.util.Optional;
+import java.util.Objects;
 
 /**
  * <p>Kind of a mix between:<p/>
- * {@link WaterloggedTransparentBlock} {@link SlabBlock}
+ * {@link MangroveRootsBlock} {@link SlabBlock}
  *
  * <p>Using:<p/>
- * {@link TransparentBlock} {@link SimpleWaterloggedBlock}
+ * {@link SimpleWaterloggedBlock}
  */
-public class MGrateSlabBlock extends TransparentBlock implements BucketPickup, LiquidBlockContainer {
-    public static final MapCodec<MGrateSlabBlock> CODEC = simpleCodec(MGrateSlabBlock::new);
+public class MGrateSlabBlock extends Block implements SimpleWaterloggedBlock {
     public static final EnumProperty<SlabType> TYPE;
     public static final BooleanProperty WATERLOGGED;
     private static final VoxelShape SHAPE_BOTTOM;
@@ -49,62 +41,22 @@ public class MGrateSlabBlock extends TransparentBlock implements BucketPickup, L
         SHAPE_TOP = Block.box(0.0F, 8.0F, 0.0F, 16.0F, 16.0F, 16.0F);
     }
 
-    public @NotNull MapCodec<? extends MGrateSlabBlock> codec() {
-        return CODEC;
-    }
-
     public MGrateSlabBlock(BlockBehaviour.Properties properties) {
         super(properties);
         this.registerDefaultState(this.defaultBlockState().setValue(TYPE, SlabType.BOTTOM).setValue(WATERLOGGED, false));
     }
 
-    protected boolean useShapeForLightOcclusion(BlockState blockState) {
+    @SuppressWarnings("deprecation")
+    public boolean useShapeForLightOcclusion(BlockState blockState) {
         return blockState.getValue(TYPE) != SlabType.DOUBLE;
-    }
-
-    @Override
-    protected boolean skipRendering(BlockState state, BlockState adjacentState, Direction direction) {
-        if (!adjacentState.is(this)) return super.skipRendering(state, adjacentState, direction);
-
-        SlabType mine = state.getValue(TYPE);
-        SlabType theirs = adjacentState.getValue(TYPE);
-
-        return switch (direction) {
-            case UP, DOWN -> false;                                   // always draw the seam, even against another grate slab
-            default -> theirs == SlabType.DOUBLE || theirs == mine;   // sides stay as they are
-        };
     }
 
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         builder.add(TYPE, WATERLOGGED);
     }
 
-    protected @NotNull VoxelShape getShape(BlockState blockState, BlockGetter blockGetter, BlockPos blockPos, CollisionContext collisionContext) {
-        VoxelShape var10000;
-        switch (blockState.getValue(TYPE)) {
-            case TOP -> var10000 = SHAPE_TOP;
-            case BOTTOM -> var10000 = SHAPE_BOTTOM;
-            case DOUBLE -> var10000 = Shapes.block();
-            default -> throw new MatchException(null, null);
-        }
-
-        return var10000;
-    }
-
-    public BlockState getStateForPlacement(BlockPlaceContext blockPlaceContext) {
-        BlockPos blockPos = blockPlaceContext.getClickedPos();
-        BlockState blockState = blockPlaceContext.getLevel().getBlockState(blockPos);
-        FluidState fluidState = blockPlaceContext.getLevel().getFluidState(blockPos);
-        if (blockState.is(this)) {
-            return blockState.setValue(TYPE, SlabType.DOUBLE).setValue(WATERLOGGED, fluidState.getType() == Fluids.WATER);
-        } else {
-            BlockState blockState2 = this.defaultBlockState().setValue(TYPE, SlabType.BOTTOM).setValue(WATERLOGGED, fluidState.getType() == Fluids.WATER);
-            Direction direction = blockPlaceContext.getClickedFace();
-            return direction != Direction.DOWN && (direction == Direction.UP || !(blockPlaceContext.getClickLocation().y - (double)blockPos.getY() > (double)0.5F)) ? blockState2 : blockState2.setValue(TYPE, SlabType.TOP);
-        }
-    }
-
-    protected boolean canBeReplaced(BlockState blockState, BlockPlaceContext blockPlaceContext) {
+    @SuppressWarnings("deprecation")
+    public boolean canBeReplaced(BlockState blockState, BlockPlaceContext blockPlaceContext) {
         ItemStack itemStack = blockPlaceContext.getItemInHand();
         SlabType slabType = blockState.getValue(TYPE);
         if (slabType != SlabType.DOUBLE && itemStack.is(this.asItem())) {
@@ -124,66 +76,60 @@ public class MGrateSlabBlock extends TransparentBlock implements BucketPickup, L
         }
     }
 
-    protected @NotNull FluidState getFluidState(BlockState blockState) {
+    @Override
+    @SuppressWarnings("deprecation")
+    public boolean skipRendering(BlockState state, BlockState adjacentState, Direction direction) {
+        if (!adjacentState.is(this)) return super.skipRendering(state, adjacentState, direction);
+
+        SlabType mine = state.getValue(TYPE);
+        SlabType theirs = adjacentState.getValue(TYPE);
+
+        return switch (direction) {
+            case UP, DOWN -> false;                                   // always draw the seam, even against another grate slab
+            default -> theirs == SlabType.DOUBLE || theirs == mine;   // sides stay as they are
+        };
+    }
+
+    public BlockState getStateForPlacement(BlockPlaceContext blockPlaceContext) {
+        BlockPos blockPos = blockPlaceContext.getClickedPos();
+        BlockState blockState = blockPlaceContext.getLevel().getBlockState(blockPos);
+        FluidState fluidState = blockPlaceContext.getLevel().getFluidState(blockPos);
+        if (blockState.is(this)) {
+            return blockState.setValue(TYPE, SlabType.DOUBLE).setValue(WATERLOGGED, fluidState.getType() == Fluids.WATER);
+        } else {
+            BlockState blockState2 = this.defaultBlockState().setValue(TYPE, SlabType.BOTTOM).setValue(WATERLOGGED, fluidState.getType() == Fluids.WATER);
+            Direction direction = blockPlaceContext.getClickedFace();
+            return direction != Direction.DOWN && (direction == Direction.UP || !(blockPlaceContext.getClickLocation().y - (double)blockPos.getY() > (double)0.5F)) ? blockState2 : blockState2.setValue(TYPE, SlabType.TOP);
+        }
+    }
+
+    @SuppressWarnings("deprecation")
+    public @NotNull FluidState getFluidState(BlockState blockState) {
         return blockState.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(blockState);
     }
 
-    protected @NotNull BlockState updateShape(BlockState blockState, Direction direction, BlockState blockState2, LevelAccessor levelAccessor, BlockPos blockPos, BlockPos blockPos2) {
+    public boolean placeLiquid(LevelAccessor levelAccessor, BlockPos blockPos, BlockState blockState, FluidState fluidState) {
+        return blockState.getValue(TYPE) != SlabType.DOUBLE && placeLiquid(levelAccessor, blockPos, blockState, fluidState);
+    }
+
+    public boolean canPlaceLiquid(BlockGetter blockGetter, BlockPos blockPos, BlockState blockState, Fluid fluid) {
+        return blockState.getValue(TYPE) != SlabType.DOUBLE && canPlaceLiquid(blockGetter, blockPos, blockState, fluid);
+    }
+
+    @SuppressWarnings("deprecation")
+    public @NotNull BlockState updateShape(BlockState blockState, Direction direction, BlockState blockState2, LevelAccessor levelAccessor, BlockPos blockPos, BlockPos blockPos2) {
         if (blockState.getValue(WATERLOGGED)) {
             levelAccessor.scheduleTick(blockPos, Fluids.WATER, Fluids.WATER.getTickDelay(levelAccessor));
         }
+
         return super.updateShape(blockState, direction, blockState2, levelAccessor, blockPos, blockPos2);
     }
 
-    protected boolean isPathfindable(BlockState blockState, PathComputationType pathComputationType) {
-        switch (pathComputationType) {
-            case LAND -> {
-                return blockState.getValue(TYPE).equals(SlabType.DOUBLE);
-            }
-            case WATER -> {
-                return blockState.getFluidState().is(FluidTags.WATER);
-            }
-            default -> {
-                return false;
-            }
+    @SuppressWarnings("deprecation")
+    public boolean isPathfindable(BlockState blockState, BlockGetter blockGetter, BlockPos blockPos, PathComputationType pathComputationType) {
+        if (Objects.requireNonNull(pathComputationType) == PathComputationType.WATER) {
+            return blockGetter.getFluidState(blockPos).is(FluidTags.WATER);
         }
-    }
-
-    /*
-    FLUID STUFF HERE!
-     */
-
-    public boolean canPlaceLiquid(@Nullable Player player, BlockGetter blockGetter, BlockPos blockPos, BlockState blockState, Fluid fluid) {
-        return fluid == Fluids.WATER;
-    }
-
-    public boolean placeLiquid(LevelAccessor levelAccessor, BlockPos blockPos, BlockState blockState, FluidState fluidState) {
-        if (!(Boolean)blockState.getValue(BlockStateProperties.WATERLOGGED) && fluidState.getType() == Fluids.WATER) {
-            if (!levelAccessor.isClientSide()) {
-                levelAccessor.setBlock(blockPos, blockState.setValue(BlockStateProperties.WATERLOGGED, true), 3);
-                levelAccessor.scheduleTick(blockPos, fluidState.getType(), fluidState.getType().getTickDelay(levelAccessor));
-            }
-
-            return true;
-        } else {
-            return false;
-        }
-    }
-
-    public @NotNull ItemStack pickupBlock(@Nullable Player player, LevelAccessor levelAccessor, BlockPos blockPos, BlockState blockState) {
-        if (blockState.getValue(BlockStateProperties.WATERLOGGED)) {
-            levelAccessor.setBlock(blockPos, blockState.setValue(BlockStateProperties.WATERLOGGED, false), 3);
-            if (!blockState.canSurvive(levelAccessor, blockPos)) {
-                levelAccessor.destroyBlock(blockPos, true);
-            }
-
-            return new ItemStack(Items.WATER_BUCKET);
-        } else {
-            return ItemStack.EMPTY;
-        }
-    }
-
-    public @NotNull Optional<SoundEvent> getPickupSound() {
-        return Fluids.WATER.getPickupSound();
+        return false;
     }
 }

@@ -34,7 +34,6 @@ import java.util.function.Function;
  */
 public class MMeshFenceBlock extends Block implements SimpleWaterloggedBlock {
 
-    public static final MapCodec<MMeshFenceBlock> CODEC = simpleCodec(MMeshFenceBlock::new);
     public static final BooleanProperty UP;
     public static final EnumProperty<WallSide> EAST;
     public static final EnumProperty<WallSide> NORTH;
@@ -46,11 +45,6 @@ public class MMeshFenceBlock extends Block implements SimpleWaterloggedBlock {
     private final Function<BlockState, VoxelShape> collisionShapes;
     private static final VoxelShape TEST_SHAPE_POST;
     private static final Map<Direction, VoxelShape> TEST_SHAPES_WALL;
-
-    @Override
-    public @NotNull MapCodec<MMeshFenceBlock> codec() {
-        return CODEC;
-    }
 
     public MMeshFenceBlock(BlockBehaviour.Properties properties) {
         super(properties);

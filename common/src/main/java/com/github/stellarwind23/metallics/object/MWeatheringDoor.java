@@ -24,8 +24,9 @@ public class MWeatheringDoor extends DoorBlock implements MWeatheringCopper {
     }
 
     @Override
+    @SuppressWarnings("deprecation")
     public void randomTick(BlockState blockState, ServerLevel serverLevel, BlockPos blockPos, RandomSource randomSource) {
-        this.changeOverTime(blockState, serverLevel, blockPos, randomSource);
+        this.applyChangeOverTime(blockState, serverLevel, blockPos, randomSource);
     }
 
     @Override

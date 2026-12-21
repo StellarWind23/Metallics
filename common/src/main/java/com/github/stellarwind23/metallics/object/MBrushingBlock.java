@@ -3,14 +3,11 @@ package com.github.stellarwind23.metallics.object;
 import com.github.stellarwind23.metallics.object.blockentity.MBrushable;
 import com.github.stellarwind23.metallics.object.blockentity.MBrushingBlockEntity;
 import com.mojang.serialization.MapCodec;
-import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
-import net.minecraft.util.ExtraCodecs;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BaseEntityBlock;
@@ -25,14 +22,6 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 public class MBrushingBlock extends BaseEntityBlock implements MBrushable {
-
-    public static final MapCodec<MBrushingBlock> CODEC = RecordCodecBuilder.mapCodec((instance) -> instance.group(
-            ExtraCodecs.POSITIVE_INT.fieldOf("tick_delay").forGetter(MBrushingBlock::tickDelay),
-            ExtraCodecs.POSITIVE_INT.fieldOf("brushes_to_complete").forGetter(MBrushingBlock::brushesToComplete),
-            ResourceLocation.CODEC.fieldOf("turns_into").forGetter(MBrushingBlock::getTurnsInto),
-            BuiltInRegistries.SOUND_EVENT.byNameCodec().fieldOf("brush_sound").forGetter(MBrushingBlock::brushSound),
-            BuiltInRegistries.SOUND_EVENT.byNameCodec().fieldOf("brush_completed_sound").forGetter(MBrushingBlock::brushCompletedSound),
-            propertiesCodec()).apply(instance, MBrushingBlock::new));
 
     private final int tickDelay;
     private final int brushesToComplete;
@@ -63,7 +52,7 @@ public class MBrushingBlock extends BaseEntityBlock implements MBrushable {
     }
 
     @Override
-    protected @NotNull RenderShape getRenderShape(BlockState blockState) {
+    public @NotNull RenderShape getRenderShape(BlockState blockState) {
         return RenderShape.MODEL;
     }
 
@@ -105,11 +94,6 @@ public class MBrushingBlock extends BaseEntityBlock implements MBrushable {
     @Override
     public void onPlace(BlockState blockState, Level level, BlockPos blockPos, BlockState blockState2, boolean bl) {
         this.onPlaceBrushable(level, blockPos);
-    }
-
-    @Override
-    protected @NotNull MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
     }
 
     @Override

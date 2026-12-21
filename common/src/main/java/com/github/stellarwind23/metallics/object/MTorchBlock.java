@@ -16,7 +16,7 @@ public class MTorchBlock extends TorchBlock {
     private final ResourceLocation particleId;
 
     public MTorchBlock(ResourceLocation particleId, BlockBehaviour.Properties properties) {
-        super(ParticleTypes.FLAME, properties);
+        super(properties, null);
         this.particleId = particleId;
     }
 

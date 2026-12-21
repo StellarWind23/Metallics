@@ -14,7 +14,7 @@ public class MWeatheringTrapdoor extends TrapDoorBlock implements MWeatheringCop
     private final WeatherState weatherState;
 
     public MWeatheringTrapdoor(BlockSetType blockSetType, Properties properties, WeatherState weatherState) {
-        super(blockSetType, properties);
+        super(properties, blockSetType);
         this.weatherState = weatherState;
     }
 

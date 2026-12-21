@@ -5,7 +5,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.ButtonBlock;
-import net.minecraft.world.level.block.WeatheringCopper;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockSetType;
 import org.jetbrains.annotations.NotNull;
@@ -15,8 +14,8 @@ public class MWeatheringButtonBlock extends ButtonBlock implements MWeatheringCo
 
     public WeatherState weatherState;
 
-    public MWeatheringButtonBlock(BlockSetType blockSetType, int i, Properties properties, WeatherState weatherState) {
-        super(blockSetType, i, properties);
+    public MWeatheringButtonBlock(BlockSetType blockSetType, boolean arrowsCanPress, int i, Properties properties, WeatherState weatherState) {
+        super(properties, blockSetType, i, arrowsCanPress);
         this.weatherState = weatherState;
     }
 
@@ -26,8 +25,9 @@ public class MWeatheringButtonBlock extends ButtonBlock implements MWeatheringCo
     }
 
     @Override
+    @SuppressWarnings("deprecation")
     public void randomTick(BlockState blockState, ServerLevel serverLevel, BlockPos blockPos, RandomSource randomSource) {
-        this.changeOverTime(blockState, serverLevel, blockPos, randomSource);
+        this.applyChangeOverTime(blockState, serverLevel, blockPos, randomSource);
     }
 
     @Override

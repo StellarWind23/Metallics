@@ -5,7 +5,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.PressurePlateBlock;
-import net.minecraft.world.level.block.WeatheringCopper;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockSetType;
 import org.jetbrains.annotations.NotNull;
@@ -14,8 +13,8 @@ public class MWeatheringPressurePlateBlock extends PressurePlateBlock implements
 
     public WeatherState weatherState;
 
-    public MWeatheringPressurePlateBlock(BlockSetType blockSetType, Properties properties, WeatherState weatherState) {
-        super(blockSetType, properties);
+    public MWeatheringPressurePlateBlock(BlockSetType blockSetType, Sensitivity sensitivity, Properties properties, WeatherState weatherState) {
+        super(sensitivity, properties, blockSetType);
         this.weatherState = weatherState;
     }
 
@@ -25,8 +24,9 @@ public class MWeatheringPressurePlateBlock extends PressurePlateBlock implements
     }
 
     @Override
+    @SuppressWarnings("deprecation")
     public void randomTick( BlockState blockState,  ServerLevel serverLevel,  BlockPos blockPos,  RandomSource randomSource) {
-        this.changeOverTime(blockState, serverLevel, blockPos, randomSource);
+        this.applyChangeOverTime(blockState, serverLevel, blockPos, randomSource);
     }
 
     @Override

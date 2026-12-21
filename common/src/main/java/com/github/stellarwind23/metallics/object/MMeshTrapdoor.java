@@ -1,6 +1,7 @@
 package com.github.stellarwind23.metallics.object;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
@@ -14,22 +15,19 @@ import org.jetbrains.annotations.NotNull;
 public class MMeshTrapdoor extends TrapDoorBlock {
 
     public MMeshTrapdoor(BlockSetType blockSetType, Properties properties) {
-        super(blockSetType, properties);
+        super(properties, null);
     }
 
     @Override
-    protected @NotNull InteractionResult useWithoutItem(BlockState blockState, Level level, BlockPos blockPos, Player player, BlockHitResult blockHitResult) {
-        this.toggle(blockState, level, blockPos, player);
-        return InteractionResult.SUCCESS;
-    }
+    public @NotNull InteractionResult use(BlockState blockState, Level level, BlockPos blockPos, Player player, InteractionHand interactionHand, BlockHitResult blockHitResult) {
+        blockState = blockState.cycle(OPEN);
+        level.setBlock(blockPos, blockState, 2);
 
-    private void toggle(BlockState blockState, Level level, BlockPos blockPos, Player player) {
-        BlockState blockState2 = blockState.cycle(OPEN);
-        level.setBlock(blockPos, blockState2, 2);
-        if (blockState2.getValue(WATERLOGGED)) {
+        if (blockState.getValue(WATERLOGGED)) {
             level.scheduleTick(blockPos, Fluids.WATER, Fluids.WATER.getTickDelay(level));
         }
 
-        this.playSound(player, level, blockPos, blockState2.getValue(OPEN));
+        this.playSound(player, level, blockPos, (Boolean)blockState.getValue(OPEN));
+        return InteractionResult.sidedSuccess(level.isClientSide);
     }
 }

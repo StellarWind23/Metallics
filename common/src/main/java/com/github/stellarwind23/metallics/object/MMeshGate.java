@@ -37,10 +37,6 @@ import org.jetbrains.annotations.NotNull;
  */
 public class MMeshGate extends HorizontalDirectionalBlock {
 
-    public static final MapCodec<MMeshGate> CODEC = RecordCodecBuilder.mapCodec((instance) -> instance.group(
-            BlockSetType.CODEC.fieldOf("block_set_type").forGetter(MMeshGate::getBlockSetType),
-            propertiesCodec()
-    ).apply(instance, MMeshGate::new));
     public static final BooleanProperty OPEN;
     public static final BooleanProperty POWERED;
     public static final BooleanProperty IN_WALL;
@@ -51,11 +47,6 @@ public class MMeshGate extends HorizontalDirectionalBlock {
     private static final Map<Direction.Axis, VoxelShape> SHAPE_OCCLUSION;
     private static final Map<Direction.Axis, VoxelShape> SHAPE_OCCLUSION_WALL;
     private final BlockSetType blockSetType;
-
-    @Override
-    public @NotNull MapCodec<MMeshGate> codec() {
-        return CODEC;
-    }
 
     public MMeshGate(BlockSetType blockSetType, BlockBehaviour.Properties properties) {
         super(properties);

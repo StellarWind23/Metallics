@@ -43,14 +43,6 @@ import java.util.Objects;
  */
 public class MBrushingSlab extends BaseEntityBlock implements MBrushable, SimpleWaterloggedBlock {
 
-    public static final MapCodec<MBrushingSlab> CODEC = RecordCodecBuilder.mapCodec((instance) -> instance.group(
-            ExtraCodecs.POSITIVE_INT.fieldOf("tick_delay").forGetter(MBrushingSlab::tickDelay),
-            ExtraCodecs.POSITIVE_INT.fieldOf("brushes_to_complete").forGetter(MBrushingSlab::brushesToComplete),
-            ResourceLocation.CODEC.fieldOf("turns_into").forGetter(MBrushingSlab::getTurnsInto),
-            BuiltInRegistries.SOUND_EVENT.byNameCodec().fieldOf("brush_sound").forGetter(MBrushingSlab::brushSound),
-            BuiltInRegistries.SOUND_EVENT.byNameCodec().fieldOf("brush_completed_sound").forGetter(MBrushingSlab::brushCompletedSound),
-            propertiesCodec()).apply(instance, MBrushingSlab::new));
-
     private final int tickDelay;
     private final int brushesToComplete;
     private final ResourceLocation turnsInto;
@@ -127,11 +119,6 @@ public class MBrushingSlab extends BaseEntityBlock implements MBrushable, Simple
     @Override
     public void onPlace(BlockState blockState, Level level, BlockPos blockPos, BlockState blockState2, boolean bl) {
         this.onPlaceBrushable(level, blockPos);
-    }
-
-    @Override
-    public @NotNull MapCodec<MBrushingSlab> codec() {
-        return CODEC;
     }
 
     @Override
