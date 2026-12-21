@@ -14,8 +14,8 @@ public class MWeatheringButtonBlock extends ButtonBlock implements MWeatheringCo
 
     public WeatherState weatherState;
 
-    public MWeatheringButtonBlock(BlockSetType blockSetType, boolean arrowsCanPress, int i, Properties properties, WeatherState weatherState) {
-        super(properties, blockSetType, i, arrowsCanPress);
+    public MWeatheringButtonBlock(BlockSetType blockSetType, int i, Properties properties, WeatherState weatherState) {
+        super(properties, blockSetType, i, false);
         this.weatherState = weatherState;
     }
 
