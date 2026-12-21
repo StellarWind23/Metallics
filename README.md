@@ -6,11 +6,11 @@ Greatly expands the range of metal-based building blocks. Inspired by mods like 
 
 ## ![*](/images/dot_02.png) Framed glass & Mesh blocks:
 
-![](/images/showcase_glass_small.png) ![](/images/showcase_blocks_small.png)
+![Glass block showcase. Full glass blocks on either end with panes in between, one row closer to the camera & one farther away. From left to right, copper & oxdizied copper, gold & blue iron, then netherite & regular iron](/images/showcase_glass_small.png) ![Block set showcase. Including doors, trapdoors, mesh door, mesh trapdoor, chains, lanterns, bars, ladder, lamp, & full metal blocks.](/images/showcase_blocks_small.png)
 
 ## ![*](/images/dot_02.png) Metal Salts & More flame colors:
 
-![](/images/showcase_salts_small.png) ![](/images/showcase_fire_small.png)
+![Salt item showcase. with their respective lanterns. Copper is green, Iron is deep orange, Blue Iron is pale blue, Gold is deep blue, Netherite is dark red](/images/showcase_salts_small.png) ![Fire item showcase. All campfires, torches, jack o' lanterns, & metal lanterns lined up. from left to right, regular fire, soul fire, green fire, deep orange fire, pale blue fire, deep blue fire, & dark red fire](/images/showcase_fire_small.png)
 
 ![----------------------------](/images/bar_small_02.png)
 
