@@ -448,7 +448,7 @@ public class MetallicsItems {
         OXIDIZED_COPPER_TRAPDOOR = registerItem("oxidized_copper_trapdoor", MItem.normal(MDL_BLOCK_ITEM, props -> new BlockItem(MetallicsBlocks.OXIDIZED_COPPER_TRAPDOOR.get(), props)));
 
         COPPER_SALT = registerItem("copper_salt", MItem.normal(MDL_FLAT, Item::new));
-        VERIDIAN_CAMPFIRE = registerItem("veridian_campfire", MItem.normal(MDL_BLOCK_ITEM,props -> new BlockItem(MetallicsBlocks.VERIDIAN_CAMPFIRE.get(), props.component(DataComponents.CONTAINER, ItemContainerContents.EMPTY))));
+        VERIDIAN_CAMPFIRE = registerItem("veridian_campfire", MItem.normal(MDL_BLOCK_ITEM,props -> new BlockItem(MetallicsBlocks.VERIDIAN_CAMPFIRE.get(), props)));
         VERIDIAN_JACK_O_LANTERN = registerItem("veridian_jack_o_lantern", MItem.normal(MDL_BLOCK_ITEM,props -> new BlockItem(MetallicsBlocks.VERIDIAN_JACK_O_LANTERN.get(), props)));
 
         COPPER_CHAIN = registerItem("copper_chain", MItem.normal(MDL_FLAT, props -> new BlockItem(MetallicsBlocks.COPPER_CHAIN.get(), props)));
@@ -691,7 +691,7 @@ public class MetallicsItems {
         //Iron
         IRON_SALT = registerItem("iron_salt", MItem.normal(MDL_FLAT, Item::new));
         FERROUS_TORCH = registerItem("ferrous_torch", MItem.normal(MDL_FLAT_BLOCK, props -> new StandingAndWallBlockItem(MetallicsBlocks.FERROUS_TORCH.get(), MetallicsBlocks.FERROUS_WALL_TORCH.get(), props, Direction.DOWN)));
-        FERROUS_CAMPFIRE = registerItem("ferrous_campfire", MItem.normal(MDL_BLOCK_ITEM,props -> new BlockItem(MetallicsBlocks.FERROUS_CAMPFIRE.get(), props.component(DataComponents.CONTAINER, ItemContainerContents.EMPTY))));
+        FERROUS_CAMPFIRE = registerItem("ferrous_campfire", MItem.normal(MDL_BLOCK_ITEM,props -> new BlockItem(MetallicsBlocks.FERROUS_CAMPFIRE.get(), props)));
         FERROUS_JACK_O_LANTERN = registerItem("ferrous_jack_o_lantern", MItem.normal(MDL_BLOCK_ITEM,props -> new BlockItem(MetallicsBlocks.FERROUS_JACK_O_LANTERN.get(), props)));
         FERROUS_LANTERN = registerItem("ferrous_lantern", MItem.normal(MDL_FLAT,props -> new BlockItem(MetallicsBlocks.FERROUS_LANTERN.get(), props)));
 
@@ -722,7 +722,7 @@ public class MetallicsItems {
         BLUE_IRON_NUGGET = registerItem("blue_iron_nugget", MItem.normal(MDL_FLAT, Item::new));
         BLUE_IRON_SALT = registerItem("blue_iron_salt", MItem.normal(MDL_FLAT, Item::new));
         PALE_TORCH = registerItem("pale_torch", MItem.normal(MDL_FLAT_BLOCK, props -> new StandingAndWallBlockItem(MetallicsBlocks.PALE_TORCH.get(), MetallicsBlocks.PALE_WALL_TORCH.get(), props, Direction.DOWN)));
-        PALE_CAMPFIRE = registerItem("pale_campfire", MItem.normal(MDL_BLOCK_ITEM,props -> new BlockItem(MetallicsBlocks.PALE_CAMPFIRE.get(), props.component(DataComponents.CONTAINER, ItemContainerContents.EMPTY))));
+        PALE_CAMPFIRE = registerItem("pale_campfire", MItem.normal(MDL_BLOCK_ITEM,props -> new BlockItem(MetallicsBlocks.PALE_CAMPFIRE.get(), props)));
         PALE_JACK_O_LANTERN = registerItem("pale_jack_o_lantern", MItem.normal(MDL_BLOCK_ITEM,props -> new BlockItem(MetallicsBlocks.PALE_JACK_O_LANTERN.get(), props)));
         BLUE_IRON_LANTERN = registerItem("blue_iron_lantern", MItem.normal(MDL_FLAT,props -> new BlockItem(MetallicsBlocks.BLUE_IRON_LANTERN.get(), props)).texture(vanLoc("lantern")));
         BLUE_IRON_SOUL_LANTERN = registerItem("blue_iron_soul_lantern", MItem.normal(MDL_FLAT,props -> new BlockItem(MetallicsBlocks.BLUE_IRON_SOUL_LANTERN.get(), props)).texture(vanLoc("soul_lantern")));
@@ -760,7 +760,7 @@ public class MetallicsItems {
         //Gold
         GOLD_SALT = registerItem("gold_salt", MItem.normal(MDL_FLAT, Item::new));
         AZURE_TORCH = registerItem("azure_torch", MItem.normal(MDL_FLAT_BLOCK, props -> new StandingAndWallBlockItem(MetallicsBlocks.AZURE_TORCH.get(), MetallicsBlocks.AZURE_WALL_TORCH.get(), props, Direction.DOWN)));
-        AZURE_CAMPFIRE = registerItem("azure_campfire", MItem.normal(MDL_BLOCK_ITEM,props -> new BlockItem(MetallicsBlocks.AZURE_CAMPFIRE.get(), props.component(DataComponents.CONTAINER, ItemContainerContents.EMPTY))));
+        AZURE_CAMPFIRE = registerItem("azure_campfire", MItem.normal(MDL_BLOCK_ITEM,props -> new BlockItem(MetallicsBlocks.AZURE_CAMPFIRE.get(), props)));
         AZURE_JACK_O_LANTERN = registerItem("azure_jack_o_lantern", MItem.normal(MDL_BLOCK_ITEM,props -> new BlockItem(MetallicsBlocks.AZURE_JACK_O_LANTERN.get(), props)));
         GOLD_LANTERN = registerItem("gold_lantern", MItem.normal(MDL_FLAT, props -> new BlockItem(MetallicsBlocks.GOLD_LANTERN.get(), props)));
         GOLD_SOUL_LANTERN = registerItem("gold_soul_lantern", MItem.withTags(MDL_FLAT, goldItemTags, props -> new BlockItem(MetallicsBlocks.GOLD_SOUL_LANTERN.get(), props)));
@@ -797,7 +797,7 @@ public class MetallicsItems {
         NETHERITE_NUGGET = registerItem("netherite_nugget", MItem.normal(MDL_FLAT, props -> new Item(props.fireResistant())));
         NETHERITE_SALT = registerItem("netherite_salt", MItem.normal(MDL_FLAT, Item::new));
         INFERNAL_TORCH = registerItem("infernal_torch", MItem.normal(MDL_FLAT_BLOCK, props -> new StandingAndWallBlockItem(MetallicsBlocks.INFERNAL_TORCH.get(), MetallicsBlocks.INFERNAL_WALL_TORCH.get(), props, Direction.DOWN)));
-        INFERNAL_CAMPFIRE = registerItem("infernal_campfire", MItem.normal(MDL_BLOCK_ITEM,props -> new BlockItem(MetallicsBlocks.INFERNAL_CAMPFIRE.get(), props.component(DataComponents.CONTAINER, ItemContainerContents.EMPTY))));
+        INFERNAL_CAMPFIRE = registerItem("infernal_campfire", MItem.normal(MDL_BLOCK_ITEM,props -> new BlockItem(MetallicsBlocks.INFERNAL_CAMPFIRE.get(), props)));
         INFERNAL_JACK_O_LANTERN = registerItem("infernal_jack_o_lantern", MItem.normal(MDL_BLOCK_ITEM,props -> new BlockItem(MetallicsBlocks.INFERNAL_JACK_O_LANTERN.get(), props.fireResistant())));
         NETHERITE_LANTERN = registerItem("netherite_lantern", MItem.normal(MDL_FLAT, props -> new BlockItem(MetallicsBlocks.NETHERITE_LANTERN.get(), props.fireResistant())));
         NETHERITE_SOUL_LANTERN = registerItem("netherite_soul_lantern", MItem.normal(MDL_FLAT, props -> new BlockItem(MetallicsBlocks.NETHERITE_SOUL_LANTERN.get(), props.fireResistant())));
