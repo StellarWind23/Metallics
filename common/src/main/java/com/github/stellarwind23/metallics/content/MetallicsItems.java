@@ -837,6 +837,8 @@ public class MetallicsItems {
 
         ITEMS.register();
 
+        coloringInit();
+
         // Vanilla items this mod re-textures (block items follow the vanilla block override in MetallicsBlocks).
         // Textures are plain ids (metallics:iron_door -> metallics:item/iron_door), models are written to the metallics namespace.
         overrideItem("iron_block",      MItem.vanillaOverride(MDL_BLOCK_ITEM, Items.IRON_BLOCK));

@@ -16,6 +16,7 @@ import net.minecraft.stats.Stats;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.Container;
+import net.minecraft.world.Containers;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
@@ -55,6 +56,7 @@ import java.util.Optional;
 /**
  * Based {@link CampfireBlock}
  */
+@SuppressWarnings("deprecation")
 public class MCampfireBlock extends BaseEntityBlock implements SimpleWaterloggedBlock {
 
     public static final BooleanProperty LIT;
@@ -259,6 +261,15 @@ public class MCampfireBlock extends BaseEntityBlock implements SimpleWaterlogged
 
     public static boolean canLight(BlockState blockState) {
         return blockState.is(BlockTags.CAMPFIRES, (blockStateBase) -> blockStateBase.hasProperty(WATERLOGGED) && blockStateBase.hasProperty(LIT)) && !(Boolean)blockState.getValue(WATERLOGGED) && !(Boolean)blockState.getValue(LIT);
+    }
+
+    @Override
+    public void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean moved) {
+        if (!state.is(newState.getBlock())
+                && level.getBlockEntity(pos) instanceof MCampfireBlockEntity campfire) {
+            Containers.dropContents(level, pos, campfire.getItems());
+        }
+        super.onRemove(state, level, pos, newState, moved);
     }
 
     static {

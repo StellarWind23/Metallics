@@ -390,10 +390,10 @@ public class MetallicsBlocks {
 
     public static WeatheringCopperBlocks COPPER_PRESSURE_PLATES;
 
-    public static RegistrySupplier<MWeatheringGlassBlock> COPPER_GLASS;
-    public static RegistrySupplier<MWeatheringGlassBlock>EXPOSED_COPPER_GLASS;
-    public static RegistrySupplier<MWeatheringGlassBlock> WEATHERED_COPPER_GLASS;
-    public static RegistrySupplier<MWeatheringGlassBlock> OXIDIZED_COPPER_GLASS;
+    public static RegistrySupplier<MWeatheringGlass> COPPER_GLASS;
+    public static RegistrySupplier<MWeatheringGlass>EXPOSED_COPPER_GLASS;
+    public static RegistrySupplier<MWeatheringGlass> WEATHERED_COPPER_GLASS;
+    public static RegistrySupplier<MWeatheringGlass> OXIDIZED_COPPER_GLASS;
     public static RegistrySupplier<GlassBlock> WAXED_COPPER_GLASS;
     public static RegistrySupplier<GlassBlock> WAXED_EXPOSED_COPPER_GLASS;
     public static RegistrySupplier<GlassBlock> WAXED_WEATHERED_COPPER_GLASS;
@@ -920,10 +920,10 @@ public class MetallicsBlocks {
         WAXED_WEATHERED_COPPER_PRESSURE_PLATE = registerBlock("waxed_weathered_copper_pressure_plate", MBlock.normal(MDL_PRESSURE_PLATE, basicCopperTags, props -> new PressurePlateBlock(PressurePlateBlock.Sensitivity.MOBS, props, COPPER_SET.get()), buttonProps.strength(CPR_GRT).getCopy()).reusing(modLoc("weathered_copper_pressure_plate")));
         WAXED_OXIDIZED_COPPER_PRESSURE_PLATE = registerBlock("waxed_oxidized_copper_pressure_plate", MBlock.normal(MDL_PRESSURE_PLATE, basicCopperTags, props -> new PressurePlateBlock(PressurePlateBlock.Sensitivity.MOBS, props, COPPER_SET.get()), buttonProps.strength(CPR_GRT).getCopy()).reusing(modLoc("oxidized_copper_pressure_plate")));
         
-        COPPER_GLASS = registerBlock("copper_glass", MBlock.normal(MDL_CUBE, basicCopperTags, props -> new MWeatheringGlassBlock(props, WeatheringCopper.WeatherState.UNAFFECTED), glassProps.strength(CPR_MSH).getCopy()));
-        EXPOSED_COPPER_GLASS = registerBlock("exposed_copper_glass", MBlock.normal(MDL_CUBE, basicCopperTags, props -> new MWeatheringGlassBlock(props, WeatheringCopper.WeatherState.EXPOSED), glassProps.strength(CPR_MSH).getCopy()));
-        WEATHERED_COPPER_GLASS = registerBlock("weathered_copper_glass", MBlock.normal(MDL_CUBE, basicCopperTags, props -> new MWeatheringGlassBlock(props, WeatheringCopper.WeatherState.WEATHERED), glassProps.strength(CPR_MSH).getCopy()));
-        OXIDIZED_COPPER_GLASS = registerBlock("oxidized_copper_glass", MBlock.normal(MDL_CUBE, basicCopperTags, props -> new MWeatheringGlassBlock(props, WeatheringCopper.WeatherState.OXIDIZED), glassProps.strength(CPR_MSH).getCopy()));
+        COPPER_GLASS = registerBlock("copper_glass", MBlock.normal(MDL_CUBE, basicCopperTags, props -> new MWeatheringGlass(props, WeatheringCopper.WeatherState.UNAFFECTED), glassProps.strength(CPR_MSH).getCopy()));
+        EXPOSED_COPPER_GLASS = registerBlock("exposed_copper_glass", MBlock.normal(MDL_CUBE, basicCopperTags, props -> new MWeatheringGlass(props, WeatheringCopper.WeatherState.EXPOSED), glassProps.strength(CPR_MSH).getCopy()));
+        WEATHERED_COPPER_GLASS = registerBlock("weathered_copper_glass", MBlock.normal(MDL_CUBE, basicCopperTags, props -> new MWeatheringGlass(props, WeatheringCopper.WeatherState.WEATHERED), glassProps.strength(CPR_MSH).getCopy()));
+        OXIDIZED_COPPER_GLASS = registerBlock("oxidized_copper_glass", MBlock.normal(MDL_CUBE, basicCopperTags, props -> new MWeatheringGlass(props, WeatheringCopper.WeatherState.OXIDIZED), glassProps.strength(CPR_MSH).getCopy()));
         WAXED_COPPER_GLASS = registerBlock("waxed_copper_glass", MBlock.normal(MDL_CUBE, basicCopperTags, GlassBlock::new, glassProps.strength(CPR_MSH).getCopy()).reusing(modLoc("copper_glass")));
         WAXED_EXPOSED_COPPER_GLASS = registerBlock("waxed_exposed_copper_glass", MBlock.normal(MDL_CUBE, basicCopperTags, GlassBlock::new, glassProps.strength(CPR_MSH).getCopy()).reusing(modLoc("exposed_copper_glass")));
         WAXED_WEATHERED_COPPER_GLASS = registerBlock("waxed_weathered_copper_glass", MBlock.normal(MDL_CUBE, basicCopperTags, GlassBlock::new, glassProps.strength(CPR_MSH).getCopy()).reusing(modLoc("weathered_copper_glass")));
