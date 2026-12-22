@@ -1,6 +1,7 @@
 modLoader = "javafml"
-loaderVersion = "[2,)"
+loaderVersion = "[47,)"
 license = "${license}"
+issueTrackerURL = "${issues_url}"
 
 [[mods]]
 modId = "${modid}"
@@ -8,29 +9,25 @@ displayName = "${mod_name}"
 version = "${mod_version}"
 authors = "${author}"
 description = "${description}"
-issueTrackerURL = "${issues_url}"
-logoFile = "assets/${modid}/icon.png"
+logoFile = "icon.png"
 
 [[dependencies.${modid}]]
-modId = "neoforge"
-type = "required"
-versionRange = "[${neoforge_version},)"
+modId = "forge"
+mandatory = true
+versionRange = "[47,)"
 ordering = "NONE"
 side = "BOTH"
 
 [[dependencies.${modid}]]
 modId = "minecraft"
-type = "required"
-versionRange = "[${minecraft_version},)"
+mandatory = true
+versionRange = "[${minecraft_version}]"
 ordering = "NONE"
 side = "BOTH"
 
 [[dependencies.${modid}]]
 modId = "architectury"
-type = "required"
+mandatory = true
 versionRange = "[${architectury_api_version},)"
 ordering = "AFTER"
 side = "BOTH"
-
-[[mixins]]
-config = "${modid}.mixins.json"

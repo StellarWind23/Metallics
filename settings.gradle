@@ -11,4 +11,4 @@ rootProject.name = 'foundry_works'
 
 include 'common'
 include 'fabric'
-// include 'neoforge'
+include 'forge'
