@@ -1,6 +1,6 @@
 package com.github.stellarwind23.metallics.forge.event;
 
-import com.github.stellarwind23.metallics.object.redstone.MMeshGate;
+import com.github.stellarwind23.metallics.content.block.redstone.MMeshGate;
 import com.github.stellarwind23.metallics.util.forge.WeatheringPlatformImpl;
 import net.minecraft.advancements.CriteriaTriggers;
 import net.minecraft.core.BlockPos;

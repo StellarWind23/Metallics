@@ -1,11 +1,12 @@
 package com.github.stellarwind23.metallics.init;
 
 import com.github.stellarwind23.metallics.client.content.MetallicsParticleTypes;
-import com.github.stellarwind23.metallics.content.MetallicsBlockEntityTypes;
-import com.github.stellarwind23.metallics.content.MetallicsBlocks;
+import com.github.stellarwind23.metallics.content.MetallicsInteractions;
+import com.github.stellarwind23.metallics.content.blockentity.MetallicsBlockEntityTypes;
+import com.github.stellarwind23.metallics.content.block.MetallicsBlocks;
 import com.github.stellarwind23.metallics.util.WeatheringCopperBlocks;
 import com.github.stellarwind23.metallics.util.WeatheringPlatform;
-import com.github.stellarwind23.metallics.content.MetallicsItems;
+import com.github.stellarwind23.metallics.content.item.MetallicsItems;
 import com.github.stellarwind23.metallics.content.MetallicsTabs;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -26,7 +27,8 @@ public final class Metallics {
         MetallicsTabs.init();
         MetallicsBlocks.init();
         MetallicsItems.init();
-        //MetallicsRecipes.init();
+        MetallicsInteractions.init();
+
 
         MetallicsBlockEntityTypes.init();
 

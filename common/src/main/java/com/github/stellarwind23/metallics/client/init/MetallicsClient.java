@@ -1,11 +1,11 @@
 package com.github.stellarwind23.metallics.client.init;
 
-import com.github.stellarwind23.metallics.content.MetallicsBlocks;
+import com.github.stellarwind23.metallics.content.block.MetallicsBlocks;
 import com.github.stellarwind23.metallics.init.Metallics;
 import dev.architectury.registry.client.rendering.RenderTypeRegistry;
 import com.github.stellarwind23.metallics.client.content.MetallicsParticleTypes;
 import com.github.stellarwind23.metallics.client.renderer.MCampfireRenderer;
-import com.github.stellarwind23.metallics.content.MetallicsBlockEntityTypes;
+import com.github.stellarwind23.metallics.content.blockentity.MetallicsBlockEntityTypes;
 import dev.architectury.registry.client.rendering.BlockEntityRendererRegistry;
 import net.minecraft.client.particle.FlameParticle;
 import net.minecraft.client.particle.LavaParticle;

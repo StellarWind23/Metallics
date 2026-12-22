@@ -1,7 +1,7 @@
 package com.github.stellarwind23.metallics.fabric.datagen.provider;
 
-import com.github.stellarwind23.metallics.object.blockentity.MBrushingSlab;
-import com.github.stellarwind23.metallics.object.blockentity.MBrushable;
+import com.github.stellarwind23.metallics.content.blockentity.MBrushingSlab;
+import com.github.stellarwind23.metallics.content.blockentity.MBrushable;
 import com.github.stellarwind23.metallics.util.MBlock;
 import com.github.stellarwind23.metallics.util.MItem;
 import com.github.stellarwind23.metallics.util.MLootTable;
