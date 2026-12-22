@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "#": {
+      "item": "minecraft:copper_block"
+    },
+    ".": {
+      "item": "metallics:copper_mesh"
+    }
+  },
+  "pattern": [
+    "..",
+    "##"
+  ],
+  "result": {
+    "count": 2,
+    "item": "metallics:copper_mesh_trapdoor"
+  },
+  "show_notification": true
+}

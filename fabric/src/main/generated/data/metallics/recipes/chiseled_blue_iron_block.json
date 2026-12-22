@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "group": "chiseled_blue_iron_block",
+  "key": {
+    "#": {
+      "item": "metallics:cut_blue_iron_slab"
+    }
+  },
+  "pattern": [
+    "#",
+    "#"
+  ],
+  "result": {
+    "count": 2,
+    "item": "metallics:chiseled_blue_iron_block"
+  },
+  "show_notification": true
+}

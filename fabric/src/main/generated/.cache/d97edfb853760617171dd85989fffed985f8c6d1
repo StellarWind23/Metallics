@@ -1,6 +1,6 @@
-// 1.20.5	2026-12-20T14:11:41.102207425	Metallics/Tags for minecraft:item
-d224b520d6e9b22ada5513942a39a7c0d0ffb84c data/metallics/tags/items/copper_ingots.json
-d224b520d6e9b22ada5513942a39a7c0d0ffb84c data/minecraft/tags/items/copper_tool_materials.json
-d224b520d6e9b22ada5513942a39a7c0d0ffb84c data/minecraft/tags/items/trim_materials.json
-428d7c6f5095e6c78a0cddf084af174495561973 data/minecraft/tags/items/piglin_loved.json
-26595bbb02d2d683cd3b62c7177cb5a12385523f data/metallics/tags/items/copper_nuggets.json
+// 1.20.1	2026-12-22T00:11:21.385751982	Metallics/Tags for minecraft:item
+f2af40f8d30cae93aa166e977419e0b8078e83af data/minecraft/tags/items/trim_materials.json
+8750c8a5b8fed3fb789834fd85e2fbe8281c97fa data/minecraft/tags/items/piglin_loved.json
+f2af40f8d30cae93aa166e977419e0b8078e83af data/metallics/tags/items/copper_ingots.json
+f2af40f8d30cae93aa166e977419e0b8078e83af data/minecraft/tags/items/copper_tool_materials.json
+4fddead421be00e9f70432387c912138d78ad8ea data/metallics/tags/items/copper_nuggets.json

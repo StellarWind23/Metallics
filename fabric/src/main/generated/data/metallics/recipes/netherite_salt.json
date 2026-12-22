@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "metallics:vitralite"
+    },
+    {
+      "item": "metallics:netherite_nugget"
+    }
+  ],
+  "result": {
+    "count": 3,
+    "item": "metallics:netherite_salt"
+  }
+}

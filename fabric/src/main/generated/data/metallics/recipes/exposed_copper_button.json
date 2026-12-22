@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "redstone",
+  "ingredients": [
+    {
+      "item": "metallics:exposed_brushed_copper_block"
+    }
+  ],
+  "result": {
+    "item": "metallics:exposed_copper_button"
+  }
+}

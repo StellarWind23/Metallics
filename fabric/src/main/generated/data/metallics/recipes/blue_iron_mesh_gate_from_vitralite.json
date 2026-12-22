@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "blue_iron_mesh_gate",
+  "ingredients": [
+    {
+      "item": "metallics:vitralite"
+    },
+    {
+      "item": "metallics:iron_mesh_gate"
+    }
+  ],
+  "result": {
+    "item": "metallics:blue_iron_mesh_gate"
+  }
+}

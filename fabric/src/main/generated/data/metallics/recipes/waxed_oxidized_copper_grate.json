@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "group": "waxed_oxidized_copper_grate",
+  "key": {
+    "#": {
+      "item": "metallics:waxed_oxidized_copper_mesh"
+    }
+  },
+  "pattern": [
+    " # ",
+    "# #",
+    " # "
+  ],
+  "result": {
+    "count": 2,
+    "item": "metallics:waxed_oxidized_copper_grate"
+  },
+  "show_notification": true
+}

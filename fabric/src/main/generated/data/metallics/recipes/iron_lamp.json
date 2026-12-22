@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "#": {
+      "item": "minecraft:redstone_lamp"
+    },
+    ".": {
+      "item": "metallics:iron_mesh"
+    }
+  },
+  "pattern": [
+    " . ",
+    ".#.",
+    " . "
+  ],
+  "result": {
+    "count": 2,
+    "item": "metallics:iron_lamp"
+  },
+  "show_notification": true
+}
