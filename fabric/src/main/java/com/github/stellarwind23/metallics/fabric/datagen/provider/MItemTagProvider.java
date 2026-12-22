@@ -34,6 +34,7 @@ public class MItemTagProvider extends FabricTagProvider.ItemTagProvider {
         // tag id -> every item in it
         Multimap<String, Item> items = LinkedHashMultimap.create();
         Multimap<String, TagKey<Item>> tagRefs = LinkedHashMultimap.create();
+        Multimap<String, String> optionals = LinkedHashMultimap.create();
 
         for(MTag<?> mTag : MTag.TAGS.getOrDefault(Registries.ITEM, List.of())) {
             MTag<Item> iTag = (MTag<Item>) mTag;
@@ -41,11 +42,15 @@ public class MItemTagProvider extends FabricTagProvider.ItemTagProvider {
 
             for(String entry : iTag.values()) {
                 //Handle values/tag refs differently
+
                 if(entry.startsWith("#")) {
                     tagRefs.put(id, TagKey.create(Registries.ITEM, ResourceLocation.tryParse(entry.replace("#",""))));
+                } else if(entry.startsWith("~")) {
+                    optionals.put(id, entry);
                 } else {
                     ResourceLocation entryId = ResourceLocation.tryParse(entry);
-                    if (!BuiltInRegistries.ITEM.containsKey(entryId)) {
+
+                    if (!BuiltInRegistries.ITEM.containsKey(entryId) && !entry.startsWith("~")) {
                         throw new IllegalStateException("Tag '" + id + "' lists '" + entry + "', which isn't a registered item");
                     }
                     items.put(id, BuiltInRegistries.ITEM.get(entryId));
@@ -54,6 +59,7 @@ public class MItemTagProvider extends FabricTagProvider.ItemTagProvider {
         }
 
         for (MItem<?> entry : MItem.MOD_ITEMS.values()) {
+
             Item value = MItem.REGISTERED_MOD_ITEMS.get(entry);
             if (value == null) continue;
 
@@ -67,6 +73,9 @@ public class MItemTagProvider extends FabricTagProvider.ItemTagProvider {
         Set<String> allTags = new LinkedHashSet<>(items.keySet());
         allTags.addAll(tagRefs.keySet());
 
+        Set<String> allOptionals = new LinkedHashSet<>(optionals.keySet());
+        allOptionals.addAll(optionals.keySet());
+
         for (String tag : allTags) {
             var builder = getOrCreateTagBuilder(TagKey.create(Registries.ITEM, ResourceLocation.tryParse(tag)));
             builder.setReplace(false);
@@ -78,6 +87,17 @@ public class MItemTagProvider extends FabricTagProvider.ItemTagProvider {
 
             for(TagKey<Item> tagRef : tagRefs.get(tag)) {
                 builder.addTag(tagRef);
+            }
+
+            for(String optional : allOptionals) {
+                optional = optional.replace("~", "");
+
+                if(optional.startsWith("#")) {
+                    var t = TagKey.create(Registries.ITEM, ResourceLocation.tryParse(optional.replace("#","")));
+                    builder.addOptionalTag(t);
+                } else {
+                    builder.addOptional(ResourceLocation.tryParse(optional));
+                }
             }
         }
     }
