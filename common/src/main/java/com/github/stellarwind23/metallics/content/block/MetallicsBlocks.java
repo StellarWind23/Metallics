@@ -3,7 +3,7 @@ package com.github.stellarwind23.metallics.content.block;
 import com.github.stellarwind23.metallics.content.block.decor.*;
 import com.github.stellarwind23.metallics.content.block.redstone.*;
 import com.github.stellarwind23.metallics.content.block.transparent.*;
-import com.github.stellarwind23.metallics.init.forge.fabric.Metallics;
+import com.github.stellarwind23.metallics.init.Metallics;
 import com.github.stellarwind23.metallics.content.blockentity.MBrushingBlock;
 import com.github.stellarwind23.metallics.content.blockentity.MBrushingSlab;
 import com.github.stellarwind23.metallics.content.blockentity.MCampfireBlock;

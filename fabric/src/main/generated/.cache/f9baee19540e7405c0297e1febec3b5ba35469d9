@@ -1,4 +1,4 @@
-// 1.20.1	2026-12-22T17:16:15.314535548	Metallics/Tags for minecraft:block
+// 1.20.1	2026-12-22T17:24:45.608447079	Metallics/Tags for minecraft:block
 b71f4c7af67e7b352d62b435cd0895dbc3acf18c data/minecraft/tags/blocks/incorrect_for_wooden_tool.json
 49642e94c81261195e334f14ffa2d7bf0e6e6d3a data/minecraft/tags/blocks/walls.json
 3dcc7582f16ecbe88c9566fcfc7b1500b8e57d5e data/minecraft/tags/blocks/bars.json
@@ -6,8 +6,8 @@ c3050ce376de38589a53e1d9124d6fe884ba362c data/minecraft/tags/blocks/needs_iron_t
 d248879957ef1b430b1bcc1b36b28b1feb1d8852 data/metallics/tags/blocks/iron_blocks.json
 f9624fd252583c5325a5b109ab4881d56dd662c0 data/minecraft/tags/blocks/lanterns.json
 f8edc5f3e73d5da9544020b4d6b96609a2ab6d50 data/minecraft/tags/blocks/incorrect_for_gold_tool.json
-7e28cc99cd4182a4c3f72d96dbc09d77559bcbff data/c/tags/blocks/chains.json
 28fb6fb4cae05b6676c705ade7181f2b5e3ef655 data/minecraft/tags/blocks/needs_stone_tool.json
+7e28cc99cd4182a4c3f72d96dbc09d77559bcbff data/c/tags/blocks/chains.json
 b11543a6df67a07fc7c634d0086451b35972700d data/metallics/tags/blocks/netherite_blocks.json
 77dde7a683d80d704594916280156cacc2f5791e data/metallics/tags/blocks/jack_o_lanterns.json
 64c9bae1d859177d8ea213ca8fb30716d43466a2 data/minecraft/tags/blocks/guarded_by_piglins.json

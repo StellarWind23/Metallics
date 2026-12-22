@@ -1,5 +1,6 @@
-package com.github.stellarwind23.metallics.init.forge.fabric.client;
+package com.github.stellarwind23.metallics.init.fabric.client;
 
+import com.github.stellarwind23.metallics.init.client.MetallicsClient;
 import dev.architectury.registry.client.particle.ParticleProviderRegistry;
 import net.fabricmc.api.ClientModInitializer;
 

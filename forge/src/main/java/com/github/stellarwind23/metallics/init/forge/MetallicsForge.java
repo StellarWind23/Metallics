@@ -1,8 +1,8 @@
 package com.github.stellarwind23.metallics.init.forge;
 
-import com.github.stellarwind23.metallics.init.forge.fabric.client.MetallicsClient;
+import com.github.stellarwind23.metallics.init.client.MetallicsClient;
 import com.github.stellarwind23.metallics.content.event.forge.WeatheringCopperHandler;
-import com.github.stellarwind23.metallics.init.forge.fabric.Metallics;
+import com.github.stellarwind23.metallics.init.Metallics;
 import dev.architectury.platform.forge.EventBuses;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.RegisterParticleProvidersEvent;

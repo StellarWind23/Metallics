@@ -16,13 +16,13 @@
   "environment": "*",
   "entrypoints": {
     "main": [
-      "${maven_group}.${modid}.fabric.init.${mod_name}Fabric"
+      "${maven_group}.${modid}.init.fabric.${mod_name}Fabric"
     ],
     "client": [
-      "${maven_group}.${modid}.fabric.init.client.${mod_name}FabricClient"
+      "${maven_group}.${modid}.init.fabric.client.${mod_name}FabricClient"
     ],
     "fabric-datagen": [
-      "${maven_group}.${modid}.fabric.datagen.${mod_name}FabricDatagen"
+      "${maven_group}.${modid}.datagen.fabric.${mod_name}FabricDatagen"
     ]
   },
   "mixins": [

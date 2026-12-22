@@ -1,6 +1,6 @@
 package com.github.stellarwind23.metallics.content.event;
 
-import com.github.stellarwind23.metallics.init.forge.fabric.Metallics;
+import com.github.stellarwind23.metallics.init.Metallics;
 import dev.architectury.event.EventResult;
 import dev.architectury.event.events.common.InteractionEvent;
 import net.minecraft.core.BlockPos;

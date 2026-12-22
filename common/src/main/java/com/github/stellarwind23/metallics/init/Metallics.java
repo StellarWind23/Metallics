@@ -1,4 +1,4 @@
-package com.github.stellarwind23.metallics.init.forge.fabric;
+package com.github.stellarwind23.metallics.init;
 
 import com.github.stellarwind23.metallics.content.particle.MetallicsParticleTypes;
 import com.github.stellarwind23.metallics.content.event.MetallicsInteractions;

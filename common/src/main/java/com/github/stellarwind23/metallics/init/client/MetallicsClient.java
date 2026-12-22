@@ -1,7 +1,7 @@
-package com.github.stellarwind23.metallics.init.forge.fabric.client;
+package com.github.stellarwind23.metallics.init.client;
 
 import com.github.stellarwind23.metallics.content.block.MetallicsBlocks;
-import com.github.stellarwind23.metallics.init.forge.fabric.Metallics;
+import com.github.stellarwind23.metallics.init.Metallics;
 import dev.architectury.registry.client.rendering.RenderTypeRegistry;
 import com.github.stellarwind23.metallics.content.particle.MetallicsParticleTypes;
 import com.github.stellarwind23.metallics.content.blockentity.client.MCampfireRenderer;
@@ -179,6 +179,15 @@ public class MetallicsClient {
         RenderTypeRegistry.register(RenderType.cutout(), MetallicsBlocks.WAXED_WEATHERED_COPPER_GLASS.get());
         RenderTypeRegistry.register(RenderType.cutout(), MetallicsBlocks.WAXED_OXIDIZED_COPPER_GLASS.get());
 
+        RenderTypeRegistry.register(RenderType.cutout(), MetallicsBlocks.COPPER_GLASS_SLAB.get());
+        RenderTypeRegistry.register(RenderType.cutout(), MetallicsBlocks.EXPOSED_COPPER_GLASS_SLAB.get());
+        RenderTypeRegistry.register(RenderType.cutout(), MetallicsBlocks.WEATHERED_COPPER_GLASS_SLAB.get());
+        RenderTypeRegistry.register(RenderType.cutout(), MetallicsBlocks.OXIDIZED_COPPER_GLASS_SLAB.get());
+        RenderTypeRegistry.register(RenderType.cutout(), MetallicsBlocks.WAXED_COPPER_GLASS_SLAB.get());
+        RenderTypeRegistry.register(RenderType.cutout(), MetallicsBlocks.WAXED_EXPOSED_COPPER_GLASS_SLAB.get());
+        RenderTypeRegistry.register(RenderType.cutout(), MetallicsBlocks.WAXED_WEATHERED_COPPER_GLASS_SLAB.get());
+        RenderTypeRegistry.register(RenderType.cutout(), MetallicsBlocks.WAXED_OXIDIZED_COPPER_GLASS_SLAB.get());
+
         RenderTypeRegistry.register(RenderType.cutout(), MetallicsBlocks.COPPER_GLASS_PANE.get());
         RenderTypeRegistry.register(RenderType.cutout(), MetallicsBlocks.EXPOSED_COPPER_GLASS_PANE.get());
         RenderTypeRegistry.register(RenderType.cutout(), MetallicsBlocks.WEATHERED_COPPER_GLASS_PANE.get());
@@ -196,6 +205,15 @@ public class MetallicsClient {
         RenderTypeRegistry.register(RenderType.translucent(), MetallicsBlocks.WAXED_EXPOSED_COPPER_TINTED_GLASS.get());
         RenderTypeRegistry.register(RenderType.translucent(), MetallicsBlocks.WAXED_WEATHERED_COPPER_TINTED_GLASS.get());
         RenderTypeRegistry.register(RenderType.translucent(), MetallicsBlocks.WAXED_OXIDIZED_COPPER_TINTED_GLASS.get());
+
+        RenderTypeRegistry.register(RenderType.translucent(), MetallicsBlocks.COPPER_TINTED_GLASS_SLAB.get());
+        RenderTypeRegistry.register(RenderType.translucent(), MetallicsBlocks.EXPOSED_COPPER_TINTED_GLASS_SLAB.get());
+        RenderTypeRegistry.register(RenderType.translucent(), MetallicsBlocks.WEATHERED_COPPER_TINTED_GLASS_SLAB.get());
+        RenderTypeRegistry.register(RenderType.translucent(), MetallicsBlocks.OXIDIZED_COPPER_TINTED_GLASS_SLAB.get());
+        RenderTypeRegistry.register(RenderType.translucent(), MetallicsBlocks.WAXED_COPPER_TINTED_GLASS_SLAB.get());
+        RenderTypeRegistry.register(RenderType.translucent(), MetallicsBlocks.WAXED_EXPOSED_COPPER_TINTED_GLASS_SLAB.get());
+        RenderTypeRegistry.register(RenderType.translucent(), MetallicsBlocks.WAXED_WEATHERED_COPPER_TINTED_GLASS_SLAB.get());
+        RenderTypeRegistry.register(RenderType.translucent(), MetallicsBlocks.WAXED_OXIDIZED_COPPER_TINTED_GLASS_SLAB.get());
 
         RenderTypeRegistry.register(RenderType.cutout(), MetallicsBlocks.VERIDIAN_CAMPFIRE.get());
 

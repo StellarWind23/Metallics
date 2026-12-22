@@ -1,7 +1,7 @@
 package com.github.stellarwind23.metallics.datagen.fabric.provider;
 
 import com.github.stellarwind23.metallics.content.item.MetallicsItems;
-import com.github.stellarwind23.metallics.init.forge.fabric.Metallics;
+import com.github.stellarwind23.metallics.init.Metallics;
 import com.github.stellarwind23.metallics.util.MBlock;
 import com.github.stellarwind23.metallics.util.MItem;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;

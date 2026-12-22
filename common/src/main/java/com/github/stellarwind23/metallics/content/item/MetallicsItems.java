@@ -2,7 +2,7 @@ package com.github.stellarwind23.metallics.content.item;
 
 import com.github.stellarwind23.metallics.content.MetallicsTabs;
 import com.github.stellarwind23.metallics.content.block.MetallicsBlocks;
-import com.github.stellarwind23.metallics.init.forge.fabric.Metallics;
+import com.github.stellarwind23.metallics.init.Metallics;
 import com.github.stellarwind23.metallics.content.blockentity.MCampfireBlock;
 import com.github.stellarwind23.metallics.util.MItem;
 import dev.architectury.registry.registries.DeferredRegister;

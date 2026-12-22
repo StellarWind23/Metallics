@@ -1,7 +1,7 @@
 package com.github.stellarwind23.metallics.content.blockentity;
 
 import com.github.stellarwind23.metallics.content.block.MetallicsBlocks;
-import com.github.stellarwind23.metallics.init.forge.fabric.Metallics;
+import com.github.stellarwind23.metallics.init.Metallics;
 import dev.architectury.registry.registries.DeferredRegister;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.block.entity.BlockEntityType;

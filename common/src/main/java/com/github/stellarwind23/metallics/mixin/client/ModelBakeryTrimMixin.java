@@ -1,6 +1,6 @@
 package com.github.stellarwind23.metallics.mixin.client;
 
-import com.github.stellarwind23.metallics.init.forge.fabric.Metallics;
+import com.github.stellarwind23.metallics.init.Metallics;
 import net.minecraft.client.renderer.block.model.BlockModel;
 import net.minecraft.client.renderer.block.model.ItemOverride;
 import net.minecraft.client.resources.model.ModelBakery;

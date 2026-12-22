@@ -4,8 +4,6 @@ import com.github.stellarwind23.metallics.content.util.MetallicsLootTables;
 import com.github.stellarwind23.metallics.content.util.MetallicsRecipes;
 import com.github.stellarwind23.metallics.content.util.MetallicsTags;
 import com.github.stellarwind23.metallics.datagen.fabric.provider.*;
-import com.github.stellarwind23.metallics.datagen.provider.*;
-import com.github.stellarwind23.metallics.fabric.datagen.provider.*;
 import net.fabricmc.fabric.api.datagen.v1.DataGeneratorEntrypoint;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataGenerator;
 

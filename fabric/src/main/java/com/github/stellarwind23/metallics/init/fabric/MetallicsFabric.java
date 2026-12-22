@@ -1,5 +1,6 @@
-package com.github.stellarwind23.metallics.init.forge.fabric;
+package com.github.stellarwind23.metallics.init.fabric;
 
+import com.github.stellarwind23.metallics.init.Metallics;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
 import net.fabricmc.fabric.api.biome.v1.BiomeSelectors;

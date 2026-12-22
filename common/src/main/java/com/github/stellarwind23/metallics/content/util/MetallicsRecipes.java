@@ -1,6 +1,6 @@
 package com.github.stellarwind23.metallics.content.util;
 
-import com.github.stellarwind23.metallics.init.forge.fabric.Metallics;
+import com.github.stellarwind23.metallics.init.Metallics;
 import com.github.stellarwind23.metallics.util.MItem;
 import com.github.stellarwind23.metallics.util.MRecipe;
 import net.minecraft.data.recipes.RecipeCategory;
