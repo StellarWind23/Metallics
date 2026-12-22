@@ -21,6 +21,7 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.state.properties.BlockSetType;
 import net.minecraft.world.level.levelgen.GenerationStep;
 
 
@@ -32,6 +33,10 @@ public final class MetallicsFabric implements ModInitializer {
     public void onInitialize() {
 
         MetallicsBlocks.InitSetTypes();
+
+        for(BlockSetType b : MetallicsBlocks.BLOCK_SET_TYPES) {
+            BlockSetTypeBuilder.copyOf(b);
+        }
 
         //Normal Init stuff
         MetallicsParticleTypes.init();
