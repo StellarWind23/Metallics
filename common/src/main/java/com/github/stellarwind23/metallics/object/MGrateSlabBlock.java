@@ -16,6 +16,8 @@ import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.level.pathfinder.PathComputationType;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.NotNull;
 
@@ -123,6 +125,22 @@ public class MGrateSlabBlock extends Block implements SimpleWaterloggedBlock {
         }
 
         return super.updateShape(blockState, direction, blockState2, levelAccessor, blockPos, blockPos2);
+    }
+
+    @SuppressWarnings("deprecation")
+    public @NotNull VoxelShape getShape(BlockState blockState, BlockGetter blockGetter, BlockPos blockPos, CollisionContext collisionContext) {
+        SlabType slabType = blockState.getValue(TYPE);
+        switch (slabType) {
+            case DOUBLE -> {
+                return Shapes.block();
+            }
+            case TOP -> {
+                return SHAPE_TOP;
+            }
+            default -> {
+                return SHAPE_BOTTOM;
+            }
+        }
     }
 
     @SuppressWarnings("deprecation")

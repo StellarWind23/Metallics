@@ -23,7 +23,7 @@ public final class MetallicsFabric implements ModInitializer {
         BiomeModifications.addFeature(
                 BiomeSelectors.tag(TagKey.create(
                         Registries.BIOME,
-                        new ResourceLocation(Metallics.MOD_ID, "nitre_ore_biomes")
+                        new ResourceLocation(Metallics.MOD_ID, "vitralite_ore_biomes")
                 )),
                 GenerationStep.Decoration.UNDERGROUND_ORES,
                 ResourceKey.create(Registries.PLACED_FEATURE, new ResourceLocation(Metallics.MOD_ID, "ore_vitralite"))

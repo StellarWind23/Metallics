@@ -15,6 +15,14 @@ public class MetallicsTags {
     public static MTag<Item> f_iron_blocks;
     public static MTag<Item> f_netherite_nuggets;
 
+    //Forge
+    public static MTag<Item> c_copper_nuggets;
+    public static MTag<Item> c_copper_ingots;
+    public static MTag<Item> c_iron_nuggets;
+    public static MTag<Item> c_iron_ingots;
+    public static MTag<Item> c_iron_blocks;
+    public static MTag<Item> c_netherite_nuggets;
+
     //Vanilla
         //Item
     public static MTag<Item> piglin_loved;
@@ -47,7 +55,7 @@ public class MetallicsTags {
     public static MTag<Block> iron_blocks;
     public static MTag<Block> gold_blocks;
     public static MTag<Block> netherite_blocks;
-    public static MTag<Block> nitre_ore_replaceables;
+    public static MTag<Block> vitralite_ore_replaceables;
 
     public static void init() {
 
@@ -83,7 +91,7 @@ public class MetallicsTags {
         gold_blocks = MTag.normal(Registries.BLOCK, "gold_blocks");
         netherite_blocks = MTag.normal(Registries.BLOCK, "netherite_blocks");
 
-        nitre_ore_replaceables = MTag.normal(Registries.BLOCK, "nitre_ore_replaceables",  "minecraft:sandstone", "minecraft:red_sandstone", "minecraft:stone", "minecraft:deepslate", "minecraft:netherrack", "minecraft:blackstone", "minecraft:basalt");
+        vitralite_ore_replaceables = MTag.normal(Registries.BLOCK, "vitralite_ore_replaceables",  "minecraft:sandstone", "minecraft:red_sandstone", "minecraft:stone", "minecraft:deepslate", "minecraft:netherrack", "minecraft:blackstone", "minecraft:basalt");
 
         //Forge
         f_copper_nuggets = MTag.forge(Registries.ITEM, "nuggets/copper", "#metallics:copper_nuggets");
@@ -92,5 +100,13 @@ public class MetallicsTags {
         f_iron_ingots = MTag.forge(Registries.ITEM, "ingots/iron", "metallics:blue_iron_ingot");
         f_iron_blocks = MTag.forge(Registries.ITEM, "blocks/iron", "metallics:blue_iron_block");
         f_netherite_nuggets = MTag.forge(Registries.ITEM, "nuggets/netherite", "metallics:netherite_nugget");
+
+        //Common
+        c_copper_nuggets = MTag.common(Registries.ITEM, "nuggets/copper", "#metallics:copper_nuggets");
+        c_copper_ingots = MTag.common(Registries.ITEM, "ingots/copper", "#metallics:copper_ingots");
+        c_iron_nuggets = MTag.common(Registries.ITEM, "nuggets/iron", "metallics:blue_iron_nugget");
+        c_iron_ingots = MTag.common(Registries.ITEM, "ingots/iron", "metallics:blue_iron_ingot");
+        c_iron_blocks = MTag.common(Registries.ITEM, "blocks/iron", "metallics:blue_iron_block");
+        c_netherite_nuggets = MTag.common(Registries.ITEM, "nuggets/netherite", "metallics:netherite_nugget");
     }
 }
