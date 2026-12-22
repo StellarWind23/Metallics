@@ -31,7 +31,7 @@ public class MetallicsLootTables {
 
             if (path.startsWith("brushing_")) {
                 // The temporary block that exists while something is being brushed
-                MLootTable.none(id);
+                MLootTable.brushing(id);
             } else if (path.endsWith("_wall_torch")) {
                 // A wall torch drops the torch item, it has none of its own
                 MLootTable.drops(id, modLoc(path.replace("_wall_torch", "_torch")));

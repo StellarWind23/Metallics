@@ -30,6 +30,7 @@ public record MLootTable(String lootType, int count, Optional<Integer> max, Reso
     public static final String LTT_CAMPFIRE = "campfire";
     public static final String LTT_ORE      = "ore";
     public static final String LTT_NONE     = "none";
+    public static final String LTT_BRUSHING = "brushing";
 
     public MLootTable {
         LOOT_TABLES.add(this);
@@ -81,5 +82,10 @@ public record MLootTable(String lootType, int count, Optional<Integer> max, Reso
 
     public static MLootTable none(ResourceLocation block) {
         return new MLootTable(LTT_NONE, 0, Optional.empty(), new ResourceLocation[]{ block });
+    }
+
+    /** The block drops whatever it was before it was brushed. */
+    public static MLootTable brushing(ResourceLocation block) {
+        return new MLootTable(LTT_BRUSHING, 1, Optional.empty(), new ResourceLocation[]{ block });
     }
 }

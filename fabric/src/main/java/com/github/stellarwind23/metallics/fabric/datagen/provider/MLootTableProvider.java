@@ -1,10 +1,13 @@
 package com.github.stellarwind23.metallics.fabric.datagen.provider;
 
+import com.github.stellarwind23.metallics.object.MBrushingSlab;
+import com.github.stellarwind23.metallics.object.blockentity.MBrushable;
 import com.github.stellarwind23.metallics.util.MBlock;
 import com.github.stellarwind23.metallics.util.MItem;
 import com.github.stellarwind23.metallics.util.MLootTable;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricBlockLootTableProvider;
+import net.minecraft.advancements.critereon.StatePropertiesPredicate;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
@@ -13,11 +16,14 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.SlabBlock;
+import net.minecraft.world.level.block.state.properties.SlabType;
 import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
 import net.minecraft.world.level.storage.loot.functions.ApplyBonusCount;
 import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction;
+import net.minecraft.world.level.storage.loot.predicates.LootItemBlockStatePropertyCondition;
 import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
 import net.minecraft.world.level.storage.loot.providers.number.NumberProvider;
 import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
@@ -49,6 +55,7 @@ public class MLootTableProvider extends FabricBlockLootTableProvider {
                 case MLootTable.LTT_CAMPFIRE -> add(block, campfire(block));
                 case MLootTable.LTT_ORE -> ore(table, block);
                 case MLootTable.LTT_NONE -> add(block, noDrop());
+                case MLootTable.LTT_BRUSHING -> brushing(block);
                 default -> throw new IllegalStateException("Unknown loot type '" + table.lootType() + "' for " + table.blocks()[0]);
             }
         }
@@ -104,5 +111,23 @@ public class MLootTableProvider extends FabricBlockLootTableProvider {
             return item;
         }
         return BuiltInRegistries.ITEM.get(id);
+    }
+
+    private void brushing(Block block) {
+        Block original = ((MBrushable) block).getBrushableBlock();
+
+        if (!(block instanceof MBrushingSlab)) {
+            add(block, drop(original.asItem(), ConstantValue.exactly(1)));
+            return;
+        }
+
+        // A double slab has to give back two
+        add(block, LootTable.lootTable().withPool(LootPool.lootPool()
+                .setRolls(ConstantValue.exactly(1))
+                .add(applyExplosionDecay(block, LootItem.lootTableItem(original.asItem())
+                        .apply(SetItemCountFunction.setCount(ConstantValue.exactly(2))
+                                .when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(block)
+                                        .setProperties(StatePropertiesPredicate.Builder.properties()
+                                                .hasProperty(SlabBlock.TYPE, SlabType.DOUBLE))))))));
     }
 }
