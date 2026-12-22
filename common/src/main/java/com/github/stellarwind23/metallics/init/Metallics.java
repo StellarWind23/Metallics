@@ -1,6 +1,10 @@
 package com.github.stellarwind23.metallics.init;
 
+import com.github.stellarwind23.metallics.client.content.MetallicsParticleTypes;
+import com.github.stellarwind23.metallics.content.MetallicsBlockEntityTypes;
 import com.github.stellarwind23.metallics.content.MetallicsBlocks;
+import com.github.stellarwind23.metallics.util.WeatheringCopperBlocks;
+import com.github.stellarwind23.metallics.util.WeatheringPlatform;
 import com.github.stellarwind23.metallics.content.MetallicsItems;
 import com.github.stellarwind23.metallics.content.MetallicsTabs;
 import org.slf4j.Logger;
@@ -15,11 +19,37 @@ public final class Metallics {
 
         LOGGER.info("Initializing common code...");
 
+        // Block set types must exist before any door/trapdoor/button/plate block is constructed.
+        MetallicsBlocks.InitSetTypes();
+
+        MetallicsParticleTypes.init();
         MetallicsTabs.init();
         MetallicsBlocks.init();
         MetallicsItems.init();
         //MetallicsRecipes.init();
 
+        MetallicsBlockEntityTypes.init();
+
         LOGGER.info("Metallics tabs/blocks/blockEntities/items registered!");
+    }
+
+    /**
+     * Work that needs every registry entry to exist (.get() on suppliers).
+     * Fabric: call at the end of onInitialize. Forge: call from FMLCommonSetupEvent.enqueueWork.
+     */
+    public static void postInit() {
+        MetallicsBlocks.postInit();
+        MetallicsBlocks.oxidizationInit();
+
+        for (WeatheringCopperBlocks c : WeatheringCopperBlocks.WEATHERING_BLOCKS) {
+            WeatheringPlatform.registerOxidizable(c.unaffected(), c.exposed());
+            WeatheringPlatform.registerOxidizable(c.exposed(), c.weathered());
+            WeatheringPlatform.registerOxidizable(c.weathered(), c.oxidized());
+
+            WeatheringPlatform.registerWaxable(c.unaffected(), c.waxedUnaffected());
+            WeatheringPlatform.registerWaxable(c.exposed(), c.waxedExposed());
+            WeatheringPlatform.registerWaxable(c.weathered(), c.waxedWeathered());
+            WeatheringPlatform.registerWaxable(c.oxidized(), c.waxedOxidized());
+        }
     }
 }
