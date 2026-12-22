@@ -7,7 +7,7 @@ pluginManagement {
     }
 }
 
-rootProject.name = 'foundry_works'
+rootProject.name = 'Metallics'
 
 include 'common'
 include 'fabric'

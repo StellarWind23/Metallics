@@ -17,6 +17,7 @@ import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 @Mod(Metallics.MOD_ID)
 public final class MetallicsForge {
 
+    @SuppressWarnings("removal")
     public MetallicsForge() {
         IEventBus modEventBus = FMLJavaModLoadingContext.get().getModEventBus();
         // Architectury's DeferredRegisters need our mod bus, so this has to come before Metallics.init().
