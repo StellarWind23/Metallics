@@ -3,6 +3,13 @@ package com.github.stellarwind23.metallics.client.init;
 import com.github.stellarwind23.metallics.content.MetallicsBlocks;
 import com.github.stellarwind23.metallics.init.Metallics;
 import dev.architectury.registry.client.rendering.RenderTypeRegistry;
+import com.github.stellarwind23.metallics.client.content.MetallicsParticleTypes;
+import com.github.stellarwind23.metallics.client.renderer.MCampfireRenderer;
+import com.github.stellarwind23.metallics.content.MetallicsBlockEntityTypes;
+import dev.architectury.registry.client.particle.ParticleProviderRegistry;
+import dev.architectury.registry.client.rendering.BlockEntityRendererRegistry;
+import net.minecraft.client.particle.FlameParticle;
+import net.minecraft.client.particle.LavaParticle;
 import net.minecraft.client.renderer.RenderType;
 
 public class MetallicsClient {
@@ -260,6 +267,21 @@ public class MetallicsClient {
         RenderTypeRegistry.register(RenderType.cutout(), MetallicsBlocks.BLUE_IRON_GRATE_SLAB.get());
         RenderTypeRegistry.register(RenderType.cutout(), MetallicsBlocks.GOLD_GRATE_SLAB.get());
         RenderTypeRegistry.register(RenderType.cutout(), MetallicsBlocks.NETHERITE_GRATE_SLAB.get());
+
+        // Particles (Architectury => works on Fabric and Forge)
+        ParticleProviderRegistry.register(MetallicsParticleTypes.VERIDIAN_FLAME.get(), FlameParticle.Provider::new);
+        ParticleProviderRegistry.register(MetallicsParticleTypes.VERIDIAN_EMBER.get(), LavaParticle.Provider::new);
+        ParticleProviderRegistry.register(MetallicsParticleTypes.FERROUS_FLAME.get(), FlameParticle.Provider::new);
+        ParticleProviderRegistry.register(MetallicsParticleTypes.FERROUS_EMBER.get(), LavaParticle.Provider::new);
+        ParticleProviderRegistry.register(MetallicsParticleTypes.AZURE_FLAME.get(), FlameParticle.Provider::new);
+        ParticleProviderRegistry.register(MetallicsParticleTypes.AZURE_EMBER.get(), LavaParticle.Provider::new);
+        ParticleProviderRegistry.register(MetallicsParticleTypes.INFERNAL_FLAME.get(), FlameParticle.Provider::new);
+        ParticleProviderRegistry.register(MetallicsParticleTypes.INFERNAL_EMBER.get(), LavaParticle.Provider::new);
+        ParticleProviderRegistry.register(MetallicsParticleTypes.PALE_FLAME.get(), FlameParticle.Provider::new);
+        ParticleProviderRegistry.register(MetallicsParticleTypes.PALE_EMBER.get(), LavaParticle.Provider::new);
+
+        // Block entity renderer
+        BlockEntityRendererRegistry.register(MetallicsBlockEntityTypes.CAMPFIRE.get(), MCampfireRenderer::new);
 
         Metallics.LOGGER.info("Metallics blockRenderTypes/Particles registered!");
     }

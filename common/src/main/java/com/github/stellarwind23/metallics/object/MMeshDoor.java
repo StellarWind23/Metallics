@@ -16,7 +16,7 @@ import net.minecraft.world.phys.BlockHitResult;
 public class MMeshDoor extends DoorBlock {
 
     public MMeshDoor(BlockSetType blockSetType, Properties properties) {
-        super(properties, null);
+        super(properties, blockSetType);
     }
 
     @Override

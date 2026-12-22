@@ -15,7 +15,7 @@ import org.jetbrains.annotations.NotNull;
 public class MMeshTrapdoor extends TrapDoorBlock {
 
     public MMeshTrapdoor(BlockSetType blockSetType, Properties properties) {
-        super(properties, null);
+        super(properties, blockSetType);
     }
 
     @Override

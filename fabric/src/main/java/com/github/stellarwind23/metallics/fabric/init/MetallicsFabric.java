@@ -1,124 +1,32 @@
 package com.github.stellarwind23.metallics.fabric.init;
 
-import com.github.stellarwind23.metallics.client.content.MetallicsParticleTypes;
-import com.github.stellarwind23.metallics.content.MetallicsBlockEntityTypes;
-import com.github.stellarwind23.metallics.content.MetallicsBlocks;
-import com.github.stellarwind23.metallics.fabric.mixin.BlockSetTypeAccessor;
 import com.github.stellarwind23.metallics.init.Metallics;
-import com.github.stellarwind23.metallics.object.blockentity.MBrushingBlockEntity;
-import com.github.stellarwind23.metallics.object.blockentity.MCampfireBlockEntity;
-import com.github.stellarwind23.metallics.util.WeatheringCopperBlocks;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
 import net.fabricmc.fabric.api.biome.v1.BiomeSelectors;
-import net.fabricmc.fabric.api.registry.OxidizableBlocksRegistry;
-import net.minecraft.core.Registry;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.entity.BlockEntity;
-import net.minecraft.world.level.block.entity.BlockEntityType;
-import net.minecraft.world.level.block.state.properties.BlockSetType;
 import net.minecraft.world.level.levelgen.GenerationStep;
-
-import java.util.function.Supplier;
 
 public final class MetallicsFabric implements ModInitializer {
 
     @Override
     public void onInitialize() {
-
-        //Handle set type fabric weirdness
-
-        MetallicsBlocks.InitSetTypes();
-
-        for(BlockSetType b : MetallicsBlocks.BLOCK_SET_TYPES) {
-            registerBlockSetType(b);
-        }
-
-        //Normal Init stuff
-        MetallicsParticleTypes.init();
+        // Everything registrable (blocks, items, block entities, particles, set types) lives in common.
         Metallics.init();
-        MetallicsBlocks.postInit();
+        // Oxidizable/waxable maps etc. (goes through WeatheringPlatform -> OxidizableBlocksRegistry).
+        Metallics.postInit();
 
-        MetallicsBlockEntityTypes.CAMPFIRE = registerBlockEntity(
-                "campfire",
-                MCampfireBlockEntity::new,
-                MetallicsBlocks.VERIDIAN_CAMPFIRE.get(),
-                MetallicsBlocks.FERROUS_CAMPFIRE.get(),
-                MetallicsBlocks.AZURE_CAMPFIRE.get(),
-                MetallicsBlocks.INFERNAL_CAMPFIRE.get(),
-                MetallicsBlocks.PALE_CAMPFIRE.get()
-        );
-
-        MetallicsBlockEntityTypes.BRUSHABLE_BLOCK = registerBlockEntity(
-                "brushable_block",
-                MBrushingBlockEntity::new,
-                MetallicsBlocks.BRUSHING_COPPER_BLOCK.get(),
-                MetallicsBlocks.BRUSHING_IRON_BLOCK.get(),
-                MetallicsBlocks.BRUSHING_BLUE_IRON_BLOCK.get(),
-                MetallicsBlocks.BRUSHING_GOLD_BLOCK.get(),
-                MetallicsBlocks.BRUSHING_NETHERITE_BLOCK.get(),
-                MetallicsBlocks.BRUSHING_COPPER_SLAB.get(),
-                MetallicsBlocks.BRUSHING_IRON_SLAB.get(),
-                MetallicsBlocks.BRUSHING_BLUE_IRON_SLAB.get(),
-                MetallicsBlocks.BRUSHING_GOLD_SLAB.get(),
-                MetallicsBlocks.BRUSHING_NETHERITE_SLAB.get()
-        );
-
-        MetallicsBlocks.oxidizationInit();
-        
-        for(WeatheringCopperBlocks c : WeatheringCopperBlocks.WEATHERING_BLOCKS) {
-            
-            var p1 = c.firstOxPair();
-            OxidizableBlocksRegistry.registerOxidizableBlockPair(p1.getFirst(), p1.getSecond());
-
-            var p2 = c.secondOxPair();
-            OxidizableBlocksRegistry.registerOxidizableBlockPair(p2.getFirst(), p2.getSecond());
-
-            var p3 = c.thirdOxPair();
-            OxidizableBlocksRegistry.registerOxidizableBlockPair(p3.getFirst(), p3.getSecond());
-            
-            var w1 = c.firstWaPair();
-            OxidizableBlocksRegistry.registerWaxableBlockPair(w1.getFirst(), w1.getSecond());
-
-            var w2 = c.secondWaPair();
-            OxidizableBlocksRegistry.registerWaxableBlockPair(w2.getFirst(), w2.getSecond());
-
-            var w3 = c.thirdWaPair();
-            OxidizableBlocksRegistry.registerWaxableBlockPair(w3.getFirst(), w3.getSecond());
-
-            var w4 = c.fourthWaPair();
-            OxidizableBlocksRegistry.registerWaxableBlockPair(w4.getFirst(), w4.getSecond());
-        }
-
+        // Fabric-only: Forge does this with a JSON biome modifier instead.
         BiomeModifications.addFeature(
                 BiomeSelectors.tag(TagKey.create(
                         Registries.BIOME,
-                        new ResourceLocation(
-                                Metallics.MOD_ID,
-                                "nitre_ore_biomes"
-                        )
+                        new ResourceLocation(Metallics.MOD_ID, "nitre_ore_biomes")
                 )),
                 GenerationStep.Decoration.UNDERGROUND_ORES,
                 ResourceKey.create(Registries.PLACED_FEATURE, new ResourceLocation(Metallics.MOD_ID, "ore_vitralite"))
         );
-    }
-
-    @SuppressWarnings("unchecked")
-    public static <E extends BlockEntity> Supplier<BlockEntityType<E>> registerBlockEntity(String name, BlockEntityType.BlockEntitySupplier<? extends E> factory, Block... blocks) {
-        var type = Registry.register(
-                BuiltInRegistries.BLOCK_ENTITY_TYPE,
-                new ResourceLocation(Metallics.MOD_ID, name),
-                BlockEntityType.Builder.of(factory, blocks).build(null)
-        );
-        return () -> (BlockEntityType<E>) type;
-    }
-
-    private static void registerBlockSetType(BlockSetType type) {
-        BlockSetTypeAccessor.register(type);
     }
 }
