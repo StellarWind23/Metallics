@@ -10,6 +10,10 @@ public class MetallicsTags {
     //Forge
     public static MTag<Item> f_copper_nuggets;
     public static MTag<Item> f_copper_ingots;
+    public static MTag<Item> f_iron_nuggets;
+    public static MTag<Item> f_iron_ingots;
+    public static MTag<Item> f_iron_blocks;
+    public static MTag<Item> f_netherite_nuggets;
 
     //Vanilla
         //Item
@@ -82,5 +86,9 @@ public class MetallicsTags {
         //Forge
         f_copper_nuggets = MTag.forge(Registries.ITEM, "nuggets/copper", "#metallics:copper_nuggets");
         f_copper_ingots = MTag.forge(Registries.ITEM, "ingots/copper", "#metallics:copper_ingots");
+        f_iron_nuggets = MTag.forge(Registries.ITEM, "nuggets/iron", "metallics:blue_iron_nugget");
+        f_iron_ingots = MTag.forge(Registries.ITEM, "ingots/iron", "metallics:blue_iron_ingot");
+        f_iron_blocks = MTag.forge(Registries.ITEM, "blocks/iron", "metallics:blue_iron_block");
+        f_netherite_nuggets = MTag.forge(Registries.ITEM, "nuggets/netherite", "metallics:netherite_nugget");
     }
 }
