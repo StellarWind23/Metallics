@@ -189,12 +189,13 @@ public class MetallicsRecipes {
 
 
     /**
-     * Vanilla (1.21.1) copper things that weather & can be waxed. Every one of them exists with the 4 stages.
-     * Copper bars, chains & lanterns are this mod's own items now, so waxing/transmuting for them comes from the MOD_ITEMS loop.
+     * Vanilla (1.20.1) copper things that weather & can be waxed. Every one of them exists with the 4 stages.
+     * Chiseled copper, copper doors/trapdoors, grates and bulbs are 1.21 additions: they don't exist in 1.20.1, so this mod's
+     * own doors/trapdoors/grates are picked up by the MOD_ITEMS loop instead.
+     * Copper bars, chains & lanterns are this mod's own items too.
      */
     private static final String[] VANILLA_COPPER = {
-            "copper_block", "cut_copper", "cut_copper_stairs", "cut_copper_slab",
-            "copper_grate", "copper_bulb"
+            "copper_block", "cut_copper", "cut_copper_stairs", "cut_copper_slab"
     };
 
     /** Vanilla iron things that have a blue iron version: vanilla id -> this mod's id */
