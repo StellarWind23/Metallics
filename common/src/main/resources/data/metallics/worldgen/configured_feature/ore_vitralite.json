@@ -13,6 +13,6 @@
       }
     ],
     "size": 16,
-    "discard_chance_on_air_exposure": 0.33
+    "discard_chance_on_air_exposure": 0.66
   }
 }
