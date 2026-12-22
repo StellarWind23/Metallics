@@ -1,11 +1,16 @@
 {
     "replace": false,
     "values": [
-        "#c:is_deep_ocean",
-        "#c:is_ocean",
-        "#c:is_desert",
-        "#c:is_dry/overworld",
+        "#minecraft:is_ocean",
+        "#minecraft:is_deep_ocean",
+        "#minecraft:is_savanna",
+        "#minecraft:is_badlands",
+        "#minecraft:is_nether",
+        "minecraft:desert",
         "minecraft:river",
-        "#c:is_nether"
+        { "id": "#c:is_ocean", "required": false },
+        { "id": "#c:is_desert", "required": false },
+        { "id": "#c:is_nether", "required": false },
+        { "id": "#forge:is_desert", "required": false }
     ]
 }

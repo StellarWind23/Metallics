@@ -6,7 +6,7 @@
       "tag": "minecraft:logs"
     },
     "/": {
-      "tag": "c:rods/wooden"
+      "item": "minecraft:stick"
     },
     "m": {
       "item": "metallics:gold_salt"

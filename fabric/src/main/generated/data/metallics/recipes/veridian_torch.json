@@ -3,10 +3,10 @@
   "category": "misc",
   "key": {
     ".": {
-      "tag": "c:coal"
+      "tag": "minecraft:coals"
     },
     "/": {
-      "tag": "c:rods/wooden"
+      "item": "minecraft:stick"
     },
     "m": {
       "item": "metallics:copper_salt"
