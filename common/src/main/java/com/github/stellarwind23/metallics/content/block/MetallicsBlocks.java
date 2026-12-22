@@ -474,8 +474,10 @@ public class MetallicsBlocks {
     public static RegistrySupplier<Block> CHISELED_IRON_BLOCK;
     public static RegistrySupplier<Block> IRON_LAMP;
     public static RegistrySupplier<Block> IRON_GLASS;
+    public static RegistrySupplier<Block> IRON_GLASS_SLAB;
     public static RegistrySupplier<Block> IRON_GLASS_PANE;
     public static RegistrySupplier<Block> IRON_TINTED_GLASS;
+    public static RegistrySupplier<Block> IRON_TINTED_GLASS_SLAB;
 
     public static RegistrySupplier<Block> IRON_BUTTON;
     public static RegistrySupplier<Block> IRON_PRESSURE_PLATE;
@@ -519,8 +521,10 @@ public class MetallicsBlocks {
     public static RegistrySupplier<Block> CHISELED_BLUE_IRON_BLOCK;
     public static RegistrySupplier<Block> BLUE_IRON_LAMP;
     public static RegistrySupplier<Block> BLUE_IRON_GLASS;
+    public static RegistrySupplier<Block> BLUE_IRON_GLASS_SLAB;
     public static RegistrySupplier<Block> BLUE_IRON_GLASS_PANE;
     public static RegistrySupplier<Block> BLUE_IRON_TINTED_GLASS;
+    public static RegistrySupplier<Block> BLUE_IRON_TINTED_GLASS_SLAB;
 
     public static RegistrySupplier<Block> BLUE_IRON_BUTTON;
     public static RegistrySupplier<Block> BLUE_IRON_PRESSURE_PLATE;
@@ -560,10 +564,12 @@ public class MetallicsBlocks {
     public static RegistrySupplier<Block> CHISELED_GOLD_BLOCK;
     public static RegistrySupplier<Block> GOLD_LAMP;
     public static RegistrySupplier<Block> GOLD_GLASS;
+    public static RegistrySupplier<Block> GOLD_GLASS_SLAB;
     public static RegistrySupplier<Block> GOLD_GLASS_PANE;
     public static RegistrySupplier<Block> GOLD_TINTED_GLASS;
     public static RegistrySupplier<Block> GOLD_BUTTON;
     public static RegistrySupplier<Block> GOLD_PRESSURE_PLATE;
+    public static RegistrySupplier<Block> GOLD_TINTED_GLASS_SLAB;
 
     //Netherite
     public static Supplier<BlockSetType> NETHERITE_SET;
@@ -599,8 +605,10 @@ public class MetallicsBlocks {
     public static RegistrySupplier<Block> CHISELED_NETHERITE_BLOCK;
     public static RegistrySupplier<Block> NETHERITE_LAMP;
     public static RegistrySupplier<GlassBlock> NETHERITE_GLASS;
+    public static RegistrySupplier<Block> NETHERITE_GLASS_SLAB;
     public static RegistrySupplier<IronBarsBlock> NETHERITE_GLASS_PANE;
     public static RegistrySupplier<TintedGlassBlock> NETHERITE_TINTED_GLASS;
+    public static RegistrySupplier<Block> NETHERITE_TINTED_GLASS_SLAB;
 
     public static RegistrySupplier<Block> NETHERITE_BUTTON;
     public static RegistrySupplier<Block> NETHERITE_PRESSURE_PLATE;
@@ -1014,8 +1022,10 @@ public class MetallicsBlocks {
         IRON_GRATE_SLAB = registerBlock("iron_grate_slab", MBlock.normal(MDL_GRATE_SLAB, basicIronTags, MGrateSlabBlock::new, grateProps.strength(IRN_GRT).getCopy()));
         IRON_LAMP = registerBlock("iron_lamp", MBlock.normal(MDL_LAMP, basicIronTags, RedstoneLampBlock::new, lampProps.strength(IRN_LNT).getCopy()));
         IRON_GLASS = registerBlock("iron_glass", MBlock.normal(MDL_CUBE, basicIronTags, GlassBlock::new, glassProps.strength(IRN_MSH).getCopy()));
+        IRON_GLASS_SLAB = registerBlock("iron_glass_slab", MBlock.normal(MDL_GRATE_SLAB, basicIronTags, MGlassSlab::new, glassProps.strength(IRN_MSH).getCopy()));
         IRON_GLASS_PANE = registerBlock("iron_glass_pane", MBlock.normal(MDL_PANE, basicIronTags, IronBarsBlock::new, glassProps.strength(IRN_MSH).getCopy()));
         IRON_TINTED_GLASS = registerBlock("iron_tinted_glass", MBlock.normal(MDL_CUBE, basicIronTags, TintedGlassBlock::new, glassProps.strength(IRN_GRT).getCopy()));
+        IRON_TINTED_GLASS_SLAB = registerBlock("iron_tinted_glass_slab", MBlock.normal(MDL_GRATE_SLAB, basicIronTags, MTintedGlassSlab::new, glassProps.strength(IRN_MSH).getCopy()));
 
         IRON_BUTTON = registerBlock("iron_button", MBlock.normal(MDL_BUTTON, basicIronTags, props -> new ButtonBlock( props, IRON_SET.get(),20, false), buttonProps.strength(IRN_GRT).getCopy()));
         IRON_PRESSURE_PLATE = registerBlock("iron_pressure_plate", MBlock.normal(MDL_PRESSURE_PLATE, basicIronTags, props -> new PressurePlateBlock(PressurePlateBlock.Sensitivity.MOBS, props,  IRON_SET.get()), buttonProps.strength(IRN_GRT).getCopy()));
@@ -1054,8 +1064,10 @@ public class MetallicsBlocks {
         BLUE_IRON_GRATE_SLAB = registerBlock("blue_iron_grate_slab", MBlock.normal(MDL_GRATE_SLAB, basicIronTags, MGrateSlabBlock::new, grateProps.strength(IRN_GRT).getCopy()));
         BLUE_IRON_LAMP = registerBlock("blue_iron_lamp", MBlock.normal(MDL_LAMP, basicIronTags, RedstoneLampBlock::new, lampProps.strength(IRN_LNT).getCopy()));
         BLUE_IRON_GLASS = registerBlock("blue_iron_glass", MBlock.normal(MDL_CUBE, basicIronTags, GlassBlock::new, glassProps.strength(IRN_MSH).getCopy()));
+        BLUE_IRON_GLASS_SLAB = registerBlock("blue_iron_glass_slab", MBlock.normal(MDL_GRATE_SLAB, basicIronTags, MGlassSlab::new, glassProps.strength(IRN_MSH).getCopy()));
         BLUE_IRON_GLASS_PANE = registerBlock("blue_iron_glass_pane", MBlock.normal(MDL_PANE, basicIronTags, IronBarsBlock::new, glassProps.strength(IRN_MSH).getCopy()));
         BLUE_IRON_TINTED_GLASS = registerBlock("blue_iron_tinted_glass", MBlock.normal(MDL_CUBE, basicIronTags, TintedGlassBlock::new, glassProps.strength(IRN_GRT).getCopy()));
+        BLUE_IRON_TINTED_GLASS_SLAB = registerBlock("blue_iron_tinted_glass_slab", MBlock.normal(MDL_GRATE_SLAB, basicIronTags, MTintedGlassSlab::new, glassProps.strength(IRN_MSH).getCopy()));
 
         BLUE_IRON_BUTTON = registerBlock("blue_iron_button", MBlock.normal(MDL_BUTTON, basicIronTags, props -> new ButtonBlock(props, IRON_SET.get(), 20,  false), buttonProps.strength(IRN_GRT).getCopy()));
         BLUE_IRON_PRESSURE_PLATE = registerBlock("blue_iron_pressure_plate", MBlock.normal(MDL_PRESSURE_PLATE, basicIronTags, props -> new PressurePlateBlock(PressurePlateBlock.Sensitivity.MOBS, props, IRON_SET.get()), buttonProps.strength(IRN_GRT).getCopy()));
@@ -1096,8 +1108,10 @@ public class MetallicsBlocks {
         GOLD_PRESSURE_PLATE = registerBlock("gold_pressure_plate", MBlock.normal(MDL_PRESSURE_PLATE, basicGoldTags, props -> new PressurePlateBlock(PressurePlateBlock.Sensitivity.MOBS, props, GOLD_SET.get()), buttonProps.strength(GLD_GRT).getCopy()));
 
         GOLD_GLASS = registerBlock("gold_glass", MBlock.normal(MDL_CUBE, basicGoldTags, GlassBlock::new, glassProps.strength(GLD_MSH).getCopy()));
+        GOLD_GLASS_SLAB = registerBlock("gold_glass_slab", MBlock.normal(MDL_GRATE_SLAB, basicGoldTags, MGlassSlab::new, glassProps.strength(GLD_MSH).getCopy()));
         GOLD_GLASS_PANE = registerBlock("gold_glass_pane", MBlock.normal(MDL_PANE, basicGoldTags, IronBarsBlock::new, glassProps.strength(GLD_MSH).getCopy()));
         GOLD_TINTED_GLASS = registerBlock("gold_tinted_glass", MBlock.normal(MDL_CUBE, basicGoldTags, TintedGlassBlock::new, glassProps.strength(GLD_GRT).getCopy()));
+        GOLD_TINTED_GLASS_SLAB = registerBlock("gold_tinted_glass_slab", MBlock.normal(MDL_GRATE_SLAB, basicGoldTags, MTintedGlassSlab::new, glassProps.strength(GLD_MSH).getCopy()));
 
         AZURE_TORCH = registerBlock("azure_torch", MBlock.normalNoTags(MDL_TORCH, props -> new MTorchBlock(modLoc("azure_flame"), props), torchProps.getCopy()));
         AZURE_WALL_TORCH = registerBlock("azure_wall_torch", MBlock.normalNoTags(MDL_WALL_TORCH, props -> new MWallTorchBlock(modLoc("azure_flame"), props), torchProps.getCopy()).texture(modLoc("azure_torch")));
@@ -1135,8 +1149,10 @@ public class MetallicsBlocks {
         NETHERITE_PRESSURE_PLATE = registerBlock("netherite_pressure_plate", MBlock.normal(MDL_PRESSURE_PLATE, basicNetheriteTags, props -> new PressurePlateBlock(PressurePlateBlock.Sensitivity.MOBS, props, NETHERITE_SET.get()), buttonProps.strength(NTR_GRT).getCopy()));
 
         NETHERITE_GLASS = registerBlock("netherite_glass", MBlock.normal(MDL_CUBE, basicNetheriteTags, GlassBlock::new, glassProps.strength(NTR_MSH).getCopy()));
+        NETHERITE_GLASS_SLAB = registerBlock("netherite_glass_slab", MBlock.normal(MDL_GRATE_SLAB, basicNetheriteTags, MGlassSlab::new, glassProps.strength(NTR_MSH).getCopy()));
         NETHERITE_GLASS_PANE = registerBlock("netherite_glass_pane", MBlock.normal(MDL_PANE, basicNetheriteTags, IronBarsBlock::new, glassProps.strength(NTR_MSH).getCopy()));
         NETHERITE_TINTED_GLASS = registerBlock("netherite_tinted_glass", MBlock.normal(MDL_CUBE, basicNetheriteTags, TintedGlassBlock::new, glassProps.strength(NTR_GRT).getCopy()));
+        NETHERITE_TINTED_GLASS_SLAB = registerBlock("netherite_tinted_glass_slab", MBlock.normal(MDL_GRATE_SLAB, basicNetheriteTags, MTintedGlassSlab::new, glassProps.strength(NTR_MSH).getCopy()));
 
         INFERNAL_TORCH = registerBlock("infernal_torch", MBlock.normalNoTags(MDL_TORCH, props -> new MTorchBlock(modLoc("infernal_flame"), props), torchProps.getCopy()));
         INFERNAL_WALL_TORCH = registerBlock("infernal_wall_torch", MBlock.normalNoTags(MDL_WALL_TORCH, props -> new MWallTorchBlock(modLoc("infernal_flame"), props), torchProps.getCopy()).texture(modLoc("infernal_torch")));

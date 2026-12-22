@@ -27,7 +27,9 @@
     "metallics:gold_button",
     "metallics:gold_pressure_plate",
     "metallics:gold_glass",
+    "metallics:gold_glass_slab",
     "metallics:gold_glass_pane",
-    "metallics:gold_tinted_glass"
+    "metallics:gold_tinted_glass",
+    "metallics:gold_tinted_glass_slab"
   ]
 }

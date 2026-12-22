@@ -229,6 +229,8 @@ public class MetallicsClient {
         RenderTypeRegistry.register(RenderType.translucent(), MetallicsBlocks.IRON_TINTED_GLASS.get());
         RenderTypeRegistry.register(RenderType.cutout(), MetallicsBlocks.FERROUS_LANTERN.get());
         RenderTypeRegistry.register(RenderType.cutout(), MetallicsBlocks.FERROUS_CAMPFIRE.get());
+        RenderTypeRegistry.register(RenderType.cutout(), MetallicsBlocks.IRON_GLASS_SLAB.get());
+        RenderTypeRegistry.register(RenderType.translucent(), MetallicsBlocks.IRON_TINTED_GLASS_SLAB.get());
 
         RenderTypeRegistry.register(RenderType.cutout(), MetallicsBlocks.BLUE_IRON_LADDER.get());
         RenderTypeRegistry.register(RenderType.cutout(), MetallicsBlocks.BLUE_IRON_CHAIN.get());
@@ -246,6 +248,8 @@ public class MetallicsClient {
         RenderTypeRegistry.register(RenderType.cutout(), MetallicsBlocks.BLUE_IRON_GLASS.get());
         RenderTypeRegistry.register(RenderType.cutout(), MetallicsBlocks.BLUE_IRON_GLASS_PANE.get());
         RenderTypeRegistry.register(RenderType.translucent(), MetallicsBlocks.BLUE_IRON_TINTED_GLASS.get());
+        RenderTypeRegistry.register(RenderType.cutout(), MetallicsBlocks.BLUE_IRON_GLASS_SLAB.get());
+        RenderTypeRegistry.register(RenderType.translucent(), MetallicsBlocks.BLUE_IRON_TINTED_GLASS_SLAB.get());
 
         RenderTypeRegistry.register(RenderType.cutout(), MetallicsBlocks.PALE_CAMPFIRE.get());
         RenderTypeRegistry.register(RenderType.cutout(), MetallicsBlocks.PALE_LANTERN.get());
@@ -267,6 +271,8 @@ public class MetallicsClient {
         RenderTypeRegistry.register(RenderType.cutout(), MetallicsBlocks.GOLD_GLASS.get());
         RenderTypeRegistry.register(RenderType.cutout(), MetallicsBlocks.GOLD_GLASS_PANE.get());
         RenderTypeRegistry.register(RenderType.translucent(), MetallicsBlocks.GOLD_TINTED_GLASS.get());
+        RenderTypeRegistry.register(RenderType.cutout(), MetallicsBlocks.GOLD_GLASS_SLAB.get());
+        RenderTypeRegistry.register(RenderType.translucent(), MetallicsBlocks.GOLD_TINTED_GLASS_SLAB.get());
 
         RenderTypeRegistry.register(RenderType.cutout(), MetallicsBlocks.NETHERITE_LADDER.get());
         RenderTypeRegistry.register(RenderType.cutout(), MetallicsBlocks.NETHERITE_CHAIN.get());
@@ -285,6 +291,8 @@ public class MetallicsClient {
         RenderTypeRegistry.register(RenderType.cutout(), MetallicsBlocks.NETHERITE_GLASS.get());
         RenderTypeRegistry.register(RenderType.cutout(), MetallicsBlocks.NETHERITE_GLASS_PANE.get());
         RenderTypeRegistry.register(RenderType.translucent(), MetallicsBlocks.NETHERITE_TINTED_GLASS.get());
+        RenderTypeRegistry.register(RenderType.cutout(), MetallicsBlocks.NETHERITE_GLASS_SLAB.get());
+        RenderTypeRegistry.register(RenderType.translucent(), MetallicsBlocks.NETHERITE_TINTED_GLASS_SLAB.get());
 
         RenderTypeRegistry.register(RenderType.cutout(), MetallicsBlocks.IRON_GRATE_SLAB.get());
         RenderTypeRegistry.register(RenderType.cutout(), MetallicsBlocks.BLUE_IRON_GRATE_SLAB.get());

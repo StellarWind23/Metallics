@@ -305,8 +305,10 @@ public class MetallicsItems {
     public static RegistrySupplier<BlockItem> IRON_BUTTON;
     public static RegistrySupplier<BlockItem> IRON_PRESSURE_PLATE;
     public static RegistrySupplier<BlockItem> IRON_GLASS;
+    public static RegistrySupplier<BlockItem> IRON_GLASS_SLAB;
     public static RegistrySupplier<BlockItem> IRON_GLASS_PANE;
     public static RegistrySupplier<BlockItem> IRON_TINTED_GLASS;
+    public static RegistrySupplier<BlockItem> IRON_TINTED_GLASS_SLAB;
 
     public static RegistrySupplier<BlockItem> FERROUS_TORCH;
     public static RegistrySupplier<BlockItem> FERROUS_CAMPFIRE;
@@ -345,8 +347,10 @@ public class MetallicsItems {
     public static RegistrySupplier<BlockItem> BLUE_IRON_BUTTON;
     public static RegistrySupplier<BlockItem> BLUE_IRON_PRESSURE_PLATE;
     public static RegistrySupplier<BlockItem> BLUE_IRON_GLASS;
+    public static RegistrySupplier<BlockItem> BLUE_IRON_GLASS_SLAB;
     public static RegistrySupplier<BlockItem> BLUE_IRON_GLASS_PANE;
     public static RegistrySupplier<BlockItem> BLUE_IRON_TINTED_GLASS;
+    public static RegistrySupplier<BlockItem> BLUE_IRON_TINTED_GLASS_SLAB;
 
     public static RegistrySupplier<BlockItem> PALE_TORCH;
     public static RegistrySupplier<BlockItem> PALE_CAMPFIRE;
@@ -386,8 +390,10 @@ public class MetallicsItems {
     public static RegistrySupplier<BlockItem> GOLD_BUTTON;
     public static RegistrySupplier<BlockItem> GOLD_PRESSURE_PLATE;
     public static RegistrySupplier<BlockItem> GOLD_GLASS;
+    public static RegistrySupplier<BlockItem> GOLD_GLASS_SLAB;
     public static RegistrySupplier<BlockItem> GOLD_GLASS_PANE;
     public static RegistrySupplier<BlockItem> GOLD_TINTED_GLASS;
+    public static RegistrySupplier<BlockItem> GOLD_TINTED_GLASS_SLAB;
 
     //Netherite
     public static RegistrySupplier<Item> NETHERITE_NUGGET;
@@ -422,8 +428,10 @@ public class MetallicsItems {
     public static RegistrySupplier<BlockItem> NETHERITE_BUTTON;
     public static RegistrySupplier<BlockItem> NETHERITE_PRESSURE_PLATE;
     public static RegistrySupplier<BlockItem> NETHERITE_GLASS;
+    public static RegistrySupplier<BlockItem> NETHERITE_GLASS_SLAB;
     public static RegistrySupplier<BlockItem> NETHERITE_GLASS_PANE;
     public static RegistrySupplier<BlockItem> NETHERITE_TINTED_GLASS;
+    public static RegistrySupplier<BlockItem> NETHERITE_TINTED_GLASS_SLAB;
 
     //Model Types
     public static final String MDL_FLAT = "flat";
@@ -757,8 +765,10 @@ public class MetallicsItems {
         IRON_BUTTON = registerItem("iron_button", MItem.normal(MDL_BLOCK_ITEM,props -> new BlockItem(MetallicsBlocks.IRON_BUTTON.get(), props)));
         IRON_PRESSURE_PLATE = registerItem("iron_pressure_plate", MItem.normal(MDL_BLOCK_ITEM,props -> new BlockItem(MetallicsBlocks.IRON_PRESSURE_PLATE.get(), props)));
         IRON_GLASS = registerItem("iron_glass", MItem.normal(MDL_BLOCK_ITEM,props -> new BlockItem(MetallicsBlocks.IRON_GLASS.get(), props)));
+        IRON_GLASS_SLAB = registerItem("iron_glass_slab", MItem.normal(MDL_BLOCK_ITEM, props -> new BlockItem(MetallicsBlocks.IRON_GLASS_SLAB.get(), props)));
         IRON_GLASS_PANE = registerItem("iron_glass_pane", MItem.normal(MDL_FLAT_BLOCK,props -> new BlockItem(MetallicsBlocks.IRON_GLASS_PANE.get(), props)).texture(modLoc("iron_glass")));
         IRON_TINTED_GLASS = registerItem("iron_tinted_glass", MItem.normal(MDL_BLOCK_ITEM,props -> new BlockItem(MetallicsBlocks.IRON_TINTED_GLASS.get(), props)));
+        IRON_TINTED_GLASS_SLAB = registerItem("iron_tinted_glass_slab", MItem.normal(MDL_BLOCK_ITEM, props -> new BlockItem(MetallicsBlocks.IRON_TINTED_GLASS_SLAB.get(), props)));
 
         //Blue Iron
         BLUE_IRON_NUGGET = registerItem("blue_iron_nugget", MItem.normal(MDL_FLAT, Item::new));
@@ -795,9 +805,11 @@ public class MetallicsItems {
         BLUE_IRON_LAMP = registerItem("blue_iron_lamp", MItem.normal(MDL_BLOCK_ITEM,props -> new BlockItem(MetallicsBlocks.BLUE_IRON_LAMP.get(), props)));
         BLUE_IRON_BUTTON = registerItem("blue_iron_button", MItem.normal(MDL_BLOCK_ITEM,props -> new BlockItem(MetallicsBlocks.BLUE_IRON_BUTTON.get(), props)));
         BLUE_IRON_PRESSURE_PLATE = registerItem("blue_iron_pressure_plate", MItem.normal(MDL_BLOCK_ITEM,props -> new BlockItem(MetallicsBlocks.BLUE_IRON_PRESSURE_PLATE.get(), props)));
+        BLUE_IRON_GLASS_SLAB = registerItem("blue_iron_glass_slab", MItem.normal(MDL_BLOCK_ITEM, props -> new BlockItem(MetallicsBlocks.BLUE_IRON_GLASS_SLAB.get(), props)));
         BLUE_IRON_GLASS = registerItem("blue_iron_glass", MItem.normal(MDL_BLOCK_ITEM,props -> new BlockItem(MetallicsBlocks.BLUE_IRON_GLASS.get(), props)));
         BLUE_IRON_GLASS_PANE = registerItem("blue_iron_glass_pane", MItem.normal(MDL_FLAT_BLOCK,props -> new BlockItem(MetallicsBlocks.BLUE_IRON_GLASS_PANE.get(), props)).texture(modLoc("blue_iron_glass")));
         BLUE_IRON_TINTED_GLASS = registerItem("blue_iron_tinted_glass", MItem.normal(MDL_BLOCK_ITEM,props -> new BlockItem(MetallicsBlocks.BLUE_IRON_TINTED_GLASS.get(), props)));
+        BLUE_IRON_TINTED_GLASS_SLAB = registerItem("blue_iron_tinted_glass_slab", MItem.normal(MDL_BLOCK_ITEM, props -> new BlockItem(MetallicsBlocks.BLUE_IRON_TINTED_GLASS_SLAB.get(), props)));
 
         //Gold
         GOLD_SALT = registerItem("gold_salt", MItem.normal(MDL_FLAT, MSaltItem::new));
@@ -832,8 +844,10 @@ public class MetallicsItems {
         GOLD_BUTTON = registerItem("gold_button", MItem.withTags(MDL_BLOCK_ITEM, goldItemTags, props -> new BlockItem(MetallicsBlocks.GOLD_BUTTON.get(), props)));
         GOLD_PRESSURE_PLATE = registerItem("gold_pressure_plate", MItem.withTags(MDL_BLOCK_ITEM, goldItemTags, props -> new BlockItem(MetallicsBlocks.GOLD_PRESSURE_PLATE.get(), props)));
         GOLD_GLASS = registerItem("gold_glass", MItem.withTags(MDL_BLOCK_ITEM, goldItemTags, props -> new BlockItem(MetallicsBlocks.GOLD_GLASS.get(), props)));
+        GOLD_GLASS_SLAB = registerItem("gold_glass_slab", MItem.normal(MDL_BLOCK_ITEM, props -> new BlockItem(MetallicsBlocks.GOLD_GLASS_SLAB.get(), props)));
         GOLD_GLASS_PANE = registerItem("gold_glass_pane", MItem.withTags(MDL_FLAT_BLOCK, goldItemTags, props -> new BlockItem(MetallicsBlocks.GOLD_GLASS_PANE.get(), props)).texture(modLoc("gold_glass")));
         GOLD_TINTED_GLASS = registerItem("gold_tinted_glass", MItem.withTags(MDL_BLOCK_ITEM, goldItemTags, props -> new BlockItem(MetallicsBlocks.GOLD_TINTED_GLASS.get(), props)));
+        GOLD_TINTED_GLASS_SLAB = registerItem("gold_tinted_glass_slab", MItem.normal(MDL_BLOCK_ITEM, props -> new BlockItem(MetallicsBlocks.GOLD_TINTED_GLASS_SLAB.get(), props)));
 
         //Netherite
         NETHERITE_NUGGET = registerItem("netherite_nugget", MItem.normal(MDL_FLAT, props -> new Item(props.fireResistant())));
@@ -867,9 +881,11 @@ public class MetallicsItems {
         NETHERITE_LAMP = registerItem("netherite_lamp", MItem.normal(MDL_BLOCK_ITEM,props -> new BlockItem(MetallicsBlocks.NETHERITE_LAMP.get(), props.fireResistant())));
         NETHERITE_BUTTON = registerItem("netherite_button", MItem.normal(MDL_BLOCK_ITEM,props -> new BlockItem(MetallicsBlocks.NETHERITE_BUTTON.get(), props.fireResistant())));
         NETHERITE_PRESSURE_PLATE = registerItem("netherite_pressure_plate", MItem.normal(MDL_BLOCK_ITEM,props -> new BlockItem(MetallicsBlocks.NETHERITE_PRESSURE_PLATE.get(), props.fireResistant())));
+        NETHERITE_GLASS_SLAB = registerItem("netherite_glass_slab", MItem.normal(MDL_BLOCK_ITEM, props -> new BlockItem(MetallicsBlocks.NETHERITE_GLASS_SLAB.get(), props)));
         NETHERITE_GLASS = registerItem("netherite_glass", MItem.normal(MDL_BLOCK_ITEM,props -> new BlockItem(MetallicsBlocks.NETHERITE_GLASS.get(), props.fireResistant())));
         NETHERITE_GLASS_PANE = registerItem("netherite_glass_pane", MItem.normal(MDL_FLAT_BLOCK,props -> new BlockItem(MetallicsBlocks.NETHERITE_GLASS_PANE.get(), props.fireResistant())).texture(modLoc("netherite_glass")));
         NETHERITE_TINTED_GLASS = registerItem("netherite_tinted_glass", MItem.normal(MDL_BLOCK_ITEM,props -> new BlockItem(MetallicsBlocks.NETHERITE_TINTED_GLASS.get(), props.fireResistant())));
+        NETHERITE_TINTED_GLASS_SLAB = registerItem("netherite_tinted_glass_slab", MItem.normal(MDL_BLOCK_ITEM, props -> new BlockItem(MetallicsBlocks.NETHERITE_TINTED_GLASS_SLAB.get(), props)));
 
         //Register stuff here ▲▲▲
 
