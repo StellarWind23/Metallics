@@ -1,19 +1,19 @@
-package com.github.stellarwind23.metallics.object;
+package com.github.stellarwind23.metallics.object.redstone;
 
+import com.github.stellarwind23.metallics.object.decor.MMeshFenceBlock;
 import com.github.stellarwind23.metallics.object.util.MWeatheringCopper;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.block.state.properties.BlockSetType;
 import org.jetbrains.annotations.NotNull;
 
-public class MWeatheringMeshGate extends MMeshGate implements MWeatheringCopper {
+public class MWeatheringMeshFenceBlock extends MMeshFenceBlock implements MWeatheringCopper {
 
-    private final WeatherState weatherState;
+    public WeatherState weatherState;
 
-    public MWeatheringMeshGate(WeatherState weatherState, BlockSetType blockSetType, Properties properties) {
-        super(blockSetType, properties);
+    public MWeatheringMeshFenceBlock(Properties properties, WeatherState weatherState) {
+        super(properties);
         this.weatherState = weatherState;
     }
 

@@ -1,10 +1,10 @@
 package com.github.stellarwind23.metallics.content;
 
 import com.github.stellarwind23.metallics.init.Metallics;
-import com.github.stellarwind23.metallics.object.*;
 import com.github.stellarwind23.metallics.object.blockentity.MBrushingBlock;
 import com.github.stellarwind23.metallics.object.blockentity.MBrushingSlab;
 import com.github.stellarwind23.metallics.object.blockentity.MCampfireBlock;
+import com.github.stellarwind23.metallics.object.decor.*;
 import com.github.stellarwind23.metallics.object.redstone.*;
 import com.github.stellarwind23.metallics.object.transparent.*;
 import com.github.stellarwind23.metallics.util.*;

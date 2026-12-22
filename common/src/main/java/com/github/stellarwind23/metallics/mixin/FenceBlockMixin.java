@@ -1,6 +1,6 @@
 package com.github.stellarwind23.metallics.mixin;
 
-import com.github.stellarwind23.metallics.object.MMeshGate;
+import com.github.stellarwind23.metallics.object.redstone.MMeshGate;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.FenceBlock;
 import net.minecraft.world.level.block.state.BlockState;

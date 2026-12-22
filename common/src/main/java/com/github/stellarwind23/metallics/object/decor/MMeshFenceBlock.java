@@ -1,5 +1,6 @@
-package com.github.stellarwind23.metallics.object;
+package com.github.stellarwind23.metallics.object.decor;
 
+import com.github.stellarwind23.metallics.object.redstone.MMeshGate;
 import com.google.common.collect.ImmutableMap;
 import com.google.common.collect.Maps;
 import net.minecraft.core.BlockPos;

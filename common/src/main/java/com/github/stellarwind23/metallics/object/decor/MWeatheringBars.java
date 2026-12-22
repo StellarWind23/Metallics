@@ -1,19 +1,18 @@
-package com.github.stellarwind23.metallics.object;
+package com.github.stellarwind23.metallics.object.decor;
 
 import com.github.stellarwind23.metallics.object.util.MWeatheringCopper;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.level.block.ChainBlock;
-import net.minecraft.world.level.block.WeatheringCopper;
+import net.minecraft.world.level.block.IronBarsBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.NotNull;
 
-public class MWeatheringChain extends ChainBlock implements MWeatheringCopper {
+public class MWeatheringBars extends IronBarsBlock implements MWeatheringCopper {
 
     public WeatherState weatherState;
 
-    public MWeatheringChain(Properties properties, WeatherState weatherState) {
+    public MWeatheringBars(WeatherState weatherState, Properties properties) {
         super(properties);
         this.weatherState = weatherState;
     }

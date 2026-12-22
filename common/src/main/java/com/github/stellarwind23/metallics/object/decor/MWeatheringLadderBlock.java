@@ -1,18 +1,18 @@
-package com.github.stellarwind23.metallics.object;
+package com.github.stellarwind23.metallics.object.decor;
 
 import com.github.stellarwind23.metallics.object.util.MWeatheringCopper;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.level.block.LanternBlock;
+import net.minecraft.world.level.block.LadderBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.NotNull;
 
-public class MWeatheringLanternBlock extends LanternBlock implements MWeatheringCopper {
+public class MWeatheringLadderBlock extends LadderBlock implements MWeatheringCopper {
 
     public WeatherState weatherState;
 
-    public MWeatheringLanternBlock(WeatherState weatherState, Properties properties) {
+    public MWeatheringLadderBlock(Properties properties, WeatherState weatherState) {
         super(properties);
         this.weatherState = weatherState;
     }

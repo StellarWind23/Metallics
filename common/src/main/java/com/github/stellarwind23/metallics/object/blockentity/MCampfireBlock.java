@@ -23,6 +23,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.ShovelItem;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.item.crafting.*;
 import net.minecraft.world.level.BlockGetter;
@@ -82,6 +83,16 @@ public class MCampfireBlock extends BaseEntityBlock implements SimpleWaterlogged
 
     @Override
     public @NotNull InteractionResult use(BlockState blockState, Level level, BlockPos blockPos, Player player, InteractionHand interactionHand, BlockHitResult blockHitResult) {
+        ItemStack held = player.getItemInHand(interactionHand);
+        if (held.getItem() instanceof ShovelItem && blockState.getValue(LIT)) {
+            if (!level.isClientSide) {
+                level.levelEvent(null, 1009, blockPos, 0); // extinguish sound
+                level.setBlock(blockPos, blockState.setValue(LIT, false), 11);
+                held.hurtAndBreak(1, player, p -> p.broadcastBreakEvent(interactionHand));
+            }
+            return InteractionResult.sidedSuccess(level.isClientSide);
+        }
+
         BlockEntity blockEntity = level.getBlockEntity(blockPos);
         if (blockEntity instanceof MCampfireBlockEntity campfireBlockEntity) {
             ItemStack itemStack = player.getItemInHand(interactionHand);
