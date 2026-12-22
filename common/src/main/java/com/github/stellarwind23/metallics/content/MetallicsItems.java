@@ -1,7 +1,7 @@
 package com.github.stellarwind23.metallics.content;
 
 import com.github.stellarwind23.metallics.init.Metallics;
-import com.github.stellarwind23.metallics.object.MCampfireBlock;
+import com.github.stellarwind23.metallics.object.blockentity.MCampfireBlock;
 import com.github.stellarwind23.metallics.object.item.MSaltItem;
 import com.github.stellarwind23.metallics.util.MItem;
 import dev.architectury.registry.registries.DeferredRegister;

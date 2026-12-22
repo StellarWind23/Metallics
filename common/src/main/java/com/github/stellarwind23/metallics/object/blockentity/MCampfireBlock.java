@@ -1,7 +1,6 @@
-package com.github.stellarwind23.metallics.object;
+package com.github.stellarwind23.metallics.object.blockentity;
 
 import com.github.stellarwind23.metallics.content.MetallicsBlockEntityTypes;
-import com.github.stellarwind23.metallics.object.blockentity.MCampfireBlockEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleOptions;

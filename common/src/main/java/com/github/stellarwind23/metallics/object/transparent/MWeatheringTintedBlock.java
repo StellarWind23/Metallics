@@ -1,18 +1,18 @@
-package com.github.stellarwind23.metallics.object;
+package com.github.stellarwind23.metallics.object.transparent;
 
+import com.github.stellarwind23.metallics.object.util.MWeatheringCopper;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.level.block.GlassBlock;
-import net.minecraft.world.level.block.WeatheringCopper;
+import net.minecraft.world.level.block.TintedGlassBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.NotNull;
 
-public class MWeatheringGlass extends GlassBlock implements WeatheringCopper {
+public class MWeatheringTintedBlock extends TintedGlassBlock implements MWeatheringCopper {
 
-    private final WeatherState weatherState;
+    public WeatherState weatherState;
 
-    public MWeatheringGlass(Properties properties, WeatherState weatherState) {
+    public MWeatheringTintedBlock(Properties properties, WeatherState weatherState) {
         super(properties);
         this.weatherState = weatherState;
     }

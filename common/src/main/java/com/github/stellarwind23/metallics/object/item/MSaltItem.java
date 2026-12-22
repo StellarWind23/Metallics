@@ -1,7 +1,7 @@
 package com.github.stellarwind23.metallics.object.item;
 
 import com.github.stellarwind23.metallics.content.MetallicsItems;
-import com.github.stellarwind23.metallics.object.MCampfireBlock;
+import com.github.stellarwind23.metallics.object.blockentity.MCampfireBlock;
 import net.minecraft.core.BlockPos;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
