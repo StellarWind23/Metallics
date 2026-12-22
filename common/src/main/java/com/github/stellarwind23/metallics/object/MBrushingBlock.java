@@ -2,6 +2,7 @@ package com.github.stellarwind23.metallics.object;
 
 import com.github.stellarwind23.metallics.object.blockentity.MBrushable;
 import com.github.stellarwind23.metallics.object.blockentity.MBrushingBlockEntity;
+import com.github.stellarwind23.metallics.util.MBlockSource;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.resources.ResourceLocation;
@@ -20,6 +21,8 @@ import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.Random;
+
 @SuppressWarnings("deprecation")
 public class MBrushingBlock extends BaseEntityBlock implements MBrushable {
 
@@ -30,8 +33,9 @@ public class MBrushingBlock extends BaseEntityBlock implements MBrushable {
     private final SoundEvent brushCompletedSound;
 
     private static final IntegerProperty DUSTED;
+    private final MBlockSource<?> originalBlock;
 
-    public MBrushingBlock(int tickDelay, int brushesToComplete, ResourceLocation turnsInto, SoundEvent brushSound, SoundEvent brushCompletedSound, Properties properties) {
+    public MBrushingBlock(MBlockSource<?> originalBlock, int tickDelay, int brushesToComplete, ResourceLocation turnsInto, SoundEvent brushSound, SoundEvent brushCompletedSound, Properties properties) {
         super(properties);
         this.tickDelay = tickDelay;
         this.brushesToComplete = brushesToComplete;
@@ -39,6 +43,7 @@ public class MBrushingBlock extends BaseEntityBlock implements MBrushable {
         this.brushSound = brushSound;
         this.brushCompletedSound = brushCompletedSound;
         this.registerDefaultState(this.stateDefinition.any().setValue(DUSTED, 0));
+        this.originalBlock = originalBlock;
     }
 
     @Override
@@ -63,7 +68,7 @@ public class MBrushingBlock extends BaseEntityBlock implements MBrushable {
 
     @Override
     public Block getBrushableBlock() {
-        return this;
+        return this.originalBlock.resolve(null);
     }
 
     @Override
@@ -103,6 +108,9 @@ public class MBrushingBlock extends BaseEntityBlock implements MBrushable {
 
     @Override
     public void tick(BlockState blockState, ServerLevel serverLevel, BlockPos blockPos, RandomSource randomSource) {
+        if(blockState.getValue(DUSTED) == 0 && new Random().nextInt(6) == 0) {
+            serverLevel.setBlock(blockPos, blockState.getBlock().withPropertiesOf(blockState), 2);
+        }
         this.tickBrushable(serverLevel, blockPos);
     }
 

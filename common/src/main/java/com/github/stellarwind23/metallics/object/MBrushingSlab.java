@@ -2,6 +2,7 @@ package com.github.stellarwind23.metallics.object;
 
 import com.github.stellarwind23.metallics.object.blockentity.MBrushable;
 import com.github.stellarwind23.metallics.object.blockentity.MBrushingBlockEntity;
+import com.github.stellarwind23.metallics.util.MBlockSource;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
@@ -32,6 +33,7 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.Objects;
+import java.util.Random;
 
 /**
  * Based on {@link net.minecraft.world.level.block.SlabBlock}
@@ -51,8 +53,9 @@ public class MBrushingSlab extends BaseEntityBlock implements MBrushable, Simple
     private static final VoxelShape SHAPE_TOP;
 
     private static final IntegerProperty DUSTED;
+    private final MBlockSource<?> originalBlock;
 
-    public MBrushingSlab(int tickDelay, int brushesToComplete, ResourceLocation turnsInto, SoundEvent brushSound, SoundEvent brushCompletedSound, Properties properties) {
+    public MBrushingSlab(MBlockSource<?> originalBlock, int tickDelay, int brushesToComplete, ResourceLocation turnsInto, SoundEvent brushSound, SoundEvent brushCompletedSound, Properties properties) {
         super(properties);
         this.tickDelay = tickDelay;
         this.brushesToComplete = brushesToComplete;
@@ -60,6 +63,7 @@ public class MBrushingSlab extends BaseEntityBlock implements MBrushable, Simple
         this.brushSound = brushSound;
         this.brushCompletedSound = brushCompletedSound;
         this.registerDefaultState(this.stateDefinition.any().setValue(DUSTED, 0));
+        this.originalBlock = originalBlock;
     }
 
     @Override
@@ -79,7 +83,7 @@ public class MBrushingSlab extends BaseEntityBlock implements MBrushable, Simple
 
     @Override
     public Block getBrushableBlock() {
-        return this;
+        return this.originalBlock.resolve(null);
     }
 
     @Override
@@ -124,6 +128,9 @@ public class MBrushingSlab extends BaseEntityBlock implements MBrushable, Simple
 
     @Override
     public void tick(BlockState blockState, ServerLevel serverLevel, BlockPos blockPos, RandomSource randomSource) {
+        if(blockState.getValue(DUSTED) == 0 && new Random().nextInt(6) == 0) {
+            serverLevel.setBlock(blockPos, blockState.getBlock().withPropertiesOf(blockState), 2);
+        }
         this.tickBrushable(serverLevel, blockPos);
     }
 
