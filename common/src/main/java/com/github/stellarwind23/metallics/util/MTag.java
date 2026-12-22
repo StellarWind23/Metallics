@@ -41,4 +41,10 @@ public record MTag<T>(TagKey<T> tagKey, String[] values) {
         var a = l.toArray(new String[0]);
         return new MTag<>(TagKey.create(resourceKey, new ResourceLocation("c", name)), a);
     }
+
+    public static <O> MTag<O> forge(ResourceKey<Registry<O>> resourceKey, String name, String...values) {
+        ArrayList<String> l = new ArrayList<>(List.of(values));
+        var a = l.toArray(new String[0]);
+        return new MTag<>(TagKey.create(resourceKey, new ResourceLocation("forge", name)), a);
+    }
 }

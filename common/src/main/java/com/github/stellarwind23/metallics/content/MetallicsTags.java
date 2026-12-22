@@ -7,6 +7,10 @@ import net.minecraft.world.level.block.Block;
 
 public class MetallicsTags {
 
+    //Forge
+    public static MTag<Item> f_copper_nuggets;
+    public static MTag<Item> f_copper_ingots;
+
     //Vanilla
         //Item
     public static MTag<Item> piglin_loved;
@@ -74,5 +78,9 @@ public class MetallicsTags {
         netherite_blocks = MTag.normal(Registries.BLOCK, "netherite_blocks");
 
         nitre_ore_replaceables = MTag.normal(Registries.BLOCK, "nitre_ore_replaceables",  "minecraft:sandstone", "minecraft:red_sandstone", "minecraft:stone", "minecraft:deepslate", "minecraft:netherrack", "minecraft:blackstone", "minecraft:basalt");
+
+        //Forge
+        f_copper_nuggets = MTag.forge(Registries.ITEM, "nuggets/copper", "#metallics:copper_nuggets");
+        f_copper_ingots = MTag.forge(Registries.ITEM, "ingots/copper", "#metallics:copper_ingots");
     }
 }
