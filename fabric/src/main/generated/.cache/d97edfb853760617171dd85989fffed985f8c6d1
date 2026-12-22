@@ -1,12 +1,14 @@
-// 1.20.1	2026-12-22T01:06:23.849572382	Metallics/Tags for minecraft:item
+// 1.20.1	2026-12-22T01:41:08.634857723	Metallics/Tags for minecraft:item
+8750c8a5b8fed3fb789834fd85e2fbe8281c97fa data/minecraft/tags/items/piglin_loved.json
+f2af40f8d30cae93aa166e977419e0b8078e83af data/minecraft/tags/items/copper_tool_materials.json
+2a8972c51b35e4c0d9068840322e5d52a6564786 data/metallics/tags/items/coal.json
+4fddead421be00e9f70432387c912138d78ad8ea data/metallics/tags/items/copper_nuggets.json
+83bf4dd62dda28f4c0cfc9aa9e5ccbdb8207badc data/forge/tags/items/ingots/iron.json
 c30a19b96070a316c7f6f1731acaa12a1e1164db data/forge/tags/items/nuggets/netherite.json
 f2af40f8d30cae93aa166e977419e0b8078e83af data/minecraft/tags/items/trim_materials.json
-8750c8a5b8fed3fb789834fd85e2fbe8281c97fa data/minecraft/tags/items/piglin_loved.json
 d36ec03584abe2c5ad4bd5bc1b1756946eb7e323 data/forge/tags/items/ingots/copper.json
 f2af40f8d30cae93aa166e977419e0b8078e83af data/metallics/tags/items/copper_ingots.json
 c3b4f937c6e37eaae9322b886db6178a2e2a6b89 data/forge/tags/items/nuggets/iron.json
-f2af40f8d30cae93aa166e977419e0b8078e83af data/minecraft/tags/items/copper_tool_materials.json
 d62a840e37fcba8eea4eb71f008761c3fe9be5a4 data/forge/tags/items/nuggets/copper.json
 c43854cb0605624aef77698186c1840e4c7a795d data/forge/tags/items/blocks/iron.json
-4fddead421be00e9f70432387c912138d78ad8ea data/metallics/tags/items/copper_nuggets.json
-83bf4dd62dda28f4c0cfc9aa9e5ccbdb8207badc data/forge/tags/items/ingots/iron.json
+9837be265b2ae0a6e2349f880d54f6d841566bcc data/metallics/tags/items/stick.json

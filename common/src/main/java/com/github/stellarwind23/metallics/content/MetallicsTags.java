@@ -40,7 +40,8 @@ public class MetallicsTags {
         //Item
     public static MTag<Item> copper_nuggets;
     public static MTag<Item> copper_ingots;
-    public static MTag<Item> filler_blocks;
+    public static MTag<Item> coal;
+    public static MTag<Item> stick;
         //Block
     public static MTag<Block> copper_blocks;
     public static MTag<Block> iron_blocks;
@@ -72,9 +73,10 @@ public class MetallicsTags {
         piglin_repellents = MTag.vanilla(Registries.BLOCK,  "piglin_repellents");
 
         //Metallics
+        coal = MTag.normal(Registries.ITEM, "coal", "minecraft:coal", "minecraft:charcoal", "~#c:coal", "~#forge:coals", "~#forge:coal", "~#forge:fuel");
         copper_nuggets = MTag.normal(Registries.ITEM, "copper_nuggets");
         copper_ingots = MTag.normal(Registries.ITEM, "copper_ingots");
-        //filler_blocks = MTag.normal(Registries.ITEM, "filler_blocks", "#minecraft:stone_crafting_material");
+        stick = MTag.normal(Registries.ITEM, "stick", "minecraft:stick", "~#c:rods/wooden", "~#forge:rods/wooden");
 
         copper_blocks = MTag.normal(Registries.BLOCK, "copper_blocks");
         iron_blocks = MTag.normal(Registries.BLOCK, "iron_blocks");

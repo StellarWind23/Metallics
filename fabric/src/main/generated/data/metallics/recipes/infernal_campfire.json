@@ -6,7 +6,7 @@
       "tag": "minecraft:logs"
     },
     "/": {
-      "item": "minecraft:stick"
+      "tag": "metallics:stick"
     },
     "m": {
       "item": "metallics:netherite_salt"

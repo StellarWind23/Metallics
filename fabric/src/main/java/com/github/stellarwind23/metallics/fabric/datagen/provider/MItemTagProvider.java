@@ -73,9 +73,6 @@ public class MItemTagProvider extends FabricTagProvider.ItemTagProvider {
         Set<String> allTags = new LinkedHashSet<>(items.keySet());
         allTags.addAll(tagRefs.keySet());
 
-        Set<String> allOptionals = new LinkedHashSet<>(optionals.keySet());
-        allOptionals.addAll(optionals.keySet());
-
         for (String tag : allTags) {
             var builder = getOrCreateTagBuilder(TagKey.create(Registries.ITEM, ResourceLocation.tryParse(tag)));
             builder.setReplace(false);
@@ -89,7 +86,7 @@ public class MItemTagProvider extends FabricTagProvider.ItemTagProvider {
                 builder.addTag(tagRef);
             }
 
-            for(String optional : allOptionals) {
+            for(String optional : optionals.get(tag)) {
                 optional = optional.replace("~", "");
 
                 if(optional.startsWith("#")) {

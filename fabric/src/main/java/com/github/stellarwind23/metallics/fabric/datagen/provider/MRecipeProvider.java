@@ -577,7 +577,7 @@ public class MRecipeProvider extends FabricRecipeProvider {
                         r.unlockedBy(getHasName(m), has(m));
                     }
 
-                    r.define('/', itemLookup(rKey(vanLoc("stick"))));
+                    r.define('/', tKey(modLoc("stick")));
                     r.define('#', tKey(vanLoc("logs")));
 
                     r.save(exporter, recipe.id());
@@ -605,8 +605,8 @@ public class MRecipeProvider extends FabricRecipeProvider {
                         r.unlockedBy(getHasName(m), has(m));
                     }
 
-                    r.define('/', itemLookup(rKey(vanLoc("stick"))));
-                    r.define('.', tKey(vanLoc("coals")));
+                    r.define('/', tKey(modLoc("stick")));
+                    r.define('.', tKey(modLoc("coal")));
 
                     r.save(exporter, recipe.id());
                 }
@@ -624,6 +624,10 @@ public class MRecipeProvider extends FabricRecipeProvider {
 
     private static ResourceLocation vanLoc(String path) {
         return new ResourceLocation("minecraft", path);
+    }
+
+    private static ResourceLocation modLoc(String path) {
+        return new ResourceLocation("metallics", path);
     }
 
     private static ShapelessRecipeBuilder shapeless(RecipeCategory category, Item result, int count) {
