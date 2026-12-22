@@ -1,4 +1,5 @@
 {
+  "replace": false,
   "values": [
     "metallics:netherite_chain",
     "metallics:netherite_bars",

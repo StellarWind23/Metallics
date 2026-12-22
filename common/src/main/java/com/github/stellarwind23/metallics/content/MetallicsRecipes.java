@@ -183,7 +183,7 @@ public class MetallicsRecipes {
             craft(BLD, cutBlk,                                4, MRecipe.RCT_RECT_2_2, false, blk);
             craft(BLD, cutSlb,                                6, MRecipe.RCT_LINE_HOR, false, cutBlk);
             craft(BLD, modLoc("cut_" + metal + "_stairs"),    4, MRecipe.RCT_STAIRS,   false, cutBlk);
-            craft(BLD, modLoc("chiseled_" + metal + "_block"), 2, MRecipe.RCT_RECT_1_2, false, cutSlb);
+            if(!metal.equals("copper")) craft(BLD, modLoc("chiseled_" + metal + "_block"), 2, MRecipe.RCT_RECT_1_2, false, cutSlb);
         }
     }
 
@@ -193,7 +193,7 @@ public class MetallicsRecipes {
      * Copper bars, chains & lanterns are this mod's own items now, so waxing/transmuting for them comes from the MOD_ITEMS loop.
      */
     private static final String[] VANILLA_COPPER = {
-            "copper_block", "cut_copper", "chiseled_copper", "cut_copper_stairs", "cut_copper_slab", "copper_door", "copper_trapdoor",
+            "copper_block", "cut_copper", "cut_copper_stairs", "cut_copper_slab",
             "copper_grate", "copper_bulb"
     };
 

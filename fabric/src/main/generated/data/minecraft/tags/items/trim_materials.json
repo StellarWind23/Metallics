@@ -1,4 +1,5 @@
 {
+  "replace": false,
   "values": [
     "metallics:exposed_copper_ingot",
     "metallics:weathered_copper_ingot",

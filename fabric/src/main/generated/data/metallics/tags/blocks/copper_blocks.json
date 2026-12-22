@@ -1,4 +1,5 @@
 {
+  "replace": false,
   "values": [
     "metallics:copper_chain",
     "metallics:exposed_copper_chain",

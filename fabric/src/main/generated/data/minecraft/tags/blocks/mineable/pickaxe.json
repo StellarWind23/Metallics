@@ -1,4 +1,5 @@
 {
+  "replace": false,
   "values": [
     "metallics:vitralite_block",
     "metallics:copper_lantern",

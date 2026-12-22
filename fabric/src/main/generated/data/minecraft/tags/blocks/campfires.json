@@ -1,4 +1,5 @@
 {
+  "replace": false,
   "values": [
     "metallics:veridian_campfire",
     "metallics:ferrous_campfire",
