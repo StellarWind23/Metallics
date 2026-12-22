@@ -30,7 +30,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(BrushItem.class)
 public abstract class BrushItemMixin {
 
-    @Invoker("calcuateHitResult")
+    @Invoker("net.minecraft.world.item.BrushItem.calculateHitResult")
     abstract HitResult calculateHitResult(LivingEntity livingEntity);
 
     @Invoker("spawnDustParticles")
@@ -45,7 +45,7 @@ public abstract class BrushItemMixin {
         BrushItem self = (BrushItem) (Object) this;
 
         if (i >= 0 && livingEntity instanceof Player player) {
-            HitResult hitResult = metallics$calculateHitResult(player);
+            HitResult hitResult = calculateHitResult(player);
             if (hitResult instanceof BlockHitResult blockHitResult) {
                 if (hitResult.getType() == HitResult.Type.BLOCK) {
 

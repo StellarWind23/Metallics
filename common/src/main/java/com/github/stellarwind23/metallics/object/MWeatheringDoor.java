@@ -14,7 +14,7 @@ public class MWeatheringDoor extends DoorBlock implements MWeatheringCopper {
     private final WeatherState weatherState;
 
     public MWeatheringDoor(BlockSetType blockSetType, Properties properties, WeatherState weatherState) {
-        super(blockSetType, properties);
+        super(properties, blockSetType);
         this.weatherState = weatherState;
     }
 

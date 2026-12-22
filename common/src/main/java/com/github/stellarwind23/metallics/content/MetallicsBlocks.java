@@ -9,6 +9,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.block.*;
@@ -19,13 +20,17 @@ import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
 
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.function.Supplier;
 
 public class MetallicsBlocks {
 
     private static DeferredRegister<Block> BLOCKS;
     private static final HashMap<Block, Block> BRUSHABLE_MAP = new HashMap<>();
+
+    public static final List<BlockSetType> BLOCK_SET_TYPES = new ArrayList<>();
 
     private static final MBlockProps torchProps = new MBlockProps()
             .noCollision()
@@ -630,7 +635,7 @@ public class MetallicsBlocks {
 
     public static void InitSetTypes() {
 
-        COPPER_SET = () -> new BlockSetType(
+        COPPER_SET = () -> blockSetType(
                 "metallics_copper", true, SoundType.COPPER,
                 SoundEvents.IRON_DOOR_CLOSE, SoundEvents.IRON_DOOR_OPEN,
                 SoundEvents.IRON_TRAPDOOR_CLOSE, SoundEvents.IRON_TRAPDOOR_OPEN,
@@ -638,7 +643,7 @@ public class MetallicsBlocks {
                 SoundEvents.STONE_BUTTON_CLICK_OFF, SoundEvents.STONE_BUTTON_CLICK_ON);
 
         //Iron
-        IRON_SET = () -> new BlockSetType(
+        IRON_SET = () -> blockSetType(
                 "metallics_iron", false, SoundType.METAL,
                 SoundEvents.IRON_DOOR_CLOSE, SoundEvents.IRON_DOOR_OPEN,
                 SoundEvents.IRON_TRAPDOOR_CLOSE, SoundEvents.IRON_TRAPDOOR_OPEN,
@@ -646,7 +651,7 @@ public class MetallicsBlocks {
                 SoundEvents.STONE_BUTTON_CLICK_OFF, SoundEvents.STONE_BUTTON_CLICK_ON);
 
         //Gold
-        GOLD_SET = () -> new BlockSetType(
+        GOLD_SET = () -> blockSetType(
                 "metallics_gold", true, SoundType.COPPER,
                 SoundEvents.IRON_DOOR_CLOSE, SoundEvents.IRON_DOOR_OPEN,
                 SoundEvents.IRON_TRAPDOOR_CLOSE, SoundEvents.IRON_TRAPDOOR_OPEN,
@@ -654,7 +659,7 @@ public class MetallicsBlocks {
                 SoundEvents.STONE_BUTTON_CLICK_OFF, SoundEvents.STONE_BUTTON_CLICK_ON);
 
         //Netherite
-        NETHERITE_SET = () -> new BlockSetType(
+        NETHERITE_SET = () -> blockSetType(
                 "metallics_copper", true, SoundType.METAL,
                 SoundEvents.IRON_DOOR_CLOSE, SoundEvents.IRON_DOOR_OPEN,
                 SoundEvents.IRON_TRAPDOOR_CLOSE, SoundEvents.IRON_TRAPDOOR_OPEN,
@@ -1461,5 +1466,22 @@ public class MetallicsBlocks {
             throw new IllegalStateException("There is no vanilla block " + id);
         }
         mBlock.handOverInstance(id, mBlock.blockSource().resolve(null));
+    }
+
+    private static BlockSetType blockSetType(String name, boolean canOpenByHand, SoundType soundType, SoundEvent doorClose, SoundEvent doorOpen, SoundEvent trapdoorClose, SoundEvent trapdoorOpen, SoundEvent pressurePlateClickOff, SoundEvent pressurePlateClickOn, SoundEvent buttonClickOff, SoundEvent buttonClickOn) {
+        var b = new BlockSetType(
+                name,
+                canOpenByHand,
+                soundType,
+                doorClose,
+                doorOpen,
+                trapdoorClose,
+                trapdoorOpen,
+                pressurePlateClickOff,
+                pressurePlateClickOn,
+                buttonClickOff,
+                buttonClickOn);
+        BLOCK_SET_TYPES.add(b);
+        return b;
     }
 }

@@ -31,6 +31,7 @@ import java.util.function.Function;
  * Kind of a mix between
  * {@link WallBlock} & {@link FenceBlock}
  */
+@SuppressWarnings("deprecation")
 public class MMeshFenceBlock extends Block implements SimpleWaterloggedBlock {
 
     public static final BooleanProperty UP;
@@ -71,7 +72,7 @@ public class MMeshFenceBlock extends Block implements SimpleWaterloggedBlock {
                     case NONE -> var10001 = Shapes.empty();
                     case LOW -> var10001 = map.get(entry.getKey());
                     case TALL -> var10001 = map2.get(entry.getKey());
-                    default -> throw new MatchException(null, null);
+                    default -> throw new IllegalStateException("FENCE BLOCK STATES DIDN'T BUILD!");
                 }
 
                 voxelShape2 = Shapes.or(voxelShape2, var10001);
@@ -104,7 +105,6 @@ public class MMeshFenceBlock extends Block implements SimpleWaterloggedBlock {
         return this.collisionShapes.apply(blockState);
     }
 
-    @Override
     @Override
     public boolean isPathfindable(BlockState blockState, BlockGetter blockGetter, BlockPos blockPos, PathComputationType pathComputationType) {
         return false;

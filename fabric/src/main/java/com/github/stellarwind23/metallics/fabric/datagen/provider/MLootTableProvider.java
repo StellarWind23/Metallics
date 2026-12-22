@@ -32,7 +32,7 @@ import java.util.concurrent.CompletableFuture;
 public class MLootTableProvider extends FabricBlockLootTableProvider {
 
     public MLootTableProvider(FabricDataOutput dataOutput, CompletableFuture<HolderLookup.Provider> registryLookup) {
-        super(dataOutput, registryLookup);
+        super(dataOutput);
     }
 
     @Override
@@ -70,7 +70,7 @@ public class MLootTableProvider extends FabricBlockLootTableProvider {
         add(block, createSilkTouchDispatchTable(block, applyExplosionDecay(block,
                 LootItem.lootTableItem(item(table.blocks()[1]))
                         .apply(SetItemCountFunction.setCount(UniformGenerator.between(table.count(), max(table))))
-                        .apply(ApplyBonusCount.addOreBonusCount(Enchantments.FORTUNE)))));
+                        .apply(ApplyBonusCount.addOreBonusCount(Enchantments.BLOCK_FORTUNE)))));
     }
 
     /** An item with a count, that explosions can destroy. */
