@@ -34,10 +34,10 @@ public final class MetallicsFabric implements ModInitializer {
         //Handle set type fabric weirdness
 
         MetallicsBlocks.InitSetTypes();
-        registerBlockSetType(MetallicsBlocks.COPPER_SET.get());
-        registerBlockSetType(MetallicsBlocks.IRON_SET.get());
-        registerBlockSetType(MetallicsBlocks.GOLD_SET.get());
-        registerBlockSetType(MetallicsBlocks.NETHERITE_SET.get());
+
+        for(BlockSetType b : MetallicsBlocks.BLOCK_SET_TYPES) {
+            registerBlockSetType(b);
+        }
 
         //Normal Init stuff
         MetallicsParticleTypes.init();
