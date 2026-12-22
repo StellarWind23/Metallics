@@ -111,11 +111,11 @@ public class MGrateSlabBlock extends Block implements SimpleWaterloggedBlock {
     }
 
     public boolean placeLiquid(LevelAccessor levelAccessor, BlockPos blockPos, BlockState blockState, FluidState fluidState) {
-        return blockState.getValue(TYPE) != SlabType.DOUBLE && placeLiquid(levelAccessor, blockPos, blockState, fluidState);
+        return blockState.getValue(TYPE) != SlabType.DOUBLE && SimpleWaterloggedBlock.super.placeLiquid(levelAccessor, blockPos, blockState, fluidState);
     }
 
     public boolean canPlaceLiquid(BlockGetter blockGetter, BlockPos blockPos, BlockState blockState, Fluid fluid) {
-        return blockState.getValue(TYPE) != SlabType.DOUBLE && canPlaceLiquid(blockGetter, blockPos, blockState, fluid);
+        return blockState.getValue(TYPE) != SlabType.DOUBLE && SimpleWaterloggedBlock.super.canPlaceLiquid(blockGetter, blockPos, blockState, fluid);
     }
 
     @SuppressWarnings("deprecation")
