@@ -1,4 +1,4 @@
-package com.github.stellarwind23.metallics.object;
+package com.github.stellarwind23.metallics.object.redstone;
 
 import com.github.stellarwind23.metallics.object.util.MWeatheringCopper;
 import net.minecraft.core.BlockPos;
@@ -8,11 +8,11 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockSetType;
 import org.jetbrains.annotations.NotNull;
 
-public class MWeatheringMeshTrapdoor extends MMeshTrapdoor implements MWeatheringCopper {
+public class MWeatheringMeshDoor extends MMeshDoor implements MWeatheringCopper {
 
     public WeatherState weatherState;
 
-    public MWeatheringMeshTrapdoor(BlockSetType blockSetType, Properties properties, WeatherState weatherState) {
+    public MWeatheringMeshDoor(BlockSetType blockSetType, Properties properties, WeatherState weatherState) {
         super(blockSetType, properties);
         this.weatherState = weatherState;
     }

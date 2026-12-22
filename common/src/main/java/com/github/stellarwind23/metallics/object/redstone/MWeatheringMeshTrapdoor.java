@@ -1,20 +1,20 @@
-package com.github.stellarwind23.metallics.object;
+package com.github.stellarwind23.metallics.object.redstone;
 
+import com.github.stellarwind23.metallics.object.MMeshTrapdoor;
 import com.github.stellarwind23.metallics.object.util.MWeatheringCopper;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.level.block.TrapDoorBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockSetType;
 import org.jetbrains.annotations.NotNull;
 
-public class MWeatheringTrapdoor extends TrapDoorBlock implements MWeatheringCopper {
+public class MWeatheringMeshTrapdoor extends MMeshTrapdoor implements MWeatheringCopper {
 
-    private final WeatherState weatherState;
+    public WeatherState weatherState;
 
-    public MWeatheringTrapdoor(BlockSetType blockSetType, Properties properties, WeatherState weatherState) {
-        super(properties, blockSetType);
+    public MWeatheringMeshTrapdoor(BlockSetType blockSetType, Properties properties, WeatherState weatherState) {
+        super(blockSetType, properties);
         this.weatherState = weatherState;
     }
 
@@ -23,6 +23,7 @@ public class MWeatheringTrapdoor extends TrapDoorBlock implements MWeatheringCop
         return this.weatherState;
     }
 
+    @Override
     @SuppressWarnings("deprecation")
     public void randomTick(BlockState blockState, ServerLevel serverLevel, BlockPos blockPos, RandomSource randomSource) {
         this.applyChangeOverTime(blockState, serverLevel, blockPos, randomSource);

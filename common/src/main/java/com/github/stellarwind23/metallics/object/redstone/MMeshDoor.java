@@ -1,4 +1,4 @@
-package com.github.stellarwind23.metallics.object;
+package com.github.stellarwind23.metallics.object.redstone;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.sounds.SoundSource;

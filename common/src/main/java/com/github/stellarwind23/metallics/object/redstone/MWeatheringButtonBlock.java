@@ -1,19 +1,21 @@
-package com.github.stellarwind23.metallics.object;
+package com.github.stellarwind23.metallics.object.redstone;
 
 import com.github.stellarwind23.metallics.object.util.MWeatheringCopper;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.level.block.RedstoneLampBlock;
+import net.minecraft.world.level.block.ButtonBlock;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockSetType;
 import org.jetbrains.annotations.NotNull;
 
-public class MWeatheringLampBlock extends RedstoneLampBlock implements MWeatheringCopper {
+
+public class MWeatheringButtonBlock extends ButtonBlock implements MWeatheringCopper {
 
     public WeatherState weatherState;
 
-    public MWeatheringLampBlock(Properties properties, WeatherState weatherState) {
-        super(properties);
+    public MWeatheringButtonBlock(BlockSetType blockSetType, int i, Properties properties, WeatherState weatherState) {
+        super(properties, blockSetType, i, false);
         this.weatherState = weatherState;
     }
 

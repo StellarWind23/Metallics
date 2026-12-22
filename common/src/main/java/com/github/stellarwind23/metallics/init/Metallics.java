@@ -40,6 +40,7 @@ public final class Metallics {
     public static void postInit() {
         MetallicsBlocks.postInit();
         MetallicsBlocks.oxidizationInit();
+        MetallicsItems.coloringInit();
 
         for (WeatheringCopperBlocks c : WeatheringCopperBlocks.WEATHERING_BLOCKS) {
             WeatheringPlatform.registerOxidizable(c.unaffected(), c.exposed());

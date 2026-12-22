@@ -1,7 +1,5 @@
-package com.github.stellarwind23.metallics.object;
+package com.github.stellarwind23.metallics.object.blockentity;
 
-import com.github.stellarwind23.metallics.object.blockentity.MBrushable;
-import com.github.stellarwind23.metallics.object.blockentity.MBrushingBlockEntity;
 import com.github.stellarwind23.metallics.util.MBlockSource;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
@@ -20,8 +18,6 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
-
-import java.util.Random;
 
 @SuppressWarnings("deprecation")
 public class MBrushingBlock extends BaseEntityBlock implements MBrushable {

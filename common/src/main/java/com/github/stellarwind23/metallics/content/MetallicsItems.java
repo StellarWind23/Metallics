@@ -2,6 +2,7 @@ package com.github.stellarwind23.metallics.content;
 
 import com.github.stellarwind23.metallics.init.Metallics;
 import com.github.stellarwind23.metallics.object.MCampfireBlock;
+import com.github.stellarwind23.metallics.object.item.MSaltItem;
 import com.github.stellarwind23.metallics.util.MItem;
 import dev.architectury.registry.registries.DeferredRegister;
 import dev.architectury.registry.registries.RegistrySupplier;
@@ -451,7 +452,7 @@ public class MetallicsItems {
         WEATHERED_COPPER_TRAPDOOR = registerItem("weathered_copper_trapdoor", MItem.normal(MDL_BLOCK_ITEM, props -> new BlockItem(MetallicsBlocks.WEATHERED_COPPER_TRAPDOOR.get(), props)));
         OXIDIZED_COPPER_TRAPDOOR = registerItem("oxidized_copper_trapdoor", MItem.normal(MDL_BLOCK_ITEM, props -> new BlockItem(MetallicsBlocks.OXIDIZED_COPPER_TRAPDOOR.get(), props)));
 
-        COPPER_SALT = registerItem("copper_salt", MItem.normal(MDL_FLAT, Item::new));
+        COPPER_SALT = registerItem("copper_salt", MItem.normal(MDL_FLAT, MSaltItem::new));
         VERIDIAN_CAMPFIRE = registerItem("veridian_campfire", MItem.normal(MDL_BLOCK_ITEM,props -> new BlockItem(MetallicsBlocks.VERIDIAN_CAMPFIRE.get(), props)));
         VERIDIAN_JACK_O_LANTERN = registerItem("veridian_jack_o_lantern", MItem.normal(MDL_BLOCK_ITEM,props -> new BlockItem(MetallicsBlocks.VERIDIAN_JACK_O_LANTERN.get(), props)));
 
@@ -693,7 +694,7 @@ public class MetallicsItems {
         WAXED_OXIDIZED_COPPER_PRESSURE_PLATE = registerItem("waxed_oxidized_copper_pressure_plate", MItem.normal(MDL_BLOCK_ITEM,props -> new BlockItem(MetallicsBlocks.WAXED_OXIDIZED_COPPER_PRESSURE_PLATE.get(), props)).reusing(modLoc("oxidized_copper_pressure_plate")));
 
         //Iron
-        IRON_SALT = registerItem("iron_salt", MItem.normal(MDL_FLAT, Item::new));
+        IRON_SALT = registerItem("iron_salt", MItem.normal(MDL_FLAT, MSaltItem::new));
         FERROUS_TORCH = registerItem("ferrous_torch", MItem.normal(MDL_FLAT_BLOCK, props -> new StandingAndWallBlockItem(MetallicsBlocks.FERROUS_TORCH.get(), MetallicsBlocks.FERROUS_WALL_TORCH.get(), props, Direction.DOWN)));
         FERROUS_CAMPFIRE = registerItem("ferrous_campfire", MItem.normal(MDL_BLOCK_ITEM,props -> new BlockItem(MetallicsBlocks.FERROUS_CAMPFIRE.get(), props)));
         FERROUS_JACK_O_LANTERN = registerItem("ferrous_jack_o_lantern", MItem.normal(MDL_BLOCK_ITEM,props -> new BlockItem(MetallicsBlocks.FERROUS_JACK_O_LANTERN.get(), props)));
@@ -724,7 +725,7 @@ public class MetallicsItems {
 
         //Blue Iron
         BLUE_IRON_NUGGET = registerItem("blue_iron_nugget", MItem.normal(MDL_FLAT, Item::new));
-        BLUE_IRON_SALT = registerItem("blue_iron_salt", MItem.normal(MDL_FLAT, Item::new));
+        BLUE_IRON_SALT = registerItem("blue_iron_salt", MItem.normal(MDL_FLAT, MSaltItem::new));
         PALE_TORCH = registerItem("pale_torch", MItem.normal(MDL_FLAT_BLOCK, props -> new StandingAndWallBlockItem(MetallicsBlocks.PALE_TORCH.get(), MetallicsBlocks.PALE_WALL_TORCH.get(), props, Direction.DOWN)));
         PALE_CAMPFIRE = registerItem("pale_campfire", MItem.normal(MDL_BLOCK_ITEM,props -> new BlockItem(MetallicsBlocks.PALE_CAMPFIRE.get(), props)));
         PALE_JACK_O_LANTERN = registerItem("pale_jack_o_lantern", MItem.normal(MDL_BLOCK_ITEM,props -> new BlockItem(MetallicsBlocks.PALE_JACK_O_LANTERN.get(), props)));
@@ -762,7 +763,7 @@ public class MetallicsItems {
         BLUE_IRON_TINTED_GLASS = registerItem("blue_iron_tinted_glass", MItem.normal(MDL_BLOCK_ITEM,props -> new BlockItem(MetallicsBlocks.BLUE_IRON_TINTED_GLASS.get(), props)));
 
         //Gold
-        GOLD_SALT = registerItem("gold_salt", MItem.normal(MDL_FLAT, Item::new));
+        GOLD_SALT = registerItem("gold_salt", MItem.normal(MDL_FLAT, MSaltItem::new));
         AZURE_TORCH = registerItem("azure_torch", MItem.normal(MDL_FLAT_BLOCK, props -> new StandingAndWallBlockItem(MetallicsBlocks.AZURE_TORCH.get(), MetallicsBlocks.AZURE_WALL_TORCH.get(), props, Direction.DOWN)));
         AZURE_CAMPFIRE = registerItem("azure_campfire", MItem.normal(MDL_BLOCK_ITEM,props -> new BlockItem(MetallicsBlocks.AZURE_CAMPFIRE.get(), props)));
         AZURE_JACK_O_LANTERN = registerItem("azure_jack_o_lantern", MItem.normal(MDL_BLOCK_ITEM,props -> new BlockItem(MetallicsBlocks.AZURE_JACK_O_LANTERN.get(), props)));
@@ -799,7 +800,7 @@ public class MetallicsItems {
 
         //Netherite
         NETHERITE_NUGGET = registerItem("netherite_nugget", MItem.normal(MDL_FLAT, props -> new Item(props.fireResistant())));
-        NETHERITE_SALT = registerItem("netherite_salt", MItem.normal(MDL_FLAT, Item::new));
+        NETHERITE_SALT = registerItem("netherite_salt", MItem.normal(MDL_FLAT, MSaltItem::new));
         INFERNAL_TORCH = registerItem("infernal_torch", MItem.normal(MDL_FLAT_BLOCK, props -> new StandingAndWallBlockItem(MetallicsBlocks.INFERNAL_TORCH.get(), MetallicsBlocks.INFERNAL_WALL_TORCH.get(), props, Direction.DOWN)));
         INFERNAL_CAMPFIRE = registerItem("infernal_campfire", MItem.normal(MDL_BLOCK_ITEM,props -> new BlockItem(MetallicsBlocks.INFERNAL_CAMPFIRE.get(), props)));
         INFERNAL_JACK_O_LANTERN = registerItem("infernal_jack_o_lantern", MItem.normal(MDL_BLOCK_ITEM,props -> new BlockItem(MetallicsBlocks.INFERNAL_JACK_O_LANTERN.get(), props.fireResistant())));
@@ -837,8 +838,6 @@ public class MetallicsItems {
 
         ITEMS.register();
 
-        coloringInit();
-
         // Vanilla items this mod re-textures (block items follow the vanilla block override in MetallicsBlocks).
         // Textures are plain ids (metallics:iron_door -> metallics:item/iron_door), models are written to the metallics namespace.
         overrideItem("iron_block",      MItem.vanillaOverride(MDL_BLOCK_ITEM, Items.IRON_BLOCK));
@@ -854,7 +853,7 @@ public class MetallicsItems {
         Metallics.LOGGER.info("Declared {} items...", MItem.MOD_ITEMS.size());
     }
 
-    private static void coloringInit() {
+    public static void coloringInit() {
         registerColoring(COPPER_SALT.get(), MetallicsBlocks.VERIDIAN_CAMPFIRE.get());
         registerColoring(IRON_SALT.get(), MetallicsBlocks.FERROUS_CAMPFIRE.get());
         registerColoring(BLUE_IRON_SALT.get(), MetallicsBlocks.PALE_CAMPFIRE.get());
