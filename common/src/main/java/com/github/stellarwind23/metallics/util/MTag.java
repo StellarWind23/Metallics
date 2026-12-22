@@ -1,6 +1,6 @@
 package com.github.stellarwind23.metallics.util;
 
-import com.github.stellarwind23.metallics.init.Metallics;
+import com.github.stellarwind23.metallics.init.forge.fabric.Metallics;
 import net.minecraft.core.Registry;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.resources.ResourceKey;

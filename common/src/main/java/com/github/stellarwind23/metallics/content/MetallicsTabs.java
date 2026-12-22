@@ -1,7 +1,7 @@
 package com.github.stellarwind23.metallics.content;
 
 import com.github.stellarwind23.metallics.content.item.MetallicsItems;
-import com.github.stellarwind23.metallics.init.Metallics;
+import com.github.stellarwind23.metallics.init.forge.fabric.Metallics;
 import com.github.stellarwind23.metallics.util.DeferredItem;
 import dev.architectury.registry.CreativeTabRegistry;
 import dev.architectury.registry.registries.DeferredRegister;

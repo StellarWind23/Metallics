@@ -1,5 +1,6 @@
 package com.github.stellarwind23.metallics.util.forge;
 
+import com.github.stellarwind23.metallics.content.event.forge.WeatheringCopperHandler;
 import net.minecraft.world.level.block.Block;
 
 import java.util.HashMap;
@@ -7,7 +8,7 @@ import java.util.Map;
 
 /**
  * Forge 1.20.1 has no oxidizable/waxable registry (vanilla's maps are immutable), so the pairs are stored here
- * and {@link com.github.stellarwind23.metallics.forge.event.WeatheringCopperHandler} reacts to honeycomb and axes.
+ * and {@link WeatheringCopperHandler} reacts to honeycomb and axes.
  */
 public class WeatheringPlatformImpl {
 

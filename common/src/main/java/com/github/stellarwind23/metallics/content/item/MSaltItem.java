@@ -12,7 +12,7 @@ import net.minecraft.world.level.block.CampfireBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.NotNull;
 
-import static com.github.stellarwind23.metallics.content.MetallicsInteractions.recolorCampfire;
+import static com.github.stellarwind23.metallics.content.event.MetallicsInteractions.recolorCampfire;
 
 public class MSaltItem extends Item {
 

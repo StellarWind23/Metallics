@@ -1,13 +1,13 @@
 package com.github.stellarwind23.metallics.content.block.transparent;
 
+import com.github.stellarwind23.metallics.content.util.MWeatheringCopper;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.level.block.WeatheringCopper;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.NotNull;
 
-public class MWeatheringTintedGlassSlab extends MTintedGlassSlab implements WeatheringCopper {
+public class MWeatheringTintedGlassSlab extends MTintedGlassSlab implements MWeatheringCopper {
 
     public WeatherState weatherState;
 

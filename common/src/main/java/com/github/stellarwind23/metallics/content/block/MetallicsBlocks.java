@@ -3,7 +3,7 @@ package com.github.stellarwind23.metallics.content.block;
 import com.github.stellarwind23.metallics.content.block.decor.*;
 import com.github.stellarwind23.metallics.content.block.redstone.*;
 import com.github.stellarwind23.metallics.content.block.transparent.*;
-import com.github.stellarwind23.metallics.init.Metallics;
+import com.github.stellarwind23.metallics.init.forge.fabric.Metallics;
 import com.github.stellarwind23.metallics.content.blockentity.MBrushingBlock;
 import com.github.stellarwind23.metallics.content.blockentity.MBrushingSlab;
 import com.github.stellarwind23.metallics.content.blockentity.MCampfireBlock;
@@ -406,6 +406,17 @@ public class MetallicsBlocks {
 
     public static WeatheringCopperBlocks COPPER_GLASS_BLOCKS;
 
+    public static RegistrySupplier<MWeatheringGlassSlab> COPPER_GLASS_SLAB;
+    public static RegistrySupplier<MWeatheringGlassSlab>EXPOSED_COPPER_GLASS_SLAB;
+    public static RegistrySupplier<MWeatheringGlassSlab> WEATHERED_COPPER_GLASS_SLAB;
+    public static RegistrySupplier<MWeatheringGlassSlab> OXIDIZED_COPPER_GLASS_SLAB;
+    public static RegistrySupplier<MGlassSlab> WAXED_COPPER_GLASS_SLAB;
+    public static RegistrySupplier<MGlassSlab> WAXED_EXPOSED_COPPER_GLASS_SLAB;
+    public static RegistrySupplier<MGlassSlab> WAXED_WEATHERED_COPPER_GLASS_SLAB;
+    public static RegistrySupplier<MGlassSlab> WAXED_OXIDIZED_COPPER_GLASS_SLAB;
+
+    public static WeatheringCopperBlocks COPPER_GLASS_SLABS;
+
     public static RegistrySupplier<MWeatheringBars> COPPER_GLASS_PANE;
     public static RegistrySupplier<MWeatheringBars> EXPOSED_COPPER_GLASS_PANE;
     public static RegistrySupplier<MWeatheringBars> WEATHERED_COPPER_GLASS_PANE;
@@ -427,6 +438,17 @@ public class MetallicsBlocks {
     public static RegistrySupplier<TintedGlassBlock> WAXED_OXIDIZED_COPPER_TINTED_GLASS;
 
     public static WeatheringCopperBlocks COPPER_TINTED_GLASS_BLOCKS;
+
+    public static RegistrySupplier<MWeatheringTintedGlassSlab> COPPER_TINTED_GLASS_SLAB;
+    public static RegistrySupplier<MWeatheringTintedGlassSlab>EXPOSED_COPPER_TINTED_GLASS_SLAB;
+    public static RegistrySupplier<MWeatheringTintedGlassSlab> WEATHERED_COPPER_TINTED_GLASS_SLAB;
+    public static RegistrySupplier<MWeatheringTintedGlassSlab> OXIDIZED_COPPER_TINTED_GLASS_SLAB;
+    public static RegistrySupplier<MTintedGlassSlab> WAXED_COPPER_TINTED_GLASS_SLAB;
+    public static RegistrySupplier<MTintedGlassSlab> WAXED_EXPOSED_COPPER_TINTED_GLASS_SLAB;
+    public static RegistrySupplier<MTintedGlassSlab> WAXED_WEATHERED_COPPER_TINTED_GLASS_SLAB;
+    public static RegistrySupplier<MTintedGlassSlab> WAXED_OXIDIZED_COPPER_TINTED_GLASS_SLAB;
+
+    public static WeatheringCopperBlocks COPPER_TINTED_GLASS_SLABS;
 
     //Iron
     public static Supplier<BlockSetType> COPPER_SET;
@@ -934,6 +956,15 @@ public class MetallicsBlocks {
         WAXED_WEATHERED_COPPER_GLASS = registerBlock("waxed_weathered_copper_glass", MBlock.normal(MDL_CUBE, basicCopperTags, GlassBlock::new, glassProps.strength(CPR_MSH).getCopy()).reusing(modLoc("weathered_copper_glass")));
         WAXED_OXIDIZED_COPPER_GLASS = registerBlock("waxed_oxidized_copper_glass", MBlock.normal(MDL_CUBE, basicCopperTags, GlassBlock::new, glassProps.strength(CPR_MSH).getCopy()).reusing(modLoc("oxidized_copper_glass")));
 
+        COPPER_GLASS_SLAB = registerBlock("copper_glass_slab", MBlock.normal(MDL_GRATE_SLAB, basicCopperTags, props -> new MWeatheringGlassSlab(props, WeatheringCopper.WeatherState.UNAFFECTED), glassProps.strength(CPR_MSH).getCopy()));
+        EXPOSED_COPPER_GLASS_SLAB = registerBlock("exposed_copper_glass_slab", MBlock.normal(MDL_GRATE_SLAB, basicCopperTags, props -> new MWeatheringGlassSlab(props, WeatheringCopper.WeatherState.EXPOSED), glassProps.strength(CPR_MSH).getCopy()));
+        WEATHERED_COPPER_GLASS_SLAB = registerBlock("weathered_copper_glass_slab", MBlock.normal(MDL_GRATE_SLAB, basicCopperTags, props -> new MWeatheringGlassSlab(props, WeatheringCopper.WeatherState.WEATHERED), glassProps.strength(CPR_MSH).getCopy()));
+        OXIDIZED_COPPER_GLASS_SLAB = registerBlock("oxidized_copper_glass_slab", MBlock.normal(MDL_GRATE_SLAB, basicCopperTags, props -> new MWeatheringGlassSlab(props, WeatheringCopper.WeatherState.OXIDIZED), glassProps.strength(CPR_MSH).getCopy()));
+        WAXED_COPPER_GLASS_SLAB = registerBlock("waxed_copper_glass_slab", MBlock.normal(MDL_GRATE_SLAB, basicCopperTags, MGlassSlab::new, glassProps.strength(CPR_MSH).getCopy()).reusing(modLoc("copper_glass_slab")));
+        WAXED_EXPOSED_COPPER_GLASS_SLAB = registerBlock("waxed_exposed_copper_glass_slab", MBlock.normal(MDL_GRATE_SLAB, basicCopperTags, MGlassSlab::new, glassProps.strength(CPR_MSH).getCopy()).reusing(modLoc("exposed_copper_glass_slab")));
+        WAXED_WEATHERED_COPPER_GLASS_SLAB = registerBlock("waxed_weathered_copper_glass_slab", MBlock.normal(MDL_GRATE_SLAB, basicCopperTags, MGlassSlab::new, glassProps.strength(CPR_MSH).getCopy()).reusing(modLoc("weathered_copper_glass_slab")));
+        WAXED_OXIDIZED_COPPER_GLASS_SLAB = registerBlock("waxed_oxidized_copper_glass_slab", MBlock.normal(MDL_GRATE_SLAB, basicCopperTags, MGlassSlab::new, glassProps.strength(CPR_MSH).getCopy()).reusing(modLoc("oxidized_copper_glass_slab")));
+        
         COPPER_GLASS_PANE = registerBlock("copper_glass_pane", MBlock.normal(MDL_PANE, basicCopperTags, props -> new MWeatheringBars(WeatheringCopper.WeatherState.UNAFFECTED, props), glassProps.strength(CPR_MSH).getCopy()));
         EXPOSED_COPPER_GLASS_PANE = registerBlock("exposed_copper_glass_pane", MBlock.normal(MDL_PANE, basicCopperTags, props -> new MWeatheringBars(WeatheringCopper.WeatherState.EXPOSED, props), glassProps.strength(CPR_MSH).getCopy()));
         WEATHERED_COPPER_GLASS_PANE = registerBlock("weathered_copper_glass_pane", MBlock.normal(MDL_PANE, basicCopperTags, props -> new MWeatheringBars(WeatheringCopper.WeatherState.WEATHERED, props), glassProps.strength(CPR_MSH).getCopy()));
@@ -951,6 +982,15 @@ public class MetallicsBlocks {
         WAXED_EXPOSED_COPPER_TINTED_GLASS = registerBlock("waxed_exposed_copper_tinted_glass", MBlock.normal(MDL_CUBE, basicCopperTags, TintedGlassBlock::new, glassProps.strength(CPR_GRT).getCopy()).reusing(modLoc("exposed_copper_tinted_glass")));
         WAXED_WEATHERED_COPPER_TINTED_GLASS = registerBlock("waxed_weathered_copper_tinted_glass", MBlock.normal(MDL_CUBE, basicCopperTags, TintedGlassBlock::new, glassProps.strength(CPR_GRT).getCopy()).reusing(modLoc("weathered_copper_tinted_glass")));
         WAXED_OXIDIZED_COPPER_TINTED_GLASS = registerBlock("waxed_oxidized_copper_tinted_glass", MBlock.normal(MDL_CUBE, basicCopperTags, TintedGlassBlock::new, glassProps.strength(CPR_GRT).getCopy()).reusing(modLoc("oxidized_copper_tinted_glass")));
+
+        COPPER_TINTED_GLASS_SLAB = registerBlock("copper_tinted_glass_slab", MBlock.normal(MDL_GRATE_SLAB, basicCopperTags, props -> new MWeatheringTintedGlassSlab(props, WeatheringCopper.WeatherState.UNAFFECTED), glassProps.strength(CPR_MSH).getCopy()));
+        EXPOSED_COPPER_TINTED_GLASS_SLAB = registerBlock("exposed_copper_tinted_glass_slab", MBlock.normal(MDL_GRATE_SLAB, basicCopperTags, props -> new MWeatheringTintedGlassSlab(props, WeatheringCopper.WeatherState.EXPOSED), glassProps.strength(CPR_MSH).getCopy()));
+        WEATHERED_COPPER_TINTED_GLASS_SLAB = registerBlock("weathered_copper_tinted_glass_slab", MBlock.normal(MDL_GRATE_SLAB, basicCopperTags, props -> new MWeatheringTintedGlassSlab(props, WeatheringCopper.WeatherState.WEATHERED), glassProps.strength(CPR_MSH).getCopy()));
+        OXIDIZED_COPPER_TINTED_GLASS_SLAB = registerBlock("oxidized_copper_tinted_glass_slab", MBlock.normal(MDL_GRATE_SLAB, basicCopperTags, props -> new MWeatheringTintedGlassSlab(props, WeatheringCopper.WeatherState.OXIDIZED), glassProps.strength(CPR_MSH).getCopy()));
+        WAXED_COPPER_TINTED_GLASS_SLAB = registerBlock("waxed_copper_tinted_glass_slab", MBlock.normal(MDL_GRATE_SLAB, basicCopperTags, MTintedGlassSlab::new, glassProps.strength(CPR_MSH).getCopy()).reusing(modLoc("copper_tinted_glass_slab")));
+        WAXED_EXPOSED_COPPER_TINTED_GLASS_SLAB = registerBlock("waxed_exposed_copper_tinted_glass_slab", MBlock.normal(MDL_GRATE_SLAB, basicCopperTags, MTintedGlassSlab::new, glassProps.strength(CPR_MSH).getCopy()).reusing(modLoc("exposed_copper_tinted_glass_slab")));
+        WAXED_WEATHERED_COPPER_TINTED_GLASS_SLAB = registerBlock("waxed_weathered_copper_tinted_glass_slab", MBlock.normal(MDL_GRATE_SLAB, basicCopperTags, MTintedGlassSlab::new, glassProps.strength(CPR_MSH).getCopy()).reusing(modLoc("weathered_copper_tinted_glass_slab")));
+        WAXED_OXIDIZED_COPPER_TINTED_GLASS_SLAB = registerBlock("waxed_oxidized_copper_tinted_glass_slab", MBlock.normal(MDL_GRATE_SLAB, basicCopperTags, MTintedGlassSlab::new, glassProps.strength(CPR_MSH).getCopy()).reusing(modLoc("oxidized_copper_tinted_glass_slab")));
 
         //Iron
         IRON_PLATED_BLOCK = registerBlock("iron_plated_block", MBlock.normal(MDL_CUBE, basicIronTags, Block::new, blockProps.strength(IRN_GRT).getCopy()));
@@ -1411,6 +1451,17 @@ public class MetallicsBlocks {
                 WAXED_OXIDIZED_COPPER_GLASS.get()
         );
 
+        COPPER_GLASS_SLABS = new WeatheringCopperBlocks(
+                COPPER_GLASS_SLAB.get(),
+                EXPOSED_COPPER_GLASS_SLAB.get(),
+                WEATHERED_COPPER_GLASS_SLAB.get(),
+                OXIDIZED_COPPER_GLASS_SLAB.get(),
+                WAXED_COPPER_GLASS_SLAB.get(),
+                WAXED_EXPOSED_COPPER_GLASS_SLAB.get(),
+                WAXED_WEATHERED_COPPER_GLASS_SLAB.get(),
+                WAXED_OXIDIZED_COPPER_GLASS_SLAB.get()
+        );
+
         COPPER_GLASS_PANES = new WeatheringCopperBlocks(
                 COPPER_GLASS_PANE.get(),
                 EXPOSED_COPPER_GLASS_PANE.get(),
@@ -1431,6 +1482,17 @@ public class MetallicsBlocks {
                 WAXED_EXPOSED_COPPER_TINTED_GLASS.get(),
                 WAXED_WEATHERED_COPPER_TINTED_GLASS.get(),
                 WAXED_OXIDIZED_COPPER_TINTED_GLASS.get()
+        );
+
+        COPPER_TINTED_GLASS_SLABS = new WeatheringCopperBlocks(
+                COPPER_TINTED_GLASS_SLAB.get(),
+                EXPOSED_COPPER_TINTED_GLASS_SLAB.get(),
+                WEATHERED_COPPER_TINTED_GLASS_SLAB.get(),
+                OXIDIZED_COPPER_TINTED_GLASS_SLAB.get(),
+                WAXED_COPPER_TINTED_GLASS_SLAB.get(),
+                WAXED_EXPOSED_COPPER_TINTED_GLASS_SLAB.get(),
+                WAXED_WEATHERED_COPPER_TINTED_GLASS_SLAB.get(),
+                WAXED_OXIDIZED_COPPER_TINTED_GLASS_SLAB.get()
         );
     }
 

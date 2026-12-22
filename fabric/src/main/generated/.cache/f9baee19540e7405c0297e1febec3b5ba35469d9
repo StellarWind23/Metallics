@@ -1,4 +1,4 @@
-// 1.20.1	2026-12-22T15:17:06.510653763	Metallics/Tags for minecraft:block
+// 1.20.1	2026-12-22T17:16:15.314535548	Metallics/Tags for minecraft:block
 b71f4c7af67e7b352d62b435cd0895dbc3acf18c data/minecraft/tags/blocks/incorrect_for_wooden_tool.json
 49642e94c81261195e334f14ffa2d7bf0e6e6d3a data/minecraft/tags/blocks/walls.json
 3dcc7582f16ecbe88c9566fcfc7b1500b8e57d5e data/minecraft/tags/blocks/bars.json
@@ -14,7 +14,7 @@ b11543a6df67a07fc7c634d0086451b35972700d data/metallics/tags/blocks/netherite_bl
 f8edc5f3e73d5da9544020b4d6b96609a2ab6d50 data/minecraft/tags/blocks/incorrect_for_copper_tool.json
 a4133cced8e9ecba28f91492e4b42c809de69fbe data/minecraft/tags/blocks/campfires.json
 be7c4c7158bda56b9f27e8937e0a974cb5ba900d data/minecraft/tags/blocks/mineable/pickaxe.json
-f8c365e7d4cf6e6230430c5e49837609ac5ca6c3 data/metallics/tags/blocks/copper_blocks.json
+342494ff403b13ebb500255b2edfe2105f6f9359 data/metallics/tags/blocks/copper_blocks.json
 f8edc5f3e73d5da9544020b4d6b96609a2ab6d50 data/minecraft/tags/blocks/needs_diamond_tool.json
 52eff99ddc0cb266b4fdfbb70f74d2a83ba2e99f data/minecraft/tags/blocks/piglin_repellents.json
 131b45623aac3e12ddbed3c7c207e587ddaa73a2 data/metallics/tags/blocks/vitralite_ore_replaceables.json
