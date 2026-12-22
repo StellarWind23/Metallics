@@ -47,6 +47,6 @@ public interface MBrushable {
     }
 
     default void onPlaceBrushable(Level level, BlockPos blockPos) {
-        level.scheduleTick(blockPos, this.getBrushableBlock(), 2);
+        level.scheduleTick(blockPos, level.getBlockState(blockPos).getBlock(), 40);
     }
 }

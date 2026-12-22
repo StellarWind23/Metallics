@@ -69,19 +69,14 @@ public class MBrushingBlockEntity extends BlockEntity {
     }
 
     public void checkReset(ServerLevel serverLevel) {
-        if (this.brushCount != 0 && serverLevel.getGameTime() >= this.brushCountResetsAtTick) {
-            int i = this.getCompletionState();
-            this.brushCount = Math.max(0, this.brushCount - 2);
-            int j = this.getCompletionState();
-            if (i != j) {
-                serverLevel.setBlock(this.getBlockPos(), this.getBlockState().setValue(BlockStateProperties.DUSTED, j), 3);
-            }
-            this.brushCountResetsAtTick = serverLevel.getGameTime() + 4L;
-        }
-
         if (this.brushCount == 0) {
             this.brushCountResetsAtTick = 0L;
             this.coolDownEndsAtTick = 0L;
+            BlockState state = this.getBlockState();
+            if (state.getBlock() instanceof MBrushable brushable) {
+                serverLevel.setBlock(this.getBlockPos(),
+                        brushable.getBrushableBlock().withPropertiesOf(state), 3);
+            }
         } else {
             serverLevel.scheduleTick(this.getBlockPos(), this.getBlockState().getBlock(), 2);
         }

@@ -128,9 +128,6 @@ public class MBrushingSlab extends BaseEntityBlock implements MBrushable, Simple
 
     @Override
     public void tick(BlockState blockState, ServerLevel serverLevel, BlockPos blockPos, RandomSource randomSource) {
-        if(blockState.getValue(DUSTED) == 0 && new Random().nextInt(6) == 0) {
-            serverLevel.setBlock(blockPos, blockState.getBlock().withPropertiesOf(blockState), 2);
-        }
         this.tickBrushable(serverLevel, blockPos);
     }
 
