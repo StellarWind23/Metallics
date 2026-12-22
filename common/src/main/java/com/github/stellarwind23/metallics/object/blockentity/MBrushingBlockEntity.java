@@ -80,8 +80,11 @@ public class MBrushingBlockEntity extends BlockEntity {
         }
 
         if (this.brushCount == 0) {
+            var b = (MBrushable) this.getBlockState().getBlock();
+
             this.brushCountResetsAtTick = 0L;
             this.coolDownEndsAtTick = 0L;
+            serverLevel.setBlock(this.getBlockPos(), b.getBrushableBlock().withPropertiesOf(this.getBlockState()), 2);
         } else {
             serverLevel.scheduleTick(this.getBlockPos(), this.getBlockState().getBlock(), 2);
         }
