@@ -1,7 +1,7 @@
 package com.github.stellarwind23.metallics.object.item;
 
 import com.github.stellarwind23.metallics.content.MetallicsItems;
-import com.github.stellarwind23.metallics.object.MCampfireBlock;
+import com.github.stellarwind23.metallics.object.blockentity.MCampfireBlock;
 import net.minecraft.core.BlockPos;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -41,7 +41,7 @@ public class MSaltItem extends Item {
 
         if (!level.isClientSide) {
             level.setBlock(pos, result.withPropertiesOf(state), 11);
-            level.playSound(null, pos, SoundEvents.FIRECHARGE_USE, SoundSource.BLOCKS, 1.0F, 1.0F);
+            level.playSound(null, pos, SoundEvents.FIRE_EXTINGUISH, SoundSource.BLOCKS, 1.0F, 1.0F);
 
             Player player = context.getPlayer();
             if (player == null || !player.getAbilities().instabuild) stack.shrink(1);

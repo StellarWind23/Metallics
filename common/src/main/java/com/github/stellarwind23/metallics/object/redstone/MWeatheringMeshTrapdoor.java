@@ -1,6 +1,5 @@
 package com.github.stellarwind23.metallics.object.redstone;
 
-import com.github.stellarwind23.metallics.object.MMeshTrapdoor;
 import com.github.stellarwind23.metallics.object.util.MWeatheringCopper;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;

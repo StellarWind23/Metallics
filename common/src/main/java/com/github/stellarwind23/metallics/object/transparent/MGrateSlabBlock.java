@@ -1,4 +1,4 @@
-package com.github.stellarwind23.metallics.object;
+package com.github.stellarwind23.metallics.object.transparent;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
