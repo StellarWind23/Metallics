@@ -30,7 +30,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(BrushItem.class)
 public abstract class BrushItemMixin {
 
-    @Invoker("net.minecraft.world.item.BrushItem.calculateHitResult")
+    @Invoker("calculateHitResult")
     abstract HitResult calculateHitResult(LivingEntity livingEntity);
 
     @Invoker("spawnDustParticles")

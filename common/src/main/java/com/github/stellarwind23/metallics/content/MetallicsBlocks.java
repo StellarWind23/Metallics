@@ -1124,14 +1124,6 @@ public class MetallicsBlocks {
         Metallics.LOGGER.info("Declared {} blocks...", MBlock.BLOCKS.size());
     }
 
-    private static WeatheringCopper.WeatherState getWState(String string) {
-        string = string.toLowerCase().strip();
-        if(string.contains("exposed")) return WeatheringCopper.WeatherState.EXPOSED;
-        else if(string.contains("weathered")) return WeatheringCopper.WeatherState.WEATHERED;
-        else if(string.contains("oxidized")) return WeatheringCopper.WeatherState.OXIDIZED;
-        else return WeatheringCopper.WeatherState.UNAFFECTED;
-    }
-
     public static void postInit() {
         registerBrushable(Blocks.COPPER_BLOCK, BRUSHING_COPPER_BLOCK.get());
         registerBrushable(IRON_PLATED_BLOCK.get(), BRUSHING_IRON_BLOCK.get());
@@ -1442,7 +1434,6 @@ public class MetallicsBlocks {
 
     private static <T extends Block> RegistrySupplier<T> registerBlock(String name, MBlock<T> mBlock) {
         ResourceLocation id = new ResourceLocation(Metallics.MOD_ID, name);
-        ResourceKey<Block> key = ResourceKey.create(Registries.BLOCK, id);
 
         mBlock.declare(id);
         // The block is only constructed inside the supplier: Block's constructor writes to the (frozen once loading is done) block registry,

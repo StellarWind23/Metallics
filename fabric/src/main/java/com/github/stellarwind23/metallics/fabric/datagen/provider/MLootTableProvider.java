@@ -7,7 +7,6 @@ import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricBlockLootTableProvider;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
@@ -23,15 +22,13 @@ import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
 import net.minecraft.world.level.storage.loot.providers.number.NumberProvider;
 import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
 
-import java.util.concurrent.CompletableFuture;
-
 /**
  * Generates the block loot table of every {@link MLootTable}, see there for what the ids in it mean.
  * Blocks without an MLootTable get no table (and the provider complains about them).
  */
 public class MLootTableProvider extends FabricBlockLootTableProvider {
 
-    public MLootTableProvider(FabricDataOutput dataOutput, CompletableFuture<HolderLookup.Provider> registryLookup) {
+    public MLootTableProvider(FabricDataOutput dataOutput) {
         super(dataOutput);
     }
 
@@ -66,7 +63,6 @@ public class MLootTableProvider extends FabricBlockLootTableProvider {
     private void ore(MLootTable table, Block block) {
         if (table.blocks().length < 2) throw new IllegalStateException("The ore table of " + table.blocks()[0] + " needs a drop as its second id");
 
-        HolderLookup.RegistryLookup<Enchantment> enchantments = BuiltInRegistries.ENCHANTMENT.asLookup();
         add(block, createSilkTouchDispatchTable(block, applyExplosionDecay(block,
                 LootItem.lootTableItem(item(table.blocks()[1]))
                         .apply(SetItemCountFunction.setCount(UniformGenerator.between(table.count(), max(table))))
