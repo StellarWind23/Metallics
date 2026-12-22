@@ -2,6 +2,6 @@
   "parent": "metallics:block/template_grate_slab_top",
   "textures": {
     "double_grate": "metallics:block/oxidized_copper_grate_slab_double",
-    "grate": "minecraft:block/oxidized_copper_grate"
+    "grate": "metallics:block/oxidized_copper_grate"
   }
 }

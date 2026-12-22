@@ -2,6 +2,6 @@
   "parent": "metallics:block/template_mesh_side",
   "textures": {
     "edge": "metallics:block/exposed_copper_misc",
-    "mesh": "minecraft:block/exposed_copper_grate"
+    "mesh": "metallics:block/exposed_copper_grate"
   }
 }

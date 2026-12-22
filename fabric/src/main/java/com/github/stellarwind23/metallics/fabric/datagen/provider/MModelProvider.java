@@ -318,9 +318,7 @@ public class MModelProvider extends FabricModelProvider {
 
     private static void mesh(BlockModelGenerators gen, Ctx c) {
         String metal = metalPrefix(c, "_mesh");
-        ResourceLocation grate = COPPER_FAMILY.contains(metal)
-                ? new ResourceLocation("minecraft", "block/" + metal + "_grate")
-                : modTex(metal + "_grate");
+        ResourceLocation grate = modTex(metal + "_grate");
         TextureMapping textures = new TextureMapping()
                 .put(MTemplates.MESH_SLOT, grate)
                 .put(MTemplates.EDGE_SLOT, modTex(metal + "_misc"));

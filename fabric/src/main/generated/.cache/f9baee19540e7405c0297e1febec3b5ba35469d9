@@ -1,4 +1,4 @@
-// 1.20.1	2026-12-22T00:11:21.39052156	Metallics/Tags for minecraft:block
+// 1.20.1	2026-12-22T00:23:08.861914176	Metallics/Tags for minecraft:block
 b71f4c7af67e7b352d62b435cd0895dbc3acf18c data/minecraft/tags/blocks/incorrect_for_wooden_tool.json
 49642e94c81261195e334f14ffa2d7bf0e6e6d3a data/minecraft/tags/blocks/walls.json
 3dcc7582f16ecbe88c9566fcfc7b1500b8e57d5e data/minecraft/tags/blocks/bars.json
@@ -10,8 +10,8 @@ f8edc5f3e73d5da9544020b4d6b96609a2ab6d50 data/minecraft/tags/blocks/incorrect_fo
 28fb6fb4cae05b6676c705ade7181f2b5e3ef655 data/minecraft/tags/blocks/needs_stone_tool.json
 b11543a6df67a07fc7c634d0086451b35972700d data/metallics/tags/blocks/netherite_blocks.json
 77dde7a683d80d704594916280156cacc2f5791e data/metallics/tags/blocks/jack_o_lanterns.json
-f8edc5f3e73d5da9544020b4d6b96609a2ab6d50 data/minecraft/tags/blocks/incorrect_for_copper_tool.json
 64c9bae1d859177d8ea213ca8fb30716d43466a2 data/minecraft/tags/blocks/guarded_by_piglins.json
+f8edc5f3e73d5da9544020b4d6b96609a2ab6d50 data/minecraft/tags/blocks/incorrect_for_copper_tool.json
 a4133cced8e9ecba28f91492e4b42c809de69fbe data/minecraft/tags/blocks/campfires.json
 be7c4c7158bda56b9f27e8937e0a974cb5ba900d data/minecraft/tags/blocks/mineable/pickaxe.json
 f8c365e7d4cf6e6230430c5e49837609ac5ca6c3 data/metallics/tags/blocks/copper_blocks.json

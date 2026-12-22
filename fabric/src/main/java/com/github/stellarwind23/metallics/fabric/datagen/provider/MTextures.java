@@ -75,12 +75,7 @@ public final class MTextures {
 
         ResourceLocation grate;
         // stem is "<metal>_grate": the metal is what says whether it is copper (isCopper wants a stem that ends with "copper")
-        if(isCopper(stem.substring(0, stem.length() - "_grate".length()))) { //Is copper
-            grate = vanilla("block/" + stem); // exposed_copper_grate -> minecraft:block/exposed_copper_grate
-        } else {
-            grate = mod("block/" + stem); // gold_grate -> metallics:block/gold_grate
-        }
-
+        grate = mod("block/" + stem); // gold_grate -> metallics:block/gold_grate
         ResourceLocation doubleGrate = mod("block/" + path + "_double"); // gold_grate_slab -> block/gold_grate_slab_double
 
         return new Slab(grate, doubleGrate);
