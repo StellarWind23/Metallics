@@ -19,16 +19,16 @@ public class MGlassSlab extends SlabBlock {
     }
 
     @Override
-    public boolean skipRendering(BlockState state, BlockState adjacent, Direction direction) {
-        if (!adjacent.is(this)) return super.skipRendering(state, adjacent, direction);
+    @SuppressWarnings("deprecation")
+    public boolean skipRendering(BlockState state, BlockState adjacentState, Direction direction) {
+        if (!adjacentState.is(this)) return super.skipRendering(state, adjacentState, direction);
 
         SlabType mine = state.getValue(TYPE);
-        SlabType theirs = adjacent.getValue(TYPE);
+        SlabType theirs = adjacentState.getValue(TYPE);
 
         return switch (direction) {
-            case UP -> mine != SlabType.BOTTOM && theirs != SlabType.TOP;    // the two halves touch
-            case DOWN -> mine != SlabType.TOP && theirs != SlabType.BOTTOM;
-            default -> theirs == SlabType.DOUBLE || theirs == mine;
+            case UP, DOWN -> false;                                   // always draw the seam, even against another grate slab
+            default -> theirs == SlabType.DOUBLE || theirs == mine;   // sides stay as they are
         };
     }
 
