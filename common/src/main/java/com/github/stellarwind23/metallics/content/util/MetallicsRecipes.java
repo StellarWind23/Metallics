@@ -167,9 +167,11 @@ public class MetallicsRecipes {
         craft(BLD, modLoc(p + "_lamp"),           2, MRecipe.RCT_SURROUND_ADJ, w, reLmp, "~" + mesh);  // middle, surround
 
         // Glass
-        craft(BLD, modLoc(p + "_glass"),        2, MRecipe.RCT_SURROUND_ADJ, false, gla, nug);
-        craft(BLD, modLoc(p + "_tinted_glass"), 2, MRecipe.RCT_SURROUND_ADJ, false, tiGla, nug);
+        craft(BLD, modLoc(p + "_glass"),        2, MRecipe.RCT_SURROUND_ADJ, w, gla, nug);
+        craft(BLD, modLoc(p + "_glass_slab"),   6, MRecipe.RCT_LINE_HOR, w, "~" + modLoc(p + "_glass"));
+        craft(BLD, modLoc(p + "_tinted_glass"), 2, MRecipe.RCT_SURROUND_ADJ, w, tiGla, nug);
         craft(BLD, modLoc(p + "_glass_pane"),  16, MRecipe.RCT_RECT_3_2,     w, "~" + modLoc(p + "_glass"));
+        craft(BLD, modLoc(p + "_tinted_glass_slab"),   6, MRecipe.RCT_LINE_HOR, w, "~" + modLoc(p + "_tinted_glass"));
 
         // Blocks -> slab, plate. Brushed block -> slab, button
         craft(BLD, modLoc(p + "_slab"),           6, MRecipe.RCT_LINE_HOR,  w, "~" + blk);

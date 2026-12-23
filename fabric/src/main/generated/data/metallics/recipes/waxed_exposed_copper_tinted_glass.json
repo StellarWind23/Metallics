@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "group": "waxed_exposed_copper_tinted_glass",
+  "key": {
+    "#": {
+      "item": "minecraft:tinted_glass"
+    },
+    ".": {
+      "item": "metallics:exposed_copper_nugget"
+    }
+  },
+  "pattern": [
+    " . ",
+    ".#.",
+    " . "
+  ],
+  "result": {
+    "count": 2,
+    "item": "metallics:waxed_exposed_copper_tinted_glass"
+  },
+  "show_notification": true
+}
