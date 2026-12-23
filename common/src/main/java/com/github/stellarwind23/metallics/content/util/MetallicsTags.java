@@ -91,7 +91,8 @@ public class MetallicsTags {
         gold_blocks = MTag.normal(Registries.BLOCK, "gold_blocks");
         netherite_blocks = MTag.normal(Registries.BLOCK, "netherite_blocks");
 
-        vitralite_ore_replaceables = MTag.normal(Registries.BLOCK, "vitralite_ore_replaceables",  "minecraft:sandstone", "minecraft:red_sandstone", "minecraft:stone", "minecraft:deepslate", "minecraft:netherrack", "minecraft:blackstone", "minecraft:basalt");
+        vitralite_ore_replaceables = MTag.normal(Registries.BLOCK, "vitralite_ore_replaceables",  "minecraft:sandstone", "minecraft:red_sandstone", "minecraft:stone", "minecraft:deepslate", "minecraft:netherrack",
+                "minecraft:blackstone", "minecraft:gravel", "~#c:stone", "~#forge:stone");
 
         //Forge
         f_copper_nuggets = MTag.forge(Registries.ITEM, "nuggets/copper", "#metallics:copper_nuggets");

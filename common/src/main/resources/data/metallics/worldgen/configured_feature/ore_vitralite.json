@@ -5,7 +5,7 @@
       {
         "target": {
           "predicate_type": "minecraft:tag_match",
-          "tag": "metallics:nitre_ore_replaceables"
+          "tag": "metallics:vitralite_ore_replaceables"
         },
         "state": {
           "Name": "metallics:vitralite_block"
