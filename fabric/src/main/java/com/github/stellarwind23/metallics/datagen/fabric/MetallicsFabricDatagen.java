@@ -1,6 +1,6 @@
 package com.github.stellarwind23.metallics.datagen.fabric;
 
-import com.github.stellarwind23.metallics.content.util.MetallicsLootTables;
+import com.github.stellarwind23.metallics.content.util.MetallicsLoot;
 import com.github.stellarwind23.metallics.content.util.MetallicsRecipes;
 import com.github.stellarwind23.metallics.content.util.MetallicsTags;
 import com.github.stellarwind23.metallics.datagen.fabric.provider.*;
@@ -17,7 +17,7 @@ public class MetallicsFabricDatagen implements DataGeneratorEntrypoint {
         //Init data
         MetallicsTags.init();
         MetallicsRecipes.datagenInit();
-        MetallicsLootTables.init();
+        MetallicsLoot.dataInit();
 
         //Add Providers
         pack.addProvider(MModelProvider::new);
