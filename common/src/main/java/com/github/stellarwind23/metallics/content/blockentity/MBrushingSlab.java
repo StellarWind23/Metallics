@@ -59,7 +59,7 @@ public class MBrushingSlab extends BaseEntityBlock implements MBrushable, Simple
         this.turnsInto = turnsInto;
         this.brushSound = brushSound;
         this.brushCompletedSound = brushCompletedSound;
-        this.registerDefaultState(this.stateDefinition.any().setValue(DUSTED, 0));
+        this.registerDefaultState(this.stateDefinition.any().setValue(DUSTED, 0).setValue(WATERLOGGED, false));
         this.originalBlock = originalBlock;
     }
 
