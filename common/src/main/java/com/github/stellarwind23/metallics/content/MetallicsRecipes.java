@@ -1,4 +1,4 @@
-package com.github.stellarwind23.metallics.content.util;
+package com.github.stellarwind23.metallics.content;
 
 import com.github.stellarwind23.metallics.init.Metallics;
 import com.github.stellarwind23.metallics.util.MItem;

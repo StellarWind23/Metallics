@@ -1,6 +1,6 @@
 package com.github.stellarwind23.metallics.content.block.decor;
 
-import com.github.stellarwind23.metallics.content.util.MWeatheringCopper;
+import com.github.stellarwind23.metallics.content.block.MWeatheringCopper;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;

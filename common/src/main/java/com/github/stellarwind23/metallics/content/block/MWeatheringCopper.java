@@ -1,4 +1,4 @@
-package com.github.stellarwind23.metallics.content.util;
+package com.github.stellarwind23.metallics.content.block;
 
 import com.github.stellarwind23.metallics.util.WeatheringCopperBlocks;
 import net.minecraft.world.level.block.WeatheringCopper;

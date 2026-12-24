@@ -1,4 +1,4 @@
-package com.github.stellarwind23.metallics.content.util;
+package com.github.stellarwind23.metallics.content;
 
 import com.github.stellarwind23.metallics.util.MTag;
 import net.minecraft.core.registries.Registries;
