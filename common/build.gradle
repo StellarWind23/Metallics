@@ -1,3 +1,5 @@
+apply from: rootProject.file('gradle/shared.gradle')
+
 architectury {
     common rootProject.enabled_platforms.split(',')
 }
@@ -15,7 +17,7 @@ sourceSets {
     main {
         resources {
             srcDirs += [
-                    '../fabric/src/main/generated'
+                    rootProject.file('fabric/src/main/generated')
             ]
         }
     }
