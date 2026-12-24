@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "weathered_copper_soul_lantern",
+  "ingredients": [
+    {
+      "item": "metallics:vitralite"
+    },
+    {
+      "item": "metallics:exposed_copper_soul_lantern"
+    }
+  ],
+  "result": {
+    "item": "metallics:weathered_copper_soul_lantern"
+  }
+}

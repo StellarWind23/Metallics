@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "group": "blue_iron_slab",
+  "key": {
+    "#": {
+      "item": "metallics:blue_iron_plated_block"
+    }
+  },
+  "pattern": [
+    "###"
+  ],
+  "result": {
+    "count": 6,
+    "item": "metallics:blue_iron_slab"
+  },
+  "show_notification": true
+}

@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "group": "waxed_weathered_copper_mesh_gate",
+  "key": {
+    "#": {
+      "item": "metallics:waxed_weathered_copper_mesh"
+    },
+    ".": {
+      "item": "minecraft:waxed_weathered_copper"
+    }
+  },
+  "pattern": [
+    "#.#",
+    "#.#"
+  ],
+  "result": {
+    "count": 4,
+    "item": "metallics:waxed_weathered_copper_mesh_gate"
+  },
+  "show_notification": true
+}

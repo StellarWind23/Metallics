@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": {
+      "item": "minecraft:soul_torch"
+    },
+    ".": {
+      "item": "minecraft:gold_nugget"
+    }
+  },
+  "pattern": [
+    " . ",
+    ".#.",
+    " . "
+  ],
+  "result": {
+    "item": "metallics:gold_soul_lantern"
+  },
+  "show_notification": true
+}

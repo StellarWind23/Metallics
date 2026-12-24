@@ -1,0 +1,17 @@
+{
+  "required": true,
+  "package": "com.github.stellarwind23.metallics.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "minVersion": "0.8",
+  "mixins": [
+    "BrushItemMixin",
+    "FenceBlockMixin",
+    "WallBlockMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "client": [
+    "client.ModelBakeryTrimMixin"
+  ]
+}

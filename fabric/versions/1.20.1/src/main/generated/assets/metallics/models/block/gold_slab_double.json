@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "down": "metallics:block/gold_plated_block",
+    "east": "metallics:block/double_gold_block",
+    "north": "metallics:block/double_gold_block",
+    "particle": "metallics:block/double_gold_block",
+    "south": "metallics:block/double_gold_block",
+    "up": "metallics:block/gold_plated_block",
+    "west": "metallics:block/double_gold_block"
+  }
+}

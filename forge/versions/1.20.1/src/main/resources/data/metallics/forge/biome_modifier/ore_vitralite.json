@@ -1,0 +1,6 @@
+{
+  "type": "forge:add_features",
+  "biomes": "#metallics:vitralite_ore_biomes",
+  "features": "metallics:ore_vitralite",
+  "step": "underground_ores"
+}

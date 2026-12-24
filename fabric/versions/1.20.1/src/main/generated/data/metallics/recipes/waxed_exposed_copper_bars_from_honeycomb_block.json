@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "waxed_exposed_copper_bars",
+  "ingredients": [
+    {
+      "item": "minecraft:honeycomb_block"
+    },
+    {
+      "item": "metallics:exposed_copper_bars"
+    },
+    {
+      "item": "metallics:exposed_copper_bars"
+    },
+    {
+      "item": "metallics:exposed_copper_bars"
+    },
+    {
+      "item": "metallics:exposed_copper_bars"
+    },
+    {
+      "item": "metallics:exposed_copper_bars"
+    }
+  ],
+  "result": {
+    "count": 5,
+    "item": "metallics:waxed_exposed_copper_bars"
+  }
+}

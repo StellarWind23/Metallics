@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": {
+      "item": "minecraft:carved_pumpkin"
+    },
+    ".": {
+      "item": "metallics:pale_torch"
+    }
+  },
+  "pattern": [
+    "#",
+    "."
+  ],
+  "result": {
+    "item": "metallics:pale_jack_o_lantern"
+  },
+  "show_notification": true
+}

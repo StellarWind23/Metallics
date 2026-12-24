@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "blue_iron_soul_lantern",
+  "key": {
+    "#": {
+      "item": "minecraft:soul_torch"
+    },
+    ".": {
+      "item": "metallics:blue_iron_nugget"
+    }
+  },
+  "pattern": [
+    " . ",
+    ".#.",
+    " . "
+  ],
+  "result": {
+    "item": "metallics:blue_iron_soul_lantern"
+  },
+  "show_notification": true
+}

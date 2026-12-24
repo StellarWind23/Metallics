@@ -1,0 +1,23 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:coal",
+    "minecraft:charcoal",
+    {
+      "id": "#c:coal",
+      "required": false
+    },
+    {
+      "id": "#forge:coals",
+      "required": false
+    },
+    {
+      "id": "#forge:coal",
+      "required": false
+    },
+    {
+      "id": "#forge:fuel",
+      "required": false
+    }
+  ]
+}

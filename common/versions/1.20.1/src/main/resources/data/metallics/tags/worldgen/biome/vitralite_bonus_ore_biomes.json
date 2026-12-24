@@ -1,0 +1,20 @@
+{
+    "replace": false,
+    "values": [
+        { "id": "#minecraft:is_ocean", "required": false},
+        { "id": "#minecraft:is_deep_ocean", "required": false},
+        { "id": "#minecraft:is_badlands", "required": false},
+        { "id": "#minecraft:is_desert", "required": false },
+        { "id": "#minecraft:is_river", "required": false},
+        { "id": "#c:is_ocean", "required": false },
+        { "id": "#c:is_deep_ocean", "required": false },
+        { "id": "#c:is_badlands", "required": false},
+        { "id": "#c:is_desert", "required": false },
+        { "id": "#c:is_river", "required": false},
+        { "id": "#forge:is_desert", "required": false},
+        { "id": "#forge:is_river", "required": false},
+        { "id": "#forge:is_ocean", "required": false },
+        { "id": "#forge:is_deep_ocean", "required": false },
+        { "id": "#forge:is_badlands", "required": false}
+    ]
+}

@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    ".": {
+      "tag": "metallics:coal"
+    },
+    "/": {
+      "tag": "metallics:stick"
+    },
+    "m": {
+      "item": "metallics:copper_salt"
+    }
+  },
+  "pattern": [
+    "m",
+    ".",
+    "/"
+  ],
+  "result": {
+    "count": 4,
+    "item": "metallics:veridian_torch"
+  },
+  "show_notification": true
+}

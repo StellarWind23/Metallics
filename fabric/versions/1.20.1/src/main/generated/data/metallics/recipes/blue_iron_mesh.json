@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "group": "blue_iron_mesh",
+  "key": {
+    "#": {
+      "item": "metallics:blue_iron_bars"
+    }
+  },
+  "pattern": [
+    " # ",
+    "# #",
+    " # "
+  ],
+  "result": {
+    "count": 4,
+    "item": "metallics:blue_iron_mesh"
+  },
+  "show_notification": true
+}

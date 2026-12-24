@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "waxed_oxidized_copper_mesh_fence",
+  "ingredients": [
+    {
+      "item": "minecraft:honeycomb_block"
+    },
+    {
+      "item": "metallics:oxidized_copper_mesh_fence"
+    },
+    {
+      "item": "metallics:oxidized_copper_mesh_fence"
+    },
+    {
+      "item": "metallics:oxidized_copper_mesh_fence"
+    },
+    {
+      "item": "metallics:oxidized_copper_mesh_fence"
+    },
+    {
+      "item": "metallics:oxidized_copper_mesh_fence"
+    }
+  ],
+  "result": {
+    "count": 5,
+    "item": "metallics:waxed_oxidized_copper_mesh_fence"
+  }
+}

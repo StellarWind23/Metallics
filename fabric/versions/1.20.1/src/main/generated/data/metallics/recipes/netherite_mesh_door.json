@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "#": {
+      "item": "metallics:netherite_plated_block"
+    },
+    ".": {
+      "item": "metallics:netherite_mesh"
+    }
+  },
+  "pattern": [
+    "#.",
+    "#.",
+    "#."
+  ],
+  "result": {
+    "count": 3,
+    "item": "metallics:netherite_mesh_door"
+  },
+  "show_notification": true
+}
