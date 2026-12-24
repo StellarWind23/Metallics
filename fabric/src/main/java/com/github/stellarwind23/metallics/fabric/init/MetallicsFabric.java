@@ -1,12 +1,12 @@
 package com.github.stellarwind23.metallics.fabric.init;
 
-import com.github.stellarwind23.metallics.client.content.MetallicsParticleTypes;
-import com.github.stellarwind23.metallics.content.MetallicsBlockEntityTypes;
-import com.github.stellarwind23.metallics.content.MetallicsBlocks;
+import com.github.stellarwind23.metallics.content.particle.MetallicsParticleTypes;
+import com.github.stellarwind23.metallics.content.blockentity.MetallicsBlockEntityTypes;
+import com.github.stellarwind23.metallics.content.block.MetallicsBlocks;
 import com.github.stellarwind23.metallics.fabric.mixin.BlockSetTypeAccessor;
 import com.github.stellarwind23.metallics.init.Metallics;
-import com.github.stellarwind23.metallics.object.blockentity.MBrushingBlockEntity;
-import com.github.stellarwind23.metallics.object.blockentity.MCampfireBlockEntity;
+import com.github.stellarwind23.metallics.content.blockentity.MBrushingBlockEntity;
+import com.github.stellarwind23.metallics.content.blockentity.MCampfireBlockEntity;
 import com.github.stellarwind23.metallics.util.WeatheringCopperBlocks;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
