@@ -1,6 +1,7 @@
 package com.github.stellarwind23.metallics.content;
 
 import com.github.stellarwind23.metallics.init.Metallics;
+import com.github.stellarwind23.metallics.content.block.MetallicsBlocks;
 import com.github.stellarwind23.metallics.util.MBlock;
 import com.github.stellarwind23.metallics.util.MLootTable;
 import net.minecraft.resources.ResourceLocation;

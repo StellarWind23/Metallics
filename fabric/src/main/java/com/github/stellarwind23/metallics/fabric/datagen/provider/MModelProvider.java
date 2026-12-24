@@ -1,6 +1,6 @@
 package com.github.stellarwind23.metallics.fabric.datagen.provider;
 
-import com.github.stellarwind23.metallics.content.MetallicsItems;
+import com.github.stellarwind23.metallics.content.item.MetallicsItems;
 import com.github.stellarwind23.metallics.init.Metallics;
 import com.github.stellarwind23.metallics.util.MBlock;
 import com.github.stellarwind23.metallics.util.MItem;
@@ -31,7 +31,7 @@ import net.minecraft.world.level.block.state.properties.BooleanProperty;
 
 import java.util.*;
 
-import static com.github.stellarwind23.metallics.content.MetallicsBlocks.*;
+import static com.github.stellarwind23.metallics.content.block.MetallicsBlocks.*;
 
 /**
  * Generates blockstates, models and item models for every {@link MBlock} / {@link MItem} and for the vanilla

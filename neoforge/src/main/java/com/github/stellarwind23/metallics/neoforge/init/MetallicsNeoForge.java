@@ -1,13 +1,13 @@
 package com.github.stellarwind23.metallics.neoforge.init;
 
-import com.github.stellarwind23.metallics.client.content.MetallicsParticleTypes;
-import com.github.stellarwind23.metallics.client.init.MetallicsClient;
-import com.github.stellarwind23.metallics.client.renderer.MCampfireRenderer;
-import com.github.stellarwind23.metallics.content.MetallicsBlockEntityTypes;
-import com.github.stellarwind23.metallics.content.MetallicsBlocks;
+import com.github.stellarwind23.metallics.content.particle.MetallicsParticleTypes;
+import com.github.stellarwind23.metallics.init.client.MetallicsClient;
+import com.github.stellarwind23.metallics.content.blockentity.client.MCampfireRenderer;
+import com.github.stellarwind23.metallics.content.blockentity.MetallicsBlockEntityTypes;
+import com.github.stellarwind23.metallics.content.block.MetallicsBlocks;
 import com.github.stellarwind23.metallics.init.Metallics;
-import com.github.stellarwind23.metallics.object.blockentity.MBrushingBlockEntity;
-import com.github.stellarwind23.metallics.object.blockentity.MCampfireBlockEntity;
+import com.github.stellarwind23.metallics.content.blockentity.MBrushingBlockEntity;
+import com.github.stellarwind23.metallics.content.blockentity.MCampfireBlockEntity;
 import net.minecraft.client.particle.FlameParticle;
 import net.minecraft.client.particle.LavaParticle;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderers;
