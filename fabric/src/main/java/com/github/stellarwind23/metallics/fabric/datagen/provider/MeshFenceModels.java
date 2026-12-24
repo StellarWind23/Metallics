@@ -1,7 +1,7 @@
 package com.github.stellarwind23.metallics.fabric.datagen.provider;
 
 import com.github.stellarwind23.metallics.init.Metallics;
-import com.github.stellarwind23.metallics.object.MMeshFenceBlock;
+import com.github.stellarwind23.metallics.content.block.decor.MMeshFenceBlock;
 import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.MultiVariant;
 import net.minecraft.client.data.models.blockstates.MultiPartGenerator;

@@ -1,8 +1,15 @@
 package com.github.stellarwind23.metallics.content;
 
-import com.github.stellarwind23.metallics.client.content.MetallicsParticleTypes;
+import com.github.stellarwind23.metallics.content.block.decor.MMeshFenceBlock;
+import com.github.stellarwind23.metallics.content.block.decor.MWeatheringLadderBlock;
+import com.github.stellarwind23.metallics.content.block.decor.MWeatheringMeshFenceBlock;
+import com.github.stellarwind23.metallics.content.block.redstone.*;
+import com.github.stellarwind23.metallics.content.block.transparent.*;
+import com.github.stellarwind23.metallics.content.blockentity.MBrushingBlock;
+import com.github.stellarwind23.metallics.content.blockentity.MBrushingSlab;
+import com.github.stellarwind23.metallics.content.blockentity.MCampfireBlock;
+import com.github.stellarwind23.metallics.content.particle.MetallicsParticleTypes;
 import com.github.stellarwind23.metallics.init.Metallics;
-import com.github.stellarwind23.metallics.object.*;
 import com.github.stellarwind23.metallics.util.*;
 import dev.architectury.registry.registries.DeferredRegister;
 import dev.architectury.registry.registries.RegistrySupplier;
