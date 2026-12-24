@@ -1,7 +1,0 @@
-{
-  "parent": "metallics:block/template_bars_side",
-  "textures": {
-    "bars": "metallics:block/oxidized_copper_bars",
-    "edge": "metallics:block/oxidized_copper_bars_edge"
-  }
-}

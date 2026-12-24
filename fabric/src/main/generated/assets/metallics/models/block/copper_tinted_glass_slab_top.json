@@ -1,7 +1,0 @@
-{
-  "parent": "metallics:block/template_grate_slab_top",
-  "textures": {
-    "double_grate": "metallics:block/copper_tinted_glass_slab_double",
-    "grate": "metallics:block/copper_tinted_glass"
-  }
-}

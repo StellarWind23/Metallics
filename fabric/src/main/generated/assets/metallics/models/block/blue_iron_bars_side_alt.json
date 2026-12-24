@@ -1,7 +1,0 @@
-{
-  "parent": "metallics:block/template_bars_side_alt",
-  "textures": {
-    "bars": "metallics:block/blue_iron_bars",
-    "edge": "metallics:block/blue_iron_bars_edge"
-  }
-}

@@ -1,7 +1,0 @@
-{
-  "parent": "minecraft:block/door_top_left_open",
-  "textures": {
-    "bottom": "metallics:block/oxidized_copper_mesh_door_bottom",
-    "top": "metallics:block/oxidized_copper_mesh_door_top"
-  }
-}

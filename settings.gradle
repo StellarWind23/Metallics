@@ -3,12 +3,30 @@ pluginManagement {
         maven { url "https://maven.fabricmc.net/" }
         maven { url "https://maven.architectury.dev/" }
         maven { url "https://files.minecraftforge.net/maven/" }
+        maven { url "https://maven.kikugie.dev/releases" }
         gradlePluginPortal()
     }
+    plugins {
+        id 'dev.architectury.loom' version '1.13-SNAPSHOT'
+        id 'architectury-plugin' version '3.4-SNAPSHOT'
+        id 'com.github.johnrengelman.shadow' version '8.1.1'
+    }
+}
+
+plugins {
+    id 'dev.kikugie.stonecutter' version '0.9.8'
 }
 
 rootProject.name = 'Metallics'
 
-include 'common'
-include 'fabric'
-include 'forge'
+stonecutter {
+    kotlinController = false
+    centralScript = 'build.gradle'
+    create(getRootProject()) {
+        versions '1.20.1'
+        vcsVersion = '1.20.1'
+        branch 'common'
+        branch 'fabric'
+        branch 'forge'
+    }
+}

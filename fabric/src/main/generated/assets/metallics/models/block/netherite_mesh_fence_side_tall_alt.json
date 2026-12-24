@@ -1,8 +1,0 @@
-{
-  "parent": "metallics:block/template_mesh_fence_side_tall_alt",
-  "textures": {
-    "mesh": "metallics:block/netherite_grate",
-    "particle": "metallics:block/netherite_plated_block",
-    "post": "metallics:block/netherite_misc"
-  }
-}

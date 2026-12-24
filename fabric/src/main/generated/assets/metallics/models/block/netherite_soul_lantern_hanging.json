@@ -1,6 +1,0 @@
-{
-  "parent": "metallics:block/template_alt_hanging_lantern",
-  "textures": {
-    "lantern": "metallics:block/netherite_soul_lantern"
-  }
-}

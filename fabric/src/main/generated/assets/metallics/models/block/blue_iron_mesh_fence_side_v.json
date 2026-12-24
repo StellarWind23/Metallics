@@ -1,7 +1,0 @@
-{
-  "parent": "metallics:block/template_mesh_fence_side_v",
-  "textures": {
-    "particle": "metallics:block/blue_iron_plated_block",
-    "post": "metallics:block/blue_iron_misc"
-  }
-}

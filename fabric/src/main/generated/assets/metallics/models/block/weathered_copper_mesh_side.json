@@ -1,7 +1,0 @@
-{
-  "parent": "metallics:block/template_mesh_side",
-  "textures": {
-    "edge": "metallics:block/weathered_copper_misc",
-    "mesh": "metallics:block/weathered_copper_grate"
-  }
-}

@@ -1,7 +1,0 @@
-{
-  "parent": "minecraft:block/chain",
-  "textures": {
-    "all": "metallics:block/gold_chain",
-    "particle": "metallics:block/gold_chain"
-  }
-}
