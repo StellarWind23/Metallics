@@ -25,6 +25,5 @@ jobs:
         with:
           name: Artifacts
           path: |
-            common/build/libs
-            fabric/build/libs
-            forge/build/libs
+            fabric/versions/1.20.1/build/libs
+            forge/versions/1.20.1/build/libs
