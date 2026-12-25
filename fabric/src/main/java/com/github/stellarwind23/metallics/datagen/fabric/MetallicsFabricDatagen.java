@@ -1,9 +1,9 @@
-package com.github.stellarwind23.metallics.fabric.datagen;
+package com.github.stellarwind23.metallics.datagen.fabric;
 
 import com.github.stellarwind23.metallics.content.MetallicsLootTables;
 import com.github.stellarwind23.metallics.content.MetallicsRecipes;
 import com.github.stellarwind23.metallics.content.MetallicsTags;
-import com.github.stellarwind23.metallics.fabric.datagen.provider.*;
+import com.github.stellarwind23.metallics.datagen.fabric.provider.*;
 import net.fabricmc.fabric.api.datagen.v1.DataGeneratorEntrypoint;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataGenerator;
 

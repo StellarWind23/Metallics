@@ -1,4 +1,4 @@
-package com.github.stellarwind23.metallics.neoforge.init;
+package com.github.stellarwind23.metallics.init.neoforge;
 
 import com.github.stellarwind23.metallics.content.particle.MetallicsParticleTypes;
 import com.github.stellarwind23.metallics.init.client.MetallicsClient;

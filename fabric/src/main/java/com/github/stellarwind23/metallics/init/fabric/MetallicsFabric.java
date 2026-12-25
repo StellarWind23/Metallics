@@ -1,9 +1,9 @@
-package com.github.stellarwind23.metallics.fabric.init;
+package com.github.stellarwind23.metallics.init.fabric;
 
 import com.github.stellarwind23.metallics.content.particle.MetallicsParticleTypes;
 import com.github.stellarwind23.metallics.content.blockentity.MetallicsBlockEntityTypes;
 import com.github.stellarwind23.metallics.content.block.MetallicsBlocks;
-import com.github.stellarwind23.metallics.fabric.mixin.BlockSetTypeAccessor;
+import com.github.stellarwind23.metallics.mixin.fabric.BlockSetTypeAccessor;
 import com.github.stellarwind23.metallics.init.Metallics;
 import com.github.stellarwind23.metallics.content.blockentity.MBrushingBlockEntity;
 import com.github.stellarwind23.metallics.content.blockentity.MCampfireBlockEntity;

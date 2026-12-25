@@ -1,4 +1,4 @@
-package com.github.stellarwind23.metallics.fabric.datagen.provider;
+package com.github.stellarwind23.metallics.datagen.fabric.provider;
 
 import com.github.stellarwind23.metallics.content.item.MetallicsItems;
 import com.github.stellarwind23.metallics.init.Metallics;

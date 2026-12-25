@@ -1,4 +1,4 @@
-package com.github.stellarwind23.metallics.fabric.init.client;
+package com.github.stellarwind23.metallics.init.fabric.client;
 
 import com.github.stellarwind23.metallics.content.particle.MetallicsParticleTypes;
 import com.github.stellarwind23.metallics.init.client.MetallicsClient;
