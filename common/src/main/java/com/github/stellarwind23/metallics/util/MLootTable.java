@@ -12,10 +12,10 @@ import java.util.Optional;
  *   <li>{@code lootType}: which generator to use (one of the {@code LTT_*} constants)</li>
  *   <li>{@code count}: the (minimum) count, for generators that use one</li>
  *   <li>{@code max}: the maximum of the range, for generators that use one</li>
- *   <li>{@code blocks}: loose ids that the generator picks by position. {@code blocks[0]} is always the block the table belongs to,
+ *   <li>{@code block}: loose ids that the generator picks by position. {@code block[0]} is always the block the table belongs to,
  *       the following ids are generator specific, see the factory methods.</li>
  * </ul>
- * Ids can be mod blocks/items or vanilla ones.
+ * Ids can be mod block/items or vanilla ones.
  */
 public record MLootTable(String lootType, int count, Optional<Integer> max, Identifier[] blocks) {
 

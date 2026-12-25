@@ -35,7 +35,7 @@ public class MetallicsRecipes {
     private static final String vit = "vitralite";
 
     /**
-     * Has to run after the blocks & items are declared.
+     * Has to run after the block & items are declared.
      * Ingredient strings starting with "~" are "waxable": for a waxable recipe a second, waxed recipe is made that uses the waxed
      * version of every "~" ingredient (and the waxed result), see {@link #craft}.
      */
@@ -142,11 +142,11 @@ public class MetallicsRecipes {
 
     /**
      * The recipes every metal has. {@code stage} is "", or a copper weathering stage like "exposed_", {@code blk} is the block that
-     * plates, slabs and fences are made from (copper blocks for copper, plated blocks for the rest).
+     * plates, slabs and fences are made from (copper block for copper, plated block for the rest).
      *
      * @param ownParts  bars, chain, door, trapdoor & lanterns are made by this mod (false for iron, where vanilla's recipes stay)
      * @param waxable   every recipe gets a waxed version too
-     * @param cut       the metal has cut / chiseled blocks
+     * @param cut       the metal has cut / chiseled block
      */
     private static void family(String stage, String metal, String nug, String ing, String blk, String bars, String chain, String door, String trap, boolean ownParts, boolean waxable, boolean cut) {
         String p = stage + metal;
@@ -170,7 +170,7 @@ public class MetallicsRecipes {
 
         String grate = metal.equals("copper") ? vanLoc(p + "_grate") : modLoc(p + "_grate");
 
-        // Bars -> ladder & mesh, mesh -> grate & the mesh blocks
+        // Bars -> ladder & mesh, mesh -> grate & the mesh block
         craft(BLD, modLoc(p + "_ladder"), 3, MRecipe.RCT_LADDER,     w, "~" + bars);
         craft(BLD, mesh,                  4, MRecipe.RCT_HOLLOW_ADJ, w, "~" + bars);
         craft(BLD, grate,                 2, MRecipe.RCT_HOLLOW_ADJ, w, "~" + mesh);

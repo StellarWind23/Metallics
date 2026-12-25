@@ -1,6 +1,6 @@
 package com.github.stellarwind23.metallics.fabric.datagen.provider;
 
-import com.github.stellarwind23.metallics.content.MetallicsItems;
+import com.github.stellarwind23.metallics.content.item.MetallicsItems;
 import com.github.stellarwind23.metallics.init.Metallics;
 import com.github.stellarwind23.metallics.util.MBlock;
 import com.github.stellarwind23.metallics.util.MItem;
@@ -27,7 +27,7 @@ import org.jspecify.annotations.NonNull;
 
 import java.util.*;
 
-import static com.github.stellarwind23.metallics.content.MetallicsBlocks.*;
+import static com.github.stellarwind23.metallics.content.block.MetallicsBlocks.*;
 import static net.minecraft.client.data.models.BlockModelGenerators.*;
 
 
@@ -62,7 +62,7 @@ public class MModelProvider extends FabricModelProvider {
      * One block to generate: the {@link MBlock} describing it, its registry id and the block itself.
      * <p>
      * Models always live in the {@code metallics} namespace under the block's own path ({@code metallics:block/<path>}), which also holds
-     * for vanilla blocks (their blockstate / item definition are written to {@code minecraft}, they just point at these models).
+     * for vanilla block (their blockstate / item definition are written to {@code minecraft}, they just point at these models).
      * If the block reuses another block's models, nothing is generated and the blockstate points at {@code metallics:block/<other path>}.
      */
     private record Ctx(MBlock<?> m, Identifier id, Block block) {
@@ -167,7 +167,7 @@ public class MModelProvider extends FabricModelProvider {
         }
     }
 
-    // ---- full blocks ----
+    // ---- full block ----
 
     private static void cube(BlockModelGenerators gen, Ctx c) {
         Identifier model = make(gen, c, ModelTemplates.CUBE_ALL, "", new TextureMapping().put(TextureSlot.ALL, new Material(c.blockTexture())));

@@ -6,7 +6,7 @@ import net.minecraft.resources.Identifier;
 /**
  * Works out which textures the slab / stairs / button / pressure plate / ladder models use, from the block's registry path.
  * <p>
- * Waxed blocks use the same textures as their un-waxed counterpart. The rules mirror the original hand-written models:
+ * Waxed block use the same textures as their un-waxed counterpart. The rules mirror the original hand-written models:
  * <ul>
  *   <li>slab: top/bottom = the plain block face, sides = a dedicated {@code double_*} texture (cut slabs use the cut block everywhere)</li>
  *   <li>stairs: only cut stairs exist, they use the cut block everywhere</li>
@@ -100,7 +100,7 @@ public final class MTextures {
             return new Slab(cut, cut);
         }
 
-        // brushing blocks look like the plain metal until they are brushed
+        // brushing block look like the plain metal until they are brushed
         if (stem.startsWith("brushing_")) {
             stem = stem.substring("brushing_".length());
         }
@@ -118,7 +118,7 @@ public final class MTextures {
         return new Slab(plated(stem), mod("block/" + side));
     }
 
-    /** Stairs only exist as cut blocks; every face uses the cut block texture. */
+    /** Stairs only exist as cut block; every face uses the cut block texture. */
     public static Identifier stairs(String path) {
         String stem = stem(path, "_stairs");
         if (!stem.startsWith("cut_")) {

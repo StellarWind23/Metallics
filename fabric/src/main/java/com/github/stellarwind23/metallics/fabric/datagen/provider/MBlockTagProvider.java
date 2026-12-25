@@ -73,7 +73,7 @@ public class MBlockTagProvider extends FabricTagsProvider.BlockTagsProvider {
             var builder = valueLookupBuilder(TagKey.create(Registries.BLOCK, Identifier.parse(tag)));
             builder.setReplace(false);
 
-            //Add all the blocks
+            //Add all the block
             for(Block value : blocks.get(tag)) {
                 builder.add(value);
             }

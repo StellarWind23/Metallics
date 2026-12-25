@@ -1,7 +1,7 @@
 package com.github.stellarwind23.metallics.fabric.datagen.provider;
 
 import com.github.stellarwind23.metallics.init.Metallics;
-import com.github.stellarwind23.metallics.object.MMeshFenceBlock;
+import com.github.stellarwind23.metallics.content.block.decor.MMeshFenceBlock;
 import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.MultiVariant;
 import net.minecraft.client.data.models.blockstates.MultiPartGenerator;
@@ -27,7 +27,7 @@ import static net.minecraft.client.renderer.block.dispatch.VariantMutator.UV_LOC
  * plus their waxed copper counterparts, which reuse the un-waxed models.
  * <p>
  * Each connection is built from two models on purpose: the mesh faces need uvlock (so the texture lines up between
- * neighbouring blocks) and the post faces (up/down) must not have it. uvlock is a per-variant flag, so they stay as
+ * neighbouring block) and the post faces (up/down) must not have it. uvlock is a per-variant flag, so they stay as
  * separate parts of the multipart instead of being merged into one model.
  */
 public final class MeshFenceModels {

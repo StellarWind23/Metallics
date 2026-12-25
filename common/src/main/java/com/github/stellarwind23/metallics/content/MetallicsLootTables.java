@@ -1,5 +1,6 @@
 package com.github.stellarwind23.metallics.content;
 
+import com.github.stellarwind23.metallics.content.block.MetallicsBlocks;
 import com.github.stellarwind23.metallics.init.Metallics;
 import com.github.stellarwind23.metallics.util.MBlock;
 import com.github.stellarwind23.metallics.util.MLootTable;
@@ -12,7 +13,7 @@ import java.util.Set;
 public class MetallicsLootTables {
 
     /**
-     * Has to run after the blocks are declared. Blocks that need something special are listed first, then every other block
+     * Has to run after the block are declared. Blocks that need something special are listed first, then every other block
      * of the mod gets the table that fits its model type (slabs, doors and campfires have their own, the rest drops itself).
      */
     public static void init() {
