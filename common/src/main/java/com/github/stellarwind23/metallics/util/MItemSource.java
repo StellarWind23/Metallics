@@ -23,6 +23,12 @@ public sealed interface MItemSource<T extends Item> permits MItemSource.I, MItem
 
     @SuppressWarnings("unchecked")
     record R<T extends Item>(ResourceLocation resourceLocation) implements MItemSource<T> {
-        @Override public T resolve(Item.Properties p) { return (T) BuiltInRegistries.ITEM.get(resourceLocation);}
+        @Override public T resolve(Item.Properties p) {
+            //? if >=1.21.2 {
+            /*return (T) BuiltInRegistries.ITEM.getValue(resourceLocation);
+            *///?} else {
+            return (T) BuiltInRegistries.ITEM.get(resourceLocation);
+            //?}
+        }
     }
 }

@@ -41,5 +41,6 @@ _*.json
 _*.png.mcmeta
 _*.bin
 leanify
+*.patch
 
 !scripts/*.py

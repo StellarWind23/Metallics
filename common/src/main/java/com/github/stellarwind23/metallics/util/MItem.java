@@ -44,16 +44,16 @@ public record MItem<T extends Item>(String modelType, Optional<ResourceLocation>
     }
 
     /** Known from the moment the item is declared, the instance only exists once the registry event ran ({@link #setInstance}). */
-    public void declare(ResourceLocation ResourceLocation) {
-        MOD_ITEMS.put(ResourceLocation, this);
+    public void declare(ResourceLocation id) {
+        MOD_ITEMS.put(id, this);
     }
 
     public void setInstance(T item) {
         REGISTERED_MOD_ITEMS.put(this, item);
     }
 
-    public void handOverInstance(ResourceLocation ResourceLocation, T item) {
-        declare(ResourceLocation);
+    public void handOverInstance(ResourceLocation id, T item) {
+        declare(id);
         setInstance(item);
     }
 

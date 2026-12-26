@@ -58,16 +58,16 @@ public record MBlock<T extends Block>(String modelType, Optional<ResourceLocatio
     }
 
     /** Known from the moment the block is declared, the instance only exists once the registry event ran ({@link #setInstance}). */
-    public void declare(ResourceLocation ResourceLocation) {
-        BLOCKS.put(ResourceLocation, this);
+    public void declare(ResourceLocation id) {
+        BLOCKS.put(id, this);
     }
 
     public void setInstance(T block) {
         REGISTERED_BLOCKS.put(this, block);
     }
 
-    public void handOverInstance(ResourceLocation ResourceLocation, T block) {
-        declare(ResourceLocation);
+    public void handOverInstance(ResourceLocation id, T block) {
+        declare(id);
         setInstance(block);
     }
 
