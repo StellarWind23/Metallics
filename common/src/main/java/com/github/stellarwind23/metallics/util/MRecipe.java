@@ -1,5 +1,6 @@
 package com.github.stellarwind23.metallics.util;
 
+import com.github.stellarwind23.metallics.init.Metallics;
 import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.resources.ResourceLocation;
 
@@ -62,7 +63,7 @@ public record MRecipe(RecipeCategory category, ResourceLocation id, ResourceLoca
     public static MRecipe vanillaOverride(RecipeCategory category, ResourceLocation id, ResourceLocation result, int count, String recipeType, String...items) {
         List<String> l = Arrays.stream(items).toList();
         var a = l.toArray(new String[0]);
-        return new MRecipe(category, new ResourceLocation(id.getPath()), result, count, recipeType, Optional.empty(), a);
+        return new MRecipe(category, Metallics.id("minecraft", id.getPath()), result, count, recipeType, Optional.empty(), a);
     }
 
     public static MRecipe vanillaOverrideWithGroup(RecipeCategory category, ResourceLocation id, ResourceLocation result, int count, String recipeType, String group, String...items) {

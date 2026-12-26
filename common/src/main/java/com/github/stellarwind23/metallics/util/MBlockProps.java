@@ -90,7 +90,11 @@ public class MBlockProps {
         copy.strength(this.destroyTime, this.explosionResistance);
 
         // Collision / occlusion
+        //? if >=1.21.11 {
+        /*if (!this.hasCollision) copy.noCollision();
+        *///?} else {
         if (!this.hasCollision) copy.noCollission();
+        //?}
         if (!this.canOcclude) copy.noOcclusion();
         if (this.forceSolidOn) copy.forceSolidOn();
         if (this.forceSolidOff) copy.forceSolidOff();
@@ -103,12 +107,18 @@ public class MBlockProps {
         if (this.dynamicShape) copy.dynamicShape();
 
         // Terrain / visuals
+        //? if >=1.20.5 {
+        /*if (!this.spawnTerrainParticles) copy.noTerrainParticles();
+        *///?} else {
         if (!this.spawnTerrainParticles) copy.noParticlesOnBreak();
+        //?}
         copy.isValidSpawn(this.isValidSpawn);
         copy.isRedstoneConductor(this.isRedstoneConductor);
         copy.isSuffocating(this.isSuffocating);
         copy.isViewBlocking(this.isViewBlocking);
+        //? if <26.1 {
         copy.hasPostProcess(this.hasPostProcess);
+        //?}
         copy.emissiveRendering(this.emissiveRendering);
 
         return copy;

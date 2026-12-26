@@ -9,6 +9,7 @@ import com.github.stellarwind23.metallics.util.WeatheringCopperBlocks;
 import com.github.stellarwind23.metallics.util.WeatheringPlatform;
 import com.github.stellarwind23.metallics.content.item.MetallicsItems;
 import com.github.stellarwind23.metallics.content.MetallicsTabs;
+import net.minecraft.resources.ResourceLocation;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -16,6 +17,15 @@ public final class Metallics {
 
     public static final String MOD_ID = "metallics";
     public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
+
+    /** The one place that knows how this Minecraft version builds an id. */
+    public static ResourceLocation id(String namespace, String path) {
+        //? if >=1.21 {
+        /*return ResourceLocation.fromNamespaceAndPath(namespace, path);
+        *///?} else {
+        return new ResourceLocation(namespace, path);
+        //?}
+    }
 
     public static void init() {
 
