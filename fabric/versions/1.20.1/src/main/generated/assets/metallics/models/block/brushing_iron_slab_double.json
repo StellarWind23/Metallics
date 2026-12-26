@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "down": "metallics:block/iron_plated_block",
+    "east": "metallics:block/double_iron_block",
+    "north": "metallics:block/double_iron_block",
+    "particle": "metallics:block/double_iron_block",
+    "south": "metallics:block/double_iron_block",
+    "up": "metallics:block/iron_plated_block",
+    "west": "metallics:block/double_iron_block"
+  }
+}
