@@ -4,11 +4,19 @@ import com.github.stellarwind23.metallics.content.block.MWeatheringCopper;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
+//? if >=1.20.5 {
+/*import net.minecraft.world.level.block.TransparentBlock;
+*///?} else {
 import net.minecraft.world.level.block.GlassBlock;
+//?}
 import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.NotNull;
 
+//? if >=1.20.5 {
+/*public class MWeatheringGlass extends TransparentBlock implements MWeatheringCopper {
+*///?} else {
 public class MWeatheringGlass extends GlassBlock implements MWeatheringCopper {
+//?}
 
     private final WeatherState weatherState;
 
@@ -23,9 +31,8 @@ public class MWeatheringGlass extends GlassBlock implements MWeatheringCopper {
     }
 
     @Override
-    @SuppressWarnings("deprecation")
     public void randomTick(BlockState blockState, ServerLevel serverLevel, BlockPos blockPos, RandomSource randomSource) {
-        this.applyChangeOverTime(blockState, serverLevel, blockPos, randomSource);
+        this.weather(blockState, serverLevel, blockPos, randomSource);
     }
 
     @Override

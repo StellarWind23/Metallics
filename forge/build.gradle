@@ -34,9 +34,9 @@ configurations {
 }
 
 dependencies {
-    forge "net.minecraftforge:forge:$rootProject.minecraft_version-$rootProject.forge_version"
+    forge "net.minecraftforge:forge:$project.minecraft_version-$project.forge_version"
 
-    modImplementation "dev.architectury:architectury-forge:$rootProject.architectury_api_version"
+    modImplementation "dev.architectury:architectury-forge:$project.architectury_api_version"
 
     def commonNode = ":common:${stonecutter.current.project}"
     common(project(path: commonNode, configuration: 'namedElements')) { transitive false }
@@ -53,10 +53,10 @@ processResources {
             description              : rootProject.description,
             issues_url               : rootProject.issues_url,
             license                  : rootProject.license,
-            java_version             : rootProject.java_version,
-            forge_version            : rootProject.forge_version,
-            minecraft_version        : rootProject.minecraft_version,
-            architectury_api_version : rootProject.architectury_api_version
+            java_version             : project.java_version,
+            forge_version            : project.forge_version,
+            minecraft_version        : project.minecraft_version,
+            architectury_api_version : project.architectury_api_version
     ]
 
     inputs.properties properties

@@ -15,7 +15,11 @@ public class MWeatheringButtonBlock extends ButtonBlock implements MWeatheringCo
     public WeatherState weatherState;
 
     public MWeatheringButtonBlock(BlockSetType blockSetType, int i, Properties properties, WeatherState weatherState) {
+        //? if >=1.20.5 {
+        /*super(blockSetType, i, properties);
+        *///?} else {
         super(properties, blockSetType, i, false);
+        //?}
         this.weatherState = weatherState;
     }
 
@@ -25,13 +29,12 @@ public class MWeatheringButtonBlock extends ButtonBlock implements MWeatheringCo
     }
 
     @Override
-    @SuppressWarnings("deprecation")
     public void randomTick(BlockState blockState, ServerLevel serverLevel, BlockPos blockPos, RandomSource randomSource) {
-        this.applyChangeOverTime(blockState, serverLevel, blockPos, randomSource);
+        this.weather(blockState, serverLevel, blockPos, randomSource);
     }
 
     @Override
     public boolean isRandomlyTicking(BlockState blockState) {
-        return this.getNext(blockState).isPresent();
+        return this.getNext(blockState).isPresent() && !blockState.getValue(POWERED);
     }
 }

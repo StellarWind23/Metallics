@@ -14,7 +14,11 @@ public class MWeatheringPressurePlateBlock extends PressurePlateBlock implements
     public WeatherState weatherState;
 
     public MWeatheringPressurePlateBlock(BlockSetType blockSetType, Properties properties, WeatherState weatherState) {
+        //? if >=1.20.5 {
+        /*super(blockSetType, properties);
+        *///?} else {
         super(Sensitivity.MOBS, properties, blockSetType);
+        //?}
         this.weatherState = weatherState;
     }
 
@@ -24,13 +28,12 @@ public class MWeatheringPressurePlateBlock extends PressurePlateBlock implements
     }
 
     @Override
-    @SuppressWarnings("deprecation")
     public void randomTick( BlockState blockState,  ServerLevel serverLevel,  BlockPos blockPos,  RandomSource randomSource) {
-        this.applyChangeOverTime(blockState, serverLevel, blockPos, randomSource);
+        this.weather(blockState, serverLevel, blockPos, randomSource);
     }
 
     @Override
     public boolean isRandomlyTicking(BlockState blockState) {
-        return this.getNext(blockState).isPresent();
+        return this.getNext(blockState).isPresent() && !blockState.getValue(POWERED);
     }
 }

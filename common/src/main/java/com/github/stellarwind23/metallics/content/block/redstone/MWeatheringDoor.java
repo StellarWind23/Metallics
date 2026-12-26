@@ -14,7 +14,11 @@ public class MWeatheringDoor extends DoorBlock implements MWeatheringCopper {
     private final WeatherState weatherState;
 
     public MWeatheringDoor(BlockSetType blockSetType, Properties properties, WeatherState weatherState) {
+        //? if >=1.20.5 {
+        /*super(blockSetType, properties);
+        *///?} else {
         super(properties, blockSetType);
+        //?}
         this.weatherState = weatherState;
     }
 
@@ -24,9 +28,8 @@ public class MWeatheringDoor extends DoorBlock implements MWeatheringCopper {
     }
 
     @Override
-    @SuppressWarnings("deprecation")
     public void randomTick(BlockState blockState, ServerLevel serverLevel, BlockPos blockPos, RandomSource randomSource) {
-        this.applyChangeOverTime(blockState, serverLevel, blockPos, randomSource);
+        this.weather(blockState, serverLevel, blockPos, randomSource);
     }
 
     @Override

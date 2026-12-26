@@ -1,15 +1,20 @@
 // Applied once by each version node (:common:1.20.1, :fabric:1.20.1, :forge:1.20.1)
 def loader = project.parent.name   // "common", "fabric" or "forge"
 
+// Load this Minecraft version's values onto the node
+def versionProps = new Properties()
+rootProject.file("versions/${stonecutter.current.project}/gradle.properties").withInputStream { versionProps.load(it) }
+versionProps.each { key, value -> project.ext.set(key, value) }
+
 apply plugin: 'dev.architectury.loom'
 apply plugin: 'architectury-plugin'
 apply plugin: 'maven-publish'
 
 group = "${rootProject.maven_group}.${loader}"
-version = "${rootProject.mod_version}+${rootProject.minecraft_version}-${loader}"
+version = "${rootProject.mod_version}+${project.minecraft_version}-${loader}"
 
 architectury {
-    minecraft = rootProject.minecraft_version
+    minecraft = project.minecraft_version
 }
 
 base {
@@ -17,18 +22,18 @@ base {
 }
 
 dependencies {
-    minecraft "net.minecraft:minecraft:$rootProject.minecraft_version"
+    minecraft "net.minecraft:minecraft:$project.minecraft_version"
     mappings loom.officialMojangMappings()
 }
 
 java {
     withSourcesJar()
-    sourceCompatibility = JavaVersion.toVersion(rootProject.java_version)
-    targetCompatibility = JavaVersion.toVersion(rootProject.java_version)
+    sourceCompatibility = JavaVersion.toVersion(project.java_version)
+    targetCompatibility = JavaVersion.toVersion(project.java_version)
 }
 
 tasks.withType(JavaCompile).configureEach {
-    it.options.release = rootProject.java_version as Integer
+    it.options.release = project.java_version as Integer
 }
 
 publishing {

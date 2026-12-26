@@ -17,7 +17,11 @@ public class MWallTorchBlock extends WallTorchBlock {
     private final ResourceLocation particleId;
 
     public MWallTorchBlock(ResourceLocation particleId, BlockBehaviour.Properties properties) {
+        //? if >=1.20.5 {
+        /*super(ParticleTypes.FLAME, properties);
+        *///?} else {
         super(properties, null);
+        //?}
         this.particleId = particleId;
     }
 

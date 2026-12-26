@@ -1,7 +1,7 @@
 apply from: rootProject.file('gradle/shared.gradle')
 
 architectury {
-    common rootProject.enabled_platforms.split(',')
+    common project.enabled_platforms.split(',')
 }
 
 dependencies {
@@ -10,14 +10,14 @@ dependencies {
     // Do NOT use other classes from Fabric Loader.
     modImplementation "net.fabricmc:fabric-loader:$rootProject.fabric_loader_version"
 
-    modImplementation "dev.architectury:architectury:$rootProject.architectury_api_version"
+    modImplementation "dev.architectury:architectury:$project.architectury_api_version"
 }
 
 sourceSets {
     main {
         resources {
             srcDirs += [
-                    rootProject.file('fabric/src/main/generated')
+                    rootProject.file("fabric/versions/${stonecutter.current.project}/src/main/generated")
             ]
         }
     }

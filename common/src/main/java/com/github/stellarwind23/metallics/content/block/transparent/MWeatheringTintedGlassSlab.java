@@ -22,9 +22,8 @@ public class MWeatheringTintedGlassSlab extends MTintedGlassSlab implements MWea
     }
 
     @Override
-    @SuppressWarnings("deprecation")
     public void randomTick(BlockState blockState, ServerLevel serverLevel, BlockPos blockPos, RandomSource randomSource) {
-        this.applyChangeOverTime(blockState, serverLevel, blockPos, randomSource);
+        this.weather(blockState, serverLevel, blockPos, randomSource);
     }
 
     @Override

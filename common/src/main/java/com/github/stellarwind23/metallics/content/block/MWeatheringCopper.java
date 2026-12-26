@@ -21,7 +21,7 @@ public interface MWeatheringCopper extends WeatheringCopper {
     //?}
 
     default void weather(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
-        //? if <1.21 {
+        //? if <1.20.5 {
         this.applyChangeOverTime(state, level, pos, random);
         //?} else {
         /*this.changeOverTime(state, level, pos, random);

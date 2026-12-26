@@ -35,7 +35,7 @@ loom {
             inherit client
             name "Data Generation"
             vmArg "-Dfabric-api.datagen"
-            vmArg "-Dfabric-api.datagen.output-dir=${rootProject.file('fabric/src/main/generated')}"
+            vmArg "-Dfabric-api.datagen.output-dir=${rootProject.file("fabric/versions/${stonecutter.current.project}/src/main/generated")}"
             vmArg "-Dfabric-api.datagen.modid=${modid}"
 
             runDir "build/datagen"
@@ -46,9 +46,9 @@ loom {
 dependencies {
     modImplementation "net.fabricmc:fabric-loader:$rootProject.fabric_loader_version"
 
-    modImplementation "net.fabricmc.fabric-api:fabric-api:$rootProject.fabric_api_version+$rootProject.minecraft_version"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:$project.fabric_api_version+$project.minecraft_version"
 
-    modImplementation "dev.architectury:architectury-fabric:$rootProject.architectury_api_version"
+    modImplementation "dev.architectury:architectury-fabric:$project.architectury_api_version"
 
     def commonNode = ":common:${stonecutter.current.project}"
     common(project(path: commonNode, configuration: 'namedElements')) { transitive false }
@@ -66,11 +66,11 @@ processResources {
             homepage_url             : rootProject.homepage_url,
             issues_url               : rootProject.issues_url,
             license                  : rootProject.license,
-            java_version             : rootProject.java_version,
-            fabric_api_version       : rootProject.fabric_api_version,
+            java_version             : project.java_version,
+            fabric_api_version       : project.fabric_api_version,
             fabric_loader_version    : rootProject.fabric_loader_version,
-            minecraft_version        : rootProject.minecraft_version,
-            architectury_api_version : rootProject.architectury_api_version
+            minecraft_version        : project.minecraft_version,
+            architectury_api_version : project.architectury_api_version
     ]
 
     inputs.properties properties

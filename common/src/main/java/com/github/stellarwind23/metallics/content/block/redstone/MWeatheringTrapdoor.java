@@ -14,7 +14,11 @@ public class MWeatheringTrapdoor extends TrapDoorBlock implements MWeatheringCop
     private final WeatherState weatherState;
 
     public MWeatheringTrapdoor(BlockSetType blockSetType, Properties properties, WeatherState weatherState) {
+        //? if >=1.20.5 {
+        /*super(blockSetType, properties);
+        *///?} else {
         super(properties, blockSetType);
+        //?}
         this.weatherState = weatherState;
     }
 
@@ -23,9 +27,8 @@ public class MWeatheringTrapdoor extends TrapDoorBlock implements MWeatheringCop
         return this.weatherState;
     }
 
-    @SuppressWarnings("deprecation")
     public void randomTick(BlockState blockState, ServerLevel serverLevel, BlockPos blockPos, RandomSource randomSource) {
-        this.applyChangeOverTime(blockState, serverLevel, blockPos, randomSource);
+        this.weather(blockState, serverLevel, blockPos, randomSource);
     }
 
     @Override
