@@ -2,7 +2,6 @@ package com.github.stellarwind23.metallics.content.blockentity;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
@@ -11,7 +10,6 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
-import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 public class MBrushingBlockEntity extends BlockEntity {
@@ -90,11 +88,6 @@ public class MBrushingBlockEntity extends BlockEntity {
         } else {
             serverLevel.scheduleTick(this.getBlockPos(), this.getBlockState().getBlock(), 3);
         }
-    }
-
-    @Override
-    public @NotNull CompoundTag getUpdateTag() {
-        return super.getUpdateTag();
     }
 
     @Override

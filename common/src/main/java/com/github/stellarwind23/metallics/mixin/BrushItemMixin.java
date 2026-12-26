@@ -31,13 +31,21 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class BrushItemMixin {
 
     @Invoker("calculateHitResult")
+    //? if >=1.20.5 {
+    /*abstract HitResult metallics$calculateHitResult(Player player);
+    *///?} else {
     abstract HitResult metallics$calculateHitResult(LivingEntity livingEntity);
+    //?}
 
     @Invoker("spawnDustParticles")
     abstract void metallics$spawnDustParticles(Level level, BlockHitResult result, BlockState state, Vec3 vec3, HumanoidArm humanoidArm);
 
     @Inject(
+            //? if >=1.20.5 {
+            /*method = "onUseTick(Lnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/item/ItemStack;I)V",
+            *///?} else {
             method = "onUseTick",
+            //?}
             at = @At("HEAD")
     )
     public void onUseTick(Level level, LivingEntity livingEntity, ItemStack itemStack, int i, CallbackInfo ci) {
@@ -58,11 +66,20 @@ public abstract class BrushItemMixin {
                     }
 
                     if (block instanceof MBrushable brushable) {
+                        //? if >=1.21 {
+                        /*int j = self.getUseDuration(itemStack, livingEntity) - i + 1;
+                        *///?} else {
                         int j = self.getUseDuration(itemStack) - i + 1;
+                        //?}
                         boolean bl = j % 10 == 5;
                         if (bl) {
                             HumanoidArm humanoidArm = livingEntity.getUsedItemHand() == InteractionHand.MAIN_HAND ? player.getMainArm() : player.getMainArm().getOpposite();
-                            if (blockState.shouldSpawnParticlesOnBreak() && blockState.getRenderShape() != RenderShape.INVISIBLE) {
+                            //? if >=1.20.5 {
+                            /*boolean particles = blockState.shouldSpawnTerrainParticles();
+                            *///?} else {
+                            boolean particles = blockState.shouldSpawnParticlesOnBreak();
+                            //?}
+                            if (particles && blockState.getRenderShape() != RenderShape.INVISIBLE) {
                                 metallics$spawnDustParticles(level, blockHitResult, blockState, livingEntity.getViewVector(0.0F), humanoidArm);
                             }
 
@@ -73,7 +90,11 @@ public abstract class BrushItemMixin {
                                 boolean bl2 = brushableBlockEntity.brush(brushable.brushesToComplete(), level.getGameTime(), serverLevel);
                                 if (bl2) {
                                     EquipmentSlot equipmentSlot = itemStack.equals(player.getItemBySlot(EquipmentSlot.OFFHAND)) ? EquipmentSlot.OFFHAND : EquipmentSlot.MAINHAND;
+                                    //? if >=1.20.5 {
+                                    /*itemStack.hurtAndBreak(1, player, equipmentSlot);
+                                    *///?} else {
                                     itemStack.hurtAndBreak(1, livingEntity, entity -> entity.broadcastBreakEvent(equipmentSlot));
+                                    //?}
                                 }
                             }
                         }

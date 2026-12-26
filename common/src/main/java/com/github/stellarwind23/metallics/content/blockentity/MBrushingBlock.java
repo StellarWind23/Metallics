@@ -2,25 +2,21 @@ package com.github.stellarwind23.metallics.content.blockentity;
 
 import com.github.stellarwind23.metallics.util.MBlockSource;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Holder;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.RenderShape;
+import net.minecraft.world.level.block.EntityBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
-import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-@SuppressWarnings("deprecation")
-public class MBrushingBlock extends BaseEntityBlock implements MBrushable {
+public class MBrushingBlock extends Block implements MBrushable, EntityBlock {
 
     private final int tickDelay;
     private final int brushesToComplete;
@@ -53,11 +49,6 @@ public class MBrushingBlock extends BaseEntityBlock implements MBrushable {
     }
 
     @Override
-    public @NotNull RenderShape getRenderShape(BlockState blockState) {
-        return RenderShape.MODEL;
-    }
-
-    @Override
     public int brushesToComplete() {
         return this.brushesToComplete;
     }
@@ -80,11 +71,6 @@ public class MBrushingBlock extends BaseEntityBlock implements MBrushable {
     @Override
     public SoundEvent brushCompletedSound() {
         return this.brushCompletedSound;
-    }
-
-    @Override
-    public Holder<Block> arch$holder() {
-        return super.arch$holder();
     }
 
     @Override

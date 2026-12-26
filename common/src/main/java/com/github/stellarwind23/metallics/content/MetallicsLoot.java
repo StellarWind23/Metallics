@@ -104,6 +104,6 @@ public class MetallicsLoot {
     }
 
     private static ResourceLocation modLoc(String path) {
-        return new ResourceLocation(Metallics.MOD_ID, path);
+        return Metallics.id(Metallics.MOD_ID, path);
     }
 }
