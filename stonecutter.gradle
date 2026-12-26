@@ -5,7 +5,7 @@ plugins {
     id 'com.gradleup.shadow' apply false
 }
 
-stonecutter.active '1.20.1'
+stonecutter.active rootProject.minecraft_versions
 
 stonecutter.parameters {
     // Mojang renamed ResourceLocation to Identifier in 1.21.11
