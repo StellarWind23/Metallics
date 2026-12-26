@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "waxed_exposed_copper_glass_slab",
+  "ingredients": [
+    {
+      "item": "minecraft:honeycomb_block"
+    },
+    {
+      "item": "metallics:exposed_copper_glass_slab"
+    },
+    {
+      "item": "metallics:exposed_copper_glass_slab"
+    },
+    {
+      "item": "metallics:exposed_copper_glass_slab"
+    },
+    {
+      "item": "metallics:exposed_copper_glass_slab"
+    },
+    {
+      "item": "metallics:exposed_copper_glass_slab"
+    }
+  ],
+  "result": {
+    "count": 5,
+    "item": "metallics:waxed_exposed_copper_glass_slab"
+  }
+}

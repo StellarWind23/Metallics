@@ -707,21 +707,21 @@ public class MetallicsBlocks {
     static final String[] soulLanternTags =                new String[]{"minecraft:mineable/pickaxe", "minecraft:lanterns", "minecraft:piglin_repellents"};
         //Copper
     static final String[] basicCopperTags =                new String[]{"metallics:copper_blocks"};
-    static final String[] copperSlabTags =                 new String[]{"metallics:netherite_blocks", "minecraft:slabs"};
+    static final String[] copperSlabTags =                 new String[]{"metallics:copper_blocks", "minecraft:slabs"};
     static final String[] copperLadderTags =               new String[]{"metallics:copper_blocks", "minecraft:climbable"};
     static final String[] copperWallTags =                 new String[]{"metallics:copper_blocks", "minecraft:walls"};
     static final String[] copperChainTags =                new String[]{"metallics:copper_blocks", "minecraft:chains", "c:chains"};
     static final String[] copperBarsTags =                 new String[]{"metallics:copper_blocks", "minecraft:bars"};
         //Iron
     static final String[] basicIronTags =                  new String[]{"metallics:iron_blocks"};
-    static final String[] ironSlabTags =                   new String[]{"metallics:netherite_blocks", "minecraft:slabs"};
+    static final String[] ironSlabTags =                   new String[]{"metallics:iron_blocks", "minecraft:slabs"};
     static final String[] ironLadderTags =                 new String[]{"metallics:iron_blocks", "minecraft:climbable"};
     static final String[] ironWallTags =                   new String[]{"metallics:iron_blocks", "minecraft:walls"};
     static final String[] ironChainTags =                  new String[]{"metallics:iron_blocks", "minecraft:chains", "c:chains"};
     static final String[] ironBarsTags =                   new String[]{"metallics:iron_blocks", "minecraft:bars"};
         //Gold
     static final String[] basicGoldTags =                  new String[]{"metallics:gold_blocks"};
-    static final String[] goldSlabTags =                   new String[]{"metallics:netherite_blocks", "minecraft:slabs"};
+    static final String[] goldSlabTags =                   new String[]{"metallics:gold_blocks", "minecraft:slabs"};
     static final String[] goldLadderTags =                 new String[]{"metallics:gold_blocks", "minecraft:climbable"};
     static final String[] goldWallTags =                   new String[]{"metallics:gold_blocks", "minecraft:walls"};
     static final String[] goldChainTags =                  new String[]{"metallics:gold_blocks", "minecraft:chains", "c:chains"};

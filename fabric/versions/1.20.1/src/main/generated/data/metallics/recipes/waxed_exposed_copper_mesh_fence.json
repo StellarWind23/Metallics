@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "group": "waxed_exposed_copper_mesh_fence",
+  "key": {
+    "#": {
+      "item": "minecraft:waxed_exposed_copper"
+    },
+    ".": {
+      "item": "metallics:waxed_exposed_copper_mesh"
+    }
+  },
+  "pattern": [
+    "#.#",
+    "#.#"
+  ],
+  "result": {
+    "count": 4,
+    "item": "metallics:waxed_exposed_copper_mesh_fence"
+  },
+  "show_notification": true
+}

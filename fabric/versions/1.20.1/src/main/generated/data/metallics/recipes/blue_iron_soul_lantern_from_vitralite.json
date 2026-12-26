@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "blue_iron_soul_lantern",
+  "ingredients": [
+    {
+      "item": "metallics:vitralite"
+    },
+    {
+      "item": "minecraft:soul_lantern"
+    }
+  ],
+  "result": {
+    "item": "metallics:blue_iron_soul_lantern"
+  }
+}

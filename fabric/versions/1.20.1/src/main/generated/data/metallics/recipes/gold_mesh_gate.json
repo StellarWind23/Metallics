@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "#": {
+      "item": "metallics:gold_mesh"
+    },
+    ".": {
+      "item": "metallics:gold_plated_block"
+    }
+  },
+  "pattern": [
+    "#.#",
+    "#.#"
+  ],
+  "result": {
+    "count": 4,
+    "item": "metallics:gold_mesh_gate"
+  },
+  "show_notification": true
+}

@@ -72,6 +72,7 @@ public class MItemTagProvider extends FabricTagProvider.ItemTagProvider {
         // A tag can consist of nothing but references to other tags, so it has to be created for those as well
         Set<String> allTags = new LinkedHashSet<>(items.keySet());
         allTags.addAll(tagRefs.keySet());
+        allTags.addAll(optionals.keySet());
 
         for (String tag : allTags) {
             var builder = getOrCreateTagBuilder(TagKey.create(Registries.ITEM, ResourceLocation.tryParse(tag)));

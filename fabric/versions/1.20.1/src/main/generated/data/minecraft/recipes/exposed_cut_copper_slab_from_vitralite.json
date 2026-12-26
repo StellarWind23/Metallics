@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "exposed_cut_copper_slab",
+  "ingredients": [
+    {
+      "item": "metallics:vitralite"
+    },
+    {
+      "item": "minecraft:cut_copper_slab"
+    }
+  ],
+  "result": {
+    "item": "minecraft:exposed_cut_copper_slab"
+  }
+}

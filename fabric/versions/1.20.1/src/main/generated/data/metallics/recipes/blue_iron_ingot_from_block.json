@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "blue_iron_ingot",
+  "ingredients": [
+    {
+      "item": "metallics:blue_iron_block"
+    }
+  ],
+  "result": {
+    "count": 9,
+    "item": "metallics:blue_iron_ingot"
+  }
+}

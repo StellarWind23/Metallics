@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "waxed_brushed_copper_block",
+  "ingredients": [
+    {
+      "item": "minecraft:honeycomb"
+    },
+    {
+      "item": "metallics:brushed_copper_block"
+    }
+  ],
+  "result": {
+    "item": "metallics:waxed_brushed_copper_block"
+  }
+}

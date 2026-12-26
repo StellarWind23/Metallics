@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "oxidized_copper_grate",
+  "ingredients": [
+    {
+      "item": "metallics:vitralite"
+    },
+    {
+      "item": "metallics:weathered_copper_grate"
+    }
+  ],
+  "result": {
+    "item": "metallics:oxidized_copper_grate"
+  }
+}

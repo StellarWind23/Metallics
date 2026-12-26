@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "oxidized_copper_bars",
+  "ingredients": [
+    {
+      "item": "metallics:vitralite_block"
+    },
+    {
+      "item": "metallics:weathered_copper_bars"
+    },
+    {
+      "item": "metallics:weathered_copper_bars"
+    },
+    {
+      "item": "metallics:weathered_copper_bars"
+    },
+    {
+      "item": "metallics:weathered_copper_bars"
+    },
+    {
+      "item": "metallics:weathered_copper_bars"
+    }
+  ],
+  "result": {
+    "count": 5,
+    "item": "metallics:oxidized_copper_bars"
+  }
+}

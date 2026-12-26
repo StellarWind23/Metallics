@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "group": "waxed_copper_mesh_fence",
+  "key": {
+    "#": {
+      "item": "minecraft:waxed_copper_block"
+    },
+    ".": {
+      "item": "metallics:waxed_copper_mesh"
+    }
+  },
+  "pattern": [
+    "#.#",
+    "#.#"
+  ],
+  "result": {
+    "count": 4,
+    "item": "metallics:waxed_copper_mesh_fence"
+  },
+  "show_notification": true
+}

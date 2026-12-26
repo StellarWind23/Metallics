@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "exposed_copper_glass_slab",
+  "ingredients": [
+    {
+      "item": "metallics:vitralite_block"
+    },
+    {
+      "item": "metallics:copper_glass_slab"
+    },
+    {
+      "item": "metallics:copper_glass_slab"
+    },
+    {
+      "item": "metallics:copper_glass_slab"
+    },
+    {
+      "item": "metallics:copper_glass_slab"
+    },
+    {
+      "item": "metallics:copper_glass_slab"
+    }
+  ],
+  "result": {
+    "count": 5,
+    "item": "metallics:exposed_copper_glass_slab"
+  }
+}

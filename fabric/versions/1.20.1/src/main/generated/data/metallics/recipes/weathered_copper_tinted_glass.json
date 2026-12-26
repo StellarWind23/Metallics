@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "#": {
+      "item": "minecraft:tinted_glass"
+    },
+    ".": {
+      "item": "metallics:weathered_copper_nugget"
+    }
+  },
+  "pattern": [
+    " . ",
+    ".#.",
+    " . "
+  ],
+  "result": {
+    "count": 2,
+    "item": "metallics:weathered_copper_tinted_glass"
+  },
+  "show_notification": true
+}

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "brushed_blue_iron_slab",
+  "ingredients": [
+    {
+      "item": "metallics:vitralite"
+    },
+    {
+      "item": "metallics:brushed_iron_slab"
+    }
+  ],
+  "result": {
+    "item": "metallics:brushed_blue_iron_slab"
+  }
+}

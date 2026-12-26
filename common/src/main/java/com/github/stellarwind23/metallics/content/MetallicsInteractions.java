@@ -25,11 +25,15 @@ import net.minecraft.world.level.block.state.BlockState;
 
 public class MetallicsInteractions {
 
-    private static final TagKey<Item> COAL = TagKey.create(Registries.ITEM, new ResourceLocation(Metallics.MOD_ID, "coal"));
+    private static final TagKey<Item> COAL = TagKey.create(Registries.ITEM, Metallics.id(Metallics.MOD_ID, "coal"));
 
     public static void recolorCampfire(Player player, ItemStack stack, Level level, BlockPos pos, BlockState state, Block result) {
         BlockEntity old = level.getBlockEntity(pos);
+        //? if >=1.20.5 {
+        /*CompoundTag data = old != null ? old.saveWithoutMetadata(level.registryAccess()) : new CompoundTag();
+        *///?} else {
         CompoundTag data = old != null ? old.saveWithoutMetadata() : new CompoundTag();
+        //?}
 
         // Empty the old one first, so onRemove has nothing to drop (and nothing gets duplicated)
         if (old instanceof Clearable clearable) clearable.clearContent();
@@ -39,7 +43,13 @@ public class MetallicsInteractions {
 
         BlockEntity fresh = level.getBlockEntity(pos);
         if (fresh != null) {
+            //? if >=1.21.11 {
+            /*fresh.loadWithComponents(net.minecraft.world.level.storage.TagValueInput.create(net.minecraft.util.ProblemReporter.DISCARDING, level.registryAccess(), data));
+            *///?} else if >=1.20.5 {
+            /*fresh.loadWithComponents(data, level.registryAccess());
+            *///?} else {
             fresh.load(data);
+            //?}
             fresh.setChanged();
             level.sendBlockUpdated(pos, newState, newState, 3); // show the food on clients
         }

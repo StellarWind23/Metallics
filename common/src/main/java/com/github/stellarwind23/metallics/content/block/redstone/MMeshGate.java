@@ -33,6 +33,18 @@ import org.jetbrains.annotations.NotNull;
  */
 public class MMeshGate extends HorizontalDirectionalBlock {
 
+    //? if >=1.20.5 {
+    /*public static final com.mojang.serialization.MapCodec<MMeshGate> CODEC = com.mojang.serialization.codecs.RecordCodecBuilder.mapCodec(instance -> instance.group(
+            BlockSetType.CODEC.fieldOf("block_set_type").forGetter(MMeshGate::getBlockSetType),
+            propertiesCodec()
+    ).apply(instance, MMeshGate::new));
+
+    @Override
+    public @NotNull com.mojang.serialization.MapCodec<MMeshGate> codec() {
+        return CODEC;
+    }
+    *///?}
+
     public static final BooleanProperty OPEN;
     public static final BooleanProperty POWERED;
     public static final BooleanProperty IN_WALL;
@@ -59,6 +71,18 @@ public class MMeshGate extends HorizontalDirectionalBlock {
     /**
      * Roughly based on {@link net.minecraft.world.level.block.WallBlock}
      */
+    //? if >=1.21.2 {
+    /*@Override
+    public @NotNull BlockState updateShape(BlockState blockState, LevelReader levelAccessor, net.minecraft.world.level.ScheduledTickAccess ticks, BlockPos blockPos, Direction direction, BlockPos blockPos2, BlockState blockState2, net.minecraft.util.RandomSource random) {
+        Direction.Axis axis = direction.getAxis();
+        if (blockState.getValue(FACING).getClockWise().getAxis() != axis) {
+            return super.updateShape(blockState, levelAccessor, ticks, blockPos, direction, blockPos2, blockState2, random);
+        } else {
+            boolean bl = this.isWall(blockState2) || this.isWall(levelAccessor.getBlockState(blockPos.relative(direction.getOpposite())));
+            return blockState.setValue(IN_WALL, bl);
+        }
+    }
+    *///?} else {
     @Override
     public @NotNull BlockState updateShape(BlockState blockState, Direction direction, BlockState blockState2, LevelAccessor levelAccessor, BlockPos blockPos, BlockPos blockPos2) {
         Direction.Axis axis = direction.getAxis();
@@ -69,6 +93,7 @@ public class MMeshGate extends HorizontalDirectionalBlock {
             return blockState.setValue(IN_WALL, bl);
         }
     }
+    //?}
 
     @Override
     public @NotNull VoxelShape getBlockSupportShape(BlockState blockState, BlockGetter blockGetter, BlockPos blockPos) {
@@ -82,15 +107,24 @@ public class MMeshGate extends HorizontalDirectionalBlock {
         return blockState.getValue(OPEN) ? Shapes.empty() : SHAPE_COLLISION.get(axis);
     }
 
-    // 1.21.1 still passes the level & position here (1.21.2+ dropped them)
+    //? if >=1.21.2 {
+    /*@Override
+    public @NotNull VoxelShape getOcclusionShape(BlockState blockState) {
+    *///?} else {
     @Override
     public @NotNull VoxelShape getOcclusionShape(BlockState blockState, BlockGetter blockGetter, BlockPos blockPos) {
+    //?}
         Direction.Axis axis = blockState.getValue(FACING).getAxis();
         return (blockState.getValue(IN_WALL) ? SHAPE_OCCLUSION_WALL : SHAPE_OCCLUSION).get(axis);
     }
 
+    //? if >=1.20.5 {
+    /*@Override
+    public boolean isPathfindable(BlockState blockState, PathComputationType pathComputationType) {
+    *///?} else {
     @Override
     public boolean isPathfindable(BlockState blockState, BlockGetter blockGetter, BlockPos blockPos, PathComputationType pathComputationType) {
+    //?}
         switch (pathComputationType) {
             case LAND, AIR -> {
                 return blockState.getValue(OPEN);
@@ -120,8 +154,13 @@ public class MMeshGate extends HorizontalDirectionalBlock {
         return blockState.is(BlockTags.WALLS);
     }
 
+    //? if >=1.20.5 {
+    /*@Override
+    public @NotNull InteractionResult useWithoutItem(BlockState blockState, Level level, BlockPos blockPos, Player player, BlockHitResult blockHitResult) {
+    *///?} else {
     @Override
     public @NotNull InteractionResult use(BlockState blockState, Level level, BlockPos blockPos, Player player, InteractionHand interactionHand, BlockHitResult blockHitResult) {
+    //?}
         if (blockState.getValue(OPEN)) {
             blockState = blockState.setValue(OPEN, false);
             level.setBlock(blockPos, blockState, 10);
@@ -138,11 +177,50 @@ public class MMeshGate extends HorizontalDirectionalBlock {
         boolean bl = blockState.getValue(OPEN);
         level.playSound(player, blockPos, bl ? this.blockSetType.trapdoorOpen() : this.blockSetType.trapdoorClose(), SoundSource.BLOCKS, 1.0F, level.getRandom().nextFloat() * 0.1F + 0.9F);
         level.gameEvent(player, bl ? GameEvent.BLOCK_OPEN : GameEvent.BLOCK_CLOSE, blockPos);
+        //? if >=1.21.2 {
+        /*return InteractionResult.SUCCESS;
+        *///?} else {
         return InteractionResult.sidedSuccess(level.isClientSide);
+        //?}
     }
 
+    // Wind charges toggle the gate
+    //? if >=1.21.2 {
+    /*@Override
+    public void onExplosionHit(BlockState blockState, net.minecraft.server.level.ServerLevel level, BlockPos blockPos, net.minecraft.world.level.Explosion explosion, java.util.function.BiConsumer<net.minecraft.world.item.ItemStack, BlockPos> drops) {
+        if (explosion.canTriggerBlocks() && !blockState.getValue(POWERED)) toggleFromExplosion(blockState, level, blockPos);
+        super.onExplosionHit(blockState, level, blockPos, explosion, drops);
+    }
+    *///?} else if >=1.21 {
+    /*@Override
+    public void onExplosionHit(BlockState blockState, Level level, BlockPos blockPos, net.minecraft.world.level.Explosion explosion, java.util.function.BiConsumer<net.minecraft.world.item.ItemStack, BlockPos> drops) {
+        if (explosion.canTriggerBlocks() && !blockState.getValue(POWERED)) toggleFromExplosion(blockState, level, blockPos);
+        super.onExplosionHit(blockState, level, blockPos, explosion, drops);
+    }
+    *///?} else if >=1.20.5 {
+    /*@Override
+    public void onExplosionHit(BlockState blockState, Level level, BlockPos blockPos, net.minecraft.world.level.Explosion explosion, java.util.function.BiConsumer<net.minecraft.world.item.ItemStack, BlockPos> drops) {
+        if (explosion.getBlockInteraction() == net.minecraft.world.level.Explosion.BlockInteraction.TRIGGER_BLOCK && !level.isClientSide() && !blockState.getValue(POWERED)) toggleFromExplosion(blockState, level, blockPos);
+        super.onExplosionHit(blockState, level, blockPos, explosion, drops);
+    }
+    *///?}
+
+    //? if >=1.20.5 {
+    /*private void toggleFromExplosion(BlockState blockState, Level level, BlockPos blockPos) {
+        boolean wasOpen = blockState.getValue(OPEN);
+        level.setBlockAndUpdate(blockPos, blockState.setValue(OPEN, !wasOpen));
+        level.playSound(null, blockPos, wasOpen ? this.blockSetType.trapdoorClose() : this.blockSetType.trapdoorOpen(), SoundSource.BLOCKS, 1.0F, level.getRandom().nextFloat() * 0.1F + 0.9F);
+        level.gameEvent(wasOpen ? GameEvent.BLOCK_CLOSE : GameEvent.BLOCK_OPEN, blockPos, GameEvent.Context.of(blockState));
+    }
+    *///?}
+
+    //? if >=1.21.2 {
+    /*@Override
+    public void neighborChanged(BlockState blockState, Level level, BlockPos blockPos, Block block, net.minecraft.world.level.redstone.Orientation orientation, boolean bl) {
+    *///?} else {
     @Override
     public void neighborChanged(BlockState blockState, Level level, BlockPos blockPos, Block block, BlockPos neighborPos, boolean bl) {
+    //?}
         if (!level.isClientSide()) {
             boolean bl2 = level.hasNeighborSignal(blockPos);
             if (blockState.getValue(POWERED) != bl2) {

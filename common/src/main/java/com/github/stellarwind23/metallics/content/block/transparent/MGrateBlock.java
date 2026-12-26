@@ -1,5 +1,15 @@
 package com.github.stellarwind23.metallics.content.block.transparent;
 
+//? if >=1.20.5 {
+/*import net.minecraft.world.level.block.WaterloggedTransparentBlock;
+
+public class MGrateBlock extends WaterloggedTransparentBlock {
+
+    public MGrateBlock(Properties properties) {
+        super(properties);
+    }
+}
+*///?} else {
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.item.context.BlockPlaceContext;
@@ -22,6 +32,7 @@ public class MGrateBlock extends Block implements SimpleWaterloggedBlock {
 
     public MGrateBlock(Properties properties) {
         super(properties);
+        this.registerDefaultState(this.defaultBlockState().setValue(WATERLOGGED, false));
     }
 
     @Nullable
@@ -54,3 +65,4 @@ public class MGrateBlock extends Block implements SimpleWaterloggedBlock {
         WATERLOGGED = BlockStateProperties.WATERLOGGED;
     }
 }
+//?}

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "exposed_copper_tinted_glass_slab",
+  "ingredients": [
+    {
+      "item": "metallics:vitralite"
+    },
+    {
+      "item": "metallics:copper_tinted_glass_slab"
+    }
+  ],
+  "result": {
+    "item": "metallics:exposed_copper_tinted_glass_slab"
+  }
+}

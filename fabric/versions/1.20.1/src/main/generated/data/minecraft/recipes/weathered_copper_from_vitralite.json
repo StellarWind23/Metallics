@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "weathered_copper",
+  "ingredients": [
+    {
+      "item": "metallics:vitralite"
+    },
+    {
+      "item": "minecraft:exposed_copper"
+    }
+  ],
+  "result": {
+    "item": "minecraft:weathered_copper"
+  }
+}

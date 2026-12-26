@@ -34,6 +34,7 @@ public class MBlockTagProvider extends FabricTagProvider.BlockTagProvider {
         // tag id -> every block in it
         Multimap<String, Block> blocks = LinkedHashMultimap.create();
         Multimap<String, TagKey<Block>> tagRefs = LinkedHashMultimap.create();
+        Multimap<String, String> optionals = LinkedHashMultimap.create(); // "~" entries: skipped by the game if missing
 
         for(MTag<?> mTag : MTag.TAGS.getOrDefault(Registries.BLOCK, List.of())) {
             MTag<Block> iTag = (MTag<Block>) mTag;
@@ -44,6 +45,8 @@ public class MBlockTagProvider extends FabricTagProvider.BlockTagProvider {
                 //Handle values/tag refs differently
                 if(entry.startsWith("#")) {
                     tagRefs.put(id, TagKey.create(Registries.BLOCK, ResourceLocation.tryParse(entry.replace("#",""))));
+                } else if(entry.startsWith("~")) {
+                    optionals.put(id, entry.substring(1));
                 } else {
                     ResourceLocation entryId = ResourceLocation.tryParse(entry);
                     if (!BuiltInRegistries.BLOCK.containsKey(entryId)) {
@@ -67,6 +70,7 @@ public class MBlockTagProvider extends FabricTagProvider.BlockTagProvider {
         // A tag can consist of nothing but references to other tags, so it has to be created for those as well
         Set<String> allTags = new LinkedHashSet<>(blocks.keySet());
         allTags.addAll(tagRefs.keySet());
+        allTags.addAll(optionals.keySet());
 
         for (String tag : allTags) {
             var builder = getOrCreateTagBuilder(TagKey.create(Registries.BLOCK, ResourceLocation.tryParse(tag)));
@@ -80,6 +84,15 @@ public class MBlockTagProvider extends FabricTagProvider.BlockTagProvider {
             //Add all tag refs
             for(TagKey<Block> tagRef : tagRefs.get(tag)) {
                 builder.addTag(tagRef);
+            }
+
+            //Add all optional blocks & tag refs
+            for(String optional : optionals.get(tag)) {
+                if(optional.startsWith("#")) {
+                    builder.addOptionalTag(TagKey.create(Registries.BLOCK, ResourceLocation.tryParse(optional.substring(1))));
+                } else {
+                    builder.addOptional(ResourceLocation.tryParse(optional));
+                }
             }
         }
     }

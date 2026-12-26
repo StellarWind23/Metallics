@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "#": {
+      "item": "metallics:iron_plated_block"
+    },
+    ".": {
+      "item": "metallics:iron_mesh"
+    }
+  },
+  "pattern": [
+    "#.#",
+    "#.#"
+  ],
+  "result": {
+    "count": 4,
+    "item": "metallics:iron_mesh_fence"
+  },
+  "show_notification": true
+}

@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "#": {
+      "item": "minecraft:weathered_copper"
+    },
+    ".": {
+      "item": "metallics:weathered_copper_mesh"
+    }
+  },
+  "pattern": [
+    "#.#",
+    "#.#"
+  ],
+  "result": {
+    "count": 4,
+    "item": "metallics:weathered_copper_mesh_fence"
+  },
+  "show_notification": true
+}

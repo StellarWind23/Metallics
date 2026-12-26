@@ -1,0 +1,35 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "metallics:netherite_salt"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "has_vitralite": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "metallics:vitralite"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_vitralite",
+      "has_the_recipe"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "metallics:netherite_salt"
+    ]
+  },
+  "sends_telemetry_event": false
+}

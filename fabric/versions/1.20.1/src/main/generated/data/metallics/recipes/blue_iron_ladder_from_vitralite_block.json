@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "blue_iron_ladder",
+  "ingredients": [
+    {
+      "item": "metallics:vitralite_block"
+    },
+    {
+      "item": "metallics:iron_ladder"
+    },
+    {
+      "item": "metallics:iron_ladder"
+    },
+    {
+      "item": "metallics:iron_ladder"
+    },
+    {
+      "item": "metallics:iron_ladder"
+    },
+    {
+      "item": "metallics:iron_ladder"
+    }
+  ],
+  "result": {
+    "count": 5,
+    "item": "metallics:blue_iron_ladder"
+  }
+}

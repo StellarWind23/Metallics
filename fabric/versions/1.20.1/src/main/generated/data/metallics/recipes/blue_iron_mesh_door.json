@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "group": "blue_iron_mesh_door",
+  "key": {
+    "#": {
+      "item": "metallics:blue_iron_plated_block"
+    },
+    ".": {
+      "item": "metallics:blue_iron_mesh"
+    }
+  },
+  "pattern": [
+    "#.",
+    "#.",
+    "#."
+  ],
+  "result": {
+    "count": 3,
+    "item": "metallics:blue_iron_mesh_door"
+  },
+  "show_notification": true
+}

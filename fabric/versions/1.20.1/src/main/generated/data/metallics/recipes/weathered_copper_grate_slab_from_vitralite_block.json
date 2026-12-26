@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "weathered_copper_grate_slab",
+  "ingredients": [
+    {
+      "item": "metallics:vitralite_block"
+    },
+    {
+      "item": "metallics:exposed_copper_grate_slab"
+    },
+    {
+      "item": "metallics:exposed_copper_grate_slab"
+    },
+    {
+      "item": "metallics:exposed_copper_grate_slab"
+    },
+    {
+      "item": "metallics:exposed_copper_grate_slab"
+    },
+    {
+      "item": "metallics:exposed_copper_grate_slab"
+    }
+  ],
+  "result": {
+    "count": 5,
+    "item": "metallics:weathered_copper_grate_slab"
+  }
+}

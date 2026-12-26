@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "exposed_copper_lamp",
+  "ingredients": [
+    {
+      "item": "metallics:vitralite_block"
+    },
+    {
+      "item": "metallics:copper_lamp"
+    },
+    {
+      "item": "metallics:copper_lamp"
+    },
+    {
+      "item": "metallics:copper_lamp"
+    },
+    {
+      "item": "metallics:copper_lamp"
+    },
+    {
+      "item": "metallics:copper_lamp"
+    }
+  ],
+  "result": {
+    "count": 5,
+    "item": "metallics:exposed_copper_lamp"
+  }
+}

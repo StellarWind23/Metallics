@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "blue_iron_button",
+  "ingredients": [
+    {
+      "item": "metallics:vitralite"
+    },
+    {
+      "item": "metallics:iron_button"
+    }
+  ],
+  "result": {
+    "item": "metallics:blue_iron_button"
+  }
+}

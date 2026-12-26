@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "metallics:veridian_campfire",
+    "metallics:ferrous_campfire",
+    "metallics:pale_campfire",
+    "metallics:azure_campfire",
+    "metallics:infernal_campfire"
+  ]
+}

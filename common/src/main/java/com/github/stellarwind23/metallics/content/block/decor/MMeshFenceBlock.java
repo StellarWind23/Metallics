@@ -35,6 +35,15 @@ import java.util.function.Function;
 @SuppressWarnings("deprecation")
 public class MMeshFenceBlock extends Block implements SimpleWaterloggedBlock {
 
+    //? if >=1.20.5 {
+    /*public static final com.mojang.serialization.MapCodec<MMeshFenceBlock> CODEC = simpleCodec(MMeshFenceBlock::new);
+
+    @Override
+    public @NotNull com.mojang.serialization.MapCodec<MMeshFenceBlock> codec() {
+        return CODEC;
+    }
+    *///?}
+
     public static final BooleanProperty UP;
     public static final EnumProperty<WallSide> EAST;
     public static final EnumProperty<WallSide> NORTH;
@@ -105,8 +114,13 @@ public class MMeshFenceBlock extends Block implements SimpleWaterloggedBlock {
         return this.collisionShapes.apply(blockState);
     }
 
+    //? if >=1.20.5 {
+    /*@Override
+    public boolean isPathfindable(BlockState blockState, PathComputationType pathComputationType) {
+    *///?} else {
     @Override
     public boolean isPathfindable(BlockState blockState, BlockGetter blockGetter, BlockPos blockPos, PathComputationType pathComputationType) {
+    //?}
         return false;
     }
 
@@ -139,7 +153,20 @@ public class MMeshFenceBlock extends Block implements SimpleWaterloggedBlock {
         return this.updateShape(levelReader, blockState6, blockPos6, blockState5, bl, bl2, bl3, bl4);
     }
 
-    // 1.21.1: the old signature, with a LevelAccessor (which is also a LevelReader) in place of LevelReader + ScheduledTickAccess + RandomSource
+    //? if >=1.21.2 {
+    /*@Override
+    public @NotNull BlockState updateShape(BlockState blockState, LevelReader levelAccessor, net.minecraft.world.level.ScheduledTickAccess ticks, BlockPos blockPos, Direction direction, BlockPos blockPos2, BlockState blockState2, net.minecraft.util.RandomSource random) {
+        if (blockState.getValue(WATERLOGGED)) {
+            ticks.scheduleTick(blockPos, Fluids.WATER, Fluids.WATER.getTickDelay(levelAccessor));
+        }
+
+        if (direction == Direction.DOWN) {
+            return super.updateShape(blockState, levelAccessor, ticks, blockPos, direction, blockPos2, blockState2, random);
+        } else {
+            return direction == Direction.UP ? this.topUpdate(levelAccessor, blockState, blockPos2, blockState2) : this.sideUpdate(levelAccessor, blockPos, blockState, blockPos2, blockState2, direction);
+        }
+    }
+    *///?} else {
     @Override
     public @NotNull BlockState updateShape(BlockState blockState, Direction direction, BlockState blockState2, LevelAccessor levelAccessor, BlockPos blockPos, BlockPos blockPos2) {
         if (blockState.getValue(WATERLOGGED)) {
@@ -152,6 +179,7 @@ public class MMeshFenceBlock extends Block implements SimpleWaterloggedBlock {
             return direction == Direction.UP ? this.topUpdate(levelAccessor, blockState, blockPos2, blockState2) : this.sideUpdate(levelAccessor, blockPos, blockState, blockPos2, blockState2, direction);
         }
     }
+    //?}
 
     private static boolean isConnected(BlockState blockState, Property<WallSide> property) {
         return blockState.getValue(property) != WallSide.NONE;
@@ -262,9 +290,13 @@ public class MMeshFenceBlock extends Block implements SimpleWaterloggedBlock {
         return blockState.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(blockState);
     }
 
-    // 1.21.1 still passes the level & position here (1.21.2+ dropped them)
+    //? if >=1.21.2 {
+    /*@Override
+    public boolean propagatesSkylightDown(BlockState blockState) {
+    *///?} else {
     @Override
     public boolean propagatesSkylightDown(BlockState blockState, BlockGetter blockGetter, BlockPos blockPos) {
+    //?}
         return !blockState.getValue(WATERLOGGED);
     }
 

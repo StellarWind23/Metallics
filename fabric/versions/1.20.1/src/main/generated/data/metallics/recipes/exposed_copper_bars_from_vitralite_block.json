@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "exposed_copper_bars",
+  "ingredients": [
+    {
+      "item": "metallics:vitralite_block"
+    },
+    {
+      "item": "metallics:copper_bars"
+    },
+    {
+      "item": "metallics:copper_bars"
+    },
+    {
+      "item": "metallics:copper_bars"
+    },
+    {
+      "item": "metallics:copper_bars"
+    },
+    {
+      "item": "metallics:copper_bars"
+    }
+  ],
+  "result": {
+    "count": 5,
+    "item": "metallics:exposed_copper_bars"
+  }
+}
