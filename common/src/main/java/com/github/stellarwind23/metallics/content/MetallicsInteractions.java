@@ -1,4 +1,4 @@
-package com.github.stellarwind23.metallics.content.event;
+package com.github.stellarwind23.metallics.content;
 
 import com.github.stellarwind23.metallics.init.Metallics;
 import dev.architectury.event.EventResult;

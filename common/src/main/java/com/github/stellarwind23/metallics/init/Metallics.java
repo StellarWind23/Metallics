@@ -1,7 +1,7 @@
 package com.github.stellarwind23.metallics.init;
 
 import com.github.stellarwind23.metallics.content.particle.MetallicsParticleTypes;
-import com.github.stellarwind23.metallics.content.event.MetallicsInteractions;
+import com.github.stellarwind23.metallics.content.MetallicsInteractions;
 import com.github.stellarwind23.metallics.content.blockentity.MetallicsBlockEntityTypes;
 import com.github.stellarwind23.metallics.content.block.MetallicsBlocks;
 import com.github.stellarwind23.metallics.content.MetallicsLoot;

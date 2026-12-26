@@ -14,13 +14,13 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.armortrim.TrimMaterial;
+import net.minecraft.world.level.block.Block;
 
 import java.util.HashMap;
 
 public class MetallicsItems {
 
     private static DeferredRegister<Item> ITEMS;
-    private static final HashMap<Item, MCampfireBlock> COLORING_MAP = new HashMap<>();
 
     public static ResourceKey<TrimMaterial> EXPOSED_COPPER_TRIM;
     public static ResourceKey<TrimMaterial> WEATHERED_COPPER_TRIM;
@@ -907,11 +907,11 @@ public class MetallicsItems {
     }
 
     public static void coloringInit() {
-        registerColoring(COPPER_SALT.get(), MetallicsBlocks.VERIDIAN_CAMPFIRE.get());
-        registerColoring(IRON_SALT.get(), MetallicsBlocks.FERROUS_CAMPFIRE.get());
-        registerColoring(BLUE_IRON_SALT.get(), MetallicsBlocks.PALE_CAMPFIRE.get());
-        registerColoring(GOLD_SALT.get(), MetallicsBlocks.AZURE_CAMPFIRE.get());
-        registerColoring(NETHERITE_SALT.get(), MetallicsBlocks.INFERNAL_CAMPFIRE.get());
+        new MColoringEntry(COPPER_SALT.get(), MetallicsBlocks.VERIDIAN_CAMPFIRE.get(), MetallicsBlocks.VERIDIAN_TORCH.get(), MetallicsBlocks.VERIDIAN_WALL_TORCH.get());
+        new MColoringEntry(IRON_SALT.get(), MetallicsBlocks.FERROUS_CAMPFIRE.get(), MetallicsBlocks.FERROUS_TORCH.get(), MetallicsBlocks.FERROUS_WALL_TORCH.get());
+        new MColoringEntry(BLUE_IRON_SALT.get(), MetallicsBlocks.PALE_CAMPFIRE.get(), MetallicsBlocks.PALE_TORCH.get(), MetallicsBlocks.PALE_WALL_TORCH.get());
+        new MColoringEntry(GOLD_SALT.get(), MetallicsBlocks.AZURE_CAMPFIRE.get(), MetallicsBlocks.AZURE_TORCH.get(), MetallicsBlocks.AZURE_WALL_TORCH.get());
+        new MColoringEntry(NETHERITE_SALT.get(), MetallicsBlocks.INFERNAL_CAMPFIRE.get(), MetallicsBlocks.INFERNAL_TORCH.get(), MetallicsBlocks.INFERNAL_WALL_TORCH.get());
     }
 
     @SuppressWarnings("UnstableApiUsage")
@@ -943,17 +943,5 @@ public class MetallicsItems {
             throw new IllegalStateException("There is no vanilla item " + id);
         }
         mItem.handOverInstance(id, mItem.itemSource().resolve(null));
-    }
-
-    public static void registerColoring(Item salt, MCampfireBlock campfireBlock) {
-        COLORING_MAP.put(salt, campfireBlock);
-    }
-
-    public static boolean isColoringItem(ItemStack salt) {
-        return COLORING_MAP.containsKey(salt.getItem());
-    }
-
-    public static MCampfireBlock getColorResult(ItemStack salt) {
-        return COLORING_MAP.get(salt.getItem());
     }
 }
