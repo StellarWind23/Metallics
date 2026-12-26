@@ -7,19 +7,24 @@ import com.github.stellarwind23.metallics.util.MBlock;
 import com.github.stellarwind23.metallics.util.MLootTable;
 import dev.architectury.event.events.common.LootEvent;
 import dev.architectury.registry.level.entity.trade.TradeRegistry;
-import net.minecraft.advancements.critereon.LocationPredicate;
+import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.trading.MerchantOffer;
 import net.minecraft.world.level.biome.Biomes;
+import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
 import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction;
-import net.minecraft.world.level.storage.loot.predicates.LocationCheck;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
+import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
+import net.minecraft.world.level.storage.loot.predicates.LootItemConditionType;
+import net.minecraft.world.level.storage.loot.predicates.LootItemConditions;
 import net.minecraft.world.level.storage.loot.predicates.LootItemRandomChanceCondition;
 import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
 import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
+import net.minecraft.world.phys.Vec3;
 
 import java.util.HashSet;
 import java.util.Objects;
@@ -34,28 +39,53 @@ public class MetallicsLoot {
 
     private static void initTrades() {
                 // Common pool: cheaper, shows up more often
-        TradeRegistry.registerTradeForWanderingTrader(false, (trader, random) -> new MerchantOffer(
-                new ItemStack(Items.EMERALD, 2),
-                new ItemStack(MetallicsItems.VITRALITE.get(), 4), 8, 1, 0.05F));
+        TradeRegistry.registerTradeForWanderingTrader(false, (trader, random) -> offer(2, new ItemStack(MetallicsItems.VITRALITE.get(), 4), 8));
 
                 // Rare pool: the block
-        TradeRegistry.registerTradeForWanderingTrader(true, (trader, random) -> new MerchantOffer(
-                new ItemStack(Items.EMERALD, 10),
-                new ItemStack(MetallicsItems.VITRALITE_BLOCK.get()), 4, 1, 0.05F));
+        TradeRegistry.registerTradeForWanderingTrader(true, (trader, random) -> offer(10, new ItemStack(MetallicsItems.VITRALITE_BLOCK.get()), 4));
+    }
+
+    private static MerchantOffer offer(int emeralds, ItemStack result, int maxUses) {
+        //? if >=1.20.5 {
+        /*return new MerchantOffer(new net.minecraft.world.item.trading.ItemCost(Items.EMERALD, emeralds), result, maxUses, 1, 0.05F);
+        *///?} else {
+        return new MerchantOffer(new ItemStack(Items.EMERALD, emeralds), result, maxUses, 1, 0.05F);
+        //?}
     }
 
     private static void initChestLoot() {
-        LootEvent.MODIFY_LOOT_TABLE.register((lootData, id, context, builtin) -> {
-            if (!id.getNamespace().equals("minecraft")) return;
-
-            switch (id.getPath()) {
-                case "chests/desert_pyramid" -> context.addPool(pool(0.5F, 3, 8));
-                case "chests/village/village_weaponsmith" -> context.addPool(pool(0.5F, 2, 6).when(LocationCheck.checkLocation(LocationPredicate.Builder.location().setBiome(Biomes.DESERT))));
-                case "chests/underwater_ruin_small", "chests/underwater_ruin_big" -> context.addPool(pool(0.3F, 1, 4));case "chests/shipwreck_supply", "chests/shipwreck_treasure" -> context.addPool(pool(0.35F, 2, 6));
-                default -> {}
-            }
-        });
+        //? if >=1.20.5 {
+        /*LootEvent.MODIFY_LOOT_TABLE.register((key, context, builtin) -> addChestLoot(key.location(), context));
+        *///?} else {
+        LootEvent.MODIFY_LOOT_TABLE.register((lootData, id, context, builtin) -> addChestLoot(id, context));
+        //?}
     }
+
+    private static void addChestLoot(ResourceLocation id, LootEvent.LootTableModificationContext context) {
+        if (!id.getNamespace().equals("minecraft")) return;
+
+        switch (id.getPath()) {
+            case "chests/desert_pyramid" -> context.addPool(pool(0.5F, 3, 8));
+            case "chests/village/village_weaponsmith" -> context.addPool(pool(0.5F, 2, 6).when(() -> IN_DESERT));
+            case "chests/underwater_ruin_small", "chests/underwater_ruin_big" -> context.addPool(pool(0.3F, 1, 4));
+            case "chests/shipwreck_supply", "chests/shipwreck_treasure" -> context.addPool(pool(0.35F, 2, 6));
+            default -> {}
+        }
+    }
+
+    /** Checked by hand, because building vanilla's biome predicate needs registry access from 1.20.5 on. */
+    private static final LootItemCondition IN_DESERT = new LootItemCondition() {
+        @Override
+        public LootItemConditionType getType() {
+            return LootItemConditions.LOCATION_CHECK;
+        }
+
+        @Override
+        public boolean test(LootContext context) {
+            Vec3 origin = context.getParamOrNull(LootContextParams.ORIGIN);
+            return origin != null && context.getLevel().getBiome(BlockPos.containing(origin)).is(Biomes.DESERT);
+        }
+    };
 
     /** 4:1 odds of loose vitralite over a single block. */
     private static LootPool.Builder pool(float chance, int min, int max) {
