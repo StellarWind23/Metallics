@@ -13,7 +13,6 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.stats.Stats;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.Container;
 import net.minecraft.world.Containers;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -24,7 +23,6 @@ import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ShovelItem;
 import net.minecraft.world.item.context.BlockPlaceContext;
-import net.minecraft.world.item.crafting.*;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
@@ -55,7 +53,6 @@ import java.util.Optional;
 /**
  * Based {@link CampfireBlock}
  */
-@SuppressWarnings("deprecation")
 public class MCampfireBlock extends BaseEntityBlock implements SimpleWaterloggedBlock {
 
     public static final BooleanProperty LIT;
@@ -74,30 +71,62 @@ public class MCampfireBlock extends BaseEntityBlock implements SimpleWaterlogged
         this.registerDefaultState(this.stateDefinition.any().setValue(LIT, true).setValue(SIGNAL_FIRE, false).setValue(WATERLOGGED, false).setValue(FACING, Direction.NORTH));
     }
 
+    //? if >=1.20.5 {
+    /*public static final com.mojang.serialization.MapCodec<MCampfireBlock> CODEC = com.mojang.serialization.codecs.RecordCodecBuilder.mapCodec(instance -> instance.group(
+            com.mojang.serialization.Codec.intRange(0, 1000).fieldOf("fire_damage").forGetter(block -> block.fireDamage),
+            ResourceLocation.CODEC.fieldOf("particle_type").forGetter(block -> block.campfireParticle),
+            propertiesCodec()
+    ).apply(instance, MCampfireBlock::new));
+
+    @Override
+    public @NotNull com.mojang.serialization.MapCodec<MCampfireBlock> codec() {
+        return CODEC;
+    }
+    *///?}
+
     @Override
     public @NotNull RenderShape getRenderShape(BlockState blockState) {
         return RenderShape.MODEL;
     }
 
 
+    // Only the method Minecraft calls (and its return type) changes, so the logic is shared
+    //? if >=1.20.5 {
+    /*@Override
+    public @NotNull net.minecraft.world.ItemInteractionResult useItemOn(ItemStack stack, BlockState blockState, Level level, BlockPos blockPos, Player player, InteractionHand hand, BlockHitResult hit) {
+        return switch (this.interact(blockState, level, blockPos, player, hand)) {
+            case SUCCESS -> net.minecraft.world.ItemInteractionResult.SUCCESS;
+            case CONSUME -> net.minecraft.world.ItemInteractionResult.CONSUME;
+            default -> net.minecraft.world.ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        };
+    }
+    *///?} else {
     @Override
-    public @NotNull InteractionResult use(BlockState blockState, Level level, BlockPos blockPos, Player player, InteractionHand interactionHand, BlockHitResult blockHitResult) {
-        ItemStack held = player.getItemInHand(interactionHand);
+    public @NotNull InteractionResult use(BlockState blockState, Level level, BlockPos blockPos, Player player, InteractionHand hand, BlockHitResult hit) {
+        return this.interact(blockState, level, blockPos, player, hand);
+    }
+    //?}
+
+    /** Dousing with a shovel, or placing food */
+    private InteractionResult interact(BlockState blockState, Level level, BlockPos blockPos, Player player, InteractionHand hand) {
+        ItemStack held = player.getItemInHand(hand);
         if (held.getItem() instanceof ShovelItem && blockState.getValue(LIT)) {
             if (!level.isClientSide) {
                 level.levelEvent(null, 1009, blockPos, 0); // extinguish sound
                 level.setBlock(blockPos, blockState.setValue(LIT, false), 11);
-                held.hurtAndBreak(1, player, p -> p.broadcastBreakEvent(interactionHand));
+                //? if >=1.20.5 {
+                /*held.hurtAndBreak(1, player, LivingEntity.getSlotForHand(hand));
+                *///?} else {
+                held.hurtAndBreak(1, player, p -> p.broadcastBreakEvent(hand));
+                //?}
             }
             return InteractionResult.sidedSuccess(level.isClientSide);
         }
 
-        BlockEntity blockEntity = level.getBlockEntity(blockPos);
-        if (blockEntity instanceof MCampfireBlockEntity campfireBlockEntity) {
-            ItemStack itemStack = player.getItemInHand(interactionHand);
-            Optional<CampfireCookingRecipe> optional = campfireBlockEntity.getCookableRecipe(itemStack);
-            if (optional.isPresent()) {
-                if (!level.isClientSide && campfireBlockEntity.placeFood(player, itemStack, optional.get().getCookingTime())) {
+        if (level.getBlockEntity(blockPos) instanceof MCampfireBlockEntity campfire) {
+            Optional<Integer> cookingTime = campfire.getCookingTime(held);
+            if (cookingTime.isPresent()) {
+                if (!level.isClientSide && campfire.placeFood(player, held, cookingTime.get())) {
                     player.awardStat(Stats.INTERACT_WITH_CAMPFIRE);
                     return InteractionResult.SUCCESS;
                 }
@@ -111,7 +140,11 @@ public class MCampfireBlock extends BaseEntityBlock implements SimpleWaterlogged
 
     public void entityInside(BlockState blockState, Level level, BlockPos blockPos, Entity entity) {
         if (blockState.getValue(LIT) && entity instanceof LivingEntity) {
+            //? if >=1.21 {
+            /*entity.hurt(level.damageSources().campfire(), (float)this.fireDamage);
+            *///?} else {
             entity.hurt(level.damageSources().inFire(), (float)this.fireDamage);
+            //?}
         }
 
         super.entityInside(blockState, level, blockPos, entity);
@@ -253,8 +286,7 @@ public class MCampfireBlock extends BaseEntityBlock implements SimpleWaterlogged
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState blockState, BlockEntityType<T> blockEntityType) {
         if (level instanceof ServerLevel serverLevel) {
             if (blockState.getValue(LIT)) {
-                RecipeManager.CachedCheck<Container, CampfireCookingRecipe> cachedCheck = RecipeManager.createCheck(RecipeType.CAMPFIRE_COOKING);
-                return createTickerHelper(blockEntityType, MetallicsBlockEntityTypes.CAMPFIRE.get(), (levelx, blockPos, blockStatex, mCampfireBlockEntity) -> MCampfireBlockEntity.cookTick(serverLevel, blockPos, blockStatex, mCampfireBlockEntity, cachedCheck));
+                return createTickerHelper(blockEntityType, MetallicsBlockEntityTypes.CAMPFIRE.get(), (levelx, blockPos, blockStatex, mCampfireBlockEntity) -> MCampfireBlockEntity.cookTick(serverLevel, blockPos, blockStatex, mCampfireBlockEntity));
             } else {
                 return createTickerHelper(blockEntityType, MetallicsBlockEntityTypes.CAMPFIRE.get(), MCampfireBlockEntity::cooldownTick);
             }
@@ -263,8 +295,13 @@ public class MCampfireBlock extends BaseEntityBlock implements SimpleWaterlogged
         }
     }
 
+    //? if >=1.20.5 {
+    /*@Override
+    public boolean isPathfindable(BlockState blockState, PathComputationType pathComputationType) {
+    *///?} else {
     @Override
     public boolean isPathfindable(BlockState blockState, BlockGetter blockGetter, BlockPos blockPos, PathComputationType pathComputationType) {
+    //?}
         return false;
     }
 

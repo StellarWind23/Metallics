@@ -38,9 +38,6 @@ public class MCampfireBlockEntity extends BlockEntity implements Clearable {
     private final NonNullList<ItemStack> items;
     private final int[] cookingProgress;
     private final int[] cookingTime;
-    private final RecipeManager.CachedCheck<Container, CampfireCookingRecipe> quickCheck =
-            RecipeManager.createCheck(RecipeType.CAMPFIRE_COOKING);
-
     public MCampfireBlockEntity(BlockPos blockPos, BlockState blockState) {
         super(MetallicsBlockEntityTypes.CAMPFIRE.get(), blockPos, blockState);
         this.items = NonNullList.withSize(4, ItemStack.EMPTY);
@@ -56,8 +53,7 @@ public class MCampfireBlockEntity extends BlockEntity implements Clearable {
             ServerLevel serverLevel,
             BlockPos blockPos,
             BlockState blockState,
-            MCampfireBlockEntity mCampfireBlockEntity,
-            RecipeManager.CachedCheck<Container, CampfireCookingRecipe> cachedCheck
+            MCampfireBlockEntity mCampfireBlockEntity
     ) {
         boolean bl = false;
 
@@ -67,10 +63,7 @@ public class MCampfireBlockEntity extends BlockEntity implements Clearable {
                 bl = true;
                 mCampfireBlockEntity.cookingProgress[i]++;
                 if (mCampfireBlockEntity.cookingProgress[i] >= mCampfireBlockEntity.cookingTime[i]) {
-                    Container container = new SimpleContainer(itemStack);
-                    ItemStack itemStack2 = cachedCheck.getRecipeFor(container, serverLevel)
-                            .map(recipeHolder -> recipeHolder.assemble(container, serverLevel.registryAccess()))
-                            .orElse(itemStack);
+                    ItemStack itemStack2 = mCampfireBlockEntity.cook(itemStack, serverLevel);
                     if (itemStack2.isItemEnabled(serverLevel.enabledFeatures())) {
                         Containers.dropItemStack(serverLevel, blockPos.getX(), blockPos.getY(), blockPos.getZ(), itemStack2);
                         mCampfireBlockEntity.items.set(i, ItemStack.EMPTY);
@@ -125,11 +118,71 @@ public class MCampfireBlockEntity extends BlockEntity implements Clearable {
         }
     }
 
+    //? if >=1.20.5 {
+    /*@Override
+    protected void loadAdditional(CompoundTag compoundTag, net.minecraft.core.HolderLookup.Provider registries) {
+        super.loadAdditional(compoundTag, registries);
+        this.items.clear();
+        ContainerHelper.loadAllItems(compoundTag, this.items, registries);
+        this.loadProgress(compoundTag);
+    }
+
+    @Override
+    protected void saveAdditional(CompoundTag compoundTag, net.minecraft.core.HolderLookup.Provider registries) {
+        super.saveAdditional(compoundTag, registries);
+        ContainerHelper.saveAllItems(compoundTag, this.items, true, registries);
+        this.saveProgress(compoundTag);
+    }
+
+    @Override
+    public @NotNull CompoundTag getUpdateTag(net.minecraft.core.HolderLookup.Provider registries) {
+        CompoundTag compoundTag = new CompoundTag();
+        ContainerHelper.saveAllItems(compoundTag, this.items, true, registries);
+        return compoundTag;
+    }
+
+    // The food also travels with the block's item components
+    @Override
+    protected void applyImplicitComponents(BlockEntity.DataComponentInput input) {
+        super.applyImplicitComponents(input);
+        input.getOrDefault(net.minecraft.core.component.DataComponents.CONTAINER, net.minecraft.world.item.component.ItemContainerContents.EMPTY).copyInto(this.items);
+    }
+
+    @Override
+    protected void collectImplicitComponents(net.minecraft.core.component.DataComponentMap.Builder builder) {
+        super.collectImplicitComponents(builder);
+        builder.set(net.minecraft.core.component.DataComponents.CONTAINER, net.minecraft.world.item.component.ItemContainerContents.fromItems(this.items));
+    }
+
+    @Override
+    public void removeComponentsFromTag(CompoundTag compoundTag) {
+        compoundTag.remove("Items");
+    }
+    *///?} else {
     @Override
     public void load(CompoundTag compoundTag) {
         super.load(compoundTag);
         this.items.clear();
         ContainerHelper.loadAllItems(compoundTag, this.items);
+        this.loadProgress(compoundTag);
+    }
+
+    @Override
+    protected void saveAdditional(CompoundTag compoundTag) {
+        super.saveAdditional(compoundTag);
+        ContainerHelper.saveAllItems(compoundTag, this.items, true);
+        this.saveProgress(compoundTag);
+    }
+
+    @Override
+    public @NotNull CompoundTag getUpdateTag() {
+        CompoundTag compoundTag = new CompoundTag();
+        ContainerHelper.saveAllItems(compoundTag, this.items, true);
+        return compoundTag;
+    }
+    //?}
+
+    private void loadProgress(CompoundTag compoundTag) {
         if (compoundTag.contains("CookingTimes", 11)) {
             int[] times = compoundTag.getIntArray("CookingTimes");
             System.arraycopy(times, 0, this.cookingProgress, 0, Math.min(this.cookingProgress.length, times.length));
@@ -141,19 +194,58 @@ public class MCampfireBlockEntity extends BlockEntity implements Clearable {
         }
     }
 
-    @Override
-    protected void saveAdditional(CompoundTag compoundTag) {
-        super.saveAdditional(compoundTag);
-        ContainerHelper.saveAllItems(compoundTag, this.items, true);
+    private void saveProgress(CompoundTag compoundTag) {
         compoundTag.putIntArray("CookingTimes", this.cookingProgress);
         compoundTag.putIntArray("CookingTotalTimes", this.cookingTime);
     }
 
-    public Optional<CampfireCookingRecipe> getCookableRecipe(ItemStack stack) {
+    /** @return how long this stack takes to cook, or empty if it can't be cooked or there's no free slot */
+    public Optional<Integer> getCookingTime(ItemStack stack) {
         return this.items.stream().noneMatch(ItemStack::isEmpty)
                 ? Optional.empty()
-                : this.quickCheck.getRecipeFor(new SimpleContainer(stack), this.level);
+                : this.findCookingTime(stack);
     }
+
+    // Recipe lookup is the only part of cooking that differs between versions, so it all lives here
+    //? if >=1.21 {
+    /*private final RecipeManager.CachedCheck<net.minecraft.world.item.crafting.SingleRecipeInput, CampfireCookingRecipe> quickCheck =
+            RecipeManager.createCheck(RecipeType.CAMPFIRE_COOKING);
+
+    private Optional<Integer> findCookingTime(ItemStack stack) {
+        return this.quickCheck.getRecipeFor(new net.minecraft.world.item.crafting.SingleRecipeInput(stack), this.level)
+                .map(holder -> holder.value().getCookingTime());
+    }
+
+    private ItemStack cook(ItemStack stack, ServerLevel serverLevel) {
+        net.minecraft.world.item.crafting.SingleRecipeInput input = new net.minecraft.world.item.crafting.SingleRecipeInput(stack);
+        return this.quickCheck.getRecipeFor(input, serverLevel)
+                .map(holder -> holder.value().assemble(input, serverLevel.registryAccess()))
+                .orElse(stack);
+    }
+    *///?} else {
+    private final RecipeManager.CachedCheck<Container, CampfireCookingRecipe> quickCheck =
+            RecipeManager.createCheck(RecipeType.CAMPFIRE_COOKING);
+
+    private Optional<Integer> findCookingTime(ItemStack stack) {
+        return this.quickCheck.getRecipeFor(new SimpleContainer(stack), this.level)
+                //? if >=1.20.5 {
+                /*.map(holder -> holder.value().getCookingTime());
+                *///?} else {
+                .map(recipe -> recipe.getCookingTime());
+                //?}
+    }
+
+    private ItemStack cook(ItemStack stack, ServerLevel serverLevel) {
+        Container container = new SimpleContainer(stack);
+        return this.quickCheck.getRecipeFor(container, serverLevel)
+                //? if >=1.20.5 {
+                /*.map(holder -> holder.value().assemble(container, serverLevel.registryAccess()))
+                *///?} else {
+                .map(recipe -> recipe.assemble(container, serverLevel.registryAccess()))
+                //?}
+                .orElse(stack);
+    }
+    //?}
 
     public boolean placeFood(@Nullable LivingEntity entity, ItemStack stack, int cookTime) {
         for (int i = 0; i < this.items.size(); ++i) {
@@ -187,13 +279,6 @@ public class MCampfireBlockEntity extends BlockEntity implements Clearable {
     @Override
     public ClientboundBlockEntityDataPacket getUpdatePacket() {
         return ClientboundBlockEntityDataPacket.create(this);
-    }
-
-    @Override
-    public @NotNull CompoundTag getUpdateTag() {
-        CompoundTag compoundTag = new CompoundTag();
-        ContainerHelper.saveAllItems(compoundTag, this.items, true);
-        return compoundTag;
     }
 
     @Override
