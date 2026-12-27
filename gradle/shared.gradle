@@ -45,8 +45,11 @@ publishing {
     }
 }
 
-if (stonecutter.eval(stonecutter.current.version, '>=1.21')) {
-    tasks.withType(ProcessResources).configureEach {
+tasks.withType(ProcessResources).configureEach {
+    // Run Stonecutter first, because we read the files it writes
+    dependsOn tasks.matching { it.name == 'stonecutterGenerate' }
+
+    if (stonecutter.eval(stonecutter.current.version, '>=1.21')) {
         filesMatching('data/*/structures/**') {
             path = path.replaceFirst('/structures/', '/structure/')
         }
