@@ -1,6 +1,6 @@
 package com.github.stellarwind23.metallics.datagen.fabric.provider;
 
-import com.github.stellarwind23.metallics.Metallics;
+import com.github.stellarwind23.metallics.init.Metallics;
 import com.github.stellarwind23.metallics.util.MRecipe;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricRecipeProvider;
