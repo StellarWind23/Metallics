@@ -8,12 +8,10 @@ import com.github.stellarwind23.metallics.util.MLootTable;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricBlockLootTableProvider;
 import net.minecraft.advancements.critereon.StatePropertiesPredicate;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SlabBlock;
@@ -34,9 +32,15 @@ import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
  */
 public class MLootTableProvider extends FabricBlockLootTableProvider {
 
+    //? if >=1.20.5 {
+    /*public MLootTableProvider(FabricDataOutput dataOutput, java.util.concurrent.CompletableFuture<net.minecraft.core.HolderLookup.Provider> registries) {
+        super(dataOutput, registries);
+    }
+    *///?} else {
     public MLootTableProvider(FabricDataOutput dataOutput) {
         super(dataOutput);
     }
+    //?}
 
     @Override
     public void generate() {
@@ -70,11 +74,17 @@ public class MLootTableProvider extends FabricBlockLootTableProvider {
     private void ore(MLootTable table, Block block) {
         if (table.blocks().length < 2) throw new IllegalStateException("The ore table of " + table.blocks()[0] + " needs a drop as its second id");
 
-        HolderLookup.RegistryLookup<Enchantment> enchantments = BuiltInRegistries.ENCHANTMENT.asLookup();
+        //? if >=1.21 {
+        /*var fortune = registries.lookupOrThrow(net.minecraft.core.registries.Registries.ENCHANTMENT).getOrThrow(Enchantments.FORTUNE);
+        *///?} else if >=1.20.5 {
+        /*var fortune = Enchantments.FORTUNE;
+        *///?} else {
+        var fortune = Enchantments.BLOCK_FORTUNE;
+        //?}
         add(block, createSilkTouchDispatchTable(block, applyExplosionDecay(block,
                 LootItem.lootTableItem(item(table.blocks()[1]))
                         .apply(SetItemCountFunction.setCount(UniformGenerator.between(table.count(), max(table))))
-                        .apply(ApplyBonusCount.addOreBonusCount(Enchantments.BLOCK_FORTUNE)))));
+                        .apply(ApplyBonusCount.addOreBonusCount(fortune)))));
     }
 
     /** An item with a count, that explosions can destroy. */

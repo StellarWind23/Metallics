@@ -30,7 +30,7 @@ public final class MTextures {
     }
 
     private static ResourceLocation vanilla(String path) {
-        return new ResourceLocation("minecraft", path);
+        return Metallics.id("minecraft", path);
     }
 
     public static boolean isWaxed(String path) {

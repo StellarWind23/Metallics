@@ -1,5 +1,6 @@
 package com.github.stellarwind23.metallics.datagen.fabric.provider;
 
+import com.github.stellarwind23.metallics.Metallics;
 import com.github.stellarwind23.metallics.util.MRecipe;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricRecipeProvider;
@@ -17,7 +18,13 @@ import java.util.function.Consumer;
 public class MRecipeProvider extends FabricRecipeProvider {
 
 
+    //? if >=1.20.5 {
+    /*public MRecipeProvider(FabricDataOutput output, java.util.concurrent.CompletableFuture<net.minecraft.core.HolderLookup.Provider> registries) {
+        super(output, registries);
+    }
+    *///?} else {
     public MRecipeProvider(FabricDataOutput output) { super(output); }
+    //?}
 
     /**
      * Fabric's default moves every recipe into this mod's namespace, so minecraft:copper_lantern (a vanilla override) and
@@ -29,7 +36,11 @@ public class MRecipeProvider extends FabricRecipeProvider {
     }
 
     @Override
+    //? if >=1.20.5 {
+    /*public void buildRecipes(RecipeOutput exporter) {
+    *///?} else {
     public void buildRecipes(Consumer<FinishedRecipe> exporter) {
+    //?}
 
         //Build recipes here
         for(MRecipe recipe : MRecipe.RECIPES) {
@@ -623,11 +634,11 @@ public class MRecipeProvider extends FabricRecipeProvider {
     }
 
     private static ResourceLocation vanLoc(String path) {
-        return new ResourceLocation("minecraft", path);
+        return Metallics.id("minecraft", path);
     }
 
     private static ResourceLocation modLoc(String path) {
-        return new ResourceLocation("metallics", path);
+        return Metallics.id(Metallics.MOD_ID, path);
     }
 
     private static ShapelessRecipeBuilder shapeless(RecipeCategory category, Item result, int count) {
