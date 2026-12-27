@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "metallics:block/blue_iron_tinted_glass_slab"
+    },
+    "type=double": {
+      "model": "metallics:block/blue_iron_tinted_glass_slab_double"
+    },
+    "type=top": {
+      "model": "metallics:block/blue_iron_tinted_glass_slab_top"
+    }
+  }
+}

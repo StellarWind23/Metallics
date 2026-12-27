@@ -1,0 +1,7 @@
+{
+  "parent": "metallics:block/template_grate_slab_double",
+  "textures": {
+    "double_grate": "metallics:block/netherite_tinted_glass_slab_double",
+    "grate": "metallics:block/netherite_tinted_glass"
+  }
+}

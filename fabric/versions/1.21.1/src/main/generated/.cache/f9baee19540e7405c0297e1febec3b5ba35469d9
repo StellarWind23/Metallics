@@ -1,0 +1,27 @@
+// 1.21.1	2026-12-27T17:38:17.124988987	Metallics/Tags for minecraft:block
+b1deef85834b351bd9c203dbc534936c9cb0ba17 data/minecraft/tags/block/mineable/pickaxe.json
+94e08118b7442bdafc2c99ef886106483a96e713 data/minecraft/tags/block/mineable/axe.json
+38bc93990b5239fc5e38f2436a1bfe21a3ff2c0e data/metallics/tags/block/netherite_blocks.json
+29a5fce3bd6f31fb3cc784590d2c42cd40cbda45 data/minecraft/tags/block/chains.json
+ec384488f77201d07c090f6b49f62ecc7d3b7ec4 data/minecraft/tags/block/lanterns.json
+900111042c76d07768601cabe9b8f3066e30a052 data/minecraft/tags/block/guarded_by_piglins.json
+80576c4a97d988f1ecbc6a3a488431ac0ea0f110 data/minecraft/tags/block/needs_iron_tool.json
+d7af72b0004f3d2d67d7f1c84e506716bc2bb2df data/minecraft/tags/block/incorrect_for_wooden_tool.json
+bf249d5c04b3720028558ae77004e005452c2e77 data/minecraft/tags/block/slabs.json
+e502c2a52425c6595cba47670b4743cb7a892891 data/minecraft/tags/block/bars.json
+1f3fa4f18ef5135a66d998c86b1ab00ca71a42c6 data/metallics/tags/block/gold_blocks.json
+4b44ff8644e0eaaa0fa6213197d30e89f7823fe9 data/minecraft/tags/block/incorrect_for_iron_tool.json
+fa89d1d571c0c97f0e64361d7255c694f3fa97b4 data/minecraft/tags/block/incorrect_for_stone_tool.json
+5e18a3ddabbb13a1eb33c65237fce6eeb1d8948e data/minecraft/tags/block/walls.json
+4b44ff8644e0eaaa0fa6213197d30e89f7823fe9 data/minecraft/tags/block/needs_diamond_tool.json
+09eed8a406991f0156398fbb4bf86b4eb1effb75 data/metallics/tags/block/jack_o_lanterns.json
+f15dd22227a20733f48e4cdc0b2f650dc55142f6 data/minecraft/tags/block/climbable.json
+29a5fce3bd6f31fb3cc784590d2c42cd40cbda45 data/c/tags/block/chains.json
+fef332e7d076352dbc2e48d22e0fb9ec8ff82d8e data/metallics/tags/block/copper_blocks.json
+83b1b3aced7b0e5be0dfd0f9b6797a0990271c4c data/minecraft/tags/block/campfires.json
+2cf27c8b0acfccfa7a7ff51466aec810c64d719b data/metallics/tags/block/vitralite_ore_replaceables.json
+4b44ff8644e0eaaa0fa6213197d30e89f7823fe9 data/minecraft/tags/block/incorrect_for_copper_tool.json
+4b44ff8644e0eaaa0fa6213197d30e89f7823fe9 data/minecraft/tags/block/incorrect_for_gold_tool.json
+c590027c0656e9176eefcc757d24afc25e36ee9c data/metallics/tags/block/iron_blocks.json
+eda49f74643b14fd59396efa77348f33504c624c data/minecraft/tags/block/piglin_repellents.json
+854a4d1a72190743aab398db95cc676eda77c4e4 data/minecraft/tags/block/needs_stone_tool.json

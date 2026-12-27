@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": {
+      "item": "metallics:veridian_torch"
+    },
+    ".": {
+      "item": "metallics:oxidized_copper_nugget"
+    }
+  },
+  "pattern": [
+    " . ",
+    ".#.",
+    " . "
+  ],
+  "result": {
+    "count": 1,
+    "id": "metallics:oxidized_veridian_lantern"
+  }
+}

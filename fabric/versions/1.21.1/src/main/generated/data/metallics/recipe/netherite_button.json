@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "redstone",
+  "ingredients": [
+    {
+      "item": "metallics:brushed_netherite_block"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "metallics:netherite_button"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "pale_lantern",
+  "ingredients": [
+    {
+      "item": "metallics:vitralite"
+    },
+    {
+      "item": "metallics:ferrous_lantern"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "metallics:pale_lantern"
+  }
+}

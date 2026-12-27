@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/chain",
+  "textures": {
+    "all": "metallics:block/netherite_chain",
+    "particle": "metallics:block/netherite_chain"
+  }
+}

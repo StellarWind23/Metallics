@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "weathered_copper_nugget",
+  "ingredients": [
+    {
+      "item": "metallics:weathered_copper_ingot"
+    }
+  ],
+  "result": {
+    "count": 9,
+    "id": "metallics:weathered_copper_nugget"
+  }
+}

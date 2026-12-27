@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "waxed_weathered_brushed_copper_block",
+  "ingredients": [
+    {
+      "item": "minecraft:honeycomb_block"
+    },
+    {
+      "item": "metallics:weathered_brushed_copper_block"
+    },
+    {
+      "item": "metallics:weathered_brushed_copper_block"
+    },
+    {
+      "item": "metallics:weathered_brushed_copper_block"
+    },
+    {
+      "item": "metallics:weathered_brushed_copper_block"
+    },
+    {
+      "item": "metallics:weathered_brushed_copper_block"
+    }
+  ],
+  "result": {
+    "count": 5,
+    "id": "metallics:waxed_weathered_brushed_copper_block"
+  }
+}

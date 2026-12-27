@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": {
+      "item": "minecraft:torch"
+    },
+    ".": {
+      "item": "metallics:netherite_nugget"
+    }
+  },
+  "pattern": [
+    " . ",
+    ".#.",
+    " . "
+  ],
+  "result": {
+    "count": 1,
+    "id": "metallics:netherite_lantern"
+  }
+}

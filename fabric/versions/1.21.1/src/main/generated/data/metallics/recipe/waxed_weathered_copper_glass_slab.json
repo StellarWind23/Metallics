@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "group": "waxed_weathered_copper_glass_slab",
+  "key": {
+    "#": {
+      "item": "metallics:waxed_weathered_copper_glass"
+    }
+  },
+  "pattern": [
+    "###"
+  ],
+  "result": {
+    "count": 6,
+    "id": "metallics:waxed_weathered_copper_glass_slab"
+  }
+}

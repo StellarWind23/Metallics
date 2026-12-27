@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "group": "waxed_oxidized_brushed_copper_slab",
+  "key": {
+    "#": {
+      "item": "metallics:waxed_oxidized_brushed_copper_block"
+    }
+  },
+  "pattern": [
+    "###"
+  ],
+  "result": {
+    "count": 6,
+    "id": "metallics:waxed_oxidized_brushed_copper_slab"
+  }
+}

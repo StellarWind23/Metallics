@@ -42,6 +42,6 @@ _*.png.mcmeta
 _*.bin
 leanify
 *.patch
-*error*.txt
+*.txt
 
 !scripts/*.py

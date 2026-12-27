@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "group": "waxed_weathered_copper_mesh",
+  "key": {
+    "#": {
+      "item": "metallics:waxed_weathered_copper_bars"
+    }
+  },
+  "pattern": [
+    " # ",
+    "# #",
+    " # "
+  ],
+  "result": {
+    "count": 4,
+    "id": "metallics:waxed_weathered_copper_mesh"
+  }
+}

@@ -30,7 +30,6 @@ public class MRecipeProvider extends FabricRecipeProvider {
      * Fabric's default moves every recipe into this mod's namespace, so minecraft:copper_lantern (a vanilla override) and
      * metallics:copper_lantern both became metallics:copper_lantern. Keep the id as it is, so overrides are written to data/minecraft.
      */
-    @Override
     protected ResourceLocation getRecipeIdentifier(ResourceLocation identifier) {
         return identifier;
     }

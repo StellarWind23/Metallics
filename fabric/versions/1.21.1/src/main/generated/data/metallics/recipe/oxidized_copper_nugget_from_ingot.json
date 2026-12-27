@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "oxidized_copper_nugget",
+  "ingredients": [
+    {
+      "item": "metallics:oxidized_copper_ingot"
+    }
+  ],
+  "result": {
+    "count": 9,
+    "id": "metallics:oxidized_copper_nugget"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "oxidized_copper_lantern",
+  "ingredients": [
+    {
+      "item": "metallics:vitralite"
+    },
+    {
+      "item": "metallics:weathered_copper_lantern"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "metallics:oxidized_copper_lantern"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "group": "blue_iron_glass_slab",
+  "key": {
+    "#": {
+      "item": "metallics:blue_iron_glass"
+    }
+  },
+  "pattern": [
+    "###"
+  ],
+  "result": {
+    "count": 6,
+    "id": "metallics:blue_iron_glass_slab"
+  }
+}

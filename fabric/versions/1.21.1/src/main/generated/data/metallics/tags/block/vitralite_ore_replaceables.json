@@ -1,0 +1,19 @@
+{
+  "values": [
+    "minecraft:sandstone",
+    "minecraft:red_sandstone",
+    "minecraft:stone",
+    "minecraft:deepslate",
+    "minecraft:netherrack",
+    "minecraft:blackstone",
+    "minecraft:gravel",
+    {
+      "id": "#c:stone",
+      "required": false
+    },
+    {
+      "id": "#forge:stone",
+      "required": false
+    }
+  ]
+}

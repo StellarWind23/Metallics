@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "blue_iron_slab",
+  "ingredients": [
+    {
+      "item": "metallics:vitralite_block"
+    },
+    {
+      "item": "metallics:iron_slab"
+    },
+    {
+      "item": "metallics:iron_slab"
+    },
+    {
+      "item": "metallics:iron_slab"
+    },
+    {
+      "item": "metallics:iron_slab"
+    },
+    {
+      "item": "metallics:iron_slab"
+    }
+  ],
+  "result": {
+    "count": 5,
+    "id": "metallics:blue_iron_slab"
+  }
+}

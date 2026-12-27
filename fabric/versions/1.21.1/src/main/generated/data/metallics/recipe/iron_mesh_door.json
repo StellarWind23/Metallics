@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "#": {
+      "item": "metallics:iron_plated_block"
+    },
+    ".": {
+      "item": "metallics:iron_mesh"
+    }
+  },
+  "pattern": [
+    "#.",
+    "#.",
+    "#."
+  ],
+  "result": {
+    "count": 3,
+    "id": "metallics:iron_mesh_door"
+  }
+}

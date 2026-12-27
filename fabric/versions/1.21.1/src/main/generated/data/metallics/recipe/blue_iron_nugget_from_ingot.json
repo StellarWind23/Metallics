@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "blue_iron_nugget",
+  "ingredients": [
+    {
+      "item": "metallics:blue_iron_ingot"
+    }
+  ],
+  "result": {
+    "count": 9,
+    "id": "metallics:blue_iron_nugget"
+  }
+}
