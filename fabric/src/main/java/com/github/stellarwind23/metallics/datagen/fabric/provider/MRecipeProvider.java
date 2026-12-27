@@ -26,17 +26,17 @@ public class MRecipeProvider extends FabricRecipeProvider {
     public MRecipeProvider(FabricDataOutput output) { super(output); }
     //?}
 
-    /**
-     * Fabric's default moves every recipe into this mod's namespace, so minecraft:copper_lantern (a vanilla override) and
-     * metallics:copper_lantern both became metallics:copper_lantern. Keep the id as it is, so overrides are written to data/minecraft.
-     */
+    //? if <1.20.5 {
+    @Override
     protected ResourceLocation getRecipeIdentifier(ResourceLocation identifier) {
         return identifier;
     }
+    //?}
 
     @Override
     //? if >=1.20.5 {
-    /*public void buildRecipes(RecipeOutput exporter) {
+    /*public void buildRecipes(RecipeOutput output) {
+        RecipeOutput exporter = keepIds(output);
     *///?} else {
     public void buildRecipes(Consumer<FinishedRecipe> exporter) {
     //?}
@@ -631,6 +631,22 @@ public class MRecipeProvider extends FabricRecipeProvider {
     private static ResourceKey<Item> rKey(ResourceLocation id) {
         return ResourceKey.create(Registries.ITEM, id);
     }
+
+    //? if >=1.20.5 {
+    /*private static RecipeOutput keepIds(RecipeOutput output) {
+        return new RecipeOutput() {
+            @Override
+            public void accept(ResourceLocation id, net.minecraft.world.item.crafting.Recipe<?> recipe, net.minecraft.advancements.AdvancementHolder advancement) {
+                output.accept(id, recipe, advancement);
+            }
+
+            @Override
+            public net.minecraft.advancements.Advancement.Builder advancement() {
+                return output.advancement();
+            }
+        };
+    }
+    *///?}
 
     private static ResourceLocation vanLoc(String path) {
         return Metallics.id("minecraft", path);
