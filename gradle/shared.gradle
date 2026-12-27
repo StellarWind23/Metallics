@@ -44,3 +44,11 @@ publishing {
         }
     }
 }
+
+if (stonecutter.eval(stonecutter.current.version, '>=1.21')) {
+    tasks.withType(ProcessResources).configureEach {
+        filesMatching('data/*/structures/**') {
+            path = path.replaceFirst('/structures/', '/structure/')
+        }
+    }
+}
