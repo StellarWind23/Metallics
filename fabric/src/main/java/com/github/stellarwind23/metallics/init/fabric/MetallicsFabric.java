@@ -6,7 +6,6 @@ import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
 import net.fabricmc.fabric.api.biome.v1.BiomeSelectors;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.levelgen.GenerationStep;
 
@@ -23,18 +22,18 @@ public final class MetallicsFabric implements ModInitializer {
         BiomeModifications.addFeature(
                 BiomeSelectors.tag(TagKey.create(
                         Registries.BIOME,
-                        new ResourceLocation(Metallics.MOD_ID, "vitralite_ore_biomes")
+                        Metallics.id(Metallics.MOD_ID, "vitralite_ore_biomes")
                 )),
                 GenerationStep.Decoration.UNDERGROUND_ORES,
-                ResourceKey.create(Registries.PLACED_FEATURE, new ResourceLocation(Metallics.MOD_ID, "ore_vitralite"))
+                ResourceKey.create(Registries.PLACED_FEATURE, Metallics.id(Metallics.MOD_ID, "ore_vitralite"))
         );
         BiomeModifications.addFeature(
                 BiomeSelectors.tag(TagKey.create(
                         Registries.BIOME,
-                        new ResourceLocation(Metallics.MOD_ID, "vitralite_bonus_ore_biomes")
+                        Metallics.id(Metallics.MOD_ID, "vitralite_bonus_ore_biomes")
                 )),
                 GenerationStep.Decoration.UNDERGROUND_ORES,
-                ResourceKey.create(Registries.PLACED_FEATURE, new ResourceLocation(Metallics.MOD_ID, "bonus_ore_vitralite"))
+                ResourceKey.create(Registries.PLACED_FEATURE, Metallics.id(Metallics.MOD_ID, "bonus_ore_vitralite"))
         );
     }
 }

@@ -56,7 +56,7 @@ public final class MeshFenceModels {
 
     private static ModelTemplate template(String suffix, TextureSlot... slots) {
         return new ModelTemplate(
-                Optional.of(new ResourceLocation(Metallics.MOD_ID, "block/template_mesh_fence" + suffix)),
+                Optional.of(Metallics.id(Metallics.MOD_ID, "block/template_mesh_fence" + suffix)),
                 Optional.of(suffix),
                 slots
         );
@@ -67,9 +67,9 @@ public final class MeshFenceModels {
         static Metal copperFamily(String prefix) {
             return new Metal(
                     mod("block/" + prefix + "_mesh_short"),
-                    new ResourceLocation("minecraft", "block/" + prefix + "_grate"),
+                    Metallics.id("minecraft", "block/" + prefix + "_grate"),
                     mod("block/" + prefix + "_misc"),
-                    new ResourceLocation("minecraft", "block/" + (prefix.equals("copper") ? "copper_block" : prefix))
+                    Metallics.id("minecraft", "block/" + (prefix.equals("copper") ? "copper_block" : prefix))
             );
         }
 
@@ -84,7 +84,7 @@ public final class MeshFenceModels {
     }
 
     private static ResourceLocation mod(String path) {
-        return new ResourceLocation(Metallics.MOD_ID, path);
+        return Metallics.id(Metallics.MOD_ID, path);
     }
 
     private static Metal metalFor(String unwaxedPath) {

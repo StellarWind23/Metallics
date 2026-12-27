@@ -26,7 +26,7 @@ public final class MTextures {
     private MTextures() {}
 
     private static ResourceLocation mod(String path) {
-        return new ResourceLocation(Metallics.MOD_ID, path);
+        return Metallics.id(Metallics.MOD_ID, path);
     }
 
     private static ResourceLocation vanilla(String path) {
